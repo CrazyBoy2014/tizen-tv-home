@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<manifest package="TVHome.TizenTV" version="1.0.0" api-version="3.0" xmlns="http://tizen.org/ns/packages">
+  <privileges>
+    <privilege>http://tizen.org/privilege/bluetooth</privilege>
+    <privilege>http://tizen.org/privilege/network.get</privilege>
+    <privilege>http://tizen.org/privilege/network.set</privilege>
+    <privilege>http://tizen.org/privilege/packagemanager.info</privilege>
+    <privilege>http://tizen.org/privilege/appmanager.launch</privilege>
+    <privilege>http://tizen.org/privilege/externalstorage</privilege>
+  </privileges>
+  <profile name="common" />
+  <ui-application appid="org.tizen.example.TVHome.TizenTV" exec="TVHome.TizenTV.exe" multiple="false" nodisplay="false" taskmanage="true" type="dotnet" launch_mode="single">
+    <icon>TVHome.TizenTV.png</icon>
+    <label>TVHome.TizenTV</label>
+  </ui-application>
+  <shortcut-list />
+</manifest>

@@ -1,0 +1,98 @@
+﻿/*
+ * Copyright (c) 2017 Samsung Electronics Co., Ltd
+ *
+ * Licensed under the Flora License, Version 1.1 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://floralicense.org/license/
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Windows.Input;
+using System.Threading.Tasks;
+using TVHome.DataModels;
+using TVHome.Utils;
+using Xamarin.Forms;
+
+namespace TVHome.ViewModels
+{
+    public class MainPageViewModel : INotifyPropertyChanged
+    {
+        public IEnumerable<ShortcutInfo> MainList { get; set; }
+        public IEnumerable<ShortcutInfo> RecentList { get; set; }
+        public IEnumerable<ShortcutInfo> AppList { get; set; }
+        public IEnumerable<ShortcutInfo> SettingsList { get; set; }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged(string name)
+        {
+            PropertyChangedEventHandler handler = PropertyChanged;
+            if (handler != null)
+            {
+                handler(this, new PropertyChangedEventArgs(name));
+            }
+        }
+        public MainPageViewModel()
+        {
+            string[] AppName = { "Recent", "Apps", "Settings" };
+            string[] AppControlID = { "org.tizen.settings", "org.tizen.apps", "org.tizen.settings" };
+
+            List<ShortcutInfo> TempList = new List<ShortcutInfo>();
+            for (int i = 0; i < 3; i++)
+            {
+                ShortcutInfo shortcutInfo = new HomeMenuAppShortcutInfo()
+                {
+                    StateDescriptions =
+                    {
+                        {
+                            "default",
+                            new StateDescription
+                            {
+                                Label = AppName[i],
+                                IconPath = "wifion.png",
+                                Action = new AppControlAction()
+                                {
+                                    PkgID = AppControlID[i]
+                                }
+                            }
+                        },
+                    }
+                };
+                shortcutInfo.UpdateState();
+                TempList.Add(shortcutInfo);
+            }
+            MainList = TempList;
+            OnPropertyChanged("MainList");
+
+			MakeRecentButtons();
+
+			AppList = TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPackageList();
+
+            OnPropertyChanged("AppList");
+
+            //SettingsList = TVHomeImpl.GetInstance.AppShortcutControllerInstnace.GetPackageList();
+            SettingsList = TVHomeImpl.GetInstance.SettingShortcutControllerInstance.GetList();
+            OnPropertyChanged("SettingsList");
+        }
+
+		private async void MakeRecentButtons()
+		{
+			RecentList = await TVHomeImpl.GetInstance.RecentShortcutControllerInstance.GetList();
+			if (RecentList != null)
+			{
+				OnPropertyChanged("RecentList");
+			}
+		}
+
+	}
+}
