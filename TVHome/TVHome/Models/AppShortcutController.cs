@@ -54,7 +54,6 @@ namespace TVHome.Models
         public AppShortcutInfo GetItem(string name)
         {
             AppShortcutInfo shortcutInfo = AppShortcutStorage.Instance.Read(name);
-
             return shortcutInfo;
         }
 
