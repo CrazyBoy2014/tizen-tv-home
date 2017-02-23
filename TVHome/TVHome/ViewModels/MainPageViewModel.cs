@@ -46,6 +46,7 @@ namespace TVHome.ViewModels
         {
             string[] AppName = { "Recent", "Apps", "Settings" };
             string[] AppControlID = { "org.tizen.settings", "org.tizen.apps", "org.tizen.settings" };
+            string[] AppIconPath = { "recent_normal.png", "app_normal.png", "settings_normal.png" };
 
             List<ShortcutInfo> TempList = new List<ShortcutInfo>();
             for (int i = 0; i < 3; i++)
@@ -59,7 +60,7 @@ namespace TVHome.ViewModels
                             new StateDescription
                             {
                                 Label = AppName[i],
-                                IconPath = "wifion.png",
+                                IconPath = AppIconPath[i],
                                 Action = new AppControlAction()
                                 {
                                     PkgID = AppControlID[i]
