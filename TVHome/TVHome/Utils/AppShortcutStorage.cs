@@ -27,10 +27,11 @@ namespace TVHome.Utils
 {
     public class AppShortcutStorage
     {
-        private static AppShortcutStorage instance = new AppShortcutStorage();
-
         private static List<HomeMenuAppShortcutInfo> HomeMenuList = new List<HomeMenuAppShortcutInfo>();
         private static List<AppShortcutInfo> list = new List<AppShortcutInfo>();
+        private static IFileSystemWatcherAPIs fileSystemWatcher = DependencyService.Get<IFileSystemWatcherAPIs>();
+
+        private static AppShortcutStorage instance = new AppShortcutStorage();
 
         private string DBName = "tvhome.apps";
         //private string CreateTableStatement = "CREATE TABLE IF NOT EXISTS app_shortcut(" +
@@ -39,100 +40,18 @@ namespace TVHome.Utils
 
         public static AppShortcutStorage Instance
         {
-            get;
+            get { return instance; }
         }
 
         private AppShortcutStorage()
         {
-            DebuggingUtils.Err("AppShortcutStorage ------------------------------");
-
-            DebuggingUtils.Err("Create Table");
-            if (DependencyService.Get<IDBAPIs>().ExecSQL(DBName, CreateTableStatement) == false)
-            {
-                DebuggingUtils.Err("DB Creation Failed!!! " + CreateTableStatement);
-            }
-
-            DebuggingUtils.Err("Create Apps ------------------------------");
-            AppShortcutInfo app1 = new AppShortcutInfo()
-            {
-                ID = "app1",
-                AppName = "app1",
-                PackageID = "org.tizen.settings",
-                AppID = "org.tizen.settings",
-                StateDescriptions =
-                    {
-                        {
-                            "default",
-                            new StateDescription
-                            {
-                                Label = "default",
-                                IconPath = "wifion.png",    // result[2]
-                                Action = new AppControlAction()
-                                {
-                                    PkgID = "org.tizen.settings"    // result[1]
-                                }
-                            }
-                        },
-                    }
-            };
-            Create(app1);
-            AppShortcutInfo app2 = new AppShortcutInfo()
-            {
-                ID = "app2",
-                AppName = "app2",
-                PackageID = "org.tizen.settings",
-                AppID = "org.tizen.settings",
-                StateDescriptions =
-                    {
-                        {
-                            "default",
-                            new StateDescription
-                            {
-                               Label = "default",
-                                IconPath = "wifion.png",    // result[2]
-                                Action = new AppControlAction()
-                                {
-                                    PkgID = "org.tizen.settings"    // result[1]
-                                }
-                            }
-                        },
-                    }
-            };
-            Create(app2);
-            AppShortcutInfo app3 = new AppShortcutInfo()
-            {
-                ID = "app3",
-                AppName = "app3",
-                PackageID = "org.tizen.settings",
-                AppID = "org.tizen.settings",
-                StateDescriptions =
-                    {
-                        {
-                            "default",
-                            new StateDescription
-                            {
-                                Label = "default",
-                                IconPath = "wifion.png",    // result[2]
-                                Action = new AppControlAction()
-                                {
-                                    PkgID = "org.tizen.settings"    // result[1]
-                                }
-                            }
-                        },
-                    }
-            };
-            Create(app3);
-
-            // DB Test code
-            DebuggingUtils.Err("Read Apps ------------------------------");
-            Read();
+            fileSystemWatcher.run();
         }
-
         public bool Create(AppShortcutInfo app)
         {
             string query = "INSERT INTO app_shortcut VALUES(";
 
-            foreach(var value in app.GetColumnValues())
+            foreach (var value in app.GetColumnValues())
             {
                 query += "'";
                 query += value;
@@ -166,10 +85,10 @@ namespace TVHome.Utils
             return null;
         }
 
-        public static IEnumerable<AppShortcutInfo> Read()
+        public IEnumerable<AppShortcutInfo> Read()
         {
             // DB Test code
-			/*
+            /*
             {
                 DebuggingUtils.Dbg("Read test");
                 string query = "SELECT * FROM app_shortcut;";
@@ -248,6 +167,11 @@ namespace TVHome.Utils
             {
                 return false;
             }
+        }
+
+        public void AddFileSystemChangedListener(EventHandler<EventArgs> eventListener)
+        {
+            fileSystemWatcher.CustomChanged += eventListener;
         }
     }
 }

@@ -74,25 +74,33 @@ namespace TVHome.ViewModels
             MainList = TempList;
             OnPropertyChanged("MainList");
 
-			MakeRecentButtons();
+            MakeRecentButtons();
 
-			AppList = TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPackageList();
-
+            AppList = TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPackageList();
             OnPropertyChanged("AppList");
 
             //SettingsList = TVHomeImpl.GetInstance.AppShortcutControllerInstnace.GetPackageList();
             SettingsList = TVHomeImpl.GetInstance.SettingShortcutControllerInstance.GetList();
             OnPropertyChanged("SettingsList");
+
+            TVHomeImpl.GetInstance.AppShortcutControllerInstance.AddFileSystemChangedListener(TestFunction);
         }
 
-		private async void MakeRecentButtons()
-		{
-			RecentList = await TVHomeImpl.GetInstance.RecentShortcutControllerInstance.GetList();
-			if (RecentList != null)
-			{
-				OnPropertyChanged("RecentList");
-			}
-		}
 
-	}
+        private void TestFunction(object sender, EventArgs e)
+        {
+            AppList = TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPackageList();
+            OnPropertyChanged("AppList");
+        }
+
+        private async void MakeRecentButtons()
+        {
+            RecentList = await TVHomeImpl.GetInstance.RecentShortcutControllerInstance.GetList();
+            if (RecentList != null)
+            {
+                OnPropertyChanged("RecentList");
+            }
+        }
+
+    }
 }

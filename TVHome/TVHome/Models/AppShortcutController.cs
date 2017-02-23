@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+using System;
 using System.Collections.Generic;
 using TVHome.DataModels;
 using TVHome.Utils;
@@ -47,7 +48,7 @@ namespace TVHome.Models
 
         public IEnumerable<AppShortcutInfo> GetPackageList()
         {
-            IEnumerable<AppShortcutInfo> appList = AppShortcutStorage.Read();
+            IEnumerable<AppShortcutInfo> appList = AppShortcutStorage.Instance.Read();
             return appList;
         }
 
@@ -61,6 +62,18 @@ namespace TVHome.Models
         {
             // TODO : register to Tizen app framework to get notification of app list change.
             return false;
+        }
+
+        public void AddFileSystemChangedListener(EventHandler<EventArgs> eventListener)
+        {
+            if (AppShortcutStorage.Instance != null)
+            {
+                AppShortcutStorage.Instance.AddFileSystemChangedListener(eventListener);
+            }
+            else
+            {
+                DebuggingUtils.Dbg("AppShortcutStorage Instance is NULL");
+            }
         }
     }
 }
