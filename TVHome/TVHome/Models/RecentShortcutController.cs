@@ -49,30 +49,30 @@ namespace TVHome.Models
 
         public async Task<IEnumerable<RecentShortcutInfo>> GetList()
         {
-			IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
-			List<RecentShortcutInfo> recentShortcutInfoList = new List<RecentShortcutInfo>();
+            IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
+            List<RecentShortcutInfo> recentShortcutInfoList = new List<RecentShortcutInfo>();
 
-			var applicationList = await applicationManagerPort.GetRecentApplications();
-			foreach (KeyValuePair<string, string[]> item in applicationList)
-			{
-				var defaultStateDescription = new StateDescription()
-				{
-					// TODO : Label에는 ApplicationInfo의 Label을 넣자
-					Label = item.Value[0],
-					IconPath = item.Value[2],
-					Action = new AppControlAction()
-					{
-						PkgID = item.Key
-					}
-				};
-				var recentShortcutInfo = new RecentShortcutInfo();
-				recentShortcutInfo.StateDescriptions.Add("default", defaultStateDescription);
-				recentShortcutInfo.CurrentStateDescription = defaultStateDescription;
-				recentShortcutInfoList.Add(recentShortcutInfo);
-			}
+            var applicationList = await applicationManagerPort.GetRecentApplications();
+            foreach (KeyValuePair<string, string[]> item in applicationList)
+            {
+                var defaultStateDescription = new StateDescription()
+                {
+                    // TODO : Label에는 ApplicationInfo의 Label을 넣자
+                    Label = item.Value[0],
+                    IconPath = item.Value[2],
+                    Action = new AppControlAction()
+                    {
+                        PkgID = item.Key
+                    }
+                };
+                var recentShortcutInfo = new RecentShortcutInfo();
+                recentShortcutInfo.StateDescriptions.Add("default", defaultStateDescription);
+                recentShortcutInfo.CurrentStateDescription = defaultStateDescription;
+                recentShortcutInfoList.Add(recentShortcutInfo);
+            }
 
-			return recentShortcutInfoList;
+            return recentShortcutInfoList;
 
-		}
+        }
     }
 }

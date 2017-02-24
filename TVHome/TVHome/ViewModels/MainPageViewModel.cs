@@ -42,6 +42,7 @@ namespace TVHome.ViewModels
                 handler(this, new PropertyChangedEventArgs(name));
             }
         }
+
         public MainPageViewModel()
         {
             string[] AppName = { "Recent", "Apps", "Settings" };
@@ -72,6 +73,7 @@ namespace TVHome.ViewModels
                 shortcutInfo.UpdateState();
                 TempList.Add(shortcutInfo);
             }
+
             MainList = TempList;
             OnPropertyChanged("MainList");
 

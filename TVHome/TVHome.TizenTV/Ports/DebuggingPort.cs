@@ -79,12 +79,12 @@ namespace TVHome.TizenTV.Ports
             toast.Show();
         }
 
-        public static void d(string message)
+        public static void D(string message)
         {
             Log.Debug(TAG, message);
         }
 
-        public static void e(string message)
+        public static void E(string message)
         {
             Log.Error(TAG, message);
         }

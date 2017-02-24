@@ -35,8 +35,8 @@ namespace TVHome.Utils
 
         private string DBName = "tvhome.apps";
         //private string CreateTableStatement = "CREATE TABLE IF NOT EXISTS app_shortcut(" +
-        private string CreateTableStatement = "CREATE TABLE app_shortcut(" +
-            "id TEXT PRIMARY KEY, package_id TEXT, app_id TEXT, app_name TEXT);";
+        //private string CreateTableStatement = "CREATE TABLE app_shortcut(" +
+        //    "id TEXT PRIMARY KEY, package_id TEXT, app_id TEXT, app_name TEXT);";
 
         public static AppShortcutStorage Instance
         {
@@ -45,8 +45,9 @@ namespace TVHome.Utils
 
         private AppShortcutStorage()
         {
-            fileSystemWatcher.run();
+            fileSystemWatcher.Run();
         }
+
         public bool Create(AppShortcutInfo app)
         {
             string query = "INSERT INTO app_shortcut VALUES(";
@@ -57,6 +58,7 @@ namespace TVHome.Utils
                 query += value;
                 query += "', ";
             }
+
             query = query.Remove(query.Length - 2);
             query += ");";
 
@@ -66,6 +68,7 @@ namespace TVHome.Utils
             {
                 DebuggingUtils.Err("DB inserting Failed!!! " + query);
             }
+
             return false;
         }
 
@@ -136,7 +139,7 @@ namespace TVHome.Utils
                             new StateDescription
                             {
                                 Label = result[0],
-                                IconPath = "wifion.png",    // result[2]
+                                IconPath = "user_1.png",    // result[2]
                                 Action = new AppControlAction()
                                 {
                                     PkgID = "org.tizen.settings"    // result[1]

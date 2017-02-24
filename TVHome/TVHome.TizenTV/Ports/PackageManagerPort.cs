@@ -38,13 +38,17 @@ namespace TVHome.TizenTV.Ports
         private void PackageManager_UninstallProgressChanged(object sender, PackageManagerEventArgs e)
         {
             if (e.State == PackageEventState.Completed)
+            {
                 DebuggingUtils.Dbg("uninstall completed");
+            }
         }
 
         private void PackageManager_InstallProgressChanged(object sender, PackageManagerEventArgs e)
         {
             if (e.State == PackageEventState.Completed)
+            {
                 DebuggingUtils.Dbg("install completed");
+            }
         }
 
         public Dictionary<string, string[]> GetPackageList()
@@ -67,7 +71,7 @@ namespace TVHome.TizenTV.Ports
                     result[0] = null;
                 }
 
-                if ( item.Id != null)
+                if (item.Id != null)
                 {
                     result[1] = item.Id;
                 }
@@ -76,7 +80,7 @@ namespace TVHome.TizenTV.Ports
                     result[1] = null;
                 }
 
-                if ( item.IconPath != null)
+                if (item.IconPath != null)
                 {
                     result[2] = item.IconPath;
                 }
@@ -96,9 +100,13 @@ namespace TVHome.TizenTV.Ports
             Package tempItem = PackageManager.GetPackage(PkgID);
 
             if (tempItem != null)
+            {
                 return tempItem.Label;
+            }
             else
+            {
                 return null;
+            }
         }
     }
 }

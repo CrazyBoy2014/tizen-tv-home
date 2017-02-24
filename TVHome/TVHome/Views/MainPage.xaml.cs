@@ -49,13 +49,15 @@ namespace TVHome.Views
                 {
                     currentSubPanel.HidePanel();
                 }
+
                 currentSubPanel = SubPanelDictionary[key];
                 currentSubPanel.ShowPanel();
             });
         }
+
         private void OnAppearing(object sender, EventArgs e)
         {
-            PageMainPanel.initialFocusing();
+            PageMainPanel.InitialFocusing();
         }
     }
 }

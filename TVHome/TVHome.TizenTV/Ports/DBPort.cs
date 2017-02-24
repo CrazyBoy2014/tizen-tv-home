@@ -82,45 +82,46 @@ namespace TVHome.TizenTV.Ports
         public DBPort()
         {
             // TODO : make a unit test for this!!!
-            DebuggingPort.d("DBPort-------------------------------------");
-            DebuggingPort.d("version " + ExecSQL("csk", "SELECT SQLITE_VERSION()"));
-            DebuggingPort.d("create " + ExecSQL("csk", "CREATE TABLE friends(Id INTEGER PRIMARY KEY, Name TEXT);"));
+            DebuggingPort.D("DBPort-------------------------------------");
+            DebuggingPort.D("version " + ExecSQL("csk", "SELECT SQLITE_VERSION()"));
+            DebuggingPort.D("create " + ExecSQL("csk", "CREATE TABLE friends(Id INTEGER PRIMARY KEY, Name TEXT);"));
 
-            DebuggingPort.d("insert 1 " + ExecSQL("csk", "INSERT INTO friends(Name) VALUES ('Tom');"));
-            DebuggingPort.d("insert 2 " + ExecSQL("csk", "INSERT INTO friends(Name) VALUES ('Rebecca');"));
-            DebuggingPort.d("insert 3 " + ExecSQL("csk", "INSERT INTO friends(Name) VALUES ('Jim');"));
-            DebuggingPort.d("insert 4 " + ExecSQL("csk", "INSERT INTO friends(Name) VALUES ('Roger');"));
-            DebuggingPort.d("insert 5 " + ExecSQL("csk", "INSERT INTO friends(Name) VALUES ('Robert');"));
+            DebuggingPort.D("insert 1 " + ExecSQL("csk", "INSERT INTO friends(Name) VALUES ('Tom');"));
+            DebuggingPort.D("insert 2 " + ExecSQL("csk", "INSERT INTO friends(Name) VALUES ('Rebecca');"));
+            DebuggingPort.D("insert 3 " + ExecSQL("csk", "INSERT INTO friends(Name) VALUES ('Jim');"));
+            DebuggingPort.D("insert 4 " + ExecSQL("csk", "INSERT INTO friends(Name) VALUES ('Roger');"));
+            DebuggingPort.D("insert 5 " + ExecSQL("csk", "INSERT INTO friends(Name) VALUES ('Robert');"));
 
             IEnumerable<DBItem> dbItems = new List<DBItem>();
-            DebuggingPort.d("select " + ExecSQL("csk", "SELECT * FROM friends;", out dbItems));
+            DebuggingPort.D("select " + ExecSQL("csk", "SELECT * FROM friends;", out dbItems));
             foreach (var item in dbItems)
             {
                 foreach (var value in item.ItemProperties)
                 {
-                    DebuggingPort.d("column[" + value.Key + "] = " + value.Value);
+                    DebuggingPort.D("column[" + value.Key + "] = " + value.Value);
                 }
             }
 
-            DebuggingPort.d("insert 5 " + ExecSQL("csk", "DROP TABLE friends;"));
+            DebuggingPort.D("insert 5 " + ExecSQL("csk", "DROP TABLE friends;"));
         }
 
         private static bool CheckResult(int res, string desc)
         {
             if (res != SQLITE_OK)
             {
-                DebuggingPort.d(String.Format("DB Error [{0}], {1}", desc, res));
+                DebuggingPort.D(String.Format("DB Error [{0}], {1}", desc, res));
                 return false;
             }
+
             return true;
         }
 
         private static bool Open(string dbName, out IntPtr handle)
         {
-            DebuggingPort.d("[DB Open]");
+            DebuggingPort.D("[DB Open]");
             if (dbName == null)
             {
-                DebuggingPort.e("DB Name is NULL!!!");
+                DebuggingPort.E("DB Name is NULL!!!");
                 handle = IntPtr.Zero;
                 return false;
             }
@@ -133,7 +134,7 @@ namespace TVHome.TizenTV.Ports
 
         private static void Close(IntPtr handle)
         {
-            DebuggingPort.d("[DB Close]");
+            DebuggingPort.D("[DB Close]");
             if (handle == null)
             {
                 return;
@@ -168,14 +169,14 @@ namespace TVHome.TizenTV.Ports
         {
             if (dbName == null || sql == null)
             {
-                DebuggingPort.e("Invalid argument!!!");
+                DebuggingPort.E("Invalid argument!!!");
                 return false;
             }
 
             DBHandleRAII db = new DBHandleRAII(dbName);
             if (db.handle == IntPtr.Zero)
             {
-                DebuggingPort.e("DB open failed!!!");
+                DebuggingPort.E("DB open failed!!!");
                 return false;
             }
 
@@ -187,15 +188,16 @@ namespace TVHome.TizenTV.Ports
 
         private int ExecCallback(IntPtr notUsed, int numberOfColumn, IntPtr value, IntPtr column)
         {
-            DebuggingPort.d("ExecCallback");
+            DebuggingPort.D("ExecCallback");
             for (int i = 1; i < numberOfColumn; i++)
             {
                 string _value = Marshal.PtrToStringAnsi(Marshal.ReadIntPtr(value, i * PtrSize));
-                DebuggingPort.e("" + i + " - " + _value + " / ");
+                DebuggingPort.E("" + i + " - " + _value + " / ");
                 DBItem item = new DBItem();
                 item.Add(i, _value);
                 givenItems.Add(item);
             }
+
             return 0;
         }
 
@@ -204,17 +206,17 @@ namespace TVHome.TizenTV.Ports
             givenItems.Clear();
             items = givenItems;
 
-            DebuggingPort.d("ExecSQL");
+            DebuggingPort.D("ExecSQL");
             if (dbName == null || sql == null)
             {
-                DebuggingPort.e("Invalid argument!!!");
+                DebuggingPort.E("Invalid argument!!!");
                 return false;
             }
 
             DBHandleRAII db = new DBHandleRAII(dbName);
             if (db.handle == IntPtr.Zero)
             {
-                DebuggingPort.e("DB open failed!!!");
+                DebuggingPort.E("DB open failed!!!");
                 return false;
             }
 

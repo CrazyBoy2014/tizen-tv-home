@@ -26,16 +26,19 @@ namespace TVHome.DataModels
             get;
             set;
         }
+
         public string PackageID
         {
             get;
             set;
         }
+
         public string AppID
         {
             get;
             set;
         }
+
         public string AppName
         {
             get;
@@ -50,7 +53,7 @@ namespace TVHome.DataModels
         public void SetDBItem(IDBItem item)
         {
             int idx = 0;
-            foreach(var column in item.GetColumnValues())
+            foreach (var column in item.GetColumnValues())
             {
                 SetColumnValue(idx++, column);
             }
@@ -65,6 +68,7 @@ namespace TVHome.DataModels
                 case 2: return AppID;
                 case 3: return AppName;
             }
+
             return "";
         }
 

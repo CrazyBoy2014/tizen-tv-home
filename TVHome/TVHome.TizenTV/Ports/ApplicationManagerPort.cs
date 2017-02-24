@@ -24,40 +24,40 @@ using TVHome.Utils;
 
 namespace TVHome.TizenTV.Ports
 {
-	class ApplicationManagerPort : IApplicationManagerAPIs
-	{
-		public ApplicationManagerPort()
-		{
-			ApplicationManager.ApplicationLaunched += new EventHandler<ApplicationLaunchedEventArgs>(OnApplicationLaunched);
-		}
+    class ApplicationManagerPort : IApplicationManagerAPIs
+    {
+        public ApplicationManagerPort()
+        {
+            ApplicationManager.ApplicationLaunched += new EventHandler<ApplicationLaunchedEventArgs>(OnApplicationLaunched);
+        }
 
-		void OnApplicationLaunched(object sender, EventArgs args)
-		{
-			ApplicationLaunchedEventArgs launchedEventArgs = args as ApplicationLaunchedEventArgs;
+        void OnApplicationLaunched(object sender, EventArgs args)
+        {
+            ApplicationLaunchedEventArgs launchedEventArgs = args as ApplicationLaunchedEventArgs;
 
-			DebuggingUtils.Dbg(launchedEventArgs.ApplicationInfo.Label.ToString() + " launched");
-		}
+            DebuggingUtils.Dbg(launchedEventArgs.ApplicationInfo.Label.ToString() + " launched");
+        }
 
-		public async Task<Dictionary<string, string[]>> GetRecentApplications()
-		{
-			// RUA가 지원되지 않으므로 일단 설치된 app들을 가져와 본다
-			// TODO: RUA로 대체한다
-			Dictionary<string, string[]> resultList = new Dictionary<string, string[]>();
-			var applicationList = await ApplicationManager.GetInstalledApplicationsAsync();
-			string[] result;
+        public async Task<Dictionary<string, string[]>> GetRecentApplications()
+        {
+            // RUA가 지원되지 않으므로 일단 설치된 app들을 가져와 본다
+            // TODO: RUA로 대체한다
+            Dictionary<string, string[]> resultList = new Dictionary<string, string[]>();
+            var applicationList = await ApplicationManager.GetInstalledApplicationsAsync();
+            string[] result;
 
-			foreach (ApplicationInfo appInfo in applicationList)
-			{
-				result = new string[3];
+            foreach (ApplicationInfo appInfo in applicationList)
+            {
+                result = new string[3];
 
-				result[0] = appInfo.Label != null ? appInfo.Label : null;
-				result[1] = appInfo.ApplicationId != null ? appInfo.ApplicationId : null;
-				result[2] = appInfo.IconPath != null ? appInfo.IconPath : null;
+                result[0] = appInfo.Label != null ? appInfo.Label : null;
+                result[1] = appInfo.ApplicationId != null ? appInfo.ApplicationId : null;
+                result[2] = appInfo.IconPath != null ? appInfo.IconPath : null;
 
-				resultList.Add(appInfo.ApplicationId, result);
-			}
+                resultList.Add(appInfo.ApplicationId, result);
+            }
 
-			return resultList;
-		}
-	}
+            return resultList;
+        }
+    }
 }

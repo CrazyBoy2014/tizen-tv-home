@@ -22,8 +22,8 @@ using System.Threading.Tasks;
 
 namespace TVHome.Utils
 {
-	public interface IApplicationManagerAPIs
-	{
-		Task<Dictionary<string, string[]>> GetRecentApplications();
-	}
+    public interface IApplicationManagerAPIs
+    {
+        Task<Dictionary<string, string[]>> GetRecentApplications();
+    }
 }

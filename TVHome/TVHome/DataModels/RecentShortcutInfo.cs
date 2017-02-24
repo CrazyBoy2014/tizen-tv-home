@@ -20,14 +20,15 @@ namespace TVHome.DataModels
 {
     public class RecentShortcutInfo : ShortcutInfo
     {
-		public DateTime Date
-		{
-			get;
-			set;
-		}
-		public override void UpdateState()
+        public DateTime Date
         {
-			SetCurrentState("default");
-		}
+            get;
+            set;
+        }
+
+        public override void UpdateState()
+        {
+            SetCurrentState("default");
+        }
     }
 }

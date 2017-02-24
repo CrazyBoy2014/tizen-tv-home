@@ -55,7 +55,11 @@ namespace TVHome.Views
 
         private void OnItemsSourcePropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName != "ItemsSource") return;
+            if (e.PropertyName != "ItemsSource")
+            {
+                return;
+            }
+
             var index = 0;
             PanelButtonGrid.Children.Clear();
             foreach (ShortcutInfo item in ItemsSource)
@@ -74,10 +78,10 @@ namespace TVHome.Views
             }
         }
 
-        public void initialFocusing()
+        public void InitialFocusing()
         {
             var button = PanelButtonGrid.Children[1] as RelativeLayout;
-            button.Children[2].Focus();
+            button.FindByName<Button>("ButtonFocusArea").Focus();
         }
     }
 }

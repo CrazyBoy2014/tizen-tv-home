@@ -28,7 +28,7 @@ namespace TVHome.TizenTV.Ports
         public event EventHandler<EventArgs> CustomChanged;
         private FileSystemEventCustomArgs args;
 
-        public void run()
+        public void Run()
         {
             watcher = new FileSystemWatcher();
             watcher.Path = "/opt/usr/home/owner/share/";
@@ -49,7 +49,8 @@ namespace TVHome.TizenTV.Ports
             {
                 CustomChanged(this, args);
             }
-            DebuggingPort.d(e.ChangeType + ", " + e.Name);
+
+            DebuggingPort.D(e.ChangeType + ", " + e.Name);
         }
     }
 }

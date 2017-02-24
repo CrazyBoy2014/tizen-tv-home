@@ -54,11 +54,13 @@ namespace TVHome.Controls
                 OnFocusedCommand.Execute("");
             }
 
+            ButtonTitle.FadeTo(0.99, 300);
             await View.FadeTo(0.6, 300);
         }
 
         private async void OnUnfocused(object sender, FocusEventArgs e)
         {
+            ButtonTitle.FadeTo(0, 300);
             await View.FadeTo(0.3, 300);
         }
 

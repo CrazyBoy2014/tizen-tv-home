@@ -45,17 +45,20 @@ namespace TVHome.Views
             InitializeComponent();
             isFocused = false;
             PropertyChanged += OnItemsSourcePropertyChanged;
-            HidePanel();
         }
 
         private void OnItemsSourcePropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName != "ItemsSource") return;
+            if (e.PropertyName != "ItemsSource")
+            {
+                return;
+            }
+
             PanelButtonStack.Children.Clear();
             foreach (ShortcutInfo item in ItemsSource)
             {
                 var button = new SubPanelButton();
-				button.View.BindingContext = item;
+                button.View.BindingContext = item;
                 button.OnFocusedCommand = new Command(() =>
                 {
                     FocusPanel();
@@ -66,6 +69,8 @@ namespace TVHome.Views
                 });
                 PanelButtonStack.Children.Add(button.View);
             }
+
+            HidePanel();
         }
 
         public async void HidePanel()
@@ -75,6 +80,8 @@ namespace TVHome.Views
             {
                 item.IsEnabled = false;
             }
+
+            PanelScrollView.ScrollToAsync(0, 0, true);
             this.TranslateTo(0, 1, 0);
             await this.FadeTo(0, 0);
         }
@@ -86,18 +93,23 @@ namespace TVHome.Views
             {
                 item.IsEnabled = true;
             }
+
             this.TranslateTo(0, 0, 0);
             await this.FadeTo(0.3, 0);
         }
 
         public async void FocusPanel()
         {
-            if (isFocused) return;
+            if (isFocused)
+            {
+                return;
+            }
+
             isFocused = true;
             var button = PanelButtonStack.Children[1] as RelativeLayout;
-            button.Children[2].Focus();
+            button.FindByName<Button>("ButtonFocusArea").Focus();
 
-            this.TranslateTo(0, -120, 300);
+            this.TranslateTo(0, -140, 300);
             await this.FadeTo(0.99, 300);
         }
     }

@@ -25,9 +25,9 @@ namespace TVHome.TizenTV
             AppResourcePath = DirectoryInfo.Resource;
             AppDataPath = DirectoryInfo.Data;
 
-			// TODO : remove this.
-			// var dbPort = new DBPort();
-			DebuggingPort.d("I'm here");
+            // TODO : remove this.
+            // var dbPort = new DBPort();
+            DebuggingPort.D("I'm here");
             LoadApplication(new App());
         }
 
@@ -42,7 +42,7 @@ namespace TVHome.TizenTV
             global::Xamarin.Forms.DependencyService.Register<BTModulePort>();
             global::Xamarin.Forms.DependencyService.Register<FileSystemWatcherPort>();
             global::Xamarin.Forms.DependencyService.Register<ApplicationManagerPort>();
-			global::Xamarin.Forms.Platform.Tizen.Forms.Init(app);
+            global::Xamarin.Forms.Platform.Tizen.Forms.Init(app);
             app.Run(args);
         }
     }

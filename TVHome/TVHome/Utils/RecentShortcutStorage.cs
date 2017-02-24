@@ -33,7 +33,7 @@ namespace TVHome.Utils
 
         public static RecentShortcutInfo Read(string key)
         {
-			RecentShortcutInfo recentShortcutInfo = new RecentShortcutInfo();
+            RecentShortcutInfo recentShortcutInfo = new RecentShortcutInfo();
             return recentShortcutInfo;
         }
 

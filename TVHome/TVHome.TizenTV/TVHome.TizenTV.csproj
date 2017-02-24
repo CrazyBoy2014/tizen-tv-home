@@ -51,6 +51,7 @@
     <Compile Include="Ports\AppControlPort.cs" />
     <Compile Include="Ports\ApplicationManagerPort.cs" />
     <Compile Include="Ports\BTModulePort.cs" />
+    <Compile Include="Ports\FileSystemWatcherPort.cs" />
     <Compile Include="Ports\PackageManagerPort.cs" />
     <Compile Include="Ports\WifiModulePort.cs" />
     <Compile Include="Ports\DebuggingPort.cs" />
@@ -60,9 +61,6 @@
   <ItemGroup>
     <Folder Include="lib\" />
     <Folder Include="res\" />
-  </ItemGroup>
-  <ItemGroup>
-    <Reference Include="System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\TVHome\TVHome.csproj">
