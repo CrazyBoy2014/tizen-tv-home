@@ -46,8 +46,10 @@
     <Compile Include="DataModels\BTOffAction.cs" />
     <Compile Include="DataModels\BTOnAction.cs" />
     <Compile Include="DataModels\BTSettingShortcutInfo.cs" />
+    <Compile Include="DataModels\FileSystemEventCustomArgs.cs" />
     <Compile Include="DataModels\HomeMenuAppShortcutInfo.cs" />
     <Compile Include="DataModels\IDBItem.cs" />
+    <Compile Include="DataModels\WatcherType.cs" />
     <Compile Include="DataModels\WiFiLaunchAction.cs" />
     <Compile Include="Models\SettingShortcutFactory.cs" />
     <Compile Include="Models\AppShortcutController.cs" />
@@ -71,6 +73,7 @@
     <Compile Include="Utils\IApplicationManagerAPIs.cs" />
     <Compile Include="Utils\IBTAPIs.cs" />
     <Compile Include="Utils\IDBAPIs.cs" />
+    <Compile Include="Utils\IFileSystemWatcherAPIs.cs" />
     <Compile Include="Utils\IPackageManager.cs" />
     <Compile Include="Utils\IWifiAPIs.cs" />
     <Compile Include="Utils\IDebuggingAPIs.cs" />
