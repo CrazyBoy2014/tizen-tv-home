@@ -26,7 +26,7 @@ namespace TVHome.Controls
     /// </summary>
     public partial class SubPanelThumbnailButton : ViewCell
     {
-        public BindableProperty OnFocusedCommandProperty = BindableProperty.Create("OnFocusedCommand", typeof(ICommand), typeof(SubPanelButton));
+        public BindableProperty OnFocusedCommandProperty = BindableProperty.Create("OnFocusedCommand", typeof(ICommand), typeof(SubPanelThumbnailButton));
 
         public ICommand OnFocusedCommand
         {
@@ -34,7 +34,7 @@ namespace TVHome.Controls
             set { SetValue(OnFocusedCommandProperty, value); }
         }
 
-        public BindableProperty OnClickedCommandProperty = BindableProperty.Create("OnClickedCommand", typeof(ICommand), typeof(SubPanelButton));
+        public BindableProperty OnClickedCommandProperty = BindableProperty.Create("OnClickedCommand", typeof(ICommand), typeof(SubPanelThumbnailButton));
 
         public ICommand OnClickedCommand
         {
@@ -54,13 +54,13 @@ namespace TVHome.Controls
                 OnFocusedCommand.Execute("");
             }
 
-            ButtonTitle.FadeTo(0.99, 300);
+            ThumbnailTitle.FadeTo(0.99, 300);
             await View.FadeTo(0.6, 300);
         }
 
         private async void OnUnfocused(object sender, FocusEventArgs e)
         {
-            ButtonTitle.FadeTo(0, 300);
+            ThumbnailTitle.FadeTo(0, 300);
             await View.FadeTo(0.3, 300);
         }
 
