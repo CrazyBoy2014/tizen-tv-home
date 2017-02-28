@@ -123,6 +123,8 @@ namespace TVHome.Utils
             // Actual Test code
             List<AppShortcutInfo> list = new List<AppShortcutInfo>();
             Dictionary<string, string[]> pkgList = PackageManagerUtils.Instance.GetPackageList();
+            string[] icons = { "ic_black.png", "ic_blue.png", "ic_green.png", "ic_red.png", "ic_yellow.png", "AppIcon.png" };
+            Random random = new Random();
 
             string[] result;
             AppShortcutInfo shortcutInfo;
@@ -139,7 +141,7 @@ namespace TVHome.Utils
                             new StateDescription
                             {
                                 Label = result[0],
-                                IconPath = "user_1.png",    // result[2]
+                                IconPath = icons[random.Next(0, 6)],//IconPath = (resul5t[2] == null) ? "AppIcon.png" : result[2],
                                 Action = new AppControlAction()
                                 {
                                     PkgID = "org.tizen.settings"    // result[1]

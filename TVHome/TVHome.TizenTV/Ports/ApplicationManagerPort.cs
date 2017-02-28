@@ -52,7 +52,7 @@ namespace TVHome.TizenTV.Ports
 
                 result[0] = appInfo.Label != null ? appInfo.Label : null;
                 result[1] = appInfo.ApplicationId != null ? appInfo.ApplicationId : null;
-                result[2] = appInfo.IconPath != null ? appInfo.IconPath : null;
+                result[2] = appInfo.IconPath != null ? appInfo.IconPath : "AppIcon.png";
 
                 resultList.Add(appInfo.ApplicationId, result);
             }
