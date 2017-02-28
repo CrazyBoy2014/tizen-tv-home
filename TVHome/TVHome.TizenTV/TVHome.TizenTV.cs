@@ -24,9 +24,6 @@ namespace TVHome.TizenTV
 
             AppResourcePath = DirectoryInfo.Resource;
             AppDataPath = DirectoryInfo.Data;
-
-            // TODO : remove this.
-            // var dbPort = new DBPort();
             DebuggingPort.D("I'm here");
             LoadApplication(new App());
         }

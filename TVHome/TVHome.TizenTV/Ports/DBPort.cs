@@ -42,26 +42,6 @@ namespace TVHome.TizenTV.Ports
 
             [DllImport(Library, EntryPoint = "sqlite3_exec", CallingConvention = CallingConvention.Cdecl)]
             internal static extern int Exec(IntPtr handle, string sql, ExecCallback callback, IntPtr notUsed, IntPtr errorMessage);
-
-            /*
-            [DllImport(Library, EntryPoint = "sqlite3_prepare_v2", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern int Prepare(IntPtr handle, string sql, int count, out IntPtr statement, IntPtr notUsed);
-
-            [DllImport(Library, EntryPoint = "sqlite3_step", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern int Step(IntPtr statement);
-
-            [DllImport(Library, EntryPoint = "sqlite3_column_name", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern StringBuilder ColumnName(IntPtr statement, int col);
-
-            [DllImport(Library, EntryPoint = "sqlite3_column_int", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern int ColumnInt(IntPtr statement, int col);
-
-            [DllImport(Library, EntryPoint = "sqlite3_column_text", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern StringBuilder ColumnText(IntPtr statement, int col);
-
-            [DllImport(Library, EntryPoint = "sqlite3_finalize", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern int Finalize(IntPtr statement);
-            */
         }
 
         private const int SQLITE_OK = 0;
