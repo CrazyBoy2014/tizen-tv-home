@@ -21,11 +21,11 @@ namespace TVHome.DataModels
 {
     class AppControlAction : IAction
     {
-        public string PkgID { get; set; }
+        public string AppID { get; set; }
         public string Execute()
         {
             string result = "default";
-            AppControlUtils.SendLaunchRequest(PkgID);
+            AppControlUtils.SendLaunchRequest(AppID);
 
             return result;
         }

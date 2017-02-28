@@ -17,12 +17,14 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Xml.Serialization;
 using TVHome.Utils;
 
 namespace TVHome.DataModels
 {
     public abstract class ShortcutInfo : INotifyPropertyChanged
     {
+        [XmlIgnore]
         private Dictionary<String, StateDescription> stateDescriptions = new Dictionary<String, StateDescription>();
 
         public event PropertyChangedEventHandler PropertyChanged;
@@ -36,6 +38,7 @@ namespace TVHome.DataModels
             }
         }
 
+        [XmlIgnore]
         public Dictionary<String, StateDescription> StateDescriptions
         {
             get
@@ -44,6 +47,7 @@ namespace TVHome.DataModels
             }
         }
 
+        [XmlIgnore]
         public StateDescription CurrentStateDescription
         {
             get;

@@ -62,7 +62,7 @@ namespace TVHome.Models
                     IconPath = item.Value[2],
                     Action = new AppControlAction()
                     {
-                        PkgID = item.Key
+                        AppID = item.Key
                     }
                 };
                 var recentShortcutInfo = new RecentShortcutInfo();

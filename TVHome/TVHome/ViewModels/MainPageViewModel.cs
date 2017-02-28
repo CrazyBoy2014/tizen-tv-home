@@ -64,7 +64,7 @@ namespace TVHome.ViewModels
                                 IconPath = AppIconPath[i],
                                 Action = new AppControlAction()
                                 {
-                                    PkgID = AppControlID[i]
+                                    AppID = AppControlID[i]
                                 }
                             }
                         },
@@ -79,10 +79,11 @@ namespace TVHome.ViewModels
 
             MakeRecentButtons();
 
-            AppList = TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPackageList();
+            DebuggingUtils.Dbg("Reading Apps list");
+            AppList = TVHomeImpl.GetInstance.AppShortcutControllerInstance.ReadFromFile();
             OnPropertyChanged("AppList");
 
-            //SettingsList = TVHomeImpl.GetInstance.AppShortcutControllerInstnace.GetPackageList();
+            //SettingsList = TVHomeImpl.GetInstance.AppShortcutControllerInstnace.ReadFromFile();
             SettingsList = TVHomeImpl.GetInstance.SettingShortcutControllerInstance.GetList();
             OnPropertyChanged("SettingsList");
 
@@ -92,7 +93,7 @@ namespace TVHome.ViewModels
 
         private void TestFunction(object sender, EventArgs e)
         {
-            AppList = TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPackageList();
+            AppList = TVHomeImpl.GetInstance.AppShortcutControllerInstance.ReadFromFile();
             OnPropertyChanged("AppList");
         }
 

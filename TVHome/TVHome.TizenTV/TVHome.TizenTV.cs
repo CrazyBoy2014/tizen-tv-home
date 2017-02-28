@@ -24,7 +24,7 @@ namespace TVHome.TizenTV
 
             AppResourcePath = DirectoryInfo.Resource;
             AppDataPath = DirectoryInfo.Data;
-            DebuggingPort.D("I'm here");
+            DebuggingPort.D("Home application is being loaded...");
             LoadApplication(new App());
         }
 
@@ -39,6 +39,7 @@ namespace TVHome.TizenTV
             global::Xamarin.Forms.DependencyService.Register<BTModulePort>();
             global::Xamarin.Forms.DependencyService.Register<FileSystemWatcherPort>();
             global::Xamarin.Forms.DependencyService.Register<ApplicationManagerPort>();
+            global::Xamarin.Forms.DependencyService.Register<FileSystemPort>();
             global::Xamarin.Forms.Platform.Tizen.Forms.Init(app);
             app.Run(args);
         }

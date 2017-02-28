@@ -16,8 +16,11 @@
 
 using System;
 using System.Collections.Generic;
+using Xamarin.Forms;
+
 using TVHome.DataModels;
 using TVHome.Utils;
+
 
 namespace TVHome.Models
 {
@@ -29,33 +32,59 @@ namespace TVHome.Models
 
         }
 
-        public bool Remove(AppShortcutInfo shortcut)
+        public IEnumerable<AppShortcutInfo> ReadFromFile()
         {
-            if (AppShortcutStorage.Instance.Delete(shortcut))
+            IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
+            // Accessing below directory is not permitted.
+            // IEnumerable<AppShortcutInfo> pinned_apps_info = AppShortcutStorage.ReadFromFile("/home/owner/apps_rw/TVHome.TizenTV/res/pinned_apps_info.xml");
+            IEnumerable<AppShortcutInfo> pinned_apps_info = AppShortcutStorage.ReadFromFile("/opt/usr/home/owner/share/pinned_apps_info.xml");
+            string[] icons = { "ic_black.png", "ic_blue.png", "ic_green.png", "ic_red.png", "ic_yellow.png", "AppIcon.png" };
+
+            foreach (AppShortcutInfo appShortcutInfo in pinned_apps_info)
             {
-                return true;
+                Dictionary<string, string> appInfo = applicationManagerPort.GetInstalledApplication(appShortcutInfo.AppID);
+
+                if (appInfo != null)
+                {
+                    string appLabel;
+                    string appIconPath;
+
+                    appInfo.TryGetValue("Label",out appLabel);
+                    appInfo.TryGetValue("IconPath", out appIconPath);
+
+                    DebuggingUtils.Dbg("AppID: " + appShortcutInfo.AppID + ", Label : " + appLabel + " IconPath : " + appIconPath);
+                    var defaultStateDescription = new StateDescription()
+                    {
+                        Label = appLabel,
+                        IconPath = appIconPath,
+                        Action = new AppControlAction
+                        {
+                            AppID = appShortcutInfo.AppID,
+                        }
+                    };
+                    
+                    if (defaultStateDescription.IconPath == null || defaultStateDescription.IconPath.Length == 0)
+                    {
+                        Random random = new Random();
+                        defaultStateDescription.IconPath = icons[random.Next(0, 6)]; //IconPath = (resul5t[2] == null) ? "AppIcon.png" : result[2],
+                    }
+
+                    appShortcutInfo.StateDescriptions.Add("default", defaultStateDescription);
+                    appShortcutInfo.CurrentStateDescription = defaultStateDescription;
+                }
+                else
+                {
+                    // TODO : Remove the broken appInfo from pinned_apps_info
+                }
             }
-            else
-            {
-                return false;
-            }
+            return pinned_apps_info;
         }
 
-        public bool ChangeOrder(AppShortcutInfo shortcut)
+        public void WriteToFile(IEnumerable<AppShortcutInfo> pinnedAppsInfo)
         {
-            return false;
-        }
-
-        public IEnumerable<AppShortcutInfo> GetPackageList()
-        {
-            IEnumerable<AppShortcutInfo> appList = AppShortcutStorage.Instance.Read();
-            return appList;
-        }
-
-        public AppShortcutInfo GetItem(string name)
-        {
-            AppShortcutInfo shortcutInfo = AppShortcutStorage.Instance.Read(name);
-            return shortcutInfo;
+            // Accessing below directory is not permitted.
+            // AppShortcutStorage.WriteToFile(pinnedAppsInfo, "/home/owner/apps_rw/TVHome.TizenTV/res/pinned_apps_info.xml");
+            AppShortcutStorage.WriteToFile(pinnedAppsInfo, "/opt/usr/home/owner/share/pinned_apps_info.xml");
         }
 
         private bool AddAppShortcutChangedListener()

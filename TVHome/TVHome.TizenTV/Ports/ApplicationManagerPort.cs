@@ -34,7 +34,6 @@ namespace TVHome.TizenTV.Ports
         void OnApplicationLaunched(object sender, EventArgs args)
         {
             ApplicationLaunchedEventArgs launchedEventArgs = args as ApplicationLaunchedEventArgs;
-
             DebuggingUtils.Dbg(launchedEventArgs.ApplicationInfo.Label.ToString() + " launched");
         }
 
@@ -53,11 +52,35 @@ namespace TVHome.TizenTV.Ports
                 result[0] = appInfo.Label != null ? appInfo.Label : null;
                 result[1] = appInfo.ApplicationId != null ? appInfo.ApplicationId : null;
                 result[2] = appInfo.IconPath != null ? appInfo.IconPath : "AppIcon.png";
-
                 resultList.Add(appInfo.ApplicationId, result);
             }
 
             return resultList;
+        }
+
+        public Dictionary<string, string> GetInstalledApplication(string applicationId)
+        {
+            Dictionary<string, string> result = null;
+            ApplicationInfo appInfo = null;
+            try
+            {
+                appInfo = ApplicationManager.GetInstalledApplication(applicationId);
+                if (appInfo == null)
+                {
+                    DebuggingPort.D("GetInstalledApplication failed");
+                    return null;
+                }
+                result = new Dictionary<string, string>();
+                result.Add("Label", appInfo.Label);
+                result.Add("ApplicationId", appInfo.ApplicationId);
+                result.Add("IconPath", appInfo.IconPath);
+            }
+            catch(Exception exception)
+            {
+                DebuggingPort.E("Exception " + applicationId + " :" + exception.Message);
+                return null;
+            }
+            return result;
         }
     }
 }

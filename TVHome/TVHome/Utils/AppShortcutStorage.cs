@@ -18,8 +18,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml;
+using System.Xml.Serialization;
+using System.IO;
 
 using TVHome.DataModels;
+using TVHome.Utils;
 
 using Xamarin.Forms;
 
@@ -27,16 +31,8 @@ namespace TVHome.Utils
 {
     public class AppShortcutStorage
     {
-        private static List<HomeMenuAppShortcutInfo> HomeMenuList = new List<HomeMenuAppShortcutInfo>();
-        private static List<AppShortcutInfo> list = new List<AppShortcutInfo>();
         private static IFileSystemWatcherAPIs fileSystemWatcher = DependencyService.Get<IFileSystemWatcherAPIs>();
-
         private static AppShortcutStorage instance = new AppShortcutStorage();
-
-        private string DBName = "tvhome.apps";
-        //private string CreateTableStatement = "CREATE TABLE IF NOT EXISTS app_shortcut(" +
-        //private string CreateTableStatement = "CREATE TABLE app_shortcut(" +
-        //    "id TEXT PRIMARY KEY, package_id TEXT, app_id TEXT, app_name TEXT);";
 
         public static AppShortcutStorage Instance
         {
@@ -47,131 +43,87 @@ namespace TVHome.Utils
         {
             fileSystemWatcher.Run();
         }
-
-        public bool Create(AppShortcutInfo app)
+        
+        private static List<AppShortcutInfo> GetSampleList()
         {
-            string query = "INSERT INTO app_shortcut VALUES(";
+            var pinnedAppsInfo = new List<AppShortcutInfo>();
 
-            foreach (var value in app.GetColumnValues())
+            pinnedAppsInfo.Add(new AppShortcutInfo()
             {
-                query += "'";
-                query += value;
-                query += "', ";
-            }
+                AppID = "org.tizen.settings",
+            });
 
-            query = query.Remove(query.Length - 2);
-            query += ");";
-
-            DebuggingUtils.Dbg(DBName + ", " + query);
-
-            if (DependencyService.Get<IDBAPIs>().ExecSQL(DBName, query) == false)
+            pinnedAppsInfo.Add(new AppShortcutInfo()
             {
-                DebuggingUtils.Err("DB inserting Failed!!! " + query);
-            }
+                AppID = "org.tizen.chromium-efl.ubrowser",
+            });
 
-            return false;
+            pinnedAppsInfo.Add(new AppShortcutInfo()
+            {
+                AppID = "org.tizen.dpm-toolkit",
+            });
+
+            pinnedAppsInfo.Add(new AppShortcutInfo()
+            {
+                AppID = "org.tizen.infosquare",
+            });
+
+            pinnedAppsInfo.Add(new AppShortcutInfo()
+            {
+                AppID = "org.tizen.mediahub",
+            });
+
+            pinnedAppsInfo.Add(new AppShortcutInfo()
+            {
+                AppID = "org.tizen.heremaps-uc",
+            });
+
+            pinnedAppsInfo.Add(new AppShortcutInfo()
+            {
+                AppID = "org.tizen.ode",
+            });
+
+            pinnedAppsInfo.Add(new AppShortcutInfo()
+            {
+                AppID = "org.tizen.apps",
+            });
+
+            pinnedAppsInfo.Add(new AppShortcutInfo()
+            {
+                AppID = "org.tizen.home",
+            });
+
+            return pinnedAppsInfo;
+        }
+        public static List<AppShortcutInfo> ReadFromFile(string filePath)
+        {
+            IFileSystemAPIs fileSystem = DependencyService.Get<IFileSystemAPIs>();
+            XmlSerializer serializer = new XmlSerializer(typeof(List<AppShortcutInfo>));
+            Stream fileStream = fileSystem.OpenFile(filePath, UtilFileMode.Open);
+            if (fileStream == null)
+            {
+                DebuggingUtils.Dbg("OpenFile failed : " + filePath);
+                // Below lines are just for sample 
+                List<AppShortcutInfo> result = GetSampleList();
+                WriteToFile(result, filePath);
+                return result;
+            }
+            StreamReader streamReader = new StreamReader(fileStream);
+            return (List<AppShortcutInfo>)serializer.Deserialize(streamReader);
         }
 
-        public AppShortcutInfo Read(string key)
+        public static bool WriteToFile(IEnumerable<AppShortcutInfo> pinnedAppInfo, string filePath)
         {
-            AppShortcutInfo appShortcutInfo = null;
-
-            foreach (var item in list)
-            {
-                if (item.StateDescriptions["default"].Label.Equals(key))
-                {
-                    appShortcutInfo = item;
-                    return appShortcutInfo;
-                }
-            }
-
-            return null;
-        }
-
-        public IEnumerable<AppShortcutInfo> Read()
-        {
-            // DB Test code
-            /*
-            {
-                DebuggingUtils.Dbg("Read test");
-                string query = "SELECT * FROM app_shortcut;";
-                IEnumerable<DBItem> items;
-
-                if (DependencyService.Get<IDBAPIs>().ExecSQL(DBName, query, out items) == false)
-                {
-                    DebuggingUtils.Err("DB Read Failed!!! " + query);
-                }
-
-                List<AppShortcutInfo> shortcuts = new List<AppShortcutInfo>();
-                foreach(var item in items)
-                {
-                    AppShortcutInfo s = new AppShortcutInfo();
-                    s.SetDBItem(item);
-                    shortcuts.Add(s);
-                }
-
-                // Testing code, instead of this shortcuts should be returned.
-                DebuggingUtils.Dbg("-----------------------");
-                foreach (var s in shortcuts)
-                {
-                    DebuggingUtils.Dbg(String.Format("AppShortcut, {0}, {1}, {2}", s.AppName, s.PackageID, s.AppID));
-                }
-                DebuggingUtils.Dbg("-----------------------");
-            }
-			*/
-
-            // Actual Test code
-            List<AppShortcutInfo> list = new List<AppShortcutInfo>();
-            Dictionary<string, string[]> pkgList = PackageManagerUtils.Instance.GetPackageList();
-            string[] icons = { "ic_black.png", "ic_blue.png", "ic_green.png", "ic_red.png", "ic_yellow.png", "AppIcon.png" };
-            Random random = new Random();
-
-            string[] result;
-            AppShortcutInfo shortcutInfo;
-
-            foreach (KeyValuePair<string, string[]> item in pkgList)
-            {
-                result = pkgList[item.Key];
-                shortcutInfo = new AppShortcutInfo()
-                {
-                    StateDescriptions =
-                    {
-                        {
-                            "default",
-                            new StateDescription
-                            {
-                                Label = result[0],
-                                IconPath = icons[random.Next(0, 6)],//IconPath = (resul5t[2] == null) ? "AppIcon.png" : result[2],
-                                Action = new AppControlAction()
-                                {
-                                    PkgID = "org.tizen.settings"    // result[1]
-                                }
-                            }
-                        },
-                    }
-                };
-                shortcutInfo.UpdateState();
-                list.Add(shortcutInfo);
-            }
-
-            return list;
-        }
-
-        public bool Update(AppShortcutInfo shortcut)
-        {
-            return false;
-        }
-
-        public bool Delete(AppShortcutInfo shortcut)
-        {
-            if (list.Remove(shortcut))
-            {
-                return true;
-            }
-            else
-            {
+            IFileSystemAPIs fileSystem = DependencyService.Get<IFileSystemAPIs>();
+            XmlSerializer serializer = new XmlSerializer(typeof(List<AppShortcutInfo>));
+            Stream fileStream = fileSystem.OpenFile(filePath, UtilFileMode.OpenOrCreate);
+            if (fileStream == null)
                 return false;
-            }
+            StreamWriter streamWriter = new StreamWriter(fileStream);
+            serializer.Serialize(streamWriter, pinnedAppInfo);
+            streamWriter.Flush();
+            fileSystem.CloseFile(fileStream);
+            return true;
         }
 
         public void AddFileSystemChangedListener(EventHandler<EventArgs> eventListener)
