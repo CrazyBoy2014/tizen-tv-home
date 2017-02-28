@@ -1,0 +1,47 @@
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+
+packages/
+bin/
+obj/
+.vs/
+
+# StyleCop
+StyleCop.Cache
+
+# Svace
+.svace-dir
+CompilationErrors-Calculator.txt
+*.log
+warnings.txt
+
+# VS
+*.user
+*.project.lock.json
