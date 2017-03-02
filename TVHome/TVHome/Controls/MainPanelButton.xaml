@@ -35,7 +35,7 @@
                Text="{Binding CurrentStateDescription.Label}" />
         <Button x:Name = "ButtonFocusArea"
                 RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1}"
-                RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1}"
+                RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
                 Focused="OnFocused"
                 Unfocused="OnUnfocused"
                 Clicked="OnClicked"
