@@ -53,22 +53,17 @@ namespace TVHome.Models
                     appInfo.TryGetValue("IconPath", out appIconPath);
 
                     DebuggingUtils.Dbg("AppID: " + appShortcutInfo.AppID + ", Label : " + appLabel + " IconPath : " + appIconPath);
+                    Random random = new Random();
                     var defaultStateDescription = new StateDescription()
                     {
                         Label = appLabel,
-                        IconPath = appIconPath,
+                        IconPath = appIconPath??icons[random.Next(0, 6)], //IconPath = (resul5t[2] == null) ? "AppIcon.png" : result[2],
                         Action = new AppControlAction
                         {
                             AppID = appShortcutInfo.AppID,
                         }
                     };
                     
-                    if (defaultStateDescription.IconPath == null || defaultStateDescription.IconPath.Length == 0)
-                    {
-                        Random random = new Random();
-                        defaultStateDescription.IconPath = icons[random.Next(0, 6)]; //IconPath = (resul5t[2] == null) ? "AppIcon.png" : result[2],
-                    }
-
                     appShortcutInfo.StateDescriptions.Add("default", defaultStateDescription);
                     appShortcutInfo.CurrentStateDescription = defaultStateDescription;
                 }
