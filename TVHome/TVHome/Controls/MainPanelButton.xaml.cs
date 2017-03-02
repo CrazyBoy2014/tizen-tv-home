@@ -69,6 +69,7 @@ namespace TVHome.Controls
 
             ButtonTitle.FadeTo(0.8, 300);
             ButtonBgImage.FadeTo(0.99, 300);
+            ButtonBgImage.ScaleTo(1.0, 300);
             await View.FadeTo(0.6, 300);
         }
 
@@ -89,6 +90,7 @@ namespace TVHome.Controls
 
             ButtonTitle.FadeTo(0, 300);
             ButtonBgImage.FadeTo(0, 300);
+            ButtonBgImage.ScaleTo(0.01, 300);
             await View.FadeTo(0.3, 300);
         }
 
