@@ -62,32 +62,9 @@ namespace TVHome.TizenTV.Ports
             {
                 result = new string[3];
 
-                if (item.Label != null)
-                {
-                    result[0] = item.Label;
-                }
-                else
-                {
-                    result[0] = null;
-                }
-
-                if (item.Id != null)
-                {
-                    result[1] = item.Id;
-                }
-                else
-                {
-                    result[1] = null;
-                }
-
-                if (item.IconPath != null)
-                {
-                    result[2] = item.IconPath;
-                }
-                else
-                {
-                    result[2] = null;
-                }
+                result[0] = (item.Label != null) ? item.Label : null;
+                result[1] = (item.Id != null) ? item.Id : null;
+                result[2] = (System.IO.File.Exists(item.IconPath)) ? item.IconPath : "AppIcon.png";
 
                 pkgList.Add(item.Label, result);
             }
@@ -99,14 +76,7 @@ namespace TVHome.TizenTV.Ports
         {
             Package tempItem = PackageManager.GetPackage(PkgID);
 
-            if (tempItem != null)
-            {
-                return tempItem.Label;
-            }
-            else
-            {
-                return null;
-            }
+            return (tempItem != null) ? tempItem.Label : null;
         }
     }
 }

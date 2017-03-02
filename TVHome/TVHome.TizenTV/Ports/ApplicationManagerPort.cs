@@ -49,9 +49,9 @@ namespace TVHome.TizenTV.Ports
             {
                 result = new string[3];
 
-                result[0] = appInfo.Label != null ? appInfo.Label : null;
-                result[1] = appInfo.ApplicationId != null ? appInfo.ApplicationId : null;
-                result[2] = appInfo.IconPath != null ? appInfo.IconPath : "AppIcon.png";
+                result[0] = (appInfo.Label != null) ? appInfo.Label : null;
+                result[1] = (appInfo.ApplicationId != null) ? appInfo.ApplicationId : null;
+                result[2] = (System.IO.File.Exists(appInfo.IconPath)) ? appInfo.IconPath : "AppIcon.png";
                 resultList.Add(appInfo.ApplicationId, result);
             }
 
@@ -62,6 +62,9 @@ namespace TVHome.TizenTV.Ports
         {
             Dictionary<string, string> result = null;
             ApplicationInfo appInfo = null;
+            string[] icons = { "ic_black.png", "ic_blue.png", "ic_green.png", "ic_red.png", "ic_yellow.png", "AppIcon.png" };
+            Random random = new Random();
+
             try
             {
                 appInfo = ApplicationManager.GetInstalledApplication(applicationId);
@@ -73,7 +76,7 @@ namespace TVHome.TizenTV.Ports
                 result = new Dictionary<string, string>();
                 result.Add("Label", appInfo.Label);
                 result.Add("ApplicationId", appInfo.ApplicationId);
-                result.Add("IconPath", appInfo.IconPath);
+                result.Add("IconPath", (System.IO.File.Exists(appInfo.IconPath)) ? appInfo.IconPath : icons[random.Next(0, 6)]);
             }
             catch(Exception exception)
             {
