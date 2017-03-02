@@ -54,13 +54,41 @@ namespace TVHome.Controls
                 OnFocusedCommand.Execute("");
             }
 
-            ButtonTitle.FadeTo(0.99, 300);
+            if (ButtonTitle.Text.Equals("Apps"))
+            {
+                ButtonImage.Source = "ic_tizen_home_menu_apps_focused.png";
+            }
+            else if (ButtonTitle.Text.Equals("Recent"))
+            {
+                ButtonImage.Source = "ic_tizen_home_menu_recent_focused.png";
+            }
+            else
+            {
+                ButtonImage.Source = "ic_tizen_home_menu_settings_focused.png";
+            }
+
+            ButtonTitle.FadeTo(0.8, 300);
+            ButtonBgImage.FadeTo(0.99, 300);
             await View.FadeTo(0.6, 300);
         }
 
         private async void OnUnfocused(object sender, FocusEventArgs e)
         {
+            if (ButtonTitle.Text.Equals("Apps"))
+            {
+                ButtonImage.Source = "ic_tizen_home_menu_apps_normal.png";
+            }
+            else if (ButtonTitle.Text.Equals("Recent"))
+            {
+                ButtonImage.Source = "ic_tizen_home_menu_recent_normal.png";
+            }
+            else
+            {
+                ButtonImage.Source = "ic_tizen_home_menu_settings_normal.png";
+            }
+
             ButtonTitle.FadeTo(0, 300);
+            ButtonBgImage.FadeTo(0, 300);
             await View.FadeTo(0.3, 300);
         }
 
