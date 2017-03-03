@@ -48,13 +48,18 @@ namespace TVHome.Controls
                 OnFocusedCommand.Execute("");
             }
 
+#pragma warning disable CS4014
             ButtonTitle.FadeTo(0.8, 300);
+            ButtonTitle.FadeTo(0.99, 300);
+#pragma warning restore CS4014
             await View.FadeTo(0.6, 300);
         }
 
         public override async void OnUnfocused(object sender, FocusEventArgs e)
         {
+#pragma warning disable CS4014
             ButtonTitle.FadeTo(0, 300);
+#pragma warning restore CS4014
             await View.FadeTo(0.3, 300);
         }
     }

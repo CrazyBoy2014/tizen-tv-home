@@ -25,6 +25,7 @@ using System.ComponentModel;
 namespace TVApps.Controls
 {
     /// <summary>
+    /// hahaha
     /// </summary>
     public partial class AppListView : ScrollView
     {

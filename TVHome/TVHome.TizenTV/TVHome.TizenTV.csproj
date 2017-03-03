@@ -67,6 +67,10 @@
       <Project>{7e341bf5-b7bd-4532-9d4a-aa89537b525e}</Project>
       <Name>TVApps.TizenTV</Name>
     </ProjectReference>
+    <ProjectReference Include="..\..\TVApps\TVApps\TVApps.csproj">
+      <Project>{fd8c0ef4-6cea-4421-85b7-7ac8592738c6}</Project>
+      <Name>TVApps</Name>
+    </ProjectReference>
     <ProjectReference Include="..\TVHome\TVHome.csproj">
       <Project>{54dd6673-7e64-48e6-a008-4d455e19e017}</Project>
       <Name>TVHome</Name>

@@ -4,6 +4,7 @@
              x:Class="TVApps.Controls.AppItemCell">
   <AbsoluteLayout Margin="13,13,13,13">
     <Button x:Name="ItemBackgroundButton"
+            Opacity="0"
             AbsoluteLayout.LayoutBounds="0,0,210,290"/>
     <BoxView x:Name="ItemBackgroundBox"
              AbsoluteLayout.LayoutBounds="0,0,210,290"
@@ -20,6 +21,7 @@
                Source="{Binding IconUrl}"/>
       <Label Grid.Row="1"
              Grid.Column="0"
+             TextColor="#FFFFFF"
              HorizontalTextAlignment="Center"
              Text="{Binding Title}"
              FontSize="40"/>

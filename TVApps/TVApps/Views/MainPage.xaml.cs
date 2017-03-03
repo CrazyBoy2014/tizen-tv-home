@@ -21,10 +21,11 @@ using TVApps.ViewModels;
 
 namespace TVApps.Views
 {
+    /// <summary>
+    /// hahaha
+    /// </summary>
     public partial class MainPage : ContentPage
     {
-        /// <summary>
-        /// </summary>
         public MainPage()
         {
             InitializeComponent();

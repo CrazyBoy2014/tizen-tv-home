@@ -14,27 +14,14 @@
  * limitations under the License.
  */
 
-using Tizen;
-using TVApps.Impl;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using TVApps.Models;
 
-namespace TVApps.TizenTV
+namespace TVApps.Utils
 {
-    public class SystemMessagingPort : ISystemMessaging
+    public interface IApplicationManagerAPIs
     {
-        public static string TAG = "tvapps";
-        public void Dbg(string message)
-        {
-            Log.Debug(TAG, message);
-        }
-
-        public void Err(string message)
-        {
-            Log.Error(TAG, message);
-        }
-
-        public void Toast(string message)
-        {
-            //Android.Widget.Toast.MakeText(Application.Context, message, ToastLength.Long).Show();
-        }
+        Task<IEnumerable<AppItem>> GetAllInstalledApplication();
     }
 }

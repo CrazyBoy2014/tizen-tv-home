@@ -40,11 +40,12 @@
     <Compile Include="Controls\AppListView.xaml.cs">
       <DependentUpon>AppListView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Impl\ISystemMessaging.cs" />
-    <Compile Include="Impl\SystemMessaging.cs" />
     <Compile Include="Models\AppItem.cs" />
     <Compile Include="TVApps.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Utils\DebuggingUtils.cs" />
+    <Compile Include="Utils\IApplicationManagerAPIs.cs" />
+    <Compile Include="Utils\IDebuggingAPIs.cs" />
     <Compile Include="ViewModels\AppsListViewModel.cs" />
     <Compile Include="Views\MainPage.xaml.cs">
       <DependentUpon>MainPage.xaml</DependentUpon>

@@ -26,22 +26,6 @@ namespace TVHome.Controls
     /// </summary>
     public partial class MainPanelButton : PanelButton
     {
-        public BindableProperty OnFocusedCommandProperty = BindableProperty.Create("OnFocusedCommand", typeof(ICommand), typeof(MainPanelButton));
-
-        public ICommand OnFocusedCommand
-        {
-            get { return (ICommand)GetValue(OnFocusedCommandProperty); }
-            set { SetValue(OnFocusedCommandProperty, value); }
-        }
-
-        public BindableProperty OnClickedCommandProperty = BindableProperty.Create("OnClickedCommand", typeof(ICommand), typeof(MainPanelButton));
-
-        public ICommand OnClickedCommand
-        {
-            get { return (ICommand)GetValue(OnClickedCommandProperty); }
-            set { SetValue(OnClickedCommandProperty, value); }
-        }
-
         public MainPanelButton()
         {
             InitializeComponent();
@@ -67,9 +51,11 @@ namespace TVHome.Controls
                 ButtonImage.Source = "ic_tizen_home_menu_settings_focused.png";
             }
 
+#pragma warning disable CS4014
             ButtonTitle.FadeTo(0.8, 300);
             ButtonBgImage.FadeTo(0.99, 300);
             ButtonBgImage.ScaleTo(1.0, 300);
+#pragma warning restore CS4014
             await View.FadeTo(0.6, 300);
         }
 
@@ -88,9 +74,11 @@ namespace TVHome.Controls
                 ButtonImage.Source = "ic_tizen_home_menu_settings_normal.png";
             }
 
+#pragma warning disable CS4014
             ButtonTitle.FadeTo(0, 300);
             ButtonBgImage.FadeTo(0, 300);
             ButtonBgImage.ScaleTo(0.01, 300);
+#pragma warning restore CS4014
             await View.FadeTo(0.3, 300);
         }
 

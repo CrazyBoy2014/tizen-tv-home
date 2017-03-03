@@ -22,6 +22,7 @@ using Xamarin.Forms;
 namespace TVApps.Controls
 {
     /// <summary>
+    /// hahaha
     /// </summary>
     public partial class AppItemCell : ViewCell
     {
@@ -47,7 +48,7 @@ namespace TVApps.Controls
 
         private void ItemButton_Focused(object sender, FocusEventArgs e)
         {
-            ItemBackgroundBox.Color = Color.Red;
+            ItemBackgroundBox.Color = Color.Blue;
         }
 
         private void ItemButton_Unfocused(object sender, FocusEventArgs e)

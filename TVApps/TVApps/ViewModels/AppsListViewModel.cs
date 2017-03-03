@@ -14,10 +14,14 @@
  * limitations under the License.
  */
 
+using System.Collections;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-
+using System.Threading.Tasks;
 using TVApps.Models;
+using TVApps.Utils;
+using Xamarin.Forms;
 
 namespace TVApps.ViewModels
 {
@@ -28,6 +32,20 @@ namespace TVApps.ViewModels
         public AppsListViewModel()
         {
             AppItems = new ObservableCollection<AppItem>();
+
+            GetInstalledApps();
+        }
+
+        private async void GetInstalledApps()
+        {
+            IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
+
+            IEnumerable<AppItem> appList = await applicationManagerPort.GetAllInstalledApplication();
+            foreach (var item in appList)
+            {
+                AppItems.Add(item);
+                DebuggingUtils.Dbg("ADD " + item.Title + ", " + item.IconUrl);
+            }
         }
 
         public void AddItem()

@@ -91,8 +91,10 @@ namespace TVHome.Views
                 item.IsEnabled = false;
             }
 
+#pragma warning disable CS4014
             PanelScrollView.ScrollToAsync(0, 0, true);
             this.TranslateTo(0, 1, 0);
+#pragma warning restore CS4014
             await this.FadeTo(0, 0);
         }
 
@@ -104,7 +106,9 @@ namespace TVHome.Views
                 item.IsEnabled = true;
             }
 
+#pragma warning disable CS4014
             this.TranslateTo(0, 0, 0);
+#pragma warning restore CS4014
             await this.FadeTo(0.3, 0);
         }
 
@@ -119,7 +123,9 @@ namespace TVHome.Views
             var button = PanelButtonStack.Children[1] as RelativeLayout;
             button.FindByName<Button>("ButtonFocusArea").Focus();
 
+#pragma warning disable CS4014
             this.TranslateTo(0, -140, 300);
+#pragma warning restore CS4014
             await this.FadeTo(0.99, 300);
         }
     }

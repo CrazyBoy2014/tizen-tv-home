@@ -1,5 +1,6 @@
 using System;
 using TVApps;
+using TVApps.TizenTV.Ports;
 
 namespace TVApps.TizenTV
 {
@@ -8,13 +9,14 @@ namespace TVApps.TizenTV
         protected override void OnCreate()
         {
             base.OnCreate();
-            Xamarin.Forms.DependencyService.Register<SystemMessagingPort>();
             LoadApplication(new App());
         }
 
         static void Main(string[] args)
         {
             var app = new Program();
+            Xamarin.Forms.DependencyService.Register<DebuggingPort>();
+            Xamarin.Forms.DependencyService.Register<ApplicationManagerPort>();
             Xamarin.Forms.Platform.Tizen.Forms.Init(app);
             app.Run(args);
         }
