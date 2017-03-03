@@ -31,17 +31,18 @@ namespace TVHome.Views
     public partial class MainPage : ContentPage
     {
 
-        private Dictionary<string, SubPanel> SubPanelDictionary;
-        private SubPanel currentSubPanel;
+        private Dictionary<string, Panel> SubPanelDictionary;
+        private Panel currentSubPanel;
         public ICommand ChangeSubPanelCommand;
 
         public MainPage()
         {
             InitializeComponent();
-            SubPanelDictionary = new Dictionary<string, SubPanel>();
+            SubPanelDictionary = new Dictionary<string, Panel>();
             SubPanelDictionary.Add("Recent", RecentSubPanel);
             SubPanelDictionary.Add("Apps", AppsSubPanel);
             SubPanelDictionary.Add("Settings", SettingsSubPanel);
+
             PageMainPanel.OnFocusedCommand = new Command<string>((key) =>
             {
                 DebuggingUtils.Dbg("MainPage : " + key);
@@ -52,6 +53,21 @@ namespace TVHome.Views
 
                 currentSubPanel = SubPanelDictionary[key];
                 currentSubPanel.ShowPanel();
+            });
+
+            RecentSubPanel.OnFocusedCommand = new Command(() =>
+            {
+                PageMainPanel.SelectPanel();
+            });
+
+            AppsSubPanel.OnFocusedCommand = new Command(() =>
+            {
+                PageMainPanel.SelectPanel();
+            });
+
+            SettingsSubPanel.OnFocusedCommand = new Command(() =>
+            {
+                PageMainPanel.SelectPanel();
             });
         }
 

@@ -1,15 +1,15 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<ContentView xmlns="http://xamarin.com/schemas/2014/forms"
+<Views:Panel xmlns="http://xamarin.com/schemas/2014/forms"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:Views="clr-namespace:TVHome.Views"
              x:Class="TVHome.Views.SubPanel">
-    <ContentView.Content>
-        <ScrollView x:Name="PanelScrollView"
-                    Orientation="Horizontal"
-                    HorizontalOptions="Center">
-            <StackLayout x:Name="PanelButtonStack"
-                         Orientation="Horizontal"
-                         Padding="96,0,96,0">
-            </StackLayout>
-        </ScrollView>
-    </ContentView.Content>
-</ContentView>
+    <ScrollView x:Name="PanelScrollView"
+                Orientation="Horizontal"
+                HorizontalOptions="Center">
+        <StackLayout x:Name="PanelButtonStack"
+                     Orientation="Horizontal"
+                     Padding="96,28,96,28"
+                     Spacing="78">
+        </StackLayout>
+    </ScrollView>
+</Views:Panel>

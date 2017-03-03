@@ -29,26 +29,8 @@ namespace TVHome.Views
     /// <summary>
     /// Sub Panel in Main Page
     /// </summary>
-    public partial class SubPanel : ContentView
+    public partial class SubPanel : Panel
     {
-        public static readonly BindableProperty ItemsSourceProperty = BindableProperty.Create("ItemsSource", typeof(IEnumerable<ShortcutInfo>), typeof(SubPanel));
-
-        public IEnumerable<ShortcutInfo> ItemsSource
-        {
-            get { return (IEnumerable<ShortcutInfo>)GetValue(ItemsSourceProperty); }
-            set { SetValue(ItemsSourceProperty, value); }
-        }
-
-        public static readonly BindableProperty ItemTemplateProperty = BindableProperty.Create("ItemTemplate", typeof(DataTemplate), typeof(SubPanel));
-
-        public DataTemplate ItemTemplate
-        {
-            get { return (DataTemplate)GetValue(ItemTemplateProperty); }
-            set { SetValue(ItemTemplateProperty, value); }
-        }
-
-        private bool isFocused;
-
         public SubPanel()
         {
             InitializeComponent();
@@ -64,7 +46,6 @@ namespace TVHome.Views
             }
 
             PanelButtonStack.Children.Clear();
-
             foreach (ShortcutInfo item in ItemsSource)
             {
                 var button = ItemTemplate.CreateContent() as PanelButton;
@@ -83,7 +64,7 @@ namespace TVHome.Views
             HidePanel();
         }
 
-        public async void HidePanel()
+        public override async void HidePanel()
         {
             isFocused = false;
             foreach (var item in PanelButtonStack.Children)
@@ -98,7 +79,7 @@ namespace TVHome.Views
             await this.FadeTo(0, 0);
         }
 
-        public async void ShowPanel()
+        public override async void ShowPanel()
         {
             isFocused = false;
             foreach (var item in PanelButtonStack.Children)
@@ -112,15 +93,17 @@ namespace TVHome.Views
             await this.FadeTo(0.3, 0);
         }
 
-        public async void FocusPanel()
+        public override async void FocusPanel()
         {
             if (isFocused)
             {
                 return;
             }
 
+            OnFocusedCommand.Execute("");
+
             isFocused = true;
-            var button = PanelButtonStack.Children[1] as RelativeLayout;
+            var button = PanelButtonStack.Children[1];
             button.FindByName<Button>("ButtonFocusArea").Focus();
 
 #pragma warning disable CS4014

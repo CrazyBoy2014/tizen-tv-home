@@ -38,7 +38,7 @@ namespace TVHome.Controls
                 OnClickedCommand.Execute("");
             }
 
-            await View.FadeTo(0.9, 300);
+            await View.FadeTo(0.99, 300);
         }
 
         public override async void OnFocused(object sender, FocusEventArgs e)
@@ -50,17 +50,18 @@ namespace TVHome.Controls
 
 #pragma warning disable CS4014
             ButtonTitle.FadeTo(0.8, 300);
-            ButtonTitle.FadeTo(0.99, 300);
+            View.FadeTo(0.8, 300);
 #pragma warning restore CS4014
-            await View.FadeTo(0.6, 300);
+            await View.ScaleTo(1.3, 300);
         }
 
         public override async void OnUnfocused(object sender, FocusEventArgs e)
         {
 #pragma warning disable CS4014
-            ButtonTitle.FadeTo(0, 300);
+            ButtonTitle.FadeTo(0.6, 300);
+            View.FadeTo(0.6, 300);
 #pragma warning restore CS4014
-            await View.FadeTo(0.3, 300);
+            await View.ScaleTo(1, 300);
         }
     }
 }

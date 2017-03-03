@@ -29,24 +29,8 @@ namespace TVHome.Views
     /// <summary>
     /// Main Panel in Main Page
     /// </summary>
-    public partial class MainPanel : ContentView
+    public partial class MainPanel : Panel
     {
-        public static readonly BindableProperty ItemsSourceProperty = BindableProperty.Create("ItemsSource", typeof(IEnumerable<ShortcutInfo>), typeof(MainPanel));
-
-        public IEnumerable<ShortcutInfo> ItemsSource
-        {
-            get { return (IEnumerable<ShortcutInfo>)GetValue(ItemsSourceProperty); }
-            set { SetValue(ItemsSourceProperty, value); }
-        }
-
-        public static readonly BindableProperty OnFocusedCommandProperty = BindableProperty.Create("OnFocusedCommand", typeof(ICommand), typeof(MainPanel));
-
-        public ICommand OnFocusedCommand
-        {
-            get { return (ICommand)GetValue(OnFocusedCommandProperty); }
-            set { SetValue(OnFocusedCommandProperty, value); }
-        }
-
         public MainPanel()
         {
             InitializeComponent();
@@ -68,6 +52,7 @@ namespace TVHome.Views
                 button.View.BindingContext = item;
                 button.OnFocusedCommand = new Command(() =>
                 {
+                    FocusPanel();
                     OnFocusedCommand.Execute(item.StateDescriptions["default"].Label);
                 });
                 button.OnClickedCommand = new Command(() =>
@@ -80,8 +65,28 @@ namespace TVHome.Views
 
         public void InitialFocusing()
         {
-            var button = PanelButtonGrid.Children[1] as RelativeLayout;
+            var button = PanelButtonGrid.Children[1];
             button.FindByName<Button>("ButtonFocusArea").Focus();
+        }
+
+        public override async void FocusPanel()
+        {
+            await PanelButtonGrid.TranslateTo(0, 0);
+        }
+
+        public override async void HidePanel()
+        {
+            await PanelButtonGrid.ScaleTo(0, 0);
+        }
+
+        public async void SelectPanel()
+        {
+            await PanelButtonGrid.TranslateTo(0, -78);
+        }
+
+        public override async void ShowPanel()
+        {
+            await PanelButtonGrid.ScaleTo(1, 0);
         }
     }
 }

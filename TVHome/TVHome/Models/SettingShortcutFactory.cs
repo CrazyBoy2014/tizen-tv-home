@@ -41,7 +41,7 @@ namespace TVHome.Models
                                 new StateDescription
                                 {
                                     Label = "WiFi ON",
-                                    IconPath = "wifion.png",
+                                    IconPath = "AppIcon.png",
                                     Action = new WiFiOffAction(),
                                 }
                             },
@@ -50,7 +50,7 @@ namespace TVHome.Models
                                 new StateDescription
                                 {
                                     Label = "WiFi OFF",
-                                    IconPath = "wifioff.png",
+                                    IconPath = "AppIcon.png",
                                     Action = new WiFiOnAction(),
                                 }
                             },
@@ -59,7 +59,7 @@ namespace TVHome.Models
                                 new StateDescription
                                 {
                                     Label = "WiFi Launch",
-                                    IconPath = "wifilaunch.png",
+                                    IconPath = "AppIcon.png",
                                     Action = new WiFiLaunchAction(),
                                 }
                             },
@@ -78,7 +78,7 @@ namespace TVHome.Models
                                 new StateDescription
                                 {
                                     Label = "BT ON",
-                                    IconPath = "bton.png",
+                                    IconPath = "AppIcon.png",
                                     Action = new BTOffAction(),
                                 }
                             },
@@ -87,7 +87,7 @@ namespace TVHome.Models
                                 new StateDescription
                                 {
                                     Label = "BT OFF",
-                                    IconPath = "btoff.png",
+                                    IconPath = "AppIcon.png",
                                     Action = new BTOnAction(),
                                 }
                             },
@@ -96,7 +96,7 @@ namespace TVHome.Models
                                 new StateDescription
                                 {
                                     Label = "BT Launch",
-                                    IconPath = "btlaunch.png",
+                                    IconPath = "AppIcon.png",
                                     Action = new BTLaunchAction(),
                                 }
                             },

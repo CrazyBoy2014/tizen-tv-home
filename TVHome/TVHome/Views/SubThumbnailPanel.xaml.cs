@@ -1,0 +1,115 @@
+﻿/*
+ * Copyright (c) 2017 Samsung Electronics Co., Ltd
+ *
+ * Licensed under the Flora License, Version 1.1 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://floralicense.org/license/
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+using System;
+using System.Collections.Generic;
+using System.Windows.Input;
+using System.ComponentModel;
+using TVHome.Controls;
+using TVHome.DataModels;
+using TVHome.ViewModels;
+using Xamarin.Forms;
+using TVHome.Utils;
+
+namespace TVHome.Views
+{
+    /// <summary>
+    /// Sub Panel in Main Page
+    /// </summary>
+    public partial class SubThumbnailPanel : Panel
+    {
+        public SubThumbnailPanel()
+        {
+            InitializeComponent();
+            isFocused = false;
+            PropertyChanged += OnItemsSourcePropertyChanged;
+        }
+
+        private void OnItemsSourcePropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName != "ItemsSource")
+            {
+                return;
+            }
+
+            PanelButtonStack.Children.Clear();
+            foreach (ShortcutInfo item in ItemsSource)
+            {
+                var button = ItemTemplate.CreateContent() as PanelButton;
+                button.View.BindingContext = item;
+                button.OnFocusedCommand = new Command(() =>
+                {
+                    FocusPanel();
+                });
+                button.OnClickedCommand = new Command(() =>
+                {
+                    item.DoAction();
+                });
+                PanelButtonStack.Children.Add(button.View);
+            }
+
+            HidePanel();
+        }
+
+        public override async void HidePanel()
+        {
+            isFocused = false;
+            foreach (var item in PanelButtonStack.Children)
+            {
+                item.IsEnabled = false;
+            }
+
+#pragma warning disable CS4014
+            PanelScrollView.ScrollToAsync(0, 0, true);
+            this.TranslateTo(0, 1, 0);
+#pragma warning restore CS4014
+            await this.FadeTo(0, 0);
+        }
+
+        public override async void ShowPanel()
+        {
+            isFocused = false;
+            foreach (var item in PanelButtonStack.Children)
+            {
+                item.IsEnabled = true;
+            }
+
+#pragma warning disable CS4014
+            this.TranslateTo(0, 0, 0);
+#pragma warning restore CS4014
+            await this.FadeTo(0.3, 0);
+        }
+
+        public override async void FocusPanel()
+        {
+            if (isFocused)
+            {
+                return;
+            }
+
+            OnFocusedCommand.Execute("");
+
+            isFocused = true;
+            var button = PanelButtonStack.Children[1];
+            button.FindByName<Button>("ButtonFocusArea").Focus();
+
+#pragma warning disable CS4014
+            this.TranslateTo(0, -140, 300);
+#pragma warning restore CS4014
+            await this.FadeTo(0.99, 300);
+        }
+    }
+}
