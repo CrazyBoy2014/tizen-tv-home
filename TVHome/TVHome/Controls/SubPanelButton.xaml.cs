@@ -24,47 +24,14 @@ namespace TVHome.Controls
     /// <summary>
     /// Custom Control for Button in Sub Panel
     /// </summary>
-    public partial class SubPanelButton : ViewCell
+    public partial class SubPanelButton : PanelButton
     {
-        public BindableProperty OnFocusedCommandProperty = BindableProperty.Create("OnFocusedCommand", typeof(ICommand), typeof(SubPanelButton));
-
-        public ICommand OnFocusedCommand
-        {
-            get { return (ICommand)GetValue(OnFocusedCommandProperty); }
-            set { SetValue(OnFocusedCommandProperty, value); }
-        }
-
-        public BindableProperty OnClickedCommandProperty = BindableProperty.Create("OnClickedCommand", typeof(ICommand), typeof(SubPanelButton));
-
-        public ICommand OnClickedCommand
-        {
-            get { return (ICommand)GetValue(OnClickedCommandProperty); }
-            set { SetValue(OnClickedCommandProperty, value); }
-        }
-
         public SubPanelButton()
         {
             InitializeComponent();
         }
 
-        private async void OnFocused(object sender, FocusEventArgs e)
-        {
-            if (OnFocusedCommand != null)
-            {
-                OnFocusedCommand.Execute("");
-            }
-
-            ButtonTitle.FadeTo(0.99, 300);
-            await View.FadeTo(0.6, 300);
-        }
-
-        private async void OnUnfocused(object sender, FocusEventArgs e)
-        {
-            ButtonTitle.FadeTo(0, 300);
-            await View.FadeTo(0.3, 300);
-        }
-
-        private async void OnClicked(object sender, EventArgs e)
+        public override async void OnClicked(object sender, EventArgs e)
         {
             if (OnClickedCommand != null)
             {
@@ -72,6 +39,23 @@ namespace TVHome.Controls
             }
 
             await View.FadeTo(0.9, 300);
+        }
+
+        public override async void OnFocused(object sender, FocusEventArgs e)
+        {
+            if (OnFocusedCommand != null)
+            {
+                OnFocusedCommand.Execute("");
+            }
+
+            ButtonTitle.FadeTo(0.8, 300);
+            await View.FadeTo(0.6, 300);
+        }
+
+        public override async void OnUnfocused(object sender, FocusEventArgs e)
+        {
+            ButtonTitle.FadeTo(0, 300);
+            await View.FadeTo(0.3, 300);
         }
     }
 }

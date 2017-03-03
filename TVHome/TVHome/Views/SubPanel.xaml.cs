@@ -22,6 +22,7 @@ using TVHome.Controls;
 using TVHome.DataModels;
 using TVHome.ViewModels;
 using Xamarin.Forms;
+using TVHome.Utils;
 
 namespace TVHome.Views
 {
@@ -36,6 +37,14 @@ namespace TVHome.Views
         {
             get { return (IEnumerable<ShortcutInfo>)GetValue(ItemsSourceProperty); }
             set { SetValue(ItemsSourceProperty, value); }
+        }
+
+        public static readonly BindableProperty ItemTemplateProperty = BindableProperty.Create("ItemTemplate", typeof(DataTemplate), typeof(SubPanel));
+
+        public DataTemplate ItemTemplate
+        {
+            get { return (DataTemplate)GetValue(ItemTemplateProperty); }
+            set { SetValue(ItemTemplateProperty, value); }
         }
 
         private bool isFocused;
@@ -55,9 +64,10 @@ namespace TVHome.Views
             }
 
             PanelButtonStack.Children.Clear();
+
             foreach (ShortcutInfo item in ItemsSource)
             {
-                var button = new SubPanelButton();
+                var button = ItemTemplate.CreateContent() as PanelButton;
                 button.View.BindingContext = item;
                 button.OnFocusedCommand = new Command(() =>
                 {

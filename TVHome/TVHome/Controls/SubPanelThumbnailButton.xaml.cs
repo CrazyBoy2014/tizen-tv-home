@@ -13,10 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 using System;
-using System.Windows.Input;
-using TVHome.Utils;
 using Xamarin.Forms;
 
 namespace TVHome.Controls
@@ -24,47 +21,18 @@ namespace TVHome.Controls
     /// <summary>
     /// Custom Control for Thumbnail Button in Sub Panel
     /// </summary>
-    public partial class SubPanelThumbnailButton : ViewCell
+    public partial class SubPanelThumbnailButton : PanelButton
     {
-        public BindableProperty OnFocusedCommandProperty = BindableProperty.Create("OnFocusedCommand", typeof(ICommand), typeof(SubPanelThumbnailButton));
-
-        public ICommand OnFocusedCommand
-        {
-            get { return (ICommand)GetValue(OnFocusedCommandProperty); }
-            set { SetValue(OnFocusedCommandProperty, value); }
-        }
-
-        public BindableProperty OnClickedCommandProperty = BindableProperty.Create("OnClickedCommand", typeof(ICommand), typeof(SubPanelThumbnailButton));
-
-        public ICommand OnClickedCommand
-        {
-            get { return (ICommand)GetValue(OnClickedCommandProperty); }
-            set { SetValue(OnClickedCommandProperty, value); }
-        }
-
         public SubPanelThumbnailButton()
         {
             InitializeComponent();
         }
 
-        private async void OnFocused(object sender, FocusEventArgs e)
+        private void AnimationInitialize(object sender, EventArgs e)
         {
-            if (OnFocusedCommand != null)
-            {
-                OnFocusedCommand.Execute("");
-            }
-
-            ThumbnailTitle.FadeTo(0.99, 300);
-            await View.FadeTo(0.6, 300);
         }
 
-        private async void OnUnfocused(object sender, FocusEventArgs e)
-        {
-            ThumbnailTitle.FadeTo(0, 300);
-            await View.FadeTo(0.3, 300);
-        }
-
-        private async void OnClicked(object sender, EventArgs e)
+        public override async void OnClicked(object sender, EventArgs e)
         {
             if (OnClickedCommand != null)
             {
@@ -72,6 +40,50 @@ namespace TVHome.Controls
             }
 
             await View.FadeTo(0.9, 300);
+        }
+
+        public override async void OnFocused(object sender, FocusEventArgs e)
+        {
+            if (OnFocusedCommand != null)
+            {
+                OnFocusedCommand.Execute("");
+            }
+            // Height, Width 확장 Animiation
+            //var Animation = new Animation();
+            //var viewHeightAnimation = new Animation(v => View.HeightRequest = v, 180, 216);
+            //var viewWidthAnimation = new Animation(v => View.WidthRequest = v, 320, 384);
+            //var imageWidthAnimation = new Animation(v => ThumbnailImage.Scale = v, 1, 1.2);
+            //var imagePositionAnimation = new Animation(v => ThumbnailImage.TranslationX = v, 0, 32);
+            //var titleAnimation = new Animation(v => ThumbnailTitle.Opacity = v, 0, 0.99);
+            //Animation.Add(0, 1, viewHeightAnimation);
+            //Animation.Add(0, 1, viewWidthAnimation);
+            //Animation.Add(0, 1, imageWidthAnimation);
+            //Animation.Add(0, 1, imagePositionAnimation);
+            //Animation.Add(0, 1, titleAnimation);
+            //Animation.Commit(ThumbnailTitle, "FocusedAnimation", 16, 300);
+
+            ThumbnailTitle.FadeTo(0.99, 300);
+            await View.FadeTo(0.6, 300);
+        }
+
+        public override async void OnUnfocused(object sender, FocusEventArgs e)
+        {
+            // Height, Width 확장 Animiation
+            //var Animation = new Animation();
+            //var viewHeightAnimation = new Animation(v => View.HeightRequest = v, 216, 180);
+            //var viewWidthAnimation = new Animation(v => View.WidthRequest = v, 384, 320);
+            //var imageWidthAnimation = new Animation(v => ThumbnailImage.Scale = v, 1.2, 1);
+            //var imagePositionAnimation = new Animation(v => ThumbnailImage.TranslationX = v, 32, 0);
+            //var titleAnimation = new Animation(v => ThumbnailTitle.Opacity = v, 0.99, 0);
+            //Animation.Add(0, 1, viewHeightAnimation);
+            //Animation.Add(0, 1, viewWidthAnimation);
+            //Animation.Add(0, 1, imageWidthAnimation);
+            //Animation.Add(0, 1, imagePositionAnimation);
+            //Animation.Add(0, 1, titleAnimation);
+            //Animation.Commit(ThumbnailTitle, "UnfocusedAnimation", 16, 300);
+
+            ThumbnailTitle.FadeTo(0, 300);
+            await View.FadeTo(0.3, 300);
         }
     }
 }

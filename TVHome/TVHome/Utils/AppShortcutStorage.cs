@@ -43,7 +43,7 @@ namespace TVHome.Utils
         {
             fileSystemWatcher.Run();
         }
-        
+
         private static List<AppShortcutInfo> GetSampleList()
         {
             var pinnedAppsInfo = new List<AppShortcutInfo>();
@@ -95,6 +95,7 @@ namespace TVHome.Utils
 
             return pinnedAppsInfo;
         }
+
         public static List<AppShortcutInfo> ReadFromFile(string filePath)
         {
             IFileSystemAPIs fileSystem = DependencyService.Get<IFileSystemAPIs>();
@@ -108,6 +109,7 @@ namespace TVHome.Utils
                 WriteToFile(result, filePath);
                 return result;
             }
+
             StreamReader streamReader = new StreamReader(fileStream);
             return (List<AppShortcutInfo>)serializer.Deserialize(streamReader);
         }
@@ -118,7 +120,10 @@ namespace TVHome.Utils
             XmlSerializer serializer = new XmlSerializer(typeof(List<AppShortcutInfo>));
             Stream fileStream = fileSystem.OpenFile(filePath, UtilFileMode.OpenOrCreate);
             if (fileStream == null)
+            {
                 return false;
+            }
+
             StreamWriter streamWriter = new StreamWriter(fileStream);
             serializer.Serialize(streamWriter, pinnedAppInfo);
             streamWriter.Flush();

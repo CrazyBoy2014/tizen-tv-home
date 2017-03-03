@@ -7,7 +7,8 @@
                     Orientation="Horizontal"
                     HorizontalOptions="Center">
             <StackLayout x:Name="PanelButtonStack"
-                         Orientation="Horizontal">
+                         Orientation="Horizontal"
+                         Padding="96,0,96,0">
             </StackLayout>
         </ScrollView>
     </ContentView.Content>

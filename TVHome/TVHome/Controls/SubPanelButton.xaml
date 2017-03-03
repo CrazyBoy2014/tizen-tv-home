@@ -1,22 +1,29 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<ViewCell xmlns="http://xamarin.com/schemas/2014/forms"
-          xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-          x:Class="TVHome.Controls.SubPanelButton">
+<Controls:PanelButton xmlns="http://xamarin.com/schemas/2014/forms"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      xmlns:Controls="clr-namespace:TVHome.Controls"
+                      x:Class="TVHome.Controls.SubPanelButton">
     <RelativeLayout Opacity="0.3">
         <BoxView x:Name = "ButtonBox"
                  RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1}"
                  RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.94}"
-                 Color="Blue" />
+                 Opacity="0"/>
         <Image x:Name="ButtonImage"
                RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.94}"
                RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.94}"
                Source="{Binding CurrentStateDescription.IconPath}" />
+        <Image x:Name="ButtonGradient"
+               RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1}"
+               RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.94}"
+               Source="ic_tizen_list_thumbnail_gradient_normal.9.png" />
         <Label x:Name="ButtonTitle"
                RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.2}"
                RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.94}"
                RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.8}"
                Opacity="0"
+               TextColor="White"
                LineBreakMode="TailTruncation"
+               HorizontalTextAlignment="Center"
                Text="{Binding CurrentStateDescription.Label}" />
         <Button x:Name = "ButtonFocusArea"
                 RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1}"
@@ -26,4 +33,4 @@
                 Clicked="OnClicked"
                 Opacity="0" />
     </RelativeLayout>
-</ViewCell>
+</Controls:PanelButton>

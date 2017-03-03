@@ -73,16 +73,18 @@ namespace TVHome.TizenTV.Ports
                     DebuggingPort.D("GetInstalledApplication failed");
                     return null;
                 }
+
                 result = new Dictionary<string, string>();
                 result.Add("Label", appInfo.Label);
                 result.Add("ApplicationId", appInfo.ApplicationId);
                 result.Add("IconPath", (System.IO.File.Exists(appInfo.IconPath)) ? appInfo.IconPath : icons[random.Next(0, 6)]);
             }
-            catch(Exception exception)
+            catch (Exception exception)
             {
                 DebuggingPort.E("Exception " + applicationId + " :" + exception.Message);
                 return null;
             }
+
             return result;
         }
     }

@@ -37,8 +37,12 @@
     <Compile Include="Controls\MainPanelButton.xaml.cs">
       <DependentUpon>MainPanelButton.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Controls\PanelButton.cs" />
     <Compile Include="Controls\SubPanelButton.xaml.cs">
       <DependentUpon>SubPanelButton.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\SubPanelThumbnailButton.xaml.cs">
+      <DependentUpon>SubPanelThumbnailButton.xaml</DependentUpon>
     </Compile>
     <Compile Include="DataModels\AppControlAction.cs" />
     <Compile Include="DataModels\BTLaunchAction.cs" />
@@ -112,6 +116,12 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Controls\SubPanelThumbnailButton.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
     <EmbeddedResource Include="Views\MainPage.xaml">
       <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
       <SubType>Designer</SubType>
@@ -138,7 +148,9 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <None Include="packages.config" />
+    <None Include="packages.config">
+      <SubType>Designer</SubType>
+    </None>
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\Portable\$(TargetFrameworkVersion)\Microsoft.Portable.CSharp.targets" />
   <Import Project="..\..\packages\Xamarin.Forms.2.3.3.193\build\portable-win+net45+wp80+win81+wpa81+MonoAndroid10+Xamarin.iOS10+xamarinmac20\Xamarin.Forms.targets" Condition="Exists('..\..\packages\Xamarin.Forms.2.3.3.193\build\portable-win+net45+wp80+win81+wpa81+MonoAndroid10+Xamarin.iOS10+xamarinmac20\Xamarin.Forms.targets')" />

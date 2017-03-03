@@ -4,6 +4,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:Views="clr-namespace:TVHome.Views"
              xmlns:ViewModels="clr-namespace:TVHome.ViewModels"
+             xmlns:Controls="clr-namespace:TVHome.Controls"
              Appearing="OnAppearing"
              BackgroundImage="background.jpg">
     <ContentPage.BackgroundColor>
@@ -21,6 +22,7 @@
                   RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0}"
                   Color="Black"
                   Opacity="0.6"/>
+
             <Views:MainPanel x:Name="PageMainPanel"
                              RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.22}"
                              RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0.21875}"
@@ -32,19 +34,38 @@
                             RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.18}"
                             RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
                             RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.94}"
-                            ItemsSource="{Binding RecentList}" />
+                            ItemsSource="{Binding RecentList}" >
+                <Views:SubPanel.ItemTemplate>
+                    <DataTemplate>
+                        <Controls:SubPanelThumbnailButton/>
+                    </DataTemplate>
+                </Views:SubPanel.ItemTemplate>
+            </Views:SubPanel>
 
             <Views:SubPanel x:Name="AppsSubPanel"
                             RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.18}"
                             RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
                             RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.94}"
-                            ItemsSource="{Binding AppList}" />
+                            ItemsSource="{Binding AppList}">
+                <Views:SubPanel.ItemTemplate>
+                    <DataTemplate>
+                        <Controls:SubPanelButton/>
+                    </DataTemplate>
+                </Views:SubPanel.ItemTemplate>
+            </Views:SubPanel>
 
             <Views:SubPanel x:Name="SettingsSubPanel"
                             RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.18}"
                             RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
                             RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.94}"
-                            ItemsSource="{Binding SettingsList}" />
+                            ItemsSource="{Binding SettingsList}">
+                <Views:SubPanel.ItemTemplate>
+                    <DataTemplate>
+                        <Controls:SubPanelButton/>
+                    </DataTemplate>
+                </Views:SubPanel.ItemTemplate>
+            </Views:SubPanel>
+
         </RelativeLayout>
     </ContentPage.Content>
 </ContentPage>

@@ -24,7 +24,7 @@ namespace TVHome.Controls
     /// <summary>
     /// Custom Control for Button in Main Panel
     /// </summary>
-    public partial class MainPanelButton : ViewCell
+    public partial class MainPanelButton : PanelButton
     {
         public BindableProperty OnFocusedCommandProperty = BindableProperty.Create("OnFocusedCommand", typeof(ICommand), typeof(MainPanelButton));
 
@@ -47,7 +47,7 @@ namespace TVHome.Controls
             InitializeComponent();
         }
 
-        private async void OnFocused(object sender, FocusEventArgs e)
+        public override async void OnFocused(object sender, FocusEventArgs e)
         {
             if (OnFocusedCommand != null)
             {
@@ -73,7 +73,7 @@ namespace TVHome.Controls
             await View.FadeTo(0.6, 300);
         }
 
-        private async void OnUnfocused(object sender, FocusEventArgs e)
+        public override async void OnUnfocused(object sender, FocusEventArgs e)
         {
             if (ButtonTitle.Text.Equals("Apps"))
             {
@@ -94,7 +94,7 @@ namespace TVHome.Controls
             await View.FadeTo(0.3, 300);
         }
 
-        private async void OnClicked(object sender, EventArgs e)
+        public override async void OnClicked(object sender, EventArgs e)
         {
             if (OnClickedCommand != null)
             {

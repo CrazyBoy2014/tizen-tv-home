@@ -49,7 +49,7 @@ namespace TVHome.Models
                     string appLabel;
                     string appIconPath;
 
-                    appInfo.TryGetValue("Label",out appLabel);
+                    appInfo.TryGetValue("Label", out appLabel);
                     appInfo.TryGetValue("IconPath", out appIconPath);
 
                     DebuggingUtils.Dbg("AppID: " + appShortcutInfo.AppID + ", Label : " + appLabel + " IconPath : " + appIconPath);
@@ -57,13 +57,13 @@ namespace TVHome.Models
                     var defaultStateDescription = new StateDescription()
                     {
                         Label = appLabel,
-                        IconPath = appIconPath??icons[random.Next(0, 6)], //IconPath = (resul5t[2] == null) ? "AppIcon.png" : result[2],
+                        IconPath = appIconPath ?? icons[random.Next(0, 6)], //IconPath = (resul5t[2] == null) ? "AppIcon.png" : result[2],
                         Action = new AppControlAction
                         {
                             AppID = appShortcutInfo.AppID,
                         }
                     };
-                    
+
                     appShortcutInfo.StateDescriptions.Add("default", defaultStateDescription);
                     appShortcutInfo.CurrentStateDescription = defaultStateDescription;
                 }
@@ -72,6 +72,7 @@ namespace TVHome.Models
                     // TODO : Remove the broken appInfo from pinned_apps_info
                 }
             }
+
             return pinned_apps_info;
         }
 

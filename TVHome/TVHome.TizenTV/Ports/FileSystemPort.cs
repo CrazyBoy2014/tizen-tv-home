@@ -25,7 +25,7 @@ using Tizen;
 using Tizen.Applications;
 using TVHome.Utils;
 
-namespace TVHome.TizenTV.Ports 
+namespace TVHome.TizenTV.Ports
 {
     class FileSystemPort : IFileSystemAPIs
     {
@@ -42,6 +42,7 @@ namespace TVHome.TizenTV.Ports
             {
                 DebuggingPort.E("Exception!! " + exception.Message);
             }
+
             return fileStream;
         }
 
@@ -56,5 +57,5 @@ namespace TVHome.TizenTV.Ports
             var fileStream = stream as FileStream;
             fileStream.Dispose();
         }
-}
+    }
 }
