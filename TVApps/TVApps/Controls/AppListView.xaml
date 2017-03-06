@@ -18,11 +18,11 @@
   </Controls:AppListView.ItemTemplate>
 
   <Grid x:Name="AppListGrid"
-        HorizontalOptions="Start"
-        Padding="60,60,60,60">
+        HorizontalOptions="Start">
     <Grid.RowDefinitions>
-      <RowDefinition Height="1*" />
-      <RowDefinition Height="1*" />
+      <RowDefinition Height="4863*" />
+      <RowDefinition Height="274*" />
+      <RowDefinition Height="4863*" />
     </Grid.RowDefinitions>
     <Grid.RowSpacing>0</Grid.RowSpacing>
     <Grid.ColumnSpacing>0</Grid.ColumnSpacing>
@@ -32,8 +32,9 @@
                  Orientation="Horizontal"
                  HorizontalOptions="Start"
                  Spacing="0"/>
+    <BoxView Grid.Row="1"/>
     <StackLayout x:Name="AppLowerList"
-                 Grid.Row="1"
+                 Grid.Row="2"
                  Orientation="Horizontal"
                  HorizontalOptions="Start"
                  Spacing="0"/>

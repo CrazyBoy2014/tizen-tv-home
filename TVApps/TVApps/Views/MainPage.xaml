@@ -37,8 +37,8 @@
     <Grid.RowDefinitions>
       <RowDefinition Height="2685*" />
       <RowDefinition Height="83*" />
-      <RowDefinition Height="5964*" />
-      <RowDefinition Height="83*" />
+      <RowDefinition Height="5074*" />
+      <RowDefinition Height="0981*" />
       <RowDefinition Height="1185*" />
     </Grid.RowDefinitions>
     <Grid.RowSpacing>0</Grid.RowSpacing>

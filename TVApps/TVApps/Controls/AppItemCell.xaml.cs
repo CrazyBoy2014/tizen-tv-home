@@ -26,34 +26,21 @@ namespace TVApps.Controls
     /// </summary>
     public partial class AppItemCell : ViewCell
     {
-        Color itemBackgroundColor;
         public AppItemCell()
         {
-            Random r = new Random();
             InitializeComponent();
-            itemBackgroundColor = Color.Default;
-            ItemBackgroundBox.PropertyChanged += OnItemBackgroundColorChange;
-            ItemBackgroundButton.Focused += ItemButton_Focused;
-            ItemBackgroundButton.Unfocused += ItemButton_Unfocused;
         }
 
-        private void OnItemBackgroundColorChange(object sender, PropertyChangedEventArgs e)
+        private void OnFocused(object sender, EventArgs e)
         {
-            if (e.PropertyName == "Color")
-            {
-                itemBackgroundColor = ItemBackgroundBox.Color;
-                ItemBackgroundBox.PropertyChanged -= OnItemBackgroundColorChange;
-            }
+            ButtonImage.ScaleTo(1.32, 300);
+            ButtonTitle.TranslateTo(0, 26, 300);
         }
 
-        private void ItemButton_Focused(object sender, FocusEventArgs e)
+        private void OnUnFocused(object sender, EventArgs e)
         {
-            ItemBackgroundBox.Color = Color.Blue;
-        }
-
-        private void ItemButton_Unfocused(object sender, FocusEventArgs e)
-        {
-            ItemBackgroundBox.Color = itemBackgroundColor;
+            ButtonImage.ScaleTo(1.0, 300);
+            ButtonTitle.TranslateTo(0, 0, 300);
         }
     }
 }
