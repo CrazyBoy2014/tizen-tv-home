@@ -44,48 +44,8 @@
     <Compile Include="Controls\SubPanelThumbnailButton.xaml.cs">
       <DependentUpon>SubPanelThumbnailButton.xaml</DependentUpon>
     </Compile>
-    <Compile Include="DataModels\AppControlAction.cs" />
-    <Compile Include="DataModels\BTLaunchAction.cs" />
-    <Compile Include="DataModels\DBItem.cs" />
-    <Compile Include="DataModels\BTOffAction.cs" />
-    <Compile Include="DataModels\BTOnAction.cs" />
-    <Compile Include="DataModels\BTSettingShortcutInfo.cs" />
-    <Compile Include="DataModels\FileSystemEventCustomArgs.cs" />
-    <Compile Include="DataModels\HomeMenuAppShortcutInfo.cs" />
-    <Compile Include="DataModels\IDBItem.cs" />
-    <Compile Include="DataModels\WatcherType.cs" />
-    <Compile Include="DataModels\WiFiLaunchAction.cs" />
-    <Compile Include="Models\SettingShortcutFactory.cs" />
-    <Compile Include="Models\AppShortcutController.cs" />
-    <Compile Include="DataModels\AppShortcutInfo.cs" />
-    <Compile Include="Models\RecentShortcutController.cs" />
-    <Compile Include="DataModels\IAction.cs" />
-    <Compile Include="DataModels\MediaControlAction.cs" />
-    <Compile Include="DataModels\RecentShortcutInfo.cs" />
-    <Compile Include="Models\SettingShortcutController.cs" />
-    <Compile Include="DataModels\ShortcutInfo.cs" />
-    <Compile Include="DataModels\StateDescription.cs" />
-    <Compile Include="DataModels\WiFiOffAction.cs" />
-    <Compile Include="DataModels\WiFiOnAction.cs" />
-    <Compile Include="DataModels\WiFiSettingShortcutInfo.cs" />
     <Compile Include="TVHome.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Utils\AppControlUtils.cs" />
-    <Compile Include="Utils\AppShortcutStorage.cs" />
-    <Compile Include="Utils\DebuggingUtils.cs" />
-    <Compile Include="Utils\IAppControl.cs" />
-    <Compile Include="Utils\IApplicationManagerAPIs.cs" />
-    <Compile Include="Utils\IBTAPIs.cs" />
-    <Compile Include="Utils\IDBAPIs.cs" />
-    <Compile Include="Utils\IFileSystemAPIs.cs" />
-    <Compile Include="Utils\IFileSystemWatcherAPIs.cs" />
-    <Compile Include="Utils\IPackageManager.cs" />
-    <Compile Include="Utils\IWifiAPIs.cs" />
-    <Compile Include="Utils\IDebuggingAPIs.cs" />
-    <Compile Include="Utils\ITVHome.cs" />
-    <Compile Include="Utils\PackageManagerUtils.cs" />
-    <Compile Include="Utils\RecentShortcutStorage.cs" />
-    <Compile Include="Utils\TVHomeImpl.cs" />
     <Compile Include="ViewModels\MainPageViewModel.cs" />
     <Compile Include="Views\MainPage.xaml.cs">
       <DependentUpon>MainPage.xaml</DependentUpon>
@@ -161,6 +121,12 @@
       <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
       <SubType>Designer</SubType>
     </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\LibTVRefCommonPortable\LibTVRefCommonPortable.csproj">
+      <Project>{67f9d3a8-f71e-4428-913f-c37ae82cdb24}</Project>
+      <Name>LibTVRefCommonPortable</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\Portable\$(TargetFrameworkVersion)\Microsoft.Portable.CSharp.targets" />
   <Import Project="..\..\packages\Xamarin.Forms.2.3.3.193\build\portable-win+net45+wp80+win81+wpa81+MonoAndroid10+Xamarin.iOS10+xamarinmac20\Xamarin.Forms.targets" Condition="Exists('..\..\packages\Xamarin.Forms.2.3.3.193\build\portable-win+net45+wp80+win81+wpa81+MonoAndroid10+Xamarin.iOS10+xamarinmac20\Xamarin.Forms.targets')" />

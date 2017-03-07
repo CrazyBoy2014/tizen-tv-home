@@ -1,6 +1,6 @@
 using System;
 using Tizen;
-using TVHome.TizenTV.Ports;
+using LibTVRefCommonTizen.Ports;
 
 namespace TVHome.TizenTV
 {

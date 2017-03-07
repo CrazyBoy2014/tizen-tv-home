@@ -1,6 +1,4 @@
-using System;
-using TVApps;
-using TVApps.TizenTV.Ports;
+using LibTVRefCommonTizen.Ports;
 
 namespace TVApps.TizenTV
 {

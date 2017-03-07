@@ -14,16 +14,15 @@
  * limitations under the License.
  */
 
+using LibTVRefCommonTizen.Ports;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Xamarin.Forms.Platform.Tizen.Native;
-using Tizen;
 using Tizen.Applications;
-using TVApps.Utils;
 using TVApps.Models;
+using TVApps.Utils;
 
-namespace TVApps.TizenTV.Ports
+namespace TVApps.TizenTV
 {
     class ApplicationManagerPort : IApplicationManagerAPIs
     {

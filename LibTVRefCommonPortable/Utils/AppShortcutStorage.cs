@@ -1,0 +1,139 @@
+﻿/*
+ * Copyright (c) 2017 Samsung Electronics Co., Ltd
+ *
+ * Licensed under the Flora License, Version 1.1 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://floralicense.org/license/
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Xml;
+using System.Xml.Serialization;
+using System.IO;
+
+using LibTVRefCommmonPortable.DataModels;
+using LibTVRefCommmonPortable.Utils;
+
+using Xamarin.Forms;
+
+namespace LibTVRefCommmonPortable.Utils
+{
+    public class AppShortcutStorage
+    {
+        private static IFileSystemWatcherAPIs fileSystemWatcher = DependencyService.Get<IFileSystemWatcherAPIs>();
+        private static AppShortcutStorage instance = new AppShortcutStorage();
+
+        public static AppShortcutStorage Instance
+        {
+            get { return instance; }
+        }
+
+        private AppShortcutStorage()
+        {
+            fileSystemWatcher.Run();
+        }
+
+        private static List<AppShortcutInfo> GetSampleList()
+        {
+            var pinnedAppsInfo = new List<AppShortcutInfo>();
+
+            pinnedAppsInfo.Add(new AppShortcutInfo()
+            {
+                AppID = "org.tizen.settings",
+            });
+
+            pinnedAppsInfo.Add(new AppShortcutInfo()
+            {
+                AppID = "org.tizen.chromium-efl.ubrowser",
+            });
+
+            pinnedAppsInfo.Add(new AppShortcutInfo()
+            {
+                AppID = "org.tizen.dpm-toolkit",
+            });
+
+            pinnedAppsInfo.Add(new AppShortcutInfo()
+            {
+                AppID = "org.tizen.infosquare",
+            });
+
+            pinnedAppsInfo.Add(new AppShortcutInfo()
+            {
+                AppID = "org.tizen.mediahub",
+            });
+
+            pinnedAppsInfo.Add(new AppShortcutInfo()
+            {
+                AppID = "org.tizen.heremaps-uc",
+            });
+
+            pinnedAppsInfo.Add(new AppShortcutInfo()
+            {
+                AppID = "org.tizen.ode",
+            });
+
+            pinnedAppsInfo.Add(new AppShortcutInfo()
+            {
+                AppID = "org.tizen.apps",
+            });
+
+            pinnedAppsInfo.Add(new AppShortcutInfo()
+            {
+                AppID = "org.tizen.home",
+            });
+
+            return pinnedAppsInfo;
+        }
+
+        public static List<AppShortcutInfo> ReadFromFile(string filePath)
+        {
+            IFileSystemAPIs fileSystem = DependencyService.Get<IFileSystemAPIs>();
+            XmlSerializer serializer = new XmlSerializer(typeof(List<AppShortcutInfo>));
+            Stream fileStream = fileSystem.OpenFile(filePath, UtilFileMode.Open);
+            if (fileStream == null)
+            {
+                DebuggingUtils.Dbg("OpenFile failed : " + filePath);
+                // Below lines are just for sample
+                List<AppShortcutInfo> result = GetSampleList();
+                WriteToFile(result, filePath);
+                return result;
+            }
+
+            StreamReader streamReader = new StreamReader(fileStream);
+            return (List<AppShortcutInfo>)serializer.Deserialize(streamReader);
+        }
+
+        public static bool WriteToFile(IEnumerable<AppShortcutInfo> pinnedAppInfo, string filePath)
+        {
+            IFileSystemAPIs fileSystem = DependencyService.Get<IFileSystemAPIs>();
+            XmlSerializer serializer = new XmlSerializer(typeof(List<AppShortcutInfo>));
+            Stream fileStream = fileSystem.OpenFile(filePath, UtilFileMode.OpenOrCreate);
+            if (fileStream == null)
+            {
+                return false;
+            }
+
+            StreamWriter streamWriter = new StreamWriter(fileStream);
+            serializer.Serialize(streamWriter, pinnedAppInfo);
+            streamWriter.Flush();
+            fileSystem.CloseFile(fileStream);
+            return true;
+        }
+
+        public void AddFileSystemChangedListener(EventHandler<EventArgs> eventListener)
+        {
+            fileSystemWatcher.CustomChanged += eventListener;
+        }
+    }
+}

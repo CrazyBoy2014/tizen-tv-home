@@ -42,20 +42,11 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="Ports\DBPort.cs" />
     <None Include="TVHome.TizenTV.project.json" />
     <None Include="tizen-manifest.xml" />
     <None Include="shared\res\TVHome.TizenTV.png" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Ports\AppControlPort.cs" />
-    <Compile Include="Ports\ApplicationManagerPort.cs" />
-    <Compile Include="Ports\BTModulePort.cs" />
-    <Compile Include="Ports\FileSystemPort.cs" />
-    <Compile Include="Ports\FileSystemWatcherPort.cs" />
-    <Compile Include="Ports\PackageManagerPort.cs" />
-    <Compile Include="Ports\WifiModulePort.cs" />
-    <Compile Include="Ports\DebuggingPort.cs" />
     <Compile Include="TVHome.TizenTV.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -63,6 +54,14 @@
     <Folder Include="lib\" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\LibTVRefCommonPortable\LibTVRefCommonPortable.csproj">
+      <Project>{67f9d3a8-f71e-4428-913f-c37ae82cdb24}</Project>
+      <Name>LibTVRefCommonPortable</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\LibTVRefCommonTizen\LibTVRefCommonTizen.csproj">
+      <Project>{c558d279-897e-45e1-a10a-decd788770f4}</Project>
+      <Name>LibTVRefCommonTizen</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\TVApps\TVApps.TizenTV\TVApps.TizenTV.csproj">
       <Project>{7e341bf5-b7bd-4532-9d4a-aa89537b525e}</Project>
       <Name>TVApps.TizenTV</Name>

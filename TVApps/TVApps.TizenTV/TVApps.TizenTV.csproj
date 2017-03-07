@@ -48,7 +48,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ApplicationManagerPort.cs" />
-    <Compile Include="DebuggingPort.cs" />
     <Compile Include="TVApps.TizenTV.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -57,6 +56,14 @@
     <Folder Include="res\" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\LibTVRefCommonPortable\LibTVRefCommonPortable.csproj">
+      <Project>{67f9d3a8-f71e-4428-913f-c37ae82cdb24}</Project>
+      <Name>LibTVRefCommonPortable</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\LibTVRefCommonTizen\LibTVRefCommonTizen.csproj">
+      <Project>{c558d279-897e-45e1-a10a-decd788770f4}</Project>
+      <Name>LibTVRefCommonTizen</Name>
+    </ProjectReference>
     <ProjectReference Include="..\TVApps\TVApps.csproj">
       <Project>{fd8c0ef4-6cea-4421-85b7-7ac8592738c6}</Project>
       <Name>TVApps</Name>
