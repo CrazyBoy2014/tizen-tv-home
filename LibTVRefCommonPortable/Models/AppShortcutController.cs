@@ -57,7 +57,7 @@ namespace LibTVRefCommmonPortable.Models
                     var defaultStateDescription = new StateDescription()
                     {
                         Label = appLabel,
-                        IconPath = appIconPath ?? icons[random.Next(0, 6)], //IconPath = (resul5t[2] == null) ? "AppIcon.png" : result[2],
+                        IconPath = appIconPath ?? icons[random.Next(0, 6)],
                         Action = new AppControlAction
                         {
                             AppID = appShortcutInfo.AppID,

@@ -20,11 +20,9 @@ namespace LibTVRefCommmonPortable.DataModels
 {
     public class RecentShortcutInfo : ShortcutInfo
     {
-        public DateTime Date
-        {
-            get;
-            set;
-        }
+        public DateTime Date { get; set; }
+
+        public string ScreenshotPath { get; set; }
 
         public override void UpdateState()
         {

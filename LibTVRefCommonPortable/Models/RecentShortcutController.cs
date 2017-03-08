@@ -47,7 +47,49 @@ namespace LibTVRefCommmonPortable.Models
             return false;
         }
 
-        public async Task<IEnumerable<RecentShortcutInfo>> GetList()
+        public IEnumerable<RecentShortcutInfo> GetList()
+        {
+            // TODO : This is a clone of AppShorcutController.ReadFromFile(). Write new code by using RUA
+            IEnumerable<AppShortcutInfo> pinned_apps_info = AppShortcutStorage.ReadFromFile("/opt/usr/home/owner/share/pinned_apps_info.xml");
+            IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
+            List<RecentShortcutInfo> recentShortcutInfoList = new List<RecentShortcutInfo>();
+            string[] icons = { "ic_black.png", "ic_blue.png", "ic_green.png", "ic_red.png", "ic_yellow.png", "AppIcon.png" };
+
+            foreach (AppShortcutInfo appShortcutInfo in pinned_apps_info)
+            {
+                Dictionary<string, string> appInfo = applicationManagerPort.GetInstalledApplication(appShortcutInfo.AppID);
+
+                if (appInfo != null)
+                {
+                    string appLabel;
+                    string appIconPath;
+
+                    appInfo.TryGetValue("Label", out appLabel);
+                    appInfo.TryGetValue("IconPath", out appIconPath);
+
+                    Random random = new Random();
+                    var defaultStateDescription = new StateDescription()
+                    {
+                        Label = appLabel,
+                        IconPath = appIconPath ?? icons[random.Next(0, 6)],
+                        Action = new AppControlAction
+                        {
+                            AppID = appShortcutInfo.AppID,
+                        }
+                    };
+                    var newRecentShortcutInfo = new RecentShortcutInfo();
+                    newRecentShortcutInfo.ScreenshotPath = "screenshot.png";
+                    // newRecentShortcutInfo.ScreenshotPath = "screenshot_" + appShortcutInfo.AppID + ".png";
+                    newRecentShortcutInfo.StateDescriptions.Add("default", defaultStateDescription);
+                    newRecentShortcutInfo.CurrentStateDescription = defaultStateDescription;
+                    recentShortcutInfoList.Add(newRecentShortcutInfo);
+                }
+            }
+
+            return recentShortcutInfoList;
+        }
+
+        public async Task<IEnumerable<RecentShortcutInfo>> GetListAsync()
         {
             IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
             List<RecentShortcutInfo> recentShortcutInfoList = new List<RecentShortcutInfo>();
@@ -57,7 +99,6 @@ namespace LibTVRefCommmonPortable.Models
             {
                 var defaultStateDescription = new StateDescription()
                 {
-                    // TODO : Label에는 ApplicationInfo의 Label을 넣자
                     Label = item.Value[0],
                     IconPath = item.Value[2],
                     Action = new AppControlAction()
@@ -66,6 +107,7 @@ namespace LibTVRefCommmonPortable.Models
                     }
                 };
                 var recentShortcutInfo = new RecentShortcutInfo();
+                recentShortcutInfo.ScreenshotPath = "screenshot_" + item.Value[0] + ".png";
                 recentShortcutInfo.StateDescriptions.Add("default", defaultStateDescription);
                 recentShortcutInfo.CurrentStateDescription = defaultStateDescription;
                 recentShortcutInfoList.Add(recentShortcutInfo);

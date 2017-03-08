@@ -99,9 +99,9 @@ namespace TVHome.ViewModels
             OnPropertyChanged("AppList");
         }
 
-        private async void MakeRecentButtons()
+        private void MakeRecentButtons()
         {
-            RecentList = await TVHomeImpl.GetInstance.RecentShortcutControllerInstance.GetList();
+            RecentList = TVHomeImpl.GetInstance.RecentShortcutControllerInstance.GetList();
             if (RecentList != null)
             {
                 OnPropertyChanged("RecentList");
