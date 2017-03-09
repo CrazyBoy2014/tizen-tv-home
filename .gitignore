@@ -45,3 +45,6 @@ warnings.txt
 # VS
 *.user
 *.project.lock.json
+
+*.db
+*.opendb
