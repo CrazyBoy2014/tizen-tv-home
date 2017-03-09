@@ -20,7 +20,7 @@ using Xamarin.Forms;
 
 using LibTVRefCommmonPortable.DataModels;
 using LibTVRefCommmonPortable.Utils;
-
+using System.Threading.Tasks;
 
 namespace LibTVRefCommmonPortable.Models
 {
@@ -30,6 +30,35 @@ namespace LibTVRefCommmonPortable.Models
         public AppShortcutController()
         {
 
+        }
+
+        public async Task<IEnumerable<AppShortcutInfo>> GetList()
+        {
+            // TODO : This is a clone of AppShorcutController.ReadFromFile(). Write new code by using RUA
+            IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
+            List<AppShortcutInfo> appShortcutInfoList = new List<AppShortcutInfo>();
+
+            var installedAppList = await applicationManagerPort.GetAllInstalledApplication();
+
+            foreach (KeyValuePair<string, string[]> item in installedAppList)
+            {
+                var defaultStateDescription = new StateDescription()
+                {
+                    Label = item.Value[0],
+                    IconPath = item.Value[2],
+                    Action = new AppControlAction()
+                    {
+                        AppID = item.Key,
+                    }
+                };
+                var appShortcutInfo = new AppShortcutInfo();
+
+                appShortcutInfo.StateDescriptions.Add("default", defaultStateDescription);
+                appShortcutInfo.CurrentStateDescription = defaultStateDescription;
+                appShortcutInfoList.Add(appShortcutInfo);
+            }
+
+            return appShortcutInfoList;
         }
 
         public IEnumerable<AppShortcutInfo> ReadFromFile()

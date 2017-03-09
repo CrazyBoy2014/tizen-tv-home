@@ -1,92 +1,100 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ViewModels="clr-namespace:TVApps.ViewModels"
              xmlns:Controls="clr-namespace:TVApps.Controls"
              x:Class="TVApps.Views.MainPage"
              BackgroundColor="#000000">
+    <ContentPage.BindingContext>
+        <ViewModels:MainPageViewModel />
+    </ContentPage.BindingContext>
 
-  <ContentPage.Resources>
-    <ResourceDictionary>
-      <Style x:Key="titleText" TargetType="Label" >
-        <Setter Property="FontSize" Value="187" />
-        <Setter Property="TextColor" Value="#FFFFFF" />
-        <Setter Property="FontFamily" Value="Samsung sans" />
-      </Style>
-      <Style x:Key="buttonTextNormal" TargetType="Label" >
-        <Setter Property="FontSize" Value="62" />
-        <Setter Property="TextColor" Value="#F7F7F7" />
-        <Setter Property="FontFamily" Value="Breeze Sans Regular" />
-      </Style>
-      <Style x:Key="buttonTextPressed" TargetType="Label" >
-        <Setter Property="FontSize" Value="62" />
-        <Setter Property="TextColor" Value="#F7F7F708" />
-        <Setter Property="FontFamily" Value="Breeze Sans Regular" />
-      </Style>
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="titleText" TargetType="Label" >
+                <Setter Property="FontSize" Value="187" />
+                <Setter Property="TextColor" Value="#FFFFFF" />
+                <Setter Property="FontFamily" Value="Samsung sans" />
+            </Style>
+            <Style x:Key="buttonTextNormal" TargetType="Label" >
+                <Setter Property="FontSize" Value="62" />
+                <Setter Property="TextColor" Value="#F7F7F7" />
+                <Setter Property="FontFamily" Value="Breeze Sans Regular" />
+            </Style>
+            <Style x:Key="buttonTextPressed" TargetType="Label" >
+                <Setter Property="FontSize" Value="62" />
+                <Setter Property="TextColor" Value="#F7F7F708" />
+                <Setter Property="FontFamily" Value="Breeze Sans Regular" />
+            </Style>
 
-      <Style x:Key="button" TargetType="Button">
-        <Setter Property="BorderColor" Value="#FFFFFF"/>
-        <Setter Property="HeightRequest" Value="40"/>
-        <Setter Property="BorderWidth" Value="2" />
-        <Setter Property="HorizontalOptions" Value="Center"/>
-        <Setter Property="BackgroundColor" Value="Transparent"/>
-      </Style>
-    </ResourceDictionary>
-  </ContentPage.Resources>
+            <Style x:Key="button" TargetType="Button">
+                <Setter Property="BorderColor" Value="#FFFFFF"/>
+                <Setter Property="HeightRequest" Value="40"/>
+                <Setter Property="BorderWidth" Value="2" />
+                <Setter Property="HorizontalOptions" Value="Center"/>
+                <Setter Property="BackgroundColor" Value="Transparent"/>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
 
-  <Grid>
-    <Grid.RowDefinitions>
-      <RowDefinition Height="2685*" />
-      <RowDefinition Height="83*" />
-      <RowDefinition Height="5074*" />
-      <RowDefinition Height="0981*" />
-      <RowDefinition Height="1185*" />
-    </Grid.RowDefinitions>
-    <Grid.RowSpacing>0</Grid.RowSpacing>
-    <Grid.ColumnSpacing>0</Grid.ColumnSpacing>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="2685*" />
+            <RowDefinition Height="83*" />
+            <RowDefinition Height="5074*" />
+            <RowDefinition Height="0981*" />
+            <RowDefinition Height="1185*" />
+        </Grid.RowDefinitions>
+        <Grid.RowSpacing>0</Grid.RowSpacing>
+        <Grid.ColumnSpacing>0</Grid.ColumnSpacing>
 
-    <StackLayout Grid.Row="0"
-                   HorizontalOptions="FillAndExpand"
-                   VerticalOptions="FillAndExpand">
-      <Label
-             Style="{StaticResource titleText}"
-             HorizontalTextAlignment="Center"
-             VerticalOptions="CenterAndExpand"
-             HorizontalOptions="CenterAndExpand"
-             Text="APPS" />
-    </StackLayout>
+        <StackLayout Grid.Row="0"
+                       HorizontalOptions="FillAndExpand"
+                       VerticalOptions="FillAndExpand">
+            <Label
+                   Style="{StaticResource titleText}"
+                   HorizontalTextAlignment="Center"
+                   VerticalOptions="CenterAndExpand"
+                   HorizontalOptions="CenterAndExpand"
+                   Text="APPS" />
+        </StackLayout>
 
-    <BoxView Grid.Row="1"/>
+        <BoxView Grid.Row="1"/>
 
-    <Controls:AppListView Grid.Row="2"
-                          x:Name="AppListView"/>
+        <Controls:AppListView x:Name="AppListView"
+                              Grid.Row="2"
+                              ItemsSource="{Binding AppList}">
+            <Controls:AppListView.ItemTemplate>
+                <DataTemplate>
+                    <Controls:AppItemCell/>
+                </DataTemplate>
+            </Controls:AppListView.ItemTemplate>
+        </Controls:AppListView>
 
-    <BoxView Grid.Row="3"/>
+        <BoxView Grid.Row="3"/>
 
-    <Grid Grid.Row="4">
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="987*" />
-        <ColumnDefinition Width="701*" />
-        <ColumnDefinition Width="88*" />
-      </Grid.ColumnDefinitions>
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="987*" />
+                <ColumnDefinition Width="701*" />
+                <ColumnDefinition Width="88*" />
+            </Grid.ColumnDefinitions>
 
-      <BoxView Grid.Column="0"/>
+            <BoxView Grid.Column="0"/>
 
-      <StackLayout Grid.Column="1"
-                   HorizontalOptions="FillAndExpand"
-                   VerticalOptions="FillAndExpand"
-                   Orientation="Horizontal">
-        <Button Style="{StaticResource button}"
-                Text="ADD"
-                Clicked="OnClickButtonAdd"/>
-        <Button Style="{StaticResource button}"
-                Text="REMOVE"
-                Clicked="OnClickButtonRemove"/>
-        <Button Style="{StaticResource button}"
-                Text="SORT"
-                Clicked="OnClickButtonSort"/>
-      </StackLayout>
+            <StackLayout Grid.Column="1"
+                         HorizontalOptions="FillAndExpand"
+                         VerticalOptions="FillAndExpand"
+                         Orientation="Horizontal">
+                <Button Style="{StaticResource button}"
+                        Text="ADD"/>
+                <Button Style="{StaticResource button}"
+                        Text="REMOVE"/>
+                <Button Style="{StaticResource button}"
+                        Text="SORT"/>
+            </StackLayout>
 
-      <BoxView Grid.Column="2"/>
+            <BoxView Grid.Column="2"/>
+        </Grid>
     </Grid>
-  </Grid>
 </ContentPage>

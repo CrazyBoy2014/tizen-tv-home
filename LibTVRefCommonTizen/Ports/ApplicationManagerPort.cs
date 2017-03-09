@@ -87,13 +87,15 @@ namespace LibTVRefCommonTizen.Ports
 
             return result;
         }
-        /*
-        public async Task<IEnumerable<AppItem>> GetAllInstalledApplication()
+
+        public async Task<Dictionary<string, string[]>> GetAllInstalledApplication()
         {
             try
             {
-                List<AppItem> appItemList = new List<AppItem>();
+                Dictionary<string, string[]> resultList = new Dictionary<string, string[]>();
                 Task<IEnumerable<ApplicationInfo>> task = ApplicationManager.GetInstalledApplicationsAsync();
+                string[] result;
+
                 if (task == null)
                 {
                     DebuggingPort.D("GetInstalledApplication failed");
@@ -125,20 +127,23 @@ namespace LibTVRefCommonTizen.Ports
                     }
 
                     DebuggingPort.D("ADD" + appInfo.ToString());
-                    AppItem item = new AppItem();
-                    item.Title = appInfo.Label;
-                    item.IconUrl = appInfo.IconPath;
-                    item.IconColor = "#00000000";
-                    appItemList.Add(item);
+
+
+                    result = new string[3];
+
+                    result[0] = (appInfo.Label != null) ? appInfo.Label : null;
+                    result[1] = (appInfo.ApplicationId != null) ? appInfo.ApplicationId : null;
+                    result[2] = (System.IO.File.Exists(appInfo.IconPath)) ? appInfo.IconPath : "AppIcon.png";
+                    resultList.Add(appInfo.ApplicationId, result);
                 }
 
-                return appItemList;
+                return resultList;
             }
             catch (Exception exception)
             {
                 DebuggingPort.E(exception.Message);
                 return null;
             }
-        }*/
+        }
     }
 }

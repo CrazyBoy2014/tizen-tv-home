@@ -47,7 +47,6 @@
     <None Include="shared\res\TVApps.TizenTV.png" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="ApplicationManagerPort.cs" />
     <Compile Include="TVApps.TizenTV.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

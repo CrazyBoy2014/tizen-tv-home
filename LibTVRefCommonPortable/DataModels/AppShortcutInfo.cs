@@ -24,7 +24,10 @@ namespace LibTVRefCommmonPortable.DataModels
     public class AppShortcutInfo : ShortcutInfo
     {
         public string AppID { get; set; }
-       
+        public bool IsChecked { get; set; }
+        public bool IsPinned { get; set; }
+        public bool IsRemovable { get; set; }
+
         public override void UpdateState()
         {
             SetCurrentState("default");

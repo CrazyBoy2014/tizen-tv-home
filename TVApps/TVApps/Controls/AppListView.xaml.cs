@@ -17,22 +17,24 @@
 using System.Linq;
 
 using Xamarin.Forms;
-using TVApps.Models;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using LibTVRefCommmonPortable.DataModels;
+using LibTVRefCommmonPortable.Utils;
+using System.Collections.Generic;
 
 namespace TVApps.Controls
 {
     /// <summary>
-    /// hahaha
+    /// TV Apps Custom ListView
     /// </summary>
     public partial class AppListView : ScrollView
     {
-        public static readonly BindableProperty ItemsSourceProperty = BindableProperty.Create("ItemsSource", typeof(ObservableCollection<AppItem>), typeof(AppListView), default(ObservableCollection<AppItem>));
-        public ObservableCollection<AppItem> ItemsSource
+        public static readonly BindableProperty ItemsSourceProperty = BindableProperty.Create("ItemsSource", typeof(IEnumerable<ShortcutInfo>), typeof(AppListView), default(ObservableCollection<ShortcutInfo>));
+        public IEnumerable<ShortcutInfo> ItemsSource
         {
-            get { return (ObservableCollection<AppItem>)GetValue(ItemsSourceProperty); }
+            get { return (IEnumerable<ShortcutInfo>)GetValue(ItemsSourceProperty); }
             set { SetValue(ItemsSourceProperty, value); }
         }
 
@@ -50,60 +52,6 @@ namespace TVApps.Controls
             InitializeComponent();
             AppCount = 0;
             PropertyChanged += OnPropertyChange;
-            ItemsSource.CollectionChanged += OnItemSourceCollectionChange;
-        }
-
-        private void OnItemSourceCollectionChange(object sender, NotifyCollectionChangedEventArgs e)
-        {
-            if (e.Action == NotifyCollectionChangedAction.Add)
-            {
-                foreach (var item in e.NewItems)
-                {
-                    var viewCell = ItemTemplate.CreateContent() as ViewCell;
-                    viewCell.View.BindingContext = item;
-
-                    if (AppCount % 2 == 0)
-                    {
-                        AppUpperList.Children.Add(viewCell.View);
-                    }
-                    else
-                    {
-                        AppLowerList.Children.Add(viewCell.View);
-                    }
-
-                    AppCount = AppCount + 1;
-                }
-            }
-            else if (e.Action == NotifyCollectionChangedAction.Remove)
-            {
-                var isUpper = (e.OldStartingIndex % 2) == 0;
-                var itemIndex = e.OldStartingIndex / 2;
-                var upperItemCount = AppUpperList.Children.Count;
-                var lowerItemCount = AppLowerList.Children.Count;
-
-                if (isUpper)
-                {
-                    AppUpperList.Children.RemoveAt(itemIndex);
-                    upperItemCount = upperItemCount - 1;
-                }
-                else
-                {
-                    AppLowerList.Children.RemoveAt(itemIndex);
-                    lowerItemCount = lowerItemCount - 1;
-                }
-
-                for (var i = itemIndex; i < upperItemCount; i++)
-                {
-                    AppLowerList.Children.Add(AppUpperList.Children.ElementAt(itemIndex));
-                }
-
-                for (var i = itemIndex; i < lowerItemCount; i++)
-                {
-                    AppUpperList.Children.Add(AppLowerList.Children.ElementAt(itemIndex));
-                }
-
-                AppCount = AppCount - 1;
-            }
         }
 
         void OnPropertyChange(object sender, PropertyChangedEventArgs e)

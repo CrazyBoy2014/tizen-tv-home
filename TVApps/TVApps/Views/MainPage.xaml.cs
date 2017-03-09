@@ -30,23 +30,5 @@ namespace TVApps.Views
         {
             InitializeComponent();
         }
-
-        private void OnClickButtonAdd(object sender, EventArgs e)
-        {
-            var vm = (AppsListViewModel)AppListView.BindingContext;
-            vm.AddItem();
-        }
-
-        private void OnClickButtonRemove(object sender, EventArgs e)
-        {
-            var vm = (AppsListViewModel)AppListView.BindingContext;
-            vm.RemoveItem();
-        }
-
-        private void OnClickButtonSort(object sender, EventArgs e)
-        {
-            var vm = (AppsListViewModel)AppListView.BindingContext;
-            vm.SortItem();
-        }
     }
 }

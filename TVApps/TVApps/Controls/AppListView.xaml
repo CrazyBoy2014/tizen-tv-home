@@ -5,38 +5,27 @@
             xmlns:VM="clr-namespace:TVApps.ViewModels"
             x:Class="TVApps.Controls.AppListView"
             HorizontalOptions="Fill"
-            Orientation="Horizontal"
-            ItemsSource="{Binding AppItems}">
-  <ScrollView.BindingContext>
-    <VM:AppsListViewModel />
-  </ScrollView.BindingContext>
+            Orientation="Horizontal">
+    <Grid x:Name="AppListGrid"
+          HorizontalOptions="Start">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="4863*" />
+            <RowDefinition Height="274*" />
+            <RowDefinition Height="4863*" />
+        </Grid.RowDefinitions>
+        <Grid.RowSpacing>0</Grid.RowSpacing>
+        <Grid.ColumnSpacing>0</Grid.ColumnSpacing>
 
-  <Controls:AppListView.ItemTemplate>
-    <DataTemplate>
-      <Controls:AppItemCell />
-    </DataTemplate>
-  </Controls:AppListView.ItemTemplate>
-
-  <Grid x:Name="AppListGrid"
-        HorizontalOptions="Start">
-    <Grid.RowDefinitions>
-      <RowDefinition Height="4863*" />
-      <RowDefinition Height="274*" />
-      <RowDefinition Height="4863*" />
-    </Grid.RowDefinitions>
-    <Grid.RowSpacing>0</Grid.RowSpacing>
-    <Grid.ColumnSpacing>0</Grid.ColumnSpacing>
-
-    <StackLayout x:Name="AppUpperList"
-                 Grid.Row="0"
-                 Orientation="Horizontal"
-                 HorizontalOptions="Start"
-                 Spacing="0"/>
-    <BoxView Grid.Row="1"/>
-    <StackLayout x:Name="AppLowerList"
-                 Grid.Row="2"
-                 Orientation="Horizontal"
-                 HorizontalOptions="Start"
-                 Spacing="0"/>
-  </Grid>
+        <StackLayout x:Name="AppUpperList"
+                     Grid.Row="0"
+                     Orientation="Horizontal"
+                     HorizontalOptions="Start"
+                     Spacing="0"/>
+        <BoxView Grid.Row="1"/>
+        <StackLayout x:Name="AppLowerList"
+                     Grid.Row="2"
+                     Orientation="Horizontal"
+                     HorizontalOptions="Start"
+                     Spacing="0"/>
+    </Grid>
 </ScrollView>

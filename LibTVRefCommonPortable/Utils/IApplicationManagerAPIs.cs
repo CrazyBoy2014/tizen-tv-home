@@ -24,6 +24,7 @@ namespace LibTVRefCommmonPortable.Utils
 {
     public interface IApplicationManagerAPIs
     {
+        Task<Dictionary<string, string[]>> GetAllInstalledApplication();
         Task<Dictionary<string, string[]>> GetRecentApplications();
         Dictionary<string, string> GetInstalledApplication(string applicationId);
     }
