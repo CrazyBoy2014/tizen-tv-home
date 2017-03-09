@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ContentView xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TVApps.Views.FooterDeleteStatus">
+
+  <ContentView.Resources>
+    <ResourceDictionary>
+      <Style x:Key="button" TargetType="Button">
+        <Setter Property="BorderColor" Value="#FFFFFF"/>
+        <Setter Property="HeightRequest" Value="40"/>
+        <Setter Property="BorderWidth" Value="2" />
+        <Setter Property="HorizontalOptions" Value="Center"/>
+        <Setter Property="BackgroundColor" Value="Transparent"/>
+      </Style>
+    </ResourceDictionary>
+  </ContentView.Resources>
+
+  <ContentView.Content>
+    <Button x:Name="ButtonDel"
+            Text="Del"
+            Style="{StaticResource button}"
+            Command="{Binding ButtonDelCommand}"/>
+  </ContentView.Content>
+</ContentView>

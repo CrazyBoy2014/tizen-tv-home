@@ -18,6 +18,8 @@ using System;
 using Xamarin.Forms;
 
 using TVApps.ViewModels;
+using System.ComponentModel;
+using LibTVRefCommmonPortable.Utils;
 
 namespace TVApps.Views
 {
@@ -26,9 +28,44 @@ namespace TVApps.Views
     /// </summary>
     public partial class MainPage : ContentPage
     {
+        public static readonly BindableProperty CurrentStatusProperty = BindableProperty.Create("CurrentStatus", typeof(AppsStatus), typeof(MainPage), default(AppsStatus));
+        public AppsStatus CurrentStatus
+        {
+            get { return (AppsStatus)GetValue(CurrentStatusProperty); }
+            set { SetValue(CurrentStatusProperty, value); }
+        }
         public MainPage()
         {
             InitializeComponent();
+            PropertyChanged += MainPage_PropertyChanged;
+        }
+
+        private void MainPage_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName.CompareTo("CurrentStatus") == 0)
+            {
+                switch (CurrentStatus)
+                {
+                    case AppsStatus.Normal:
+                        FooterNormal.IsVisible = true;
+                        FooterPin.IsVisible = false;
+                        FooterDelete.IsVisible = false;
+                        BackKeyInfo.Text = "Back";
+                        break;
+                    case AppsStatus.Pin:
+                        FooterNormal.IsVisible = false;
+                        FooterPin.IsVisible = true;
+                        FooterDelete.IsVisible = false;
+                        BackKeyInfo.Text = "Front";
+                        break;
+                    case AppsStatus.Delete:
+                        FooterNormal.IsVisible = false;
+                        FooterPin.IsVisible = false;
+                        FooterDelete.IsVisible = true;
+                        BackKeyInfo.Text = "Quit";
+                        break;
+                }
+            }
         }
     }
 }
