@@ -46,7 +46,7 @@ namespace TVApps.Views
             {
                 switch (CurrentStatus)
                 {
-                    case AppsStatus.Normal:
+                    case AppsStatus.Launch:
                         FooterNormal.IsVisible = true;
                         FooterPin.IsVisible = false;
                         FooterDelete.IsVisible = false;

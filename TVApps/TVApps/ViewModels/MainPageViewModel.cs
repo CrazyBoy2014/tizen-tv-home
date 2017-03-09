@@ -16,19 +16,15 @@
 
 using LibTVRefCommmonPortable.DataModels;
 using LibTVRefCommmonPortable.Utils;
-using System.Collections;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Linq;
-using System.Threading.Tasks;
 using Xamarin.Forms;
 
 namespace TVApps.ViewModels
 {
     public enum AppsStatus
     {
-        Normal,
+        Launch,
         Pin,
         Delete,
     };
@@ -40,11 +36,11 @@ namespace TVApps.ViewModels
         Quit,
     };
 
-    public enum SortList
+    public enum SortingOptions
     {
         Newest,
-        Ascending, // A-Z
-        Descending, // Z-A
+        Ascending,
+        Descending,
     };
 
     class MainPageViewModel : INotifyPropertyChanged
@@ -56,7 +52,7 @@ namespace TVApps.ViewModels
 
         public AppsStatus CurrentStatus { get; private set; }
 
-        public SortList SortStatus { get; private set; }
+        public SortingOptions SortingOption { get; private set; }
 
         public BackKeyInfo BackKeyStatus { get; private set; }
 
@@ -65,27 +61,17 @@ namespace TVApps.ViewModels
         public ShortcutInfo FocusedItem { get; set; }
 
         public event PropertyChangedEventHandler PropertyChanged;
-        protected void OnPropertyChanged(string name)
-        {
-            PropertyChangedEventHandler handler = PropertyChanged;
-            if (handler != null)
-            {
-                handler(this, new PropertyChangedEventArgs(name));
-            }
-        }
-
         public MainPageViewModel()
         {
-            BackKeyStatus = BackKeyInfo.Back;
-            SortStatus = SortList.Newest;
-            CurrentStatus = AppsStatus.Normal;
+            init();
 
             GetInstalledApps();
 
             SortCommand = new Command((sortType) =>
             {
                 // 1. SortType = sortType;
-                // 2. Sorting appsList
+                // 2. Sorting AppsList
+                // 3. OnPropertyChanged("AppList");
             });
 
             OptionCommand = new Command((optionType) =>
@@ -97,7 +83,7 @@ namespace TVApps.ViewModels
 
             ButtonDelCommand = new Command(() =>
             {
-                CurrentStatus = AppsStatus.Normal;
+                CurrentStatus = AppsStatus.Launch;
                 OnPropertyChanged("CurrentStatus");
             });
 
@@ -106,6 +92,22 @@ namespace TVApps.ViewModels
                 CurrentStatus = AppsStatus.Delete;
                 OnPropertyChanged("CurrentStatus");
             });
+        }
+
+        private void init()
+        {
+            BackKeyStatus = BackKeyInfo.Back;
+            SortingOption = SortingOptions.Newest;
+            CurrentStatus = AppsStatus.Launch;
+        }
+
+        protected void OnPropertyChanged(string name)
+        {
+            PropertyChangedEventHandler handler = PropertyChanged;
+            if (handler != null)
+            {
+                handler(this, new PropertyChangedEventArgs(name));
+            }
         }
 
         private async void GetInstalledApps()
