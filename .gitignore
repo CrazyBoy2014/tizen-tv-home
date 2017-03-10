@@ -28,8 +28,9 @@
 *.out
 *.app
 
+*.pdb
+
 packages/
-bin/
 obj/
 .vs/
 
