@@ -18,6 +18,9 @@ using Xamarin.Forms;
 
 namespace TVApps.Views
 {
+    /// <summary>
+    /// hahaha
+    /// </summary>
     public partial class FooterDeleteStatus : ContentView
     {
         public FooterDeleteStatus()

@@ -32,6 +32,7 @@ namespace TVApps.Controls
             get { return (ICommand)GetValue(OnClickedCommandProperty); }
             set { SetValue(OnClickedCommandProperty, value); }
         }
+
         public AppItemCell()
         {
             InitializeComponent();

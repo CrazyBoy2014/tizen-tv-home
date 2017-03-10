@@ -59,7 +59,7 @@ namespace LibTVRefCommonTizen.Ports
             }
         }
 
-        public String appDataPath
+        public String AppDataPath
         {
             get;
             private set;
@@ -67,7 +67,7 @@ namespace LibTVRefCommonTizen.Ports
 
         public DBPort(String appDataPath)
         {
-            this.appDataPath = appDataPath;
+            this.AppDataPath = appDataPath;
 
             // TODO : make a unit test for this!!!
             DebuggingPort.D("DBPort-------------------------------------");
@@ -161,7 +161,7 @@ namespace LibTVRefCommonTizen.Ports
                 return false;
             }
 
-            DBHandleRAII db = new DBHandleRAII(appDataPath, dbName);
+            DBHandleRAII db = new DBHandleRAII(AppDataPath, dbName);
             if (db.handle == IntPtr.Zero)
             {
                 DebuggingPort.E("DB open failed!!!");
@@ -201,7 +201,7 @@ namespace LibTVRefCommonTizen.Ports
                 return false;
             }
 
-            DBHandleRAII db = new DBHandleRAII(appDataPath, dbName);
+            DBHandleRAII db = new DBHandleRAII(AppDataPath, dbName);
             if (db.handle == IntPtr.Zero)
             {
                 DebuggingPort.E("DB open failed!!!");

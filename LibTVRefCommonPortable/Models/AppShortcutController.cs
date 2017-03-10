@@ -21,6 +21,7 @@ using Xamarin.Forms;
 using LibTVRefCommmonPortable.DataModels;
 using LibTVRefCommmonPortable.Utils;
 using System.Threading.Tasks;
+using LibTVRefCommonPortable.Utils;
 
 namespace LibTVRefCommmonPortable.Models
 {
@@ -51,7 +52,13 @@ namespace LibTVRefCommmonPortable.Models
                         AppID = item.Key,
                     }
                 };
-                var appShortcutInfo = new AppShortcutInfo();
+
+                var appShortcutInfo = new AppShortcutInfo()
+                {
+                    // TODO : Fill these correctly by using Tizen Device APIs
+                    Installed = DateUtils.GetRandomDate(),
+                    LastUsed = DateUtils.GetRandomDate(),
+                };
 
                 appShortcutInfo.StateDescriptions.Add("default", defaultStateDescription);
                 appShortcutInfo.CurrentStateDescription = defaultStateDescription;
@@ -117,6 +124,7 @@ namespace LibTVRefCommmonPortable.Models
 
             returnPinnedAppsInfo.Add(addPinShortcutInfo);
         }
+
         public IEnumerable<AppShortcutInfo> GetPinnedApps()
         {
             IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();

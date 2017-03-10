@@ -21,6 +21,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using Xamarin.Forms;
+using System;
 
 namespace TVApps.ViewModels
 {
@@ -40,23 +41,51 @@ namespace TVApps.ViewModels
 
     public enum SortingOptions
     {
-        Newest,
+        RecentlyInstalled = 0,
+        RecentlyUsed,
         Ascending,
         Descending,
     };
 
     class MainPageViewModel : INotifyPropertyChanged
     {
-        public List<AppShortcutInfo> InstalledAppList { get; private set; }
+        private List<AppShortcutInfo> installedAppList;
+        public List<AppShortcutInfo> InstalledAppList
+        {
+            get
+            {
+                return installedAppList;
+            }
+        }
+
         public List<AppShortcutInfo> PinnedAppList { get; private set; }
 
-        public Command SortCommand { get; set; }
         public Command OptionCommand { get; set; }
         public Command ButtonDelCommand { get; set; }
         public Command ButtonPinCommand { get; set; }
 
         public AppsStatus CurrentStatus { get; private set; }
-        public SortingOptions SortingOption { get; private set; }
+
+        private SortingOptions SortingOption { get; set; }
+
+        public int SortOptionIndex
+        {
+            get
+            {
+                return Convert.ToInt32(SortingOption);
+            }
+
+            set
+            {
+                SortingOption = (SortingOptions)Enum.ToObject(typeof(SortingOptions), value);
+                if (installedAppList != null)
+                {
+                    AppsListSorter.GetSortedAppsList(SortingOption, ref installedAppList);
+                    OnPropertyChanged("AppList");
+                }
+            }
+        }
+
         public BackKeyInfo BackKeyStatus { get; private set; }
 
         public ShortcutInfo FocusedItem { get; set; }
@@ -65,39 +94,34 @@ namespace TVApps.ViewModels
 
         public MainPageViewModel()
         {
-            init();
+            Init();
 
             GetInstalledApps();
-
-            SortCommand = new Command((sortType) =>
-            {
-                // 1. SortType = sortType;
-                // 2. Sorting AppsList
-                // 3. OnPropertyChanged("AppList");
-            });
 
             OptionCommand = new Command((optionType) =>
             {
                 // 1. Change current status by optionType
                 CurrentStatus = AppsStatus.Pin;
-                foreach (AppShortcutInfo item in InstalledAppList)
+                foreach (AppShortcutInfo item in installedAppList)
                 {
                     item.CurrentStateDescription = item.StateDescriptions["pin"];
                     item.SetChecked(item.IsPinned);
                     item.SetPinned(false);
                 }
+
                 OnPropertyChanged("CurrentStatus");
             });
 
             ButtonDelCommand = new Command(() =>
             {
                 CurrentStatus = AppsStatus.Launch;
-                foreach (AppShortcutInfo item in InstalledAppList)
+                foreach (AppShortcutInfo item in installedAppList)
                 {
                     item.CurrentStateDescription = item.StateDescriptions["default"];
                     item.SetPinned(item.IsChecked);
                     item.SetChecked(false);
                 }
+
                 OnPropertyChanged("CurrentStatus");
             });
 
@@ -108,11 +132,16 @@ namespace TVApps.ViewModels
             });
         }
 
-        private void init()
+        private void Init()
         {
             BackKeyStatus = BackKeyInfo.Back;
-            SortingOption = SortingOptions.Newest;
+            // TODO : set default value as RecentlyInstalled
+            SortingOption = SortingOptions.Ascending;
+            SortOptionIndex = (int)SortingOption;
             CurrentStatus = AppsStatus.Launch;
+
+            installedAppList = new List<AppShortcutInfo>();
+            PinnedAppList = new List<AppShortcutInfo>();
         }
 
         protected void OnPropertyChanged(string name)
@@ -126,8 +155,8 @@ namespace TVApps.ViewModels
 
         private async void GetInstalledApps()
         {
-            var pinnedApps = TVHomeImpl.GetInstance.AppShortcutControllerInstance.ReadFromFile();
-            var installedApps = await TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetList();
+            var pinnedApps = TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetInstalledApps();
+            var installedApps = await TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetInstalledApps();
 
             foreach (AppShortcutInfo item in installedApps)
             {
@@ -164,7 +193,7 @@ namespace TVApps.ViewModels
                 item.StateDescriptions.Add("delete", deleteStateDescription);
             }
 
-            foreach (AppShortcutInfo item in pinnedApps)
+            foreach (AppShortcutInfo item in pinnedApps.Result)
             {
                 var app = installedApps.First(a => a.AppID == item.AppID);
                 if (app != null)
@@ -173,10 +202,10 @@ namespace TVApps.ViewModels
                 }
             }
 
-            InstalledAppList = installedApps.ToList();
-            PinnedAppList = pinnedApps.ToList();
+            installedAppList = installedApps.ToList();
+            PinnedAppList = pinnedApps.Result.ToList();
 
-            if (InstalledAppList != null)
+            if (installedAppList != null)
             {
                 OnPropertyChanged("InstalledAppList");
             }
@@ -187,14 +216,14 @@ namespace TVApps.ViewModels
             if (PinnedAppList.Exists(a => a.AppID == key))
             {
                 DebuggingUtils.Dbg("UnPin!");
-                InstalledAppList.FirstOrDefault(a => a.AppID == key).SetChecked(false);
+                installedAppList.FirstOrDefault(a => a.AppID == key).SetChecked(false);
                 PinnedAppList.Remove(PinnedAppList.FirstOrDefault(a => a.AppID == key));
             }
             else
             {
                 DebuggingUtils.Dbg("Pin!");
-                InstalledAppList.FirstOrDefault(a => a.AppID == key).SetChecked(true);
-                PinnedAppList.Add(InstalledAppList.FirstOrDefault(a => a.AppID == key));
+                installedAppList.FirstOrDefault(a => a.AppID == key).SetChecked(true);
+                PinnedAppList.Add(installedAppList.FirstOrDefault(a => a.AppID == key));
             }
         }
 

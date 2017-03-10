@@ -34,6 +34,7 @@ namespace TVApps.Views
             get { return (AppsStatus)GetValue(CurrentStatusProperty); }
             set { SetValue(CurrentStatusProperty, value); }
         }
+
         public MainPage()
         {
             InitializeComponent();

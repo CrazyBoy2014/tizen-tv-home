@@ -33,6 +33,9 @@ namespace LibTVRefCommmonPortable.DataModels
 
         [XmlIgnore]
         public bool IsRemovable { get; set; }
+        public DateTime Installed { get; set; }
+
+        public DateTime LastUsed { get; set; }
 
         public override void UpdateState()
         {

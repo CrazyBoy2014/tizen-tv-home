@@ -16,9 +16,14 @@
     </ResourceDictionary>
   </StackLayout.Resources>
 
-  <Button x:Name="ButtonSort"
-      Style="{StaticResource button}"
-      Text="SORT" />
+  <Picker Title="SORT BY" SelectedIndex="{Binding SortOptionIndex}">
+    <Picker.Items>
+      <x:String>Recently Installed</x:String>
+      <x:String>Recently Used</x:String>
+      <x:String>A - Z</x:String>
+      <x:String>Z - A</x:String>
+    </Picker.Items>
+  </Picker>
 
   <Button x:Name="ButtonOption"
       Style="{StaticResource button}"
