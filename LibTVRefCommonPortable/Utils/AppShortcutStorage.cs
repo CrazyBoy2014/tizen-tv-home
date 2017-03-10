@@ -115,7 +115,9 @@ namespace LibTVRefCommmonPortable.Utils
             }
 
             StreamReader streamReader = new StreamReader(fileStream);
-            return (List<AppShortcutInfo>)serializer.Deserialize(streamReader);
+            List<AppShortcutInfo> list = (List<AppShortcutInfo>)serializer.Deserialize(streamReader);
+            fileSystem.CloseFile(fileStream);
+            return list;
         }
 
         public static bool Write(IEnumerable<AppShortcutInfo> pinnedAppInfo)

@@ -24,13 +24,31 @@ namespace LibTVRefCommmonPortable.DataModels
     public class AppShortcutInfo : ShortcutInfo
     {
         public string AppID { get; set; }
+
+        [XmlIgnore]
         public bool IsChecked { get; set; }
+
+        [XmlIgnore]
         public bool IsPinned { get; set; }
+
+        [XmlIgnore]
         public bool IsRemovable { get; set; }
 
         public override void UpdateState()
         {
             SetCurrentState("default");
+        }
+
+        public void SetChecked(bool value)
+        {
+            IsChecked = value;
+            OnPropertyChanged("IsChecked");
+        }
+
+        public void SetPinned(bool value)
+        {
+            IsPinned = value;
+            OnPropertyChanged("IsPinned");
         }
     }
 }

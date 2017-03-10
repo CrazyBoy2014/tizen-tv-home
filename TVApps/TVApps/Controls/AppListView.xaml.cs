@@ -74,8 +74,12 @@ namespace TVApps.Controls
 
             foreach (var item in ItemsSource)
             {
-                var viewCell = ItemTemplate.CreateContent() as ViewCell;
+                var viewCell = ItemTemplate.CreateContent() as AppItemCell;
                 viewCell.View.BindingContext = item;
+                viewCell.OnClickedCommand = new Command(() =>
+                {
+                    item.DoAction();
+                });
                 if (AppCount % 2 == 0)
                 {
                     AppUpperList.Children.Add(viewCell.View);

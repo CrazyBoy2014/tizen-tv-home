@@ -55,6 +55,7 @@ namespace LibTVRefCommmonPortable.Models
 
                 appShortcutInfo.StateDescriptions.Add("default", defaultStateDescription);
                 appShortcutInfo.CurrentStateDescription = defaultStateDescription;
+                appShortcutInfo.AppID = item.Key;
                 appShortcutInfoList.Add(appShortcutInfo);
             }
 
@@ -150,6 +151,7 @@ namespace LibTVRefCommmonPortable.Models
 
                     appShortcutInfo.StateDescriptions.Add("default", defaultStateDescription);
                     appShortcutInfo.CurrentStateDescription = defaultStateDescription;
+                    appShortcutInfo.IsPinned = true;
                     returnPinnedAppsInfo.Add(appShortcutInfo);
                 }
                 else

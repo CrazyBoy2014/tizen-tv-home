@@ -41,6 +41,7 @@
     <Compile Include="DataModels\BTOffAction.cs" />
     <Compile Include="DataModels\BTOnAction.cs" />
     <Compile Include="DataModels\BTSettingShortcutInfo.cs" />
+    <Compile Include="DataModels\CommandAction.cs" />
     <Compile Include="DataModels\DBItem.cs" />
     <Compile Include="DataModels\FileSystemEventCustomArgs.cs" />
     <Compile Include="DataModels\HomeMenuAppShortcutInfo.cs" />

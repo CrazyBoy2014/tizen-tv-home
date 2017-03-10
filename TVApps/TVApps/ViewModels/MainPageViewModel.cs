@@ -16,8 +16,10 @@
 
 using LibTVRefCommmonPortable.DataModels;
 using LibTVRefCommmonPortable.Utils;
+using LibTVRefCommonPortable.DataModels;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 using Xamarin.Forms;
 
 namespace TVApps.ViewModels
@@ -45,22 +47,22 @@ namespace TVApps.ViewModels
 
     class MainPageViewModel : INotifyPropertyChanged
     {
+        public List<AppShortcutInfo> InstalledAppList { get; private set; }
+        public List<AppShortcutInfo> PinnedAppList { get; private set; }
+
         public Command SortCommand { get; set; }
         public Command OptionCommand { get; set; }
         public Command ButtonDelCommand { get; set; }
         public Command ButtonPinCommand { get; set; }
 
         public AppsStatus CurrentStatus { get; private set; }
-
         public SortingOptions SortingOption { get; private set; }
-
         public BackKeyInfo BackKeyStatus { get; private set; }
-
-        public IEnumerable<ShortcutInfo> AppList { get; private set; }
 
         public ShortcutInfo FocusedItem { get; set; }
 
         public event PropertyChangedEventHandler PropertyChanged;
+
         public MainPageViewModel()
         {
             init();
@@ -78,12 +80,24 @@ namespace TVApps.ViewModels
             {
                 // 1. Change current status by optionType
                 CurrentStatus = AppsStatus.Pin;
+                foreach (AppShortcutInfo item in InstalledAppList)
+                {
+                    item.CurrentStateDescription = item.StateDescriptions["pin"];
+                    item.SetChecked(item.IsPinned);
+                    item.SetPinned(false);
+                }
                 OnPropertyChanged("CurrentStatus");
             });
 
             ButtonDelCommand = new Command(() =>
             {
                 CurrentStatus = AppsStatus.Launch;
+                foreach (AppShortcutInfo item in InstalledAppList)
+                {
+                    item.CurrentStateDescription = item.StateDescriptions["default"];
+                    item.SetPinned(item.IsChecked);
+                    item.SetChecked(false);
+                }
                 OnPropertyChanged("CurrentStatus");
             });
 
@@ -112,23 +126,76 @@ namespace TVApps.ViewModels
 
         private async void GetInstalledApps()
         {
-            AppList = await TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetInstalledApps();
-            if (AppList != null)
+            var pinnedApps = TVHomeImpl.GetInstance.AppShortcutControllerInstance.ReadFromFile();
+            var installedApps = await TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetList();
+
+            foreach (AppShortcutInfo item in installedApps)
             {
-                OnPropertyChanged("AppList");
+                var pinStateDescription = new StateDescription()
+                {
+                    Label = item.CurrentStateDescription.Label,
+                    IconPath = item.CurrentStateDescription.IconPath,
+                    Action = new CommandAction()
+                    {
+                        Command = new Command<string>((key) =>
+                        {
+                            PinToggle(key);
+                        }),
+                        CommandParameter = item.AppID
+                    }
+                };
+
+                item.StateDescriptions.Add("pin", pinStateDescription);
+
+                var deleteStateDescription = new StateDescription()
+                {
+                    Label = item.CurrentStateDescription.Label,
+                    IconPath = item.CurrentStateDescription.IconPath,
+                    Action = new CommandAction()
+                    {
+                        Command = new Command<string>((key) =>
+                        {
+                            DeleteApp(key);
+                        }),
+                        CommandParameter = item.AppID
+                    }
+                };
+
+                item.StateDescriptions.Add("delete", deleteStateDescription);
+            }
+
+            foreach (AppShortcutInfo item in pinnedApps)
+            {
+                var app = installedApps.First(a => a.AppID == item.AppID);
+                if (app != null)
+                {
+                    installedApps.First(a => a.AppID == item.AppID).SetPinned(true);
+                }
+            }
+
+            InstalledAppList = installedApps.ToList();
+            PinnedAppList = pinnedApps.ToList();
+
+            if (InstalledAppList != null)
+            {
+                OnPropertyChanged("InstalledAppList");
             }
         }
 
-        public void SetPinnedApp(string AppId)
+        private void PinToggle(string key)
         {
-            // 1. Add XML attribute by AppID
-            // 2. Show a pinned icon
-        }
-
-        public void UnsetPinnedApp(string AppId)
-        {
-            // 1. Remove XML attribute
-            // 2. Hide a pinned icon
+            if (PinnedAppList.Exists(a => a.AppID == key))
+            {
+                DebuggingUtils.Dbg("UnPin!");
+                InstalledAppList.FirstOrDefault(a => a.AppID == key).SetChecked(false);
+                PinnedAppList.Remove(PinnedAppList.FirstOrDefault(a => a.AppID == key));
+            }
+            else
+            {
+                DebuggingUtils.Dbg("Pin!");
+                InstalledAppList.FirstOrDefault(a => a.AppID == key).SetChecked(true);
+                PinnedAppList.Add(InstalledAppList.FirstOrDefault(a => a.AppID == key));
+            }
         }
 
         public void DeleteApp(string AppId)

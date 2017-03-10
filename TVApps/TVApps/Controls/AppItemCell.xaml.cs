@@ -16,7 +16,7 @@
 
 using System;
 using System.ComponentModel;
-
+using System.Windows.Input;
 using Xamarin.Forms;
 
 namespace TVApps.Controls
@@ -26,9 +26,20 @@ namespace TVApps.Controls
     /// </summary>
     public partial class AppItemCell : ViewCell
     {
+        public static readonly BindableProperty OnClickedCommandProperty = BindableProperty.Create("OnClickedCommand", typeof(ICommand), typeof(AppItemCell), default(ICommand));
+        public ICommand OnClickedCommand
+        {
+            get { return (ICommand)GetValue(OnClickedCommandProperty); }
+            set { SetValue(OnClickedCommandProperty, value); }
+        }
         public AppItemCell()
         {
             InitializeComponent();
+        }
+
+        private void OnClicked(object sender, EventArgs e)
+        {
+            OnClickedCommand.Execute("");
         }
 
         private void OnFocused(object sender, EventArgs e)
