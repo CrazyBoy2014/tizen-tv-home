@@ -48,7 +48,18 @@ namespace TVHome.Views
             PanelButtonStack.Children.Clear();
             foreach (ShortcutInfo item in ItemsSource)
             {
-                var button = ItemTemplate.CreateContent() as PanelButton;
+                PanelButton button;
+
+                if (item.StateDescriptions["default"].Label.Equals("All apps") || item.StateDescriptions["default"].Label.Equals("Media Hub")
+                    || item.StateDescriptions["default"].Label.Equals("Add pin"))
+                {
+                    button = new SubPanelReservedButton();
+                }
+                else
+				{
+                    button = new SubPanelButton();
+				}
+
                 button.View.BindingContext = item;
                 button.OnFocusedCommand = new Command(() =>
                 {
@@ -87,10 +98,15 @@ namespace TVHome.Views
                 item.IsEnabled = true;
             }
 
+            foreach (var item in PanelButtonStack.Children)
+            {
+                item.FindByName<Image>("ButtonDimmedImage").Opacity = 1;
+            }
+
 #pragma warning disable CS4014
-            this.TranslateTo(0, 0, 0);
+            this.TranslateTo(0, 0, 300);
 #pragma warning restore CS4014
-            await this.FadeTo(0.3, 0);
+            await this.FadeTo(0.3, 300);
         }
 
         public override async void FocusPanel()
@@ -105,6 +121,11 @@ namespace TVHome.Views
             isFocused = true;
             var button = PanelButtonStack.Children[1];
             button.FindByName<Button>("ButtonFocusArea").Focus();
+
+            foreach (var item in PanelButtonStack.Children)
+            {
+                item.FindByName<Image>("ButtonDimmedImage").Opacity = 0;
+            }
 
 #pragma warning disable CS4014
             this.TranslateTo(0, -140, 300);

@@ -26,6 +26,7 @@ namespace LibTVRefCommmonPortable.Models
 {
     public class AppShortcutController
     {
+        private List<AppShortcutInfo> returnPinnedAppsInfo = new List<AppShortcutInfo>();
 
         public AppShortcutController()
         {
@@ -60,11 +61,68 @@ namespace LibTVRefCommmonPortable.Models
             return appShortcutInfoList;
         }
 
+        private void AddAllAppsAndMediaHubShortcut()
+        {
+            var allAppsStateDescription = new StateDescription()
+            {
+                Label = "All apps",
+                IconPath = "ic_tizen_home_list_allapps_normal.png",
+                Action = new AppControlAction
+                {
+                    AppID = "org.tizen.example.TVApps.TizenTV",
+                }
+            };
+
+            var allAppsShortcutInfo = new AppShortcutInfo();
+
+            allAppsShortcutInfo.StateDescriptions.Add("default", allAppsStateDescription);
+            allAppsShortcutInfo.CurrentStateDescription = allAppsStateDescription;
+
+            returnPinnedAppsInfo.Add(allAppsShortcutInfo);
+
+            var mediaHubStateDescription = new StateDescription()
+            {
+                Label = "Media Hub",
+                IconPath = "ic_tizen_home_list_mediahub_normal.png",
+                Action = new AppControlAction
+                {
+                    AppID = "org.tizen.mediahub",
+                }
+            };
+
+            var mediaHubShortcutInfo = new AppShortcutInfo();
+            mediaHubShortcutInfo.StateDescriptions.Add("default", mediaHubStateDescription);
+            mediaHubShortcutInfo.CurrentStateDescription = mediaHubStateDescription;
+
+            returnPinnedAppsInfo.Add(mediaHubShortcutInfo);
+        }
+
+        private void AppendAddPinShortcut()
+        {
+            var addPinStateDescription = new StateDescription()
+            {
+                Label = "Add pin",
+                IconPath = "ic_tizen_home_list_addpin_normal.png",
+                Action = new AppControlAction
+                {
+                    AppID = "org.tizen.example.TVApps.TizenTV",
+                }
+            };
+
+            var addPinShortcutInfo = new AppShortcutInfo();
+
+            addPinShortcutInfo.StateDescriptions.Add("default", addPinStateDescription);
+            addPinShortcutInfo.CurrentStateDescription = addPinStateDescription;
+
+            returnPinnedAppsInfo.Add(addPinShortcutInfo);
+        }
         public IEnumerable<AppShortcutInfo> GetPinnedApps()
         {
             IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
             IEnumerable<AppShortcutInfo> pinned_apps_info = AppShortcutStorage.Read();
             string[] icons = { "ic_black.png", "ic_blue.png", "ic_green.png", "ic_red.png", "ic_yellow.png", "AppIcon.png" };
+
+            AddAllAppsAndMediaHubShortcut();
 
             foreach (AppShortcutInfo appShortcutInfo in pinned_apps_info)
             {
@@ -92,6 +150,7 @@ namespace LibTVRefCommmonPortable.Models
 
                     appShortcutInfo.StateDescriptions.Add("default", defaultStateDescription);
                     appShortcutInfo.CurrentStateDescription = defaultStateDescription;
+                    returnPinnedAppsInfo.Add(appShortcutInfo);
                 }
                 else
                 {
@@ -99,7 +158,9 @@ namespace LibTVRefCommmonPortable.Models
                 }
             }
 
-            return pinned_apps_info;
+            AppendAddPinShortcut();
+
+            return returnPinnedAppsInfo;
         }
 
         public void UpdatePinnedApps(IEnumerable<AppShortcutInfo> pinnedAppsInfo)

@@ -37,6 +37,15 @@ namespace LibTVRefCommmonPortable.Models
                         StateDescriptions =
                         {
                             {
+                                "default",
+                                new StateDescription
+                                {
+                                    Label = "WiFi ON",
+                                    IconPath = "AppIcon.png",
+                                    Action = new WiFiOffAction(),
+                                }
+                            },
+                            {
                                 "on",
                                 new StateDescription
                                 {
@@ -73,6 +82,15 @@ namespace LibTVRefCommmonPortable.Models
                     {
                         StateDescriptions =
                         {
+                            {
+                                "default",
+                                new StateDescription
+                                {
+                                    Label = "BT ON",
+                                    IconPath = "AppIcon.png",
+                                    Action = new BTOffAction(),
+                                }
+                            },
                             {
                                 "on",
                                 new StateDescription
