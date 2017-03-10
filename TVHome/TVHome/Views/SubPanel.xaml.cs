@@ -50,8 +50,12 @@ namespace TVHome.Views
             {
                 PanelButton button;
 
-                if (item.StateDescriptions["default"].Label.Equals("All apps") || item.StateDescriptions["default"].Label.Equals("Media Hub")
+                if (item.StateDescriptions["default"].Label.Equals("All apps")
                     || item.StateDescriptions["default"].Label.Equals("Add pin"))
+                {
+                    button = new SubPanelAllAppsButton();
+                }
+                else if (item.StateDescriptions["default"].Label.Equals("Media Hub"))
                 {
                     button = new SubPanelReservedButton();
                 }
@@ -96,11 +100,7 @@ namespace TVHome.Views
             foreach (var item in PanelButtonStack.Children)
             {
                 item.IsEnabled = true;
-            }
-
-            foreach (var item in PanelButtonStack.Children)
-            {
-                item.FindByName<Image>("ButtonDimmedImage").Opacity = 1;
+                item.FindByName<Image>("ButtonDimmedImage").Opacity = 0.99;
             }
 
 #pragma warning disable CS4014
@@ -128,7 +128,7 @@ namespace TVHome.Views
             }
 
 #pragma warning disable CS4014
-            this.TranslateTo(0, -140, 300);
+            this.TranslateTo(0, -146, 300);
 #pragma warning restore CS4014
             await this.FadeTo(0.99, 300);
         }

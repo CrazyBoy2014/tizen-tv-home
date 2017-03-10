@@ -49,23 +49,21 @@ namespace TVHome.Controls
             }
 
 #pragma warning disable CS4014
-            View.FadeTo(0.8, 300);
             ButtonTitle.FadeTo(0.8, 300);
-            ButtonBgImage.ScaleTo(1.32, 300);
+            ButtonTitle.TranslateTo(0, 22, 300);
+            ButtonImage.ScaleTo(1.3, 300);
 #pragma warning restore CS4014
-            //await View.ScaleTo(1.3, 300);
-            await ButtonImage.ScaleTo(1.32, 300);
+            await ButtonBgImage.ScaleTo(1.3, 300);
         }
 
         public override async void OnUnfocused(object sender, FocusEventArgs e)
         {
 #pragma warning disable CS4014
-            View.FadeTo(0.6, 300);
-            ButtonTitle.FadeTo(0.6, 300);
-            ButtonBgImage.ScaleTo(1, 300);
+            ButtonTitle.FadeTo(0.8, 300);
+            ButtonTitle.TranslateTo(0, 0, 300);
+            ButtonImage.ScaleTo(1, 300);
 #pragma warning restore CS4014
-            //await View.ScaleTo(1, 300);
-            await ButtonImage.ScaleTo(1, 300);
+            await ButtonBgImage.ScaleTo(1, 300);
         }
     }
 }

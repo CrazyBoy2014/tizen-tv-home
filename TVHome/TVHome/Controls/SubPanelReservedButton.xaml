@@ -5,8 +5,8 @@
                       x:Class="TVHome.Controls.SubPanelReservedButton">
     <RelativeLayout>
         <BoxView x:Name = "ButtonBox"
-                 RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1}"
-                 RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.7419}"
+                 HeightRequest="186"
+                 WidthRequest="138"
                  Opacity="0"/>
         <Image x:Name="ButtonBgImage"
                RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToView, ElementName=ButtonBox, Property=Width, Factor=0}"
