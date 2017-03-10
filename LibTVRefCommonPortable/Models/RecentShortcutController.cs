@@ -50,7 +50,7 @@ namespace LibTVRefCommmonPortable.Models
         public IEnumerable<RecentShortcutInfo> GetList()
         {
             // TODO : This is a clone of AppShorcutController.ReadFromFile(). Write new code by using RUA
-            IEnumerable<AppShortcutInfo> pinned_apps_info = AppShortcutStorage.ReadFromFile("/opt/usr/home/owner/share/pinned_apps_info.xml");
+            IEnumerable<AppShortcutInfo> pinned_apps_info = AppShortcutStorage.Read();
             IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
             List<RecentShortcutInfo> recentShortcutInfoList = new List<RecentShortcutInfo>();
             string[] icons = { "ic_black.png", "ic_blue.png", "ic_green.png", "ic_red.png", "ic_yellow.png", "AppIcon.png" };

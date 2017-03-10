@@ -32,9 +32,8 @@ namespace LibTVRefCommmonPortable.Models
 
         }
 
-        public async Task<IEnumerable<AppShortcutInfo>> GetList()
+        public async Task<IEnumerable<AppShortcutInfo>> GetInstalledApps()
         {
-            // TODO : This is a clone of AppShorcutController.ReadFromFile(). Write new code by using RUA
             IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
             List<AppShortcutInfo> appShortcutInfoList = new List<AppShortcutInfo>();
 
@@ -61,12 +60,10 @@ namespace LibTVRefCommmonPortable.Models
             return appShortcutInfoList;
         }
 
-        public IEnumerable<AppShortcutInfo> ReadFromFile()
+        public IEnumerable<AppShortcutInfo> GetPinnedApps()
         {
             IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
-            // Accessing below directory is not permitted.
-            // IEnumerable<AppShortcutInfo> pinned_apps_info = AppShortcutStorage.ReadFromFile("/home/owner/apps_rw/TVHome.TizenTV/res/pinned_apps_info.xml");
-            IEnumerable<AppShortcutInfo> pinned_apps_info = AppShortcutStorage.ReadFromFile("/opt/usr/home/owner/share/pinned_apps_info.xml");
+            IEnumerable<AppShortcutInfo> pinned_apps_info = AppShortcutStorage.Read();
             string[] icons = { "ic_black.png", "ic_blue.png", "ic_green.png", "ic_red.png", "ic_yellow.png", "AppIcon.png" };
 
             foreach (AppShortcutInfo appShortcutInfo in pinned_apps_info)
@@ -105,11 +102,9 @@ namespace LibTVRefCommmonPortable.Models
             return pinned_apps_info;
         }
 
-        public void WriteToFile(IEnumerable<AppShortcutInfo> pinnedAppsInfo)
+        public void UpdatePinnedApps(IEnumerable<AppShortcutInfo> pinnedAppsInfo)
         {
-            // Accessing below directory is not permitted.
-            // AppShortcutStorage.WriteToFile(pinnedAppsInfo, "/home/owner/apps_rw/TVHome.TizenTV/res/pinned_apps_info.xml");
-            AppShortcutStorage.WriteToFile(pinnedAppsInfo, "/opt/usr/home/owner/share/pinned_apps_info.xml");
+            AppShortcutStorage.Write(pinnedAppsInfo);
         }
 
         private bool AddAppShortcutChangedListener()

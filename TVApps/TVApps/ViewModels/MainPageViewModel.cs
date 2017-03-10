@@ -112,7 +112,7 @@ namespace TVApps.ViewModels
 
         private async void GetInstalledApps()
         {
-            AppList = await TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetList();
+            AppList = await TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetInstalledApps();
             if (AppList != null)
             {
                 OnPropertyChanged("AppList");

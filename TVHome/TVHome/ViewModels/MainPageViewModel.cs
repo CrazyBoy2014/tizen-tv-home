@@ -82,7 +82,7 @@ namespace TVHome.ViewModels
             MakeRecentButtons();
 
             DebuggingUtils.Dbg("Reading Apps list");
-            AppList = TVHomeImpl.GetInstance.AppShortcutControllerInstance.ReadFromFile();
+            AppList = TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPinnedApps();
             OnPropertyChanged("AppList");
 
             //SettingsList = TVHomeImpl.GetInstance.AppShortcutControllerInstnace.ReadFromFile();
@@ -95,7 +95,7 @@ namespace TVHome.ViewModels
 
         private void TestFunction(object sender, EventArgs e)
         {
-            AppList = TVHomeImpl.GetInstance.AppShortcutControllerInstance.ReadFromFile();
+            AppList = TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPinnedApps();
             OnPropertyChanged("AppList");
         }
 

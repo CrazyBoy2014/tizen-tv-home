@@ -31,6 +31,10 @@ namespace LibTVRefCommmonPortable.Utils
 {
     public class AppShortcutStorage
     {
+        // TODO : Make this working proeprly, a accessing below directory is not permitted.
+        // private String storagePath = "/home/owner/apps_rw/TVHome.TizenTV/res/pinned_apps_info.xml";
+        private static String storagePath = "/opt/usr/home/owner/share/pinned_apps_info.xml";
+
         private static IFileSystemWatcherAPIs fileSystemWatcher = DependencyService.Get<IFileSystemWatcherAPIs>();
         private static AppShortcutStorage instance = new AppShortcutStorage();
 
@@ -96,17 +100,17 @@ namespace LibTVRefCommmonPortable.Utils
             return pinnedAppsInfo;
         }
 
-        public static List<AppShortcutInfo> ReadFromFile(string filePath)
+        public static List<AppShortcutInfo> Read()
         {
             IFileSystemAPIs fileSystem = DependencyService.Get<IFileSystemAPIs>();
             XmlSerializer serializer = new XmlSerializer(typeof(List<AppShortcutInfo>));
-            Stream fileStream = fileSystem.OpenFile(filePath, UtilFileMode.Open);
+            Stream fileStream = fileSystem.OpenFile(storagePath, UtilFileMode.Open);
             if (fileStream == null)
             {
-                DebuggingUtils.Dbg("OpenFile failed : " + filePath);
-                // Below lines are just for sample
+                DebuggingUtils.Dbg("OpenFile failed : " + storagePath);
+                // TODO : Remove later, below lines are sample apps for demonstration.
                 List<AppShortcutInfo> result = GetSampleList();
-                WriteToFile(result, filePath);
+                Write(result);
                 return result;
             }
 
@@ -114,11 +118,11 @@ namespace LibTVRefCommmonPortable.Utils
             return (List<AppShortcutInfo>)serializer.Deserialize(streamReader);
         }
 
-        public static bool WriteToFile(IEnumerable<AppShortcutInfo> pinnedAppInfo, string filePath)
+        public static bool Write(IEnumerable<AppShortcutInfo> pinnedAppInfo)
         {
             IFileSystemAPIs fileSystem = DependencyService.Get<IFileSystemAPIs>();
             XmlSerializer serializer = new XmlSerializer(typeof(List<AppShortcutInfo>));
-            Stream fileStream = fileSystem.OpenFile(filePath, UtilFileMode.OpenOrCreate);
+            Stream fileStream = fileSystem.OpenFile(storagePath, UtilFileMode.OpenOrCreate);
             if (fileStream == null)
             {
                 return false;
