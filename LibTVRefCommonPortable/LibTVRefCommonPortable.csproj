@@ -68,6 +68,7 @@
     <Compile Include="Utils\DebuggingUtils.cs" />
     <Compile Include="Utils\IAppControl.cs" />
     <Compile Include="Utils\IApplicationManagerAPIs.cs" />
+    <Compile Include="Utils\IPlatformNotification.cs" />
     <Compile Include="Utils\IBTAPIs.cs" />
     <Compile Include="Utils\IDBAPIs.cs" />
     <Compile Include="Utils\IDebuggingAPIs.cs" />

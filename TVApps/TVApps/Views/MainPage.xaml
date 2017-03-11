@@ -7,105 +7,141 @@
              x:Class="TVApps.Views.MainPage"
              BackgroundColor="#000000"
              CurrentStatus="{Binding CurrentStatus}">
-    <ContentPage.BindingContext>
-        <ViewModels:MainPageViewModel />
-    </ContentPage.BindingContext>
+  <ContentPage.BindingContext>
+    <ViewModels:MainPageViewModel />
+  </ContentPage.BindingContext>
 
-    <ContentPage.Resources>
-        <ResourceDictionary>
-            <Style x:Key="titleText" TargetType="Label" >
-                <Setter Property="FontSize" Value="187" />
-                <Setter Property="TextColor" Value="#FFFFFF" />
-                <Setter Property="FontFamily" Value="Samsung sans" />
-            </Style>
-            <Style x:Key="buttonTextNormal" TargetType="Label" >
-                <Setter Property="FontSize" Value="62" />
-                <Setter Property="TextColor" Value="#F7F7F7" />
-                <Setter Property="FontFamily" Value="Breeze Sans Regular" />
-            </Style>
-            <Style x:Key="buttonTextPressed" TargetType="Label" >
-                <Setter Property="FontSize" Value="62" />
-                <Setter Property="TextColor" Value="#F7F7F708" />
-                <Setter Property="FontFamily" Value="Breeze Sans Regular" />
-            </Style>
-            <Style x:Key="pinnedText" TargetType="Label" >
-                <Setter Property="FontSize" Value="50" />
-                <Setter Property="TextColor" Value="#F7F7F7" />
-                <Setter Property="FontFamily" Value="Breeze Sans Regular" />
-            </Style>
+  <ContentPage.Resources>
+    <ResourceDictionary>
+      <Style x:Key="titleText" TargetType="Label" >
+        <Setter Property="FontSize" Value="187" />
+        <Setter Property="TextColor" Value="#FFFFFF" />
+        <Setter Property="FontFamily" Value="Samsung sans" />
+      </Style>
+      <Style x:Key="backKeyInfoText" TargetType="Label" >
+        <Setter Property="FontSize" Value="62" />
+        <Setter Property="TextColor" Value="#99FFFFFF" />
+        <Setter Property="FontFamily" Value="Samsung sans" />
+      </Style>
+      <Style x:Key="buttonTextNormal" TargetType="Label" >
+        <Setter Property="FontSize" Value="62" />
+        <Setter Property="TextColor" Value="#F7F7F7" />
+        <Setter Property="FontFamily" Value="Breeze Sans Regular" />
+      </Style>
+      <Style x:Key="buttonTextPressed" TargetType="Label" >
+        <Setter Property="FontSize" Value="62" />
+        <Setter Property="TextColor" Value="#F7F7F708" />
+        <Setter Property="FontFamily" Value="Breeze Sans Regular" />
+      </Style>
+      <Style x:Key="pinnedText" TargetType="Label" >
+        <Setter Property="FontSize" Value="50" />
+        <Setter Property="TextColor" Value="#F7F7F7" />
+        <Setter Property="FontFamily" Value="Breeze Sans Regular" />
+      </Style>
 
-            <Style x:Key="button" TargetType="Button">
-                <Setter Property="BorderColor" Value="#FFFFFF"/>
-                <Setter Property="HeightRequest" Value="40"/>
-                <Setter Property="BorderWidth" Value="2" />
-                <Setter Property="HorizontalOptions" Value="Center"/>
-                <Setter Property="BackgroundColor" Value="Transparent"/>
-            </Style>
-        </ResourceDictionary>
-    </ContentPage.Resources>
+      <Style x:Key="button" TargetType="Button">
+        <Setter Property="BorderColor" Value="#FFFFFF"/>
+        <Setter Property="HeightRequest" Value="40"/>
+        <Setter Property="BorderWidth" Value="2" />
+        <Setter Property="HorizontalOptions" Value="Center"/>
+        <Setter Property="BackgroundColor" Value="Transparent"/>
+      </Style>
+    </ResourceDictionary>
+  </ContentPage.Resources>
 
-    <Grid>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="2685*" />
+      <RowDefinition Height="83*" />
+      <RowDefinition Height="5074*" />
+      <RowDefinition Height="0981*" />
+      <RowDefinition Height="1185*" />
+    </Grid.RowDefinitions>
+    <Grid.RowSpacing>0</Grid.RowSpacing>
+    <Grid.ColumnSpacing>0</Grid.ColumnSpacing>
+
+    <Grid Grid.Row="0">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="2083*" />
+        <ColumnDefinition Width="5833*" />
+        <ColumnDefinition Width="2083*" />
+      </Grid.ColumnDefinitions>
+
+      <Label Grid.Column="1"
+             Style="{StaticResource titleText}"
+             HorizontalTextAlignment="Center"
+             VerticalOptions="CenterAndExpand"
+             HorizontalOptions="CenterAndExpand"
+             Text="APPS" />
+
+      <Grid Grid.Column="2">
         <Grid.RowDefinitions>
-            <RowDefinition Height="2685*" />
-            <RowDefinition Height="83*" />
-            <RowDefinition Height="5074*" />
-            <RowDefinition Height="0981*" />
-            <RowDefinition Height="1185*" />
+          <RowDefinition Height="4482*" />
+          <RowDefinition Height="1379*" />
+          <RowDefinition Height="4137*" />
         </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="4800*" />
+          <ColumnDefinition Width="5200*" />
+        </Grid.ColumnDefinitions>
+
         <Grid.RowSpacing>0</Grid.RowSpacing>
         <Grid.ColumnSpacing>0</Grid.ColumnSpacing>
 
-        <Grid Grid.Row="0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="2083*" />
-                <ColumnDefinition Width="5833*" />
-                <ColumnDefinition Width="2083*" />
-            </Grid.ColumnDefinitions>
+        <StackLayout Grid.Row="1" Grid.Column="1"
+                     Orientation="Horizontal">
+          <Image Source="ic_tizen_apps_additional_back.png"
+                 WidthRequest="80"
+                 HeightRequest="80"
+                 VerticalOptions="CenterAndExpand"
+                 HorizontalOptions="CenterAndExpand"/>
 
-            <Label Grid.Column="1"
-                   Style="{StaticResource titleText}"
-                   HorizontalTextAlignment="Center"
-                   VerticalOptions="CenterAndExpand"
-                   HorizontalOptions="CenterAndExpand"
-                   Text="APPS" />
+          <Label x:Name="BackKeyInfo"
+                 Style="{StaticResource backKeyInfoText}"
+                 HorizontalTextAlignment="Start"/>
+        </StackLayout>
 
-            <Label Grid.Column="2"
-                x:Name="BackKeyInfo"
-                Style="{StaticResource buttonTextNormal}"
-                HorizontalTextAlignment="Center"
-                VerticalOptions="CenterAndExpand"
-                HorizontalOptions="CenterAndExpand"
-                Text="Back" />
-        </Grid>
-
-        <Controls:AppListView x:Name="AppListView"
-                              Grid.Row="2"
-                              ItemsSource="{Binding InstalledAppList}">
-            <Controls:AppListView.ItemTemplate>
-                <DataTemplate>
-                    <Controls:AppItemCell/>
-                </DataTemplate>
-            </Controls:AppListView.ItemTemplate>
-        </Controls:AppListView>
-
-        <Grid Grid.Row="4">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="5*" />
-                <ColumnDefinition Width="90*" />
-                <ColumnDefinition Width="5*" />
-            </Grid.ColumnDefinitions>
-
-            <Views:FooterNormalStatus x:Name="FooterNormal"
-                               Grid.Column="1"
-                               IsVisible="true" />
-
-            <Views:FooterPinStatus x:Name="FooterPin"
-                                   Grid.Column="1"
-                                   IsVisible="false" />
-
-            <Views:FooterDeleteStatus x:Name="FooterDelete"
-                                      Grid.Column="1"
-                                      IsVisible="false" />
-        </Grid>
+      </Grid>
     </Grid>
+
+    <Controls:AppListView Grid.Row="2"
+                          ItemsSource="{Binding InstalledAppList}">
+      <Controls:AppListView.ItemTemplate>
+        <DataTemplate>
+          <Controls:AppItemCell/>
+        </DataTemplate>
+      </Controls:AppListView.ItemTemplate>
+    </Controls:AppListView>
+
+    <Grid Grid.Row="4">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="625*" />
+        <RowDefinition Height="375*" />
+      </Grid.RowDefinitions>
+
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="6385*" />
+        <ColumnDefinition Width="3615*" />
+      </Grid.ColumnDefinitions>
+
+      <Views:FooterNormalStatus Grid.Row="0" Grid.Column="1"
+                                x:Name="FooterNormal"
+                                HorizontalOptions="CenterAndExpand"
+                                VerticalOptions="CenterAndExpand"
+                                IsVisible="true" />
+
+      <Views:FooterPinStatus Grid.Row="0" Grid.Column="1"
+                             x:Name="FooterPin"
+                             HorizontalOptions="CenterAndExpand"
+                             VerticalOptions="CenterAndExpand"
+                             IsVisible="false" />
+
+      <Views:FooterDeleteStatus Grid.Row="0" Grid.Column="1"
+                                x:Name="FooterDelete"
+                                HorizontalOptions="End"
+                                VerticalOptions="CenterAndExpand"
+                                IsVisible="false" />
+    </Grid>
+  </Grid>
 </ContentPage>

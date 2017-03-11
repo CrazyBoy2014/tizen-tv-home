@@ -26,36 +26,14 @@ namespace LibTVRefCommmonPortable.Utils
 {
     public sealed class AppControlUtils
     {
-        private static IAppControl iam;
-        private static readonly AppControlUtils instance = new AppControlUtils();
-
-        public static AppControlUtils Instance
-        {
-            get { return instance; }
-        }
-
-        private class DefaultAM : IAppControl
-        {
-            public void SendLaunchRequest(string PkgID)
-            {
-            }
-        }
-
-        private AppControlUtils()
-        {
-            if (DependencyService.Get<IAppControl>() != null)
-            {
-                iam = DependencyService.Get<IAppControl>();
-            }
-            else
-            {
-                iam = new DefaultAM();
-            }
-        }
-
         public static void SendLaunchRequest(string PkgID)
         {
-            iam.SendLaunchRequest(PkgID);
+            if (DependencyService.Get<IAppControl>() == null)
+            {
+                return;
+            }
+
+            DependencyService.Get<IAppControl>().SendLaunchRequest(PkgID);
         }
     }
 }

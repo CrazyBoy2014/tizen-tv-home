@@ -21,12 +21,13 @@ namespace LibTVRefCommonPortable.DataModels
 {
     public class CommandAction : IAction
     {
+        public string NextStateDescription { get; set; }
         public ICommand Command { get; set; }
         public string CommandParameter { get; set; }
         public string Execute()
         {
             Command.Execute(CommandParameter);
-            return null;
+            return NextStateDescription;
         }
     }
 }

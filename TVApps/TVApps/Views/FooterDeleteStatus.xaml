@@ -16,9 +16,8 @@
   </ContentView.Resources>
 
   <ContentView.Content>
-    <Button x:Name="ButtonDel"
-            Text="Del"
+    <Button Text="CANCEL"
             Style="{StaticResource button}"
-            Command="{Binding ButtonDelCommand}"/>
+            Command="{Binding ButtonDeleteCancelCommand}"/>
   </ContentView.Content>
 </ContentView>

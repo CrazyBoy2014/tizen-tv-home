@@ -16,10 +16,8 @@
 
 using LibTVRefCommmonPortable.DataModels;
 using LibTVRefCommmonPortable.Utils;
-using LibTVRefCommonPortable.DataModels;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
 using Xamarin.Forms;
 using System;
 
@@ -27,16 +25,9 @@ namespace TVApps.ViewModels
 {
     public enum AppsStatus
     {
-        Launch,
+        Default = 0,
         Pin,
         Delete,
-    };
-
-    public enum BackKeyInfo
-    {
-        Back,
-        Front,
-        Quit,
     };
 
     public enum SortingOptions
@@ -47,26 +38,39 @@ namespace TVApps.ViewModels
         Descending,
     };
 
-    class MainPageViewModel : INotifyPropertyChanged
+    class MainPageViewModel : INotifyPropertyChanged, IAppsViewModel
     {
-        private List<AppShortcutInfo> installedAppList;
+        AppsHolder appsHolder;
+
         public List<AppShortcutInfo> InstalledAppList
         {
             get
             {
-                return installedAppList;
+                return appsHolder.InstalledApps;
             }
         }
 
-        public List<AppShortcutInfo> PinnedAppList { get; private set; }
-
         public Command OptionCommand { get; set; }
-        public Command ButtonDelCommand { get; set; }
-        public Command ButtonPinCommand { get; set; }
+        public Command ButtonDeleteCancelCommand { get; set; }
+        public Command ButtonPinAppCommand { get; set; }
+        public Command ButtonDeleteAppCommand { get; set; }
+        public Command ButtonPinOkCommand { get; set; }
+        public Command ButtonPinCancelCommand { get; set; }
 
         public AppsStatus CurrentStatus { get; private set; }
 
-        private SortingOptions SortingOption { get; set; }
+        private SortingOptions SortingOption
+        {
+            get
+            {
+                return appsHolder.SortingOption;
+            }
+
+            set
+            {
+                appsHolder.SortingOption = value;
+            }
+        }
 
         public int SortOptionIndex
         {
@@ -77,16 +81,17 @@ namespace TVApps.ViewModels
 
             set
             {
-                SortingOption = (SortingOptions)Enum.ToObject(typeof(SortingOptions), value);
-                if (installedAppList != null)
+                SortingOptions newSortingOption = (SortingOptions)Enum.ToObject(typeof(SortingOptions), value);
+                if (newSortingOption != SortingOption)
                 {
-                    AppsListSorter.GetSortedAppsList(SortingOption, ref installedAppList);
-                    OnPropertyChanged("AppList");
+                    SortingOption = newSortingOption;
+                    if (InstalledAppList != null)
+                    {
+                        appsHolder.SortApps(SortingOption);
+                    }
                 }
             }
         }
-
-        public BackKeyInfo BackKeyStatus { get; private set; }
 
         public ShortcutInfo FocusedItem { get; set; }
 
@@ -94,57 +99,64 @@ namespace TVApps.ViewModels
 
         public MainPageViewModel()
         {
+            DebuggingUtils.Dbg(">MainPageViewModel - Start");
+
             Init();
 
-            GetInstalledApps();
-
-            OptionCommand = new Command((optionType) =>
+            ButtonDeleteCancelCommand = new Command(() =>
             {
-                // 1. Change current status by optionType
-                CurrentStatus = AppsStatus.Pin;
-                foreach (AppShortcutInfo item in installedAppList)
-                {
-                    item.CurrentStateDescription = item.StateDescriptions["pin"];
-                    item.SetChecked(item.IsPinned);
-                    item.SetPinned(false);
-                }
-
-                OnPropertyChanged("CurrentStatus");
+                ChangeCurrentStatus(AppsStatus.Default);
             });
 
-            ButtonDelCommand = new Command(() =>
+            ButtonPinAppCommand = new Command(() =>
             {
-                CurrentStatus = AppsStatus.Launch;
-                foreach (AppShortcutInfo item in installedAppList)
-                {
-                    item.CurrentStateDescription = item.StateDescriptions["default"];
-                    item.SetPinned(item.IsChecked);
-                    item.SetChecked(false);
-                }
-
-                OnPropertyChanged("CurrentStatus");
+                ChangeCurrentStatus(AppsStatus.Pin);
             });
 
-            ButtonPinCommand = new Command(() =>
+            ButtonDeleteAppCommand = new Command(() =>
             {
-                CurrentStatus = AppsStatus.Delete;
-                OnPropertyChanged("CurrentStatus");
+                ChangeCurrentStatus(AppsStatus.Delete);
             });
+
+            ButtonPinOkCommand = new Command(() =>
+            {
+                appsHolder.UpdatePinnedApps();
+
+                ChangeCurrentStatus(AppsStatus.Default);
+            });
+
+            ButtonPinCancelCommand = new Command(() =>
+            {
+                appsHolder.ResetPinnedApps();
+                ChangeCurrentStatus(AppsStatus.Default);
+            });
+
+            App.SetBackKeyListener((s, e) =>
+            {
+                // TODO : check concurrency
+                ChangeCurrentStatus(AppsStatus.Default);
+            });
+
+            DebuggingUtils.Dbg("<MainPageViewModel - End");
         }
 
         private void Init()
         {
-            BackKeyStatus = BackKeyInfo.Back;
+            appsHolder = new AppsHolder(this);
+
             // TODO : set default value as RecentlyInstalled
             SortingOption = SortingOptions.Ascending;
-            SortOptionIndex = (int)SortingOption;
-            CurrentStatus = AppsStatus.Launch;
-
-            installedAppList = new List<AppShortcutInfo>();
-            PinnedAppList = new List<AppShortcutInfo>();
+            ChangeCurrentStatus(AppsStatus.Default);
         }
 
-        protected void OnPropertyChanged(string name)
+        public void ChangeCurrentStatus(AppsStatus newStatus)
+        {
+            CurrentStatus = newStatus;
+            appsHolder.UpdateStateDescription(CurrentStatus);
+            OnPropertyChanged("CurrentStatus");
+        }
+
+        public void OnPropertyChanged(string name)
         {
             PropertyChangedEventHandler handler = PropertyChanged;
             if (handler != null)
@@ -153,87 +165,5 @@ namespace TVApps.ViewModels
             }
         }
 
-        private async void GetInstalledApps()
-        {
-            var pinnedApps = TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetInstalledApps();
-            var installedApps = await TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetInstalledApps();
-
-            foreach (AppShortcutInfo item in installedApps)
-            {
-                var pinStateDescription = new StateDescription()
-                {
-                    Label = item.CurrentStateDescription.Label,
-                    IconPath = item.CurrentStateDescription.IconPath,
-                    Action = new CommandAction()
-                    {
-                        Command = new Command<string>((key) =>
-                        {
-                            PinToggle(key);
-                        }),
-                        CommandParameter = item.AppID
-                    }
-                };
-
-                item.StateDescriptions.Add("pin", pinStateDescription);
-
-                var deleteStateDescription = new StateDescription()
-                {
-                    Label = item.CurrentStateDescription.Label,
-                    IconPath = item.CurrentStateDescription.IconPath,
-                    Action = new CommandAction()
-                    {
-                        Command = new Command<string>((key) =>
-                        {
-                            DeleteApp(key);
-                        }),
-                        CommandParameter = item.AppID
-                    }
-                };
-
-                item.StateDescriptions.Add("delete", deleteStateDescription);
-            }
-
-            foreach (AppShortcutInfo item in pinnedApps.Result)
-            {
-                var app = installedApps.First(a => a.AppID == item.AppID);
-                if (app != null)
-                {
-                    installedApps.First(a => a.AppID == item.AppID).SetPinned(true);
-                }
-            }
-
-            installedAppList = installedApps.ToList();
-            PinnedAppList = pinnedApps.Result.ToList();
-
-            if (installedAppList != null)
-            {
-                OnPropertyChanged("InstalledAppList");
-            }
-        }
-
-        private void PinToggle(string key)
-        {
-            if (PinnedAppList.Exists(a => a.AppID == key))
-            {
-                DebuggingUtils.Dbg("UnPin!");
-                installedAppList.FirstOrDefault(a => a.AppID == key).SetChecked(false);
-                PinnedAppList.Remove(PinnedAppList.FirstOrDefault(a => a.AppID == key));
-            }
-            else
-            {
-                DebuggingUtils.Dbg("Pin!");
-                installedAppList.FirstOrDefault(a => a.AppID == key).SetChecked(true);
-                PinnedAppList.Add(installedAppList.FirstOrDefault(a => a.AppID == key));
-            }
-        }
-
-        public void DeleteApp(string AppId)
-        {
-            // 1. Check the property of the app
-            // 1-1. If the app is pinned, call UnsetPinnedApp(AppId)
-            // 2. Show Popup(Delete message)
-            // 2-1. OK : Call the AppFW API to remove the app
-            // 2-2. Cancel : Change AppsStatus to Normal
-        }
     }
 }

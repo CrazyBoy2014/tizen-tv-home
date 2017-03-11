@@ -24,30 +24,56 @@ using Tizen;
 using Tizen.Applications;
 
 using LibTVRefCommmonPortable.Utils;
+using LibTVRefCommonPortable.Utils;
 
 namespace LibTVRefCommonTizen.Ports
 {
     public class PackageManagerPort : IPackageManager
     {
+        private static IPlatformNotification Notification
+        {
+            get;
+            set;
+        }
+
         public PackageManagerPort()
         {
+
+        }
+
+        public static void RegisterCallbacks(IPlatformNotification app)
+        {
+            Notification = app;
             PackageManager.InstallProgressChanged += PackageManager_InstallProgressChanged;
             PackageManager.UninstallProgressChanged += PackageManager_UninstallProgressChanged;
         }
 
-        private void PackageManager_UninstallProgressChanged(object sender, PackageManagerEventArgs e)
+        public static void DeregisterCallbacks()
+        {
+            Notification = null;
+            PackageManager.InstallProgressChanged -= PackageManager_InstallProgressChanged;
+            PackageManager.UninstallProgressChanged -= PackageManager_UninstallProgressChanged;
+        }
+
+        private static void PackageManager_UninstallProgressChanged(object sender, PackageManagerEventArgs e)
         {
             if (e.State == PackageEventState.Completed)
             {
-                DebuggingUtils.Dbg("uninstall completed");
+                if (Notification != null)
+                {
+                    Notification.OnAppUninstalled(e.PackageId);
+                }
             }
         }
 
-        private void PackageManager_InstallProgressChanged(object sender, PackageManagerEventArgs e)
+        private static void PackageManager_InstallProgressChanged(object sender, PackageManagerEventArgs e)
         {
             if (e.State == PackageEventState.Completed)
             {
-                DebuggingUtils.Dbg("install completed");
+                if (Notification != null)
+                {
+                    Notification.OnAppInstalled(e.PackageId);
+                }
             }
         }
 
@@ -77,6 +103,29 @@ namespace LibTVRefCommonTizen.Ports
             Package tempItem = PackageManager.GetPackage(PkgID);
 
             return (tempItem != null) ? tempItem.Label : null;
+        }
+
+        public bool UninstallPackage(string pkgID)
+        {
+            Package tempItem = PackageManager.GetPackage(pkgID);
+            if (tempItem == null)
+            {
+                return false;
+            }
+
+            return PackageManager.Uninstall(tempItem.Id, tempItem.PackageType);
+        }
+
+        public bool UninstallPackageByAppID(string appID)
+        {
+            string pkgID = PackageManager.GetPackageIdByApplicationId(appID);
+            if (pkgID == null ||
+                pkgID.Length == 0)
+            {
+                return false;
+            }
+
+            return UninstallPackage(pkgID);
         }
     }
 }

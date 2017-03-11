@@ -21,7 +21,7 @@ namespace TVApps.Views
     /// <summary>
     /// hahaha
     /// </summary>
-    public partial class FooterPinStatus : ContentView
+    public partial class FooterPinStatus : StackLayout
     {
         public FooterPinStatus()
         {

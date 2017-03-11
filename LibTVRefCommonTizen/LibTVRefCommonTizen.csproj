@@ -45,7 +45,6 @@
     <None Include="LibTVRefCommonTizen.project.json" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="LibTVRefCommonTizen.cs" />
     <Compile Include="Ports\AppControlPort.cs" />
     <Compile Include="Ports\ApplicationManagerPort.cs" />
     <Compile Include="Ports\BTModulePort.cs" />

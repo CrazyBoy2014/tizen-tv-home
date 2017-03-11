@@ -27,47 +27,44 @@ namespace LibTVRefCommmonPortable.Utils
 {
     public sealed class PackageManagerUtils
     {
-        private static IPackageManager ipm;
-        private static readonly PackageManagerUtils instance = new PackageManagerUtils();
-
-        public static PackageManagerUtils Instance
+        public static Dictionary<string, string[]> GetPackageList()
         {
-            get { return instance; }
-        }
-
-        private class DefaultPM : IPackageManager
-        {
-            public Dictionary<string, string[]> GetPackageList()
+            if (DependencyService.Get<IPackageManager>() == null)
             {
-                return null;
+                return new Dictionary<string, string[]>();
             }
 
-            public string GetPackage(string PkgID)
-            {
-                return null;
-            }
+            return DependencyService.Get<IPackageManager>().GetPackageList();
         }
 
-        private PackageManagerUtils()
+        public static string GetPackage(string PkgID)
         {
-            if (DependencyService.Get<IPackageManager>() != null)
+            if (DependencyService.Get<IPackageManager>() == null)
             {
-                ipm = DependencyService.Get<IPackageManager>();
+                return "";
             }
-            else
-            {
-                ipm = new DefaultPM();
-            }
+
+            return DependencyService.Get<IPackageManager>().GetPackage(PkgID);
         }
 
-        public Dictionary<string, string[]> GetPackageList()
+        public static bool UninstallPackage(string pkgID)
         {
-            return ipm.GetPackageList();
+            if (DependencyService.Get<IPackageManager>() == null)
+            {
+                return false;
+            }
+
+            return DependencyService.Get<IPackageManager>().UninstallPackage(pkgID);
         }
 
-        public string GetPackage(string PkgID)
+        public static bool UninstallPackageByAppID(string appID)
         {
-            return ipm.GetPackage(PkgID);
+            if (DependencyService.Get<IPackageManager>() == null)
+            {
+                return false;
+            }
+
+            return DependencyService.Get<IPackageManager>().UninstallPackageByAppID(appID);
         }
     }
 }

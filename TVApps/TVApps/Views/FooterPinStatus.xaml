@@ -1,9 +1,10 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<ContentView xmlns="http://xamarin.com/schemas/2014/forms"
+<StackLayout xmlns="http://xamarin.com/schemas/2014/forms"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="TVApps.Views.FooterPinStatus">
+             x:Class="TVApps.Views.FooterPinStatus"
+             Orientation="Horizontal">
 
-  <ContentView.Resources>
+  <StackLayout.Resources>
     <ResourceDictionary>
       <Style x:Key="button" TargetType="Button">
         <Setter Property="BorderColor" Value="#FFFFFF"/>
@@ -13,12 +14,15 @@
         <Setter Property="BackgroundColor" Value="Transparent"/>
       </Style>
     </ResourceDictionary>
-  </ContentView.Resources>
+  </StackLayout.Resources>
 
-  <ContentView.Content>
-    <Button x:Name="ButtonPin"
-            Text="PIN"
-            Style="{StaticResource button}"
-            Command="{Binding ButtonPinCommand}"/>
-  </ContentView.Content>
-</ContentView>
+  <Button x:Name="ButtonPinOk"
+          Text="OK"
+          Style="{StaticResource button}"
+          Command="{Binding ButtonPinOkCommand}"/>
+
+  <Button x:Name="ButtonPinCancel"
+          Text="CANCEL"
+          Style="{StaticResource button}"
+          Command="{Binding ButtonPinCancelCommand}"/>
+</StackLayout>

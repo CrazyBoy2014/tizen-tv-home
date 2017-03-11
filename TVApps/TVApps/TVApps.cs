@@ -17,11 +17,23 @@
 
 using Xamarin.Forms;
 using TVApps.Views;
+using LibTVRefCommonPortable.Utils;
+using System;
+using LibTVRefCommmonPortable.Utils;
 
 namespace TVApps
 {
-    public class App : Application
+    public class TVAppsEventArgs : EventArgs
     {
+        public string arg;
+    }
+
+    public class App : Application, IPlatformNotification
+    {
+        private static EventHandler<TVAppsEventArgs> BackKeyListener;
+        private static EventHandler<TVAppsEventArgs> AppInstalledListener;
+        private static EventHandler<TVAppsEventArgs> AppUninstalledListener;
+
         public App()
         {
             MainPage = new MainPage();
@@ -40,6 +52,47 @@ namespace TVApps
         protected override void OnResume()
         {
 
+        }
+
+        public static void SetBackKeyListener(EventHandler<TVAppsEventArgs> listener)
+        {
+            BackKeyListener += listener;
+        }
+        public static void SetAppInstalledListener(EventHandler<TVAppsEventArgs> listener)
+        {
+            AppInstalledListener += listener;
+        }
+
+        public static void SetAppUninstalledListener(EventHandler<TVAppsEventArgs> listener)
+        {
+            AppUninstalledListener += listener;
+        }
+
+        public void OnBackKeyPressed()
+        {
+            DebuggingUtils.Dbg("[[[ Back Key ]]] ");
+            BackKeyListener.Invoke(this, new TVAppsEventArgs()
+            {
+                arg = "",
+            });
+        }
+
+        public void OnAppInstalled(string pkgID)
+        {
+            DebuggingUtils.Dbg("[[[ App Installed ]]] " + pkgID);
+            AppInstalledListener.Invoke(this, new TVAppsEventArgs()
+            {
+                arg = pkgID,
+            });
+        }
+
+        public void OnAppUninstalled(string pkgID)
+        {
+            DebuggingUtils.Dbg("[[[ App Uninstalled ]]] " + pkgID);
+            AppUninstalledListener.Invoke(this, new TVAppsEventArgs()
+            {
+                arg = pkgID,
+            });
         }
     }
 }

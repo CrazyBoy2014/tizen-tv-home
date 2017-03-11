@@ -104,36 +104,74 @@ namespace LibTVRefCommmonPortable.Utils
         {
             IFileSystemAPIs fileSystem = DependencyService.Get<IFileSystemAPIs>();
             XmlSerializer serializer = new XmlSerializer(typeof(List<AppShortcutInfo>));
-            Stream fileStream = fileSystem.OpenFile(storagePath, UtilFileMode.Open);
-            if (fileStream == null)
+            Stream fileStream = null;
+
+            try
             {
-                DebuggingUtils.Dbg("OpenFile failed : " + storagePath);
-                // TODO : Remove later, below lines are sample apps for demonstration.
+                fileStream = fileSystem.OpenFile(storagePath, UtilFileMode.Open);
+                if (fileStream == null)
+                {
+                    DebuggingUtils.Dbg("OpenFile failed : " + storagePath);
+                    // TODO : Remove later, below lines are sample apps for demonstration.
+                    List<AppShortcutInfo> result = GetSampleList();
+                    Write(result);
+                    return result;
+                }
+
+                StreamReader streamReader = new StreamReader(fileStream);
+                List<AppShortcutInfo> list = (List<AppShortcutInfo>)serializer.Deserialize(streamReader);
+
+                return list;
+            }
+            catch (Exception e)
+            {
+                // TODO : recover xml file here!
+                DebuggingUtils.Err("XML Desearialize is failed, " + storagePath + ", " + e.Message);
                 List<AppShortcutInfo> result = GetSampleList();
                 Write(result);
                 return result;
             }
-
-            StreamReader streamReader = new StreamReader(fileStream);
-            List<AppShortcutInfo> list = (List<AppShortcutInfo>)serializer.Deserialize(streamReader);
-            fileSystem.CloseFile(fileStream);
-            return list;
+            finally
+            {
+                if (fileStream != null)
+                {
+                    fileSystem.CloseFile(fileStream);
+                }
+            }
         }
 
         public static bool Write(IEnumerable<AppShortcutInfo> pinnedAppInfo)
         {
             IFileSystemAPIs fileSystem = DependencyService.Get<IFileSystemAPIs>();
             XmlSerializer serializer = new XmlSerializer(typeof(List<AppShortcutInfo>));
-            Stream fileStream = fileSystem.OpenFile(storagePath, UtilFileMode.OpenOrCreate);
-            if (fileStream == null)
+            Stream fileStream = null;
+
+            try
             {
+                fileStream = fileSystem.OpenFile(storagePath, UtilFileMode.Create);
+                if (fileStream == null)
+                {
+                    return false;
+                }
+
+                StreamWriter streamWriter = new StreamWriter(fileStream);
+                serializer.Serialize(streamWriter, pinnedAppInfo);
+                streamWriter.Flush();
+            }
+            catch (Exception e)
+            {
+                DebuggingUtils.Err("XML Searialize is failed, " + storagePath + ", " + e.Message);
                 return false;
             }
+            finally
+            {
+                if (fileStream != null)
+                {
+                    fileSystem.CloseFile(fileStream);
+                }
 
-            StreamWriter streamWriter = new StreamWriter(fileStream);
-            serializer.Serialize(streamWriter, pinnedAppInfo);
-            streamWriter.Flush();
-            fileSystem.CloseFile(fileStream);
+            }
+
             return true;
         }
 

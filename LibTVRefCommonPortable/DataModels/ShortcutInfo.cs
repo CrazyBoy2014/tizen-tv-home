@@ -62,6 +62,22 @@ namespace LibTVRefCommmonPortable.DataModels
                 return false;
             }
 
+            if (CurrentStateDescription != null &&
+                CurrentStateDescription == stateDescriptions[state])
+            {
+                return true;
+            }
+
+            // TODO : remove, for debugging purpose
+            foreach (var item in stateDescriptions)
+            {
+                if (item.Value.Equals(CurrentStateDescription))
+                {
+                    DebuggingUtils.Dbg("[" + item.Key + "] => [" + state + "]");
+                    break;
+                }
+            }
+
             CurrentStateDescription = stateDescriptions[state];
             OnPropertyChanged("CurrentStateDescription");
             return true;

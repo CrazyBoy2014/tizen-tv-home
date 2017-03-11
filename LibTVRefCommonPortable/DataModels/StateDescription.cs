@@ -18,6 +18,12 @@ namespace LibTVRefCommmonPortable.DataModels
 {
     public class StateDescription
     {
+        public StateDescription()
+        {
+            Label = "";
+            IconPath = "";
+        }
+
         public string Label
         {
             get;

@@ -42,7 +42,9 @@
     </Compile>
     <Compile Include="TVApps.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ViewModels\AppsHolder.cs" />
     <Compile Include="ViewModels\AppsListSorter.cs" />
+    <Compile Include="ViewModels\IAppsViewModel.cs" />
     <Compile Include="ViewModels\MainPageViewModel.cs" />
     <Compile Include="Views\FooterDeleteStatus.xaml.cs">
       <DependentUpon>FooterDeleteStatus.xaml</DependentUpon>

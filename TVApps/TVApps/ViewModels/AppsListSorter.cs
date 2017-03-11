@@ -15,11 +15,12 @@
  */
 
 using LibTVRefCommmonPortable.DataModels;
+using LibTVRefCommmonPortable.Utils;
 using System.Collections.Generic;
 
 namespace TVApps.ViewModels
 {
-    public class AppsListSorter
+    internal class AppsListSorter
     {
 
         private static int SortByLabelAscending(AppShortcutInfo left, AppShortcutInfo right)
@@ -44,6 +45,7 @@ namespace TVApps.ViewModels
 
         public static void GetSortedAppsList(SortingOptions sortOption, ref List<AppShortcutInfo> list)
         {
+            DebuggingUtils.Dbg("GetSortedAppsList, option = " + sortOption.ToString());
             switch (sortOption)
             {
                 case SortingOptions.RecentlyInstalled:
@@ -52,11 +54,12 @@ namespace TVApps.ViewModels
                 case SortingOptions.RecentlyUsed:
                     list.Sort(SortByRecentlyUsed);
                     break;
-                case SortingOptions.Ascending:
-                    list.Sort(SortByLabelAscending);
-                    break;
                 case SortingOptions.Descending:
                     list.Sort(SortByLabelDescending);
+                    break;
+                case SortingOptions.Ascending:
+                default:
+                    list.Sort(SortByLabelAscending);
                     break;
             }
         }

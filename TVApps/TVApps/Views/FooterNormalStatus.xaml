@@ -25,9 +25,11 @@
     </Picker.Items>
   </Picker>
 
-  <Button x:Name="ButtonOption"
-      Style="{StaticResource button}"
-      Text="OPTION"
-      Command="{Binding OptionCommand}"/>
+  <Button  Text="PIN"
+           Style="{StaticResource button}"
+           Command="{Binding ButtonPinAppCommand}"/>
+  <Button  Text="DELETE"
+           Style="{StaticResource button}"
+           Command="{Binding ButtonDeleteAppCommand}"/>
 
 </StackLayout>

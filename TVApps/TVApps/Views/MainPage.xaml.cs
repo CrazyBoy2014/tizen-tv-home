@@ -39,33 +39,39 @@ namespace TVApps.Views
         {
             InitializeComponent();
             PropertyChanged += MainPage_PropertyChanged;
+            SetCurrntStatus(AppsStatus.Default);
+        }
+
+        private void SetCurrntStatus(AppsStatus status)
+        {
+            switch (status)
+            {
+                case AppsStatus.Default:
+                    FooterNormal.IsVisible = true;
+                    FooterPin.IsVisible = false;
+                    FooterDelete.IsVisible = false;
+                    BackKeyInfo.Text = "Quit";
+                    break;
+                case AppsStatus.Pin:
+                    FooterNormal.IsVisible = false;
+                    FooterPin.IsVisible = true;
+                    FooterDelete.IsVisible = false;
+                    BackKeyInfo.Text = "Back";
+                    break;
+                case AppsStatus.Delete:
+                    FooterNormal.IsVisible = false;
+                    FooterPin.IsVisible = false;
+                    FooterDelete.IsVisible = true;
+                    BackKeyInfo.Text = "Back";
+                    break;
+            }
         }
 
         private void MainPage_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             if (e.PropertyName.CompareTo("CurrentStatus") == 0)
             {
-                switch (CurrentStatus)
-                {
-                    case AppsStatus.Launch:
-                        FooterNormal.IsVisible = true;
-                        FooterPin.IsVisible = false;
-                        FooterDelete.IsVisible = false;
-                        BackKeyInfo.Text = "Back";
-                        break;
-                    case AppsStatus.Pin:
-                        FooterNormal.IsVisible = false;
-                        FooterPin.IsVisible = true;
-                        FooterDelete.IsVisible = false;
-                        BackKeyInfo.Text = "Front";
-                        break;
-                    case AppsStatus.Delete:
-                        FooterNormal.IsVisible = false;
-                        FooterPin.IsVisible = false;
-                        FooterDelete.IsVisible = true;
-                        BackKeyInfo.Text = "Quit";
-                        break;
-                }
+                SetCurrntStatus(CurrentStatus);
             }
         }
     }

@@ -36,5 +36,9 @@ namespace LibTVRefCommmonPortable.Utils
         Dictionary<string, string[]> GetPackageList();
 
         string GetPackage(string PkgID);
+
+        bool UninstallPackage(string pkgID);
+
+        bool UninstallPackageByAppID(string appID);
     }
 }

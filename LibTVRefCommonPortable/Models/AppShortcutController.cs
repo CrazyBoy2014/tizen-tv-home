@@ -27,8 +27,6 @@ namespace LibTVRefCommmonPortable.Models
 {
     public class AppShortcutController
     {
-        private List<AppShortcutInfo> returnPinnedAppsInfo = new List<AppShortcutInfo>();
-
         public AppShortcutController()
         {
 
@@ -36,6 +34,7 @@ namespace LibTVRefCommmonPortable.Models
 
         public async Task<IEnumerable<AppShortcutInfo>> GetInstalledApps()
         {
+            DebuggingUtils.Dbg(">AppShortcutController, GetInstalledApps - start");
             IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
             List<AppShortcutInfo> appShortcutInfoList = new List<AppShortcutInfo>();
 
@@ -66,10 +65,11 @@ namespace LibTVRefCommmonPortable.Models
                 appShortcutInfoList.Add(appShortcutInfo);
             }
 
+            DebuggingUtils.Dbg("<AppShortcutController, GetInstalledApps - end");
             return appShortcutInfoList;
         }
 
-        private void AddAllAppsAndMediaHubShortcut()
+        private void AddAllAppsAndMediaHubShortcut(ref List<AppShortcutInfo> returnPinnedAppsInfo)
         {
             var allAppsStateDescription = new StateDescription()
             {
@@ -86,7 +86,7 @@ namespace LibTVRefCommmonPortable.Models
             allAppsShortcutInfo.StateDescriptions.Add("default", allAppsStateDescription);
             allAppsShortcutInfo.CurrentStateDescription = allAppsStateDescription;
 
-            returnPinnedAppsInfo.Add(allAppsShortcutInfo);
+            returnPinnedAppsInfo.Insert(0, allAppsShortcutInfo);
 
             var mediaHubStateDescription = new StateDescription()
             {
@@ -102,10 +102,10 @@ namespace LibTVRefCommmonPortable.Models
             mediaHubShortcutInfo.StateDescriptions.Add("default", mediaHubStateDescription);
             mediaHubShortcutInfo.CurrentStateDescription = mediaHubStateDescription;
 
-            returnPinnedAppsInfo.Add(mediaHubShortcutInfo);
+            returnPinnedAppsInfo.Insert(1, mediaHubShortcutInfo);
         }
 
-        private void AppendAddPinShortcut()
+        private void AppendAddPinShortcut(ref List<AppShortcutInfo> returnPinnedAppsInfo)
         {
             var addPinStateDescription = new StateDescription()
             {
@@ -125,52 +125,74 @@ namespace LibTVRefCommmonPortable.Models
             returnPinnedAppsInfo.Add(addPinShortcutInfo);
         }
 
-        public IEnumerable<AppShortcutInfo> GetPinnedApps()
+        private List<AppShortcutInfo> GetPinnedApps()
         {
             IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
             IEnumerable<AppShortcutInfo> pinned_apps_info = AppShortcutStorage.Read();
             string[] icons = { "ic_black.png", "ic_blue.png", "ic_green.png", "ic_red.png", "ic_yellow.png", "AppIcon.png" };
 
-            AddAllAppsAndMediaHubShortcut();
+            List<AppShortcutInfo> returnPinnedAppsInfo = new List<AppShortcutInfo>();
 
             foreach (AppShortcutInfo appShortcutInfo in pinned_apps_info)
             {
                 Dictionary<string, string> appInfo = applicationManagerPort.GetInstalledApplication(appShortcutInfo.AppID);
 
-                if (appInfo != null)
+                if (appInfo == null)
                 {
-                    string appLabel;
-                    string appIconPath;
+                    continue;
+                }
 
-                    appInfo.TryGetValue("Label", out appLabel);
-                    appInfo.TryGetValue("IconPath", out appIconPath);
+                string appLabel;
+                string appIconPath;
 
-                    DebuggingUtils.Dbg("AppID: " + appShortcutInfo.AppID + ", Label : " + appLabel + " IconPath : " + appIconPath);
-                    Random random = new Random();
-                    var defaultStateDescription = new StateDescription()
+                appInfo.TryGetValue("Label", out appLabel);
+                appInfo.TryGetValue("IconPath", out appIconPath);
+
+                DebuggingUtils.Dbg("AppID: " + appShortcutInfo.AppID + ", Label : " + appLabel + " IconPath : " + appIconPath);
+                Random random = new Random();
+                var defaultStateDescription = new StateDescription()
+                {
+                    Label = appLabel,
+                    IconPath = appIconPath ?? icons[random.Next(0, 6)],
+                    Action = new AppControlAction
                     {
-                        Label = appLabel,
-                        IconPath = appIconPath ?? icons[random.Next(0, 6)],
-                        Action = new AppControlAction
-                        {
-                            AppID = appShortcutInfo.AppID,
-                        }
-                    };
+                        AppID = appShortcutInfo.AppID,
+                    }
+                };
 
-                    appShortcutInfo.StateDescriptions.Add("default", defaultStateDescription);
-                    appShortcutInfo.CurrentStateDescription = defaultStateDescription;
-                    appShortcutInfo.IsPinned = true;
-                    returnPinnedAppsInfo.Add(appShortcutInfo);
-                }
-                else
-                {
-                    // TODO : Remove the broken appInfo from pinned_apps_info
-                }
+                appShortcutInfo.StateDescriptions.Add("default", defaultStateDescription);
+                appShortcutInfo.CurrentStateDescription = defaultStateDescription;
+                appShortcutInfo.IsPinned = true;
+                returnPinnedAppsInfo.Add(appShortcutInfo);
             }
 
-            AppendAddPinShortcut();
+            return returnPinnedAppsInfo;
+        }
+
+        public IEnumerable<AppShortcutInfo> GetPinnedAppsWithDefaultShortcuts()
+        {
+            List<AppShortcutInfo> returnPinnedAppsInfo = GetPinnedApps();
+
+            AddAllAppsAndMediaHubShortcut(ref returnPinnedAppsInfo);
+            AppendAddPinShortcut(ref returnPinnedAppsInfo);
 
             return returnPinnedAppsInfo;
+        }
+
+        public Dictionary<string, string> GetPinnedAppsAppIDs()
+        {
+            IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
+            IEnumerable<AppShortcutInfo> pinned_apps_info = AppShortcutStorage.Read();
+            string[] icons = { "ic_black.png", "ic_blue.png", "ic_green.png", "ic_red.png", "ic_yellow.png", "AppIcon.png" };
+
+            Dictionary<string, string> pinnedAppsDictionary = new Dictionary<string, string>();
+
+            foreach (AppShortcutInfo appShortcutInfo in pinned_apps_info)
+            {
+                pinnedAppsDictionary.Add(appShortcutInfo.AppID, appShortcutInfo.AppID);
+            }
+
+            return pinnedAppsDictionary;
         }
 
         public void UpdatePinnedApps(IEnumerable<AppShortcutInfo> pinnedAppsInfo)

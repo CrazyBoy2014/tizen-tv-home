@@ -106,8 +106,6 @@ namespace LibTVRefCommonTizen.Ports
 
                 foreach (var appInfo in installedList)
                 {
-                    DebuggingPort.D("-------------------------------------");
-                    DebuggingPort.D("TRY" + appInfo.ToString());
                     if (appInfo.IsNoDisplay)
                     {
                         continue;
@@ -119,15 +117,10 @@ namespace LibTVRefCommonTizen.Ports
                         continue;
                     }
 
-                    DebuggingPort.D("TRY" + pkgInfo.ToString());
-
                     if (pkgInfo.IsSystemPackage)
                     {
                         continue;
                     }
-
-                    DebuggingPort.D("ADD" + appInfo.ToString());
-
 
                     result = new string[3];
 
