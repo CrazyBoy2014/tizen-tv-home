@@ -14,10 +14,8 @@
  * limitations under the License.
  */
 
-using System;
 using LibTVRefCommonPortable.Utils;
 using LibTVRefCommonTizen.Ports;
-using LibTVRefCommonTizen;
 
 namespace TVApps.TizenTV
 {
@@ -25,19 +23,35 @@ namespace TVApps.TizenTV
     {
         IPlatformNotification notification;
 
+        public static string AppResourcePath
+        {
+            get;
+            private set;
+        }
+
+        public static string AppDataPath
+        {
+            get;
+            private set;
+        }
+
         protected override void OnCreate()
         {
             base.OnCreate();
             var app = new App();
             notification = app;
+
+            AppResourcePath = DirectoryInfo.Resource;
+            AppDataPath = DirectoryInfo.Data;
+
+            DebuggingPort.D("Apps application is being loaded...");
             LoadApplication(app);
 
             PackageManagerPort.RegisterCallbacks(notification);
-            MainWindow.KeyGrab(ElmSharp.EvasKeyEventArgs.PlatformBackButtonName, true);
-            MainWindow.KeyUp += BackkeyListener;
+            MainWindow.KeyUp += KeyUpListener;
         }
 
-        private void BackkeyListener(object sender, ElmSharp.EvasKeyEventArgs e)
+        private void KeyUpListener(object sender, ElmSharp.EvasKeyEventArgs e)
         {
             if (e.KeyName.CompareTo(ElmSharp.EvasKeyEventArgs.PlatformBackButtonName) == 0)
             {
@@ -55,7 +69,7 @@ namespace TVApps.TizenTV
             notification = null;
             PackageManagerPort.DeregisterCallbacks();
             MainWindow.KeyUngrab(ElmSharp.EvasKeyEventArgs.PlatformBackButtonName);
-            MainWindow.KeyUp -= BackkeyListener;
+            MainWindow.KeyUp -= KeyUpListener;
         }
 
         static void Main(string[] args)

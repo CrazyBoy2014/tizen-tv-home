@@ -14,7 +14,6 @@
  * limitations under the License.
  */
 
-
 using Xamarin.Forms;
 using TVApps.Views;
 using LibTVRefCommonPortable.Utils;
