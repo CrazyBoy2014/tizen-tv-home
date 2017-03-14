@@ -21,7 +21,7 @@ namespace TVApps.Views
     /// <summary>
     /// hahaha
     /// </summary>
-    public partial class FooterNormalStatus : StackLayout
+    public partial class FooterNormalStatus : Grid
     {
         public FooterNormalStatus()
         {

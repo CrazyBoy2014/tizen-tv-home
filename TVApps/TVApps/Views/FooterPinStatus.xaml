@@ -1,28 +1,28 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<StackLayout xmlns="http://xamarin.com/schemas/2014/forms"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="TVApps.Views.FooterPinStatus"
-             Orientation="Horizontal">
+<Grid xmlns="http://xamarin.com/schemas/2014/forms"
+      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+      xmlns:Control="clr-namespace:TVApps.Controls"
+      x:Class="TVApps.Views.FooterPinStatus">
 
-  <StackLayout.Resources>
-    <ResourceDictionary>
-      <Style x:Key="button" TargetType="Button">
-        <Setter Property="BorderColor" Value="#FFFFFF"/>
-        <Setter Property="HeightRequest" Value="40"/>
-        <Setter Property="BorderWidth" Value="2" />
-        <Setter Property="HorizontalOptions" Value="Center"/>
-        <Setter Property="BackgroundColor" Value="Transparent"/>
-      </Style>
-    </ResourceDictionary>
-  </StackLayout.Resources>
+  <Grid.RowDefinitions>
+    <RowDefinition Height="625*" />
+    <RowDefinition Height="375*" />
+  </Grid.RowDefinitions>
 
-  <Button x:Name="ButtonPinOk"
-          Text="OK"
-          Style="{StaticResource button}"
-          Command="{Binding ButtonPinOkCommand}"/>
+  <Grid.ColumnDefinitions>
+    <ColumnDefinition Width="6385*" />
+    <ColumnDefinition Width="3115*" />
+    <ColumnDefinition Width="500*" />
+  </Grid.ColumnDefinitions>
 
-  <Button x:Name="ButtonPinCancel"
-          Text="CANCEL"
-          Style="{StaticResource button}"
-          Command="{Binding ButtonPinCancelCommand}"/>
-</StackLayout>
+  <StackLayout Grid.Row="0" Grid.Column="1"
+               Orientation="Horizontal">
+
+    <Control:TVButton Text="OK"
+                      Command="{Binding ButtonPinOkCommand}"/>
+
+    <Control:TVButton Text="CANCEL"
+                      Command="{Binding ButtonPinCancelCommand}"/>
+
+  </StackLayout>
+</Grid>

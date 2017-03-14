@@ -15,13 +15,14 @@
  */
 
 using Xamarin.Forms;
+using TVApps.Controls;
 
 namespace TVApps.Views
 {
     /// <summary>
     /// hahaha
     /// </summary>
-    public partial class FooterDeleteStatus : ContentView
+    public partial class FooterDeleteStatus : Grid
     {
         public FooterDeleteStatus()
         {

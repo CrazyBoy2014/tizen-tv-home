@@ -1,23 +1,22 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<ContentView xmlns="http://xamarin.com/schemas/2014/forms"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="TVApps.Views.FooterDeleteStatus">
+<Grid xmlns="http://xamarin.com/schemas/2014/forms"
+      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+      xmlns:Control="clr-namespace:TVApps.Controls"
+      x:Class="TVApps.Views.FooterDeleteStatus">
 
-  <ContentView.Resources>
-    <ResourceDictionary>
-      <Style x:Key="button" TargetType="Button">
-        <Setter Property="BorderColor" Value="#FFFFFF"/>
-        <Setter Property="HeightRequest" Value="40"/>
-        <Setter Property="BorderWidth" Value="2" />
-        <Setter Property="HorizontalOptions" Value="Center"/>
-        <Setter Property="BackgroundColor" Value="Transparent"/>
-      </Style>
-    </ResourceDictionary>
-  </ContentView.Resources>
+  <Grid.RowDefinitions>
+    <RowDefinition Height="625*" />
+    <RowDefinition Height="375*" />
+  </Grid.RowDefinitions>
 
-  <ContentView.Content>
-    <Button Text="CANCEL"
-            Style="{StaticResource button}"
-            Command="{Binding ButtonDeleteCancelCommand}"/>
-  </ContentView.Content>
-</ContentView>
+  <Grid.ColumnDefinitions>
+    <ColumnDefinition Width="6385*" />
+    <ColumnDefinition Width="3115*" />
+    <ColumnDefinition Width="500*" />
+  </Grid.ColumnDefinitions>
+
+  <Control:TVButton Grid.Row="0" Grid.Column="1"
+                    Text="CANCEL"
+                    HorizontalOptions="End"
+                    Command="{Binding ButtonDeleteCancelCommand}"/>
+</Grid>

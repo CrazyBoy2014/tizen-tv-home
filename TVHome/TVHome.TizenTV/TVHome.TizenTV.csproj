@@ -52,7 +52,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="lib\" />
-    <Folder Include="res\" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\LibTVRefCommonPortable\LibTVRefCommonPortable.csproj">
@@ -78,6 +77,71 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="res\pinned_apps_info.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="res\AppIcon.png" />
+    <Content Include="res\background.jpg" />
+    <Content Include="res\bg_dimmed.png" />
+    <Content Include="res\btn_tizen_dropdown_line_dimmed.9.png" />
+    <Content Include="res\btn_tizen_dropdown_line_normal.9.png" />
+    <Content Include="res\btn_tizen_home_list_move_left_focused.png" />
+    <Content Include="res\btn_tizen_home_list_move_left_normal.png" />
+    <Content Include="res\btn_tizen_home_list_move_right_focused.png" />
+    <Content Include="res\btn_tizen_home_list_move_right_normal.png" />
+    <Content Include="res\btn_tizen_option_box_dimmed.9.png" />
+    <Content Include="res\btn_tizen_option_box_normal.9.png" />
+    <Content Include="res\btn_tizen_option_menu_bg_focused.9.png" />
+    <Content Include="res\btn_tizen_option_menu_bg_normal.9.png" />
+    <Content Include="res\btn_tizen_option_menu_bg_selected.9.png" />
+    <Content Include="res\btn_tizen_option_menu_list_box_bg.9.png" />
+    <Content Include="res\btn_tizen_option_menu_nocontent_bg.9.png" />
+    <Content Include="res\focus_circle.png" />
+    <Content Include="res\focus_circle_inverse.png" />
+    <Content Include="res\ic_black.png" />
+    <Content Include="res\ic_blue.png" />
+    <Content Include="res\ic_green.png" />
+    <Content Include="res\ic_red.png" />
+    <Content Include="res\ic_tizen_apps_additional_back.png" />
+    <Content Include="res\ic_tizen_apps_launcher_pinmark.png" />
+    <Content Include="res\ic_tizen_home_list_addpin_focused.png" />
+    <Content Include="res\ic_tizen_home_list_addpin_normal.png" />
+    <Content Include="res\ic_tizen_home_list_allapps_focused.png" />
+    <Content Include="res\ic_tizen_home_list_allapps_normal.png" />
+    <Content Include="res\ic_tizen_home_list_mediahub_focused.png" />
+    <Content Include="res\ic_tizen_home_list_mediahub_normal.png" />
+    <Content Include="res\ic_tizen_home_menu_apps_focused.png" />
+    <Content Include="res\ic_tizen_home_menu_apps_normal.png" />
+    <Content Include="res\ic_tizen_home_menu_apps_selected.png" />
+    <Content Include="res\ic_tizen_home_menu_apps_unselect.png" />
+    <Content Include="res\ic_tizen_home_menu_apps_unselected.png" />
+    <Content Include="res\ic_tizen_home_menu_recent_focused.png" />
+    <Content Include="res\ic_tizen_home_menu_recent_normal.png" />
+    <Content Include="res\ic_tizen_home_menu_recent_selected.png" />
+    <Content Include="res\ic_tizen_home_menu_recent_unselect.png" />
+    <Content Include="res\ic_tizen_home_menu_recent_unselected.png" />
+    <Content Include="res\ic_tizen_home_menu_settings_focused.png" />
+    <Content Include="res\ic_tizen_home_menu_settings_normal.png" />
+    <Content Include="res\ic_tizen_home_menu_settings_selected.png" />
+    <Content Include="res\ic_tizen_home_menu_settings_unselect.png" />
+    <Content Include="res\ic_tizen_home_menu_settings_unselected.png" />
+    <Content Include="res\ic_tizen_list_thumbnail_gradient_focused.9.png" />
+    <Content Include="res\ic_tizen_list_thumbnail_gradient_normal.9.png" />
+    <Content Include="res\ic_tizen_option_box_more_dimmed.png" />
+    <Content Include="res\ic_tizen_option_box_more_normal.png" />
+    <Content Include="res\ic_tizen_option_menu_list_box_check_focused.png" />
+    <Content Include="res\ic_tizen_option_menu_list_box_check_normal.png" />
+    <Content Include="res\ic_tizen_option_menu_list_box_check_selected.png" />
+    <Content Include="res\ic_yellow.png" />
+    <Content Include="res\img_tizen_apps_list_dimmed.png" />
+    <Content Include="res\img_tizen_apps_list_dimmed_check.png" />
+    <Content Include="res\img_tizen_home_list_bg_focused.png" />
+    <Content Include="res\img_tizen_home_list_bg_normal.png" />
+    <Content Include="res\img_tizen_home_list_bg_white_focused.png" />
+    <Content Include="res\img_tizen_home_list_bg_white_normal.png" />
+    <Content Include="res\img_tizen_home_list_dim_apps.png" />
+    <Content Include="res\img_tizen_home_list_dim_recent.png" />
+    <Content Include="res\img_tizen_home_menu_focused_bg.png" />
+    <Content Include="res\screenshot.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.

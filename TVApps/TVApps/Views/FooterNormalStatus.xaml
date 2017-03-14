@@ -1,35 +1,50 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<StackLayout xmlns="http://xamarin.com/schemas/2014/forms"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="TVApps.Views.FooterNormalStatus"
-             Orientation="Horizontal">
+<Grid xmlns="http://xamarin.com/schemas/2014/forms"
+      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+      xmlns:Control="clr-namespace:TVApps.Controls"
+      x:Class="TVApps.Views.FooterNormalStatus">
 
-  <StackLayout.Resources>
+  <Grid.Resources>
     <ResourceDictionary>
       <Style x:Key="button" TargetType="Button">
         <Setter Property="BorderColor" Value="#FFFFFF"/>
         <Setter Property="HeightRequest" Value="40"/>
+        <Setter Property="WidthRequest" Value="598"/>
         <Setter Property="BorderWidth" Value="2" />
         <Setter Property="HorizontalOptions" Value="Center"/>
         <Setter Property="BackgroundColor" Value="Transparent"/>
       </Style>
     </ResourceDictionary>
-  </StackLayout.Resources>
+  </Grid.Resources>
 
-  <Picker Title="SORT BY" SelectedIndex="{Binding SortOptionIndex}">
-    <Picker.Items>
-      <x:String>Recently Installed</x:String>
-      <x:String>Recently Used</x:String>
-      <x:String>A - Z</x:String>
-      <x:String>Z - A</x:String>
-    </Picker.Items>
-  </Picker>
+  <Grid.RowDefinitions>
+    <RowDefinition Height="625*" />
+    <RowDefinition Height="375*" />
+  </Grid.RowDefinitions>
 
-  <Button  Text="PIN"
-           Style="{StaticResource button}"
-           Command="{Binding ButtonPinAppCommand}"/>
-  <Button  Text="DELETE"
-           Style="{StaticResource button}"
-           Command="{Binding ButtonDeleteAppCommand}"/>
+  <Grid.ColumnDefinitions>
+    <ColumnDefinition Width="5385*" />
+    <ColumnDefinition Width="4115*" />
+    <ColumnDefinition Width="500*" />
+  </Grid.ColumnDefinitions>
 
-</StackLayout>
+  <StackLayout Grid.Row="0" Grid.Column="1"
+               Orientation="Horizontal">
+
+    <Picker Title="SORT BY" SelectedIndex="{Binding SortOptionIndex}">
+      <Picker.Items>
+        <x:String>Recently Installed</x:String>
+        <x:String>Recently Used</x:String>
+        <x:String>A - Z</x:String>
+        <x:String>Z - A</x:String>
+      </Picker.Items>
+    </Picker>
+
+    <Control:TVButton Text="PIN"
+                      Command="{Binding ButtonPinAppCommand}"/>
+
+    <Control:TVButton Text="DELETE"
+                      Command="{Binding ButtonDeleteAppCommand}"/>
+
+  </StackLayout>
+</Grid>

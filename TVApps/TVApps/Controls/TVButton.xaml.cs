@@ -1,0 +1,83 @@
+﻿/*
+ * Copyright (c) 2017 Samsung Electronics Co., Ltd
+ *
+ * Licensed under the Flora License, Version 1.1 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://floralicense.org/license/
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Input;
+using Xamarin.Forms;
+using Xamarin.Forms.Xaml;
+
+namespace TVApps.Controls
+{
+    /// <summary>
+    /// TV Button Control
+    /// </summary>
+    public partial class TVButton : StackLayout
+    {
+        public string Text
+        {
+            get { return TitleText.Text; }
+            set { TitleText.Text = value; }
+        }
+
+        public static readonly BindableProperty CommandProperty =
+           BindableProperty.Create(nameof(Command), typeof(ICommand), typeof(TVButton), null, BindingMode.TwoWay);
+
+        /// <summary>
+        /// A command will be executed if the button is touched. </summary>
+        public ICommand Command
+        {
+            get { return (ICommand)GetValue(CommandProperty); }
+            set { SetValue(CommandProperty, value); }
+        }
+
+        /// <summary>
+        /// A command parameter will be passed when the Command is executed. </summary>
+        /// <see cref="CommandButton.Command"/>
+        public String CommandParameter
+        {
+            get;
+            set;
+        }
+
+        private static String ButtonImagePressed = "btn_tizen_dropdown_line_dimmed.9.png";
+        private static String ButtonImageReleased = "btn_tizen_dropdown_line_normal.9.png";
+
+        public TVButton()
+        {
+            InitializeComponent();
+
+            HiddenButton.OnButtonUp += ButtonUpListener;
+            HiddenButton.OnButtonDown += ButtonDownListener;
+        }
+
+        public void ButtonUpListener(Object sender, EventArgs e)
+        {
+            BackgroundImage.Source = ButtonImageReleased;
+            Command?.Execute(CommandParameter);
+        }
+
+        public void ButtonDownListener(Object sender, EventArgs e)
+        {
+            BackgroundImage.Source = ButtonImagePressed;
+        }
+
+
+    }
+}

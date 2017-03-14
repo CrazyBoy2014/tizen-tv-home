@@ -57,6 +57,7 @@ namespace TVHome
         {
             BackKeyListener += listener;
         }
+
         public static void SetAppInstalledListener(EventHandler<TVHomeEventArgs> listener)
         {
             AppInstalledListener += listener;

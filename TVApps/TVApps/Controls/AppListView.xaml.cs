@@ -90,6 +90,7 @@ namespace TVApps.Controls
                 {
                     AppLowerList.Children.Add(viewCell.View);
                 }
+
                 AppCount = AppCount + 1;
             }
 

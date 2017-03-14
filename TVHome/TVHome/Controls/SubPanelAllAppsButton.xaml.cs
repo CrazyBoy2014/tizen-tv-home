@@ -22,6 +22,9 @@ using Xamarin.Forms;
 
 namespace TVHome.Controls
 {
+    /// <summary>
+    /// haha
+    /// </summary>
     public partial class SubPanelAllAppsButton : PanelButton
     {
         public SubPanelAllAppsButton()

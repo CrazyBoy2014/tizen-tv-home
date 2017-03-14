@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<StackLayout  xmlns="http://xamarin.com/schemas/2014/forms"
+              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+              xmlns:Controls="clr-namespace:TVApps.Controls"
+              HeightRequest="80"
+              WidthRequest="300"
+              Margin="1, 0, 0, 0"
+              x:Class="TVApps.Controls.TVButton">
+
+  <StackLayout.Resources>
+    <ResourceDictionary>
+      <Style x:Key="ButtonText" TargetType="Label" >
+        <Setter Property="FontSize" Value="62" />
+        <Setter Property="TextColor" Value="#F7F7F7" />
+        <Setter Property="FontFamily" Value="Breeze Sans Regular" />
+      </Style>
+    </ResourceDictionary>
+  </StackLayout.Resources>
+
+  <Grid BackgroundColor="#770000FF"
+        VerticalOptions="FillAndExpand"
+        HorizontalOptions="FillAndExpand">
+
+    <Label Grid.Row="0" Grid.Column="0"
+           x:Name="TitleText"
+           Style="{StaticResource ButtonText}"
+           VerticalOptions="Center"
+           HorizontalOptions="Center"
+           TextColor="#F7F7F7"></Label>
+
+    <Image Grid.Row="0" Grid.Column="0"
+           x:Name="BackgroundImage"
+           VerticalOptions="FillAndExpand"
+           HorizontalOptions="FillAndExpand"
+           Source="btn_tizen_dropdown_line_normal.9.png"/>
+
+    <Controls:CustomButton Grid.Row="0" Grid.Column="0"
+                           x:Name="HiddenButton"
+                           VerticalOptions="FillAndExpand"
+                           HorizontalOptions="FillAndExpand"
+                           Opacity="0" />
+  </Grid>
+</StackLayout>

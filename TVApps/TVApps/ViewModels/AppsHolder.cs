@@ -135,14 +135,10 @@ namespace TVApps.ViewModels
         private void DeleteApp(string AppID)
         {
             DebuggingUtils.Dbg("Delete, " + AppID);
-            // 1. Check the property of the app
-            // 1-1. If the app is pinned, call UnsetPinnedApp(AppId)
-            // 2. Show Popup(Delete message)
-            // 2-1. OK : Call the AppFW API to remove the app
-            // 2-2. Cancel : Change AppsStatus to Normal
 
             // TODO : popup
 
+            // TODO : remove all app of removed package!!!
             RemovePinnedApp(AppID);
 
             ViewModel.ChangeCurrentStatus(AppsStatus.Default);

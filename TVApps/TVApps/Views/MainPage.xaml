@@ -16,12 +16,12 @@
       <Style x:Key="titleText" TargetType="Label" >
         <Setter Property="FontSize" Value="187" />
         <Setter Property="TextColor" Value="#FFFFFF" />
-        <Setter Property="FontFamily" Value="Samsung sans" />
+        <Setter Property="FontFamily" Value="Breeze Sans Regular" />
       </Style>
       <Style x:Key="backKeyInfoText" TargetType="Label" >
         <Setter Property="FontSize" Value="62" />
         <Setter Property="TextColor" Value="#99FFFFFF" />
-        <Setter Property="FontFamily" Value="Samsung sans" />
+        <Setter Property="FontFamily" Value="Breeze Sans Regular" />
       </Style>
       <Style x:Key="buttonTextNormal" TargetType="Label" >
         <Setter Property="FontSize" Value="62" />
@@ -60,49 +60,45 @@
     <Grid.RowSpacing>0</Grid.RowSpacing>
     <Grid.ColumnSpacing>0</Grid.ColumnSpacing>
 
-    <Grid Grid.Row="0">
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="5*" />
-        <ColumnDefinition Width="14*" />
-        <ColumnDefinition Width="5*" />
-      </Grid.ColumnDefinitions>
-
-      <Label Grid.Column="1"
+    <Label Grid.Row="0"
              Style="{StaticResource titleText}"
              HorizontalTextAlignment="Center"
              VerticalOptions="CenterAndExpand"
              HorizontalOptions="CenterAndExpand"
              Text="APPS" />
 
-      <Grid Grid.Column="2">
-        <Grid.RowDefinitions>
-          <RowDefinition Height="4482*" />
-          <RowDefinition Height="1379*" />
-          <RowDefinition Height="4137*" />
-        </Grid.RowDefinitions>
+    <Grid Grid.Row="0">
 
-        <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="4800*" />
-          <ColumnDefinition Width="5200*" />
-        </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="37*" />
+        <RowDefinition Height="34*" />
+        <RowDefinition Height="29*" />
+      </Grid.RowDefinitions>
 
-        <Grid.RowSpacing>0</Grid.RowSpacing>
-        <Grid.ColumnSpacing>0</Grid.ColumnSpacing>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="891*" />
+        <ColumnDefinition Width="58*" />
+        <ColumnDefinition Width="50*" />
+      </Grid.ColumnDefinitions>
 
-        <StackLayout Grid.Row="1" Grid.Column="1"
-                     Orientation="Horizontal">
-          <Image Source="ic_tizen_apps_additional_back.png"
-                 WidthRequest="80"
-                 HeightRequest="80"
-                 VerticalOptions="CenterAndExpand"
-                 HorizontalOptions="CenterAndExpand"/>
+      <StackLayout Grid.Row="1" Grid.Column="1"
+                   VerticalOptions="FillAndExpand"
+                   HorizontalOptions="StartAndExpand"
+                   Orientation="Horizontal">
 
-          <Label x:Name="BackKeyInfo"
-                 Style="{StaticResource backKeyInfoText}"
-                 HorizontalTextAlignment="Start"/>
-        </StackLayout>
+        <Image Source="ic_tizen_apps_additional_back.png"
+               WidthRequest="40"
+               HeightRequest="40"
+               VerticalOptions="Center"/>
 
-      </Grid>
+        <Label x:Name="BackKeyInfo"
+               Style="{StaticResource backKeyInfoText}"
+               Margin="6, 0, 0, 0"
+               VerticalOptions="Center"
+               HorizontalOptions="End"
+               HorizontalTextAlignment="Start"/>
+      </StackLayout>
+
     </Grid>
 
     <Controls:AppListView x:Name="AppList"
@@ -115,34 +111,16 @@
       </Controls:AppListView.ItemTemplate>
     </Controls:AppListView>
 
-    <Grid Grid.Row="4">
-      <Grid.RowDefinitions>
-        <RowDefinition Height="625*" />
-        <RowDefinition Height="375*" />
-      </Grid.RowDefinitions>
-
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="6385*" />
-        <ColumnDefinition Width="3615*" />
-      </Grid.ColumnDefinitions>
-
-      <Views:FooterNormalStatus Grid.Row="0" Grid.Column="1"
+    <Views:FooterNormalStatus Grid.Row="4"
                                 x:Name="FooterNormal"
-                                HorizontalOptions="CenterAndExpand"
-                                VerticalOptions="CenterAndExpand"
                                 IsVisible="true" />
 
-      <Views:FooterPinStatus Grid.Row="0" Grid.Column="1"
+    <Views:FooterPinStatus Grid.Row="4"
                              x:Name="FooterPin"
-                             HorizontalOptions="CenterAndExpand"
-                             VerticalOptions="CenterAndExpand"
                              IsVisible="false" />
 
-      <Views:FooterDeleteStatus Grid.Row="0" Grid.Column="1"
-                                x:Name="FooterDelete"
-                                HorizontalOptions="End"
-                                VerticalOptions="CenterAndExpand"
-                                IsVisible="false" />
-    </Grid>
+    <Views:FooterDeleteStatus Grid.Row="4"
+                               x:Name="FooterDelete"
+                               IsVisible="false" />
   </Grid>
 </ContentPage>

@@ -69,9 +69,10 @@ namespace TVApps.Controls
                 {
                     PinnedIcon.FadeTo(0.0, 300);
                 }
+
                 return;
             }
-            if (e.PropertyName.CompareTo("IsChecked") == 0)
+            else if (e.PropertyName.CompareTo("IsChecked") == 0)
             {
                 if (IsChecked)
                 {
@@ -88,6 +89,7 @@ namespace TVApps.Controls
                     DimImage.TranslateTo(0.0, 0.0, 300);
                     DimImage.ScaleTo(0.0, 300);
                 }
+
                 return;
             }
         }
