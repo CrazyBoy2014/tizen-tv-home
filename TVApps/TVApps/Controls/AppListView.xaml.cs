@@ -31,7 +31,7 @@ namespace TVApps.Controls
     /// </summary>
     public partial class AppListView : ScrollView
     {
-        public static readonly BindableProperty ItemsSourceProperty = BindableProperty.Create("ItemsSource", typeof(IEnumerable<ShortcutInfo>), typeof(AppListView), default(ObservableCollection<ShortcutInfo>));
+        public static readonly BindableProperty ItemsSourceProperty = BindableProperty.Create("ItemsSource", typeof(IEnumerable<ShortcutInfo>), typeof(AppListView), default(IEnumerable<ShortcutInfo>));
         public IEnumerable<ShortcutInfo> ItemsSource
         {
             get { return (IEnumerable<ShortcutInfo>)GetValue(ItemsSourceProperty); }
@@ -76,6 +76,8 @@ namespace TVApps.Controls
             {
                 var viewCell = ItemTemplate.CreateContent() as AppItemCell;
                 viewCell.View.BindingContext = item;
+                viewCell.SetBinding(AppItemCell.IsPinnedProperty, new Binding("BindingContext.IsPinned", source: viewCell.View));
+                viewCell.SetBinding(AppItemCell.IsCheckedProperty, new Binding("BindingContext.IsChecked", source: viewCell.View));
                 viewCell.OnClickedCommand = new Command(() =>
                 {
                     item.DoAction();
@@ -88,8 +90,17 @@ namespace TVApps.Controls
                 {
                     AppLowerList.Children.Add(viewCell.View);
                 }
-
                 AppCount = AppCount + 1;
+            }
+
+            FocusInitialize();
+        }
+
+        public void FocusInitialize()
+        {
+            if (AppUpperList.Children.Count > 0)
+            {
+                AppUpperList.Children[0].FindByName<Button>("ButtonFocusArea").Focus();
             }
         }
     }

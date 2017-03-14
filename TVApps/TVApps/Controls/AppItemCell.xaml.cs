@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+using LibTVRefCommmonPortable.DataModels;
+using LibTVRefCommmonPortable.Utils;
 using System;
 using System.ComponentModel;
 using System.Windows.Input;
@@ -33,9 +35,69 @@ namespace TVApps.Controls
             set { SetValue(OnClickedCommandProperty, value); }
         }
 
+        public static readonly BindableProperty IsPinnedProperty = BindableProperty.Create("IsPinned", typeof(bool), typeof(AppItemCell), default(bool));
+        public bool IsPinned
+        {
+            get { return (bool)GetValue(IsPinnedProperty); }
+            set { SetValue(IsPinnedProperty, value); }
+        }
+
+        public static readonly BindableProperty IsCheckedProperty = BindableProperty.Create("IsChecked", typeof(bool), typeof(AppItemCell), default(bool));
+        public bool IsChecked
+        {
+            get { return (bool)GetValue(IsCheckedProperty); }
+            set { SetValue(IsCheckedProperty, value); }
+        }
+
         public AppItemCell()
         {
             InitializeComponent();
+            PropertyChanged += AppItemCell_PropertyChanged;
+            ButtonTitle.PropertyChanged += ButtonTitle_PropertyChanged;
+        }
+
+        private void AppItemCell_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            DebuggingUtils.Dbg(e.PropertyName);
+            if (e.PropertyName.CompareTo("IsPinned") == 0)
+            {
+                if (IsPinned)
+                {
+                    PinnedIcon.FadeTo(0.99, 300);
+                }
+                else
+                {
+                    PinnedIcon.FadeTo(0.0, 300);
+                }
+                return;
+            }
+            if (e.PropertyName.CompareTo("IsChecked") == 0)
+            {
+                if (IsChecked)
+                {
+                    CheckImage.FadeTo(0.99, 300);
+                    DimImage.FadeTo(0.99, 300);
+                    DimImage.TranslateTo(0.0, 2.0, 300);
+                    DimImage.ScaleTo(1.32, 300);
+                }
+                else
+                {
+                    // TODO : Change Animation (Add Pin Contents Item : Unselected)
+                    CheckImage.FadeTo(0.0, 300);
+                    DimImage.FadeTo(0.0, 300);
+                    DimImage.TranslateTo(0.0, 0.0, 300);
+                    DimImage.ScaleTo(0.0, 300);
+                }
+                return;
+            }
+        }
+
+        private void ButtonTitle_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == "Width")
+            {
+                TextArea.ForceLayout();
+            }
         }
 
         private void OnClicked(object sender, EventArgs e)
@@ -46,13 +108,29 @@ namespace TVApps.Controls
         private void OnFocused(object sender, EventArgs e)
         {
             ButtonImage.ScaleTo(1.32, 300);
-            ButtonTitle.TranslateTo(0, 26, 300);
+            ButtonImage.TranslateTo(0.0, 2.0, 300);
+            TextArea.TranslateTo(0.0, 26.0, 300);
+
+            if (IsChecked)
+            {
+                DimImage.ScaleTo(1.32, 300);
+                DimImage.TranslateTo(0.0, 2.0, 300);
+                CheckImage.TranslateTo(0.0, 2.0, 300);
+            }
         }
 
         private void OnUnFocused(object sender, EventArgs e)
         {
             ButtonImage.ScaleTo(1.0, 300);
-            ButtonTitle.TranslateTo(0, 0, 300);
+            ButtonImage.TranslateTo(0.0, 0.0, 300);
+            TextArea.TranslateTo(0.0, 0.0, 300);
+
+            if (IsChecked)
+            {
+                DimImage.ScaleTo(1.0, 300);
+                DimImage.TranslateTo(0.0, 0.0, 300);
+                CheckImage.TranslateTo(0.0, 0.0, 300);
+            }
         }
     }
 }

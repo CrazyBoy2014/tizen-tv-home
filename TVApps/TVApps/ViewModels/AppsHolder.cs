@@ -120,12 +120,14 @@ namespace TVApps.ViewModels
             {
                 DebuggingUtils.Dbg("UnPin!");
                 InstalledApps.FirstOrDefault(a => a.AppID == key).SetChecked(false);
+                InstalledApps.FirstOrDefault(a => a.AppID == key).SetPinned(false);
                 PinnedApps.Remove(key);
             }
             else
             {
                 DebuggingUtils.Dbg("Pin!");
                 InstalledApps.FirstOrDefault(a => a.AppID == key).SetChecked(true);
+                InstalledApps.FirstOrDefault(a => a.AppID == key).SetPinned(true);
                 PinnedApps.Add(key, key);
             }
         }

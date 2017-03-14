@@ -7,11 +7,12 @@
             HorizontalOptions="Fill"
             Orientation="Horizontal">
     <Grid x:Name="AppListGrid"
-          HorizontalOptions="Start">
+          HorizontalOptions="Start"
+          Padding="58,0,0,0">
         <Grid.RowDefinitions>
-            <RowDefinition Height="4863*" />
-            <RowDefinition Height="274*" />
-            <RowDefinition Height="4863*" />
+            <RowDefinition Height="133*" />
+            <RowDefinition Height="8*" />
+            <RowDefinition Height="133*" />
         </Grid.RowDefinitions>
         <Grid.RowSpacing>0</Grid.RowSpacing>
         <Grid.ColumnSpacing>0</Grid.ColumnSpacing>
@@ -20,12 +21,12 @@
                      Grid.Row="0"
                      Orientation="Horizontal"
                      HorizontalOptions="Start"
-                     Spacing="0"/>
-        <BoxView Grid.Row="1"/>
+                     Spacing="16"/>
+
         <StackLayout x:Name="AppLowerList"
                      Grid.Row="2"
                      Orientation="Horizontal"
                      HorizontalOptions="Start"
-                     Spacing="0"/>
+                     Spacing="16"/>
     </Grid>
 </ScrollView>

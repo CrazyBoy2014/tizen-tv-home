@@ -65,6 +65,8 @@ namespace TVApps.Views
                     BackKeyInfo.Text = "Back";
                     break;
             }
+
+            AppList.FocusInitialize();
         }
 
         private void MainPage_PropertyChanged(object sender, PropertyChangedEventArgs e)
