@@ -40,7 +40,6 @@ This is a container package which have preload TPK files
 %build
 
 %install
-rm -rf %{buildroot}
 mkdir -p %{buildroot}/%{preload_tpk_path}
 install TVHome/TVHome.TizenTV/bin/Debug/TVHome.TizenTV.tpk %{buildroot}/%{preload_tpk_path}/
 install --directory %{buildroot}%{_prefix}/lib/%{_servicedir}
@@ -49,6 +48,9 @@ install -m 0644 %{SOURCE2} %{buildroot}%{_prefix}/lib/%{_sysuserdir}
 ln -sf ../%{name}.path %{buildroot}%{_prefix}/lib/%{_servicedir}
 
 %post
+#chsmack %{_prefix}/lib/%{_sysuserdir}/%{name}.service -a "_"
+#chsmack %{_prefix}/lib/%{_sysuserdir}/%{name}.path -a "_"
+#chsmack %{_prefix}/lib/%{_servicedir}/%{name}.path -a "_"
 
 %files
 %defattr(-,root,root,-)
