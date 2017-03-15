@@ -56,7 +56,6 @@
     <Compile Include="DataModels\WiFiOffAction.cs" />
     <Compile Include="DataModels\WiFiOnAction.cs" />
     <Compile Include="DataModels\WiFiSettingShortcutInfo.cs" />
-    <Compile Include="LibTVRefCommonPortable.cs" />
     <Compile Include="Models\AppShortcutController.cs" />
     <Compile Include="Models\RecentShortcutController.cs" />
     <Compile Include="Models\SettingShortcutController.cs" />
