@@ -28,7 +28,6 @@ namespace TVApps.TizenTV.Renderer
     {
         protected override void OnElementChanged(ElementChangedEventArgs<Xamarin.Forms.Button> args)
         {
-            DebuggingPort.D("OnElementChanged");
             base.OnElementChanged(args);
 
             if (Control == null ||
@@ -44,8 +43,6 @@ namespace TVApps.TizenTV.Renderer
 
             Control.Pressed += KeyDown;
             Control.Released += KeyUp;
-
-            DebuggingPort.D("OnElementChanged - REGISTERED");
         }
 
         private void KeyUp(object sender, EventArgs e)

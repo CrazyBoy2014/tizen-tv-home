@@ -49,6 +49,20 @@ namespace TVApps.Controls
 
         private int AppCount;
 
+        public bool IsFirstItemFocused
+        {
+            get
+            {
+                if (AppUpperList.Children.Count <= 0)
+                {
+                    return true;
+                }
+
+                return AppUpperList.Children[0].IsFocused;
+            }
+        }
+
+
         public AppListView()
         {
             InitializeComponent();

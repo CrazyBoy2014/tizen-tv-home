@@ -59,7 +59,6 @@ namespace TVApps.ViewModels
 
         private async void SetApps()
         {
-            DebuggingUtils.Dbg(">GetInstalledApps - Start");
             PinnedApps = TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPinnedAppsAppIDs();
             var installedApps = await TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetInstalledApps();
 
@@ -110,8 +109,6 @@ namespace TVApps.ViewModels
 
             InstalledApps = installedApps.ToList();
             SortApps(SortingOption);
-
-            DebuggingUtils.Dbg("<GetInstalledApps - End");
         }
 
         private void PinToggle(string key)

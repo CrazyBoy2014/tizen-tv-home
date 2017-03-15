@@ -55,7 +55,6 @@ namespace TVApps.Controls
 
         private void AppItemCell_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            DebuggingUtils.Dbg(e.PropertyName);
             if (e.PropertyName.CompareTo("IsPinned") == 0)
             {
                 if (IsPinned)

@@ -20,6 +20,8 @@ using Xamarin.Forms;
 using TVApps.ViewModels;
 using System.ComponentModel;
 using LibTVRefCommmonPortable.Utils;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace TVApps.Views
 {
@@ -75,6 +77,42 @@ namespace TVApps.Views
             {
                 SetCurrntStatus(CurrentStatus);
             }
+        }
+
+        // TODO : Remove this if focus issue is solved!!!
+        static bool isBackKeyUsed = false;
+
+        private async Task<bool> OnBackKeyPressedAtMain()
+        {
+            // TODO : Remove isBackKeyUsed if focus issue is solved!!!
+            if (!AppList.IsFirstItemFocused &&
+                isBackKeyUsed == false)
+            {
+                isBackKeyUsed = true;
+                DebuggingUtils.Dbg("OnBackKeyPressedAtMain - focus move");
+                AppList.InitializeFocus();
+                return true;
+            }
+
+            var answer = await DisplayAlert("QUIT", "Do you want to quit?", "YES", "NO");
+            if (answer)
+            {
+                DebuggingUtils.Dbg("OnBackKeyPressedAtMain - Yes");
+                // TODO : app screen inconized.
+                await this.Navigation.PopAsync();
+                return true;
+            }
+            return true;
+        }
+
+        protected override bool OnBackButtonPressed()
+        {
+            DebuggingUtils.Dbg("OnBackButtonPressed");
+            SynchronizationContext.Current.Post(async (o) =>
+            {
+                await OnBackKeyPressedAtMain();
+            }, "");
+            return true;
         }
     }
 }
