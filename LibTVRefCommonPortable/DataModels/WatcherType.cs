@@ -1,4 +1,4 @@
-﻿namespace LibTVRefCommonPortable.DataModels
+namespace LibTVRefCommonPortable.DataModels
 {
     public enum WatcherType
     {
