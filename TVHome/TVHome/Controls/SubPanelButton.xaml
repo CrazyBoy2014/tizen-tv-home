@@ -3,11 +3,10 @@
                       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
                       xmlns:Controls="clr-namespace:TVHome.Controls"
                       x:Class="TVHome.Controls.SubPanelButton">
-    <RelativeLayout>
-        <BoxView x:Name = "ButtonBox"
-                 HeightRequest="186"
+    <RelativeLayout x:Name="ButtonBox"
                  WidthRequest="138"
-                 Opacity="0"/>
+                 HeightRequest="186"
+                 HorizontalOptions="Center">
         <Image x:Name="ButtonImage"
                RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToView, ElementName=ButtonBox, Property=Width, Factor=0}"
                RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToView, ElementName=ButtonBox, Property=Height, Factor=0}"

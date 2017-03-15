@@ -71,12 +71,28 @@ namespace TVHome.Views
                 });
                 button.OnClickedCommand = new Command(() =>
                 {
-                    item.DoAction();
+                    if (item is AppShortcutInfo)
+                    {
+                        OnUnpinCommand.Execute((item as AppShortcutInfo).AppID);
+                    }
+                    else
+                    {
+                        item.DoAction();
+                    }
                 });
                 PanelButtonStack.Children.Add(button.View);
             }
 
-            HidePanel();
+            if (!isFocused)
+            {
+                HidePanel();
+            }
+            else
+            {
+                isFocused = false;
+                FocusPanel();
+            }
+
         }
 
         public override async void HidePanel()

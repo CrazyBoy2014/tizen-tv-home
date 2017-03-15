@@ -32,8 +32,8 @@ namespace LibTVRefCommonTizen.Ports
         {
             watcher = new FileSystemWatcher();
             watcher.Path = "/opt/usr/home/owner/share/";
-            watcher.NotifyFilter = NotifyFilters.LastAccess | NotifyFilters.LastWrite | NotifyFilters.FileName | NotifyFilters.Size;
-            watcher.Filter = "apinnedapp.xml";
+            watcher.NotifyFilter = NotifyFilters.LastWrite;
+            watcher.Filter = "pinned_apps_info.xml";
 
             watcher.Created += new FileSystemEventHandler(WatcherChanged);
             watcher.Changed += new FileSystemEventHandler(WatcherChanged);

@@ -33,6 +33,13 @@ namespace TVHome.Views
             set { SetValue(OnFocusedCommandProperty, value); }
         }
 
+        public static readonly BindableProperty OnUnpinCommandProperty = BindableProperty.Create("OnUnpinCommand", typeof(ICommand), typeof(SubPanel));
+
+        public ICommand OnUnpinCommand
+        {
+            get { return (ICommand)GetValue(OnUnpinCommandProperty); }
+            set { SetValue(OnUnpinCommandProperty, value); }
+        }
         public static readonly BindableProperty ItemsSourceProperty = BindableProperty.Create("ItemsSource", typeof(IEnumerable<ShortcutInfo>), typeof(MainPanel));
 
         public IEnumerable<ShortcutInfo> ItemsSource

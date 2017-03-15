@@ -65,6 +65,11 @@ namespace TVHome.Views
                 PageMainPanel.SelectPanel();
             });
 
+            AppsSubPanel.OnUnpinCommand = new Command<string>((appId) =>
+            {
+                UnpinAppShortcutInfo(appId);
+            });
+
             SettingsSubPanel.OnFocusedCommand = new Command(() =>
             {
                 PageMainPanel.SelectPanel();
@@ -74,6 +79,35 @@ namespace TVHome.Views
         private void OnAppearing(object sender, EventArgs e)
         {
             PageMainPanel.InitialFocusing();
+        }
+
+        private void UnpinAppShortcutInfo(string appId)
+        {
+            RemovePinnedApp(appId);
+        }
+
+        private void UpdatePinnedApps(Dictionary<string, string> PinnedApps)
+        {
+            List<AppShortcutInfo> pinnedAppList = new List<AppShortcutInfo>();
+            foreach (var item in PinnedApps)
+            {
+                pinnedAppList.Add(new AppShortcutInfo()
+                {
+                    AppID = item.Key,
+                });
+            }
+
+            TVHomeImpl.GetInstance.AppShortcutControllerInstance.UpdatePinnedApps(pinnedAppList);
+        }
+
+        public void RemovePinnedApp(string AppID)
+        {
+            Dictionary<string, string> PinnedApps = TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPinnedAppsAppIDs();
+            if (PinnedApps.ContainsKey(AppID))
+            {
+                PinnedApps.Remove(AppID);
+                UpdatePinnedApps(PinnedApps);
+            }
         }
     }
 }
