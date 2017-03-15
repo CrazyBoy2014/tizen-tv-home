@@ -23,6 +23,8 @@ using System.ComponentModel;
 using LibTVRefCommmonPortable.DataModels;
 using LibTVRefCommmonPortable.Utils;
 using System.Collections.Generic;
+using System;
+using System.Threading.Tasks;
 
 namespace TVApps.Controls
 {
@@ -72,6 +74,9 @@ namespace TVApps.Controls
                 return;
             }
 
+            // For Test Code
+            //for (var test = 0; test < 4; test++)
+            //{
             foreach (var item in ItemsSource)
             {
                 var viewCell = ItemTemplate.CreateContent() as AppItemCell;
@@ -81,6 +86,11 @@ namespace TVApps.Controls
                 viewCell.OnClickedCommand = new Command(() =>
                 {
                     item.DoAction();
+                });
+                var index = AppCount / 2;
+                viewCell.OnFocusedCommand = new Command(() =>
+                {
+                    ScrollToIndex(index);
                 });
                 if (AppCount % 2 == 0)
                 {
@@ -93,11 +103,41 @@ namespace TVApps.Controls
 
                 AppCount = AppCount + 1;
             }
+            //}
 
-            FocusInitialize();
+            InitializeFocus();
         }
 
-        public void FocusInitialize()
+        private async void ScrollToIndex(int index)
+        {
+            var StartX = AppUpperList.Children[index].X;
+            var LowerBound = StartX - 16 - 57 - (256 * 6) + 58;
+            LowerBound = LowerBound > 0 ? LowerBound : 0;
+            var UpperBound = StartX - 16 - 57 + 58;
+            UpperBound = UpperBound > 0 ? UpperBound : 0;
+
+            // Is Focusable.
+            if (ScrollX >= LowerBound && ScrollX <= UpperBound)
+            {
+                return;
+            }
+
+            var Ldiff = Math.Abs(ScrollX - LowerBound);
+            var Rdiff = Math.Abs(ScrollX - UpperBound);
+
+            if (Ldiff > Rdiff)
+            {
+                await Task.Delay(1);
+                await ScrollToAsync(UpperBound, 0, true);
+            }
+            else
+            {
+                await Task.Delay(1);
+                await ScrollToAsync(LowerBound, 0, true);
+            }
+        }
+
+        public void InitializeFocus()
         {
             if (AppUpperList.Children.Count > 0)
             {

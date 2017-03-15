@@ -27,13 +27,10 @@ namespace TVApps.Controls
     /// hahaha
     /// </summary>
     public partial class AppItemCell : ViewCell
-    {
-        public static readonly BindableProperty OnClickedCommandProperty = BindableProperty.Create("OnClickedCommand", typeof(ICommand), typeof(AppItemCell), default(ICommand));
-        public ICommand OnClickedCommand
-        {
-            get { return (ICommand)GetValue(OnClickedCommandProperty); }
-            set { SetValue(OnClickedCommandProperty, value); }
-        }
+    {        
+        public ICommand OnClickedCommand { get; set; }
+
+        public ICommand OnFocusedCommand { get; set; }
 
         public static readonly BindableProperty IsPinnedProperty = BindableProperty.Create("IsPinned", typeof(bool), typeof(AppItemCell), default(bool));
         public bool IsPinned
@@ -104,11 +101,12 @@ namespace TVApps.Controls
 
         private void OnClicked(object sender, EventArgs e)
         {
-            OnClickedCommand.Execute("");
+            OnClickedCommand?.Execute("");
         }
 
         private void OnFocused(object sender, EventArgs e)
         {
+            OnFocusedCommand?.Execute("");
             ButtonImage.ScaleTo(1.32, 300);
             ButtonImage.TranslateTo(0.0, 2.0, 300);
             TextArea.TranslateTo(0.0, 26.0, 300);

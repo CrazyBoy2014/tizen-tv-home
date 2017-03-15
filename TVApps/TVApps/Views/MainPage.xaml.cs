@@ -66,7 +66,7 @@ namespace TVApps.Views
                     break;
             }
 
-            AppList.FocusInitialize();
+            AppList.InitializeFocus();
         }
 
         private void MainPage_PropertyChanged(object sender, PropertyChangedEventArgs e)
