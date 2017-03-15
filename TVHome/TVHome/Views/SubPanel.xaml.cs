@@ -73,7 +73,14 @@ namespace TVHome.Views
                 {
                     if (item is AppShortcutInfo)
                     {
-                        OnUnpinCommand.Execute((item as AppShortcutInfo).AppID);
+                        if (button is SubPanelAllAppsButton || button is SubPanelReservedButton)
+                        {
+                            item.DoAction();
+                        }
+                        else
+                        {
+                            OnUnpinCommand.Execute((item as AppShortcutInfo).AppID);
+                        }
                     }
                     else
                     {
