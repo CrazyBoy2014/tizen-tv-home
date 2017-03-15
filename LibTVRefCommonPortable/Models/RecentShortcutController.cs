@@ -18,12 +18,12 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using LibTVRefCommmonPortable.DataModels;
-using LibTVRefCommmonPortable.Utils;
+using LibTVRefCommonPortable.DataModels;
+using LibTVRefCommonPortable.Utils;
 
 using Xamarin.Forms;
 
-namespace LibTVRefCommmonPortable.Models
+namespace LibTVRefCommonPortable.Models
 {
     public class RecentShortcutController
     {

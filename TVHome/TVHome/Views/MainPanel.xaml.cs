@@ -19,8 +19,8 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows.Input;
 using TVHome.Controls;
-using LibTVRefCommmonPortable.DataModels;
-using LibTVRefCommmonPortable.Utils;
+using LibTVRefCommonPortable.DataModels;
+using LibTVRefCommonPortable.Utils;
 using TVHome.ViewModels;
 using Xamarin.Forms;
 

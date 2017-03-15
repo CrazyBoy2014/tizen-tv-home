@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-namespace LibTVRefCommmonPortable.Utils
+namespace LibTVRefCommonPortable.Utils
 {
     public interface IBTAPIs
     {

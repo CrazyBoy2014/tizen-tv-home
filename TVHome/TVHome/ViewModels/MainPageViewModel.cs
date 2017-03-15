@@ -20,8 +20,8 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows.Input;
 using System.Threading.Tasks;
-using LibTVRefCommmonPortable.DataModels;
-using LibTVRefCommmonPortable.Utils;
+using LibTVRefCommonPortable.DataModels;
+using LibTVRefCommonPortable.Utils;
 using Xamarin.Forms;
 
 namespace TVHome.ViewModels

@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-using LibTVRefCommmonPortable.DataModels;
+using LibTVRefCommonPortable.DataModels;
 
-namespace LibTVRefCommmonPortable.Models
+namespace LibTVRefCommonPortable.Models
 {
     public enum SettingID
     {

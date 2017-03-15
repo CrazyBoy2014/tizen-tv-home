@@ -15,10 +15,10 @@
  */
 
 using System;
-using LibTVRefCommmonPortable.Utils;
+using LibTVRefCommonPortable.Utils;
 using Xamarin.Forms;
 
-namespace LibTVRefCommmonPortable.DataModels
+namespace LibTVRefCommonPortable.DataModels
 {
     class BTLaunchAction : IAction
     {

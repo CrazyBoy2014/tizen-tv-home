@@ -15,7 +15,7 @@
  */
 
 
-using LibTVRefCommmonPortable.Utils;
+using LibTVRefCommonPortable.Utils;
 using Tizen.Applications;
 
 namespace LibTVRefCommonTizen.Ports

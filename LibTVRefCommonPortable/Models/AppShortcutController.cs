@@ -18,12 +18,11 @@ using System;
 using System.Collections.Generic;
 using Xamarin.Forms;
 
-using LibTVRefCommmonPortable.DataModels;
-using LibTVRefCommmonPortable.Utils;
-using System.Threading.Tasks;
+using LibTVRefCommonPortable.DataModels;
 using LibTVRefCommonPortable.Utils;
+using System.Threading.Tasks;
 
-namespace LibTVRefCommmonPortable.Models
+namespace LibTVRefCommonPortable.Models
 {
     public class AppShortcutController
     {

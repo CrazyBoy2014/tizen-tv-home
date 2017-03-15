@@ -15,9 +15,9 @@
  */
 
 using System;
-using LibTVRefCommmonPortable.Utils;
+using LibTVRefCommonPortable.Utils;
 
-namespace LibTVRefCommmonPortable.DataModels
+namespace LibTVRefCommonPortable.DataModels
 {
     public class AppControlAction : IAction
     {

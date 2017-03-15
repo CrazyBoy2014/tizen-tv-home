@@ -17,7 +17,7 @@
 using LibTVRefCommonPortable.Utils;
 using Xamarin.Forms;
 
-namespace LibTVRefCommmonPortable.Utils
+namespace LibTVRefCommonPortable.Utils
 {
     public sealed class AppControlUtils
     {

@@ -16,7 +16,7 @@
 
 using System;
 
-namespace LibTVRefCommmonPortable.DataModels
+namespace LibTVRefCommonPortable.DataModels
 {
     class MediaControlAction : IAction
     {

@@ -17,8 +17,8 @@
 
 using System;
 using System.IO;
-using LibTVRefCommmonPortable.Utils;
-using LibTVRefCommmonPortable.DataModels;
+using LibTVRefCommonPortable.Utils;
+using LibTVRefCommonPortable.DataModels;
 
 namespace LibTVRefCommonTizen.Ports
 {

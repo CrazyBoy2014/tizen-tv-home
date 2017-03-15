@@ -16,7 +16,7 @@
 
 using Xamarin.Forms;
 
-namespace LibTVRefCommmonPortable.Utils
+namespace LibTVRefCommonPortable.Utils
 {
     /// <summary>
     /// A debugging utility class.

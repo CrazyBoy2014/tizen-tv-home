@@ -16,7 +16,7 @@
 
 using Xamarin.Forms.Platform.Tizen.Native;
 using Tizen;
-using LibTVRefCommmonPortable.Utils;
+using LibTVRefCommonPortable.Utils;
 
 namespace LibTVRefCommonTizen.Ports
 {

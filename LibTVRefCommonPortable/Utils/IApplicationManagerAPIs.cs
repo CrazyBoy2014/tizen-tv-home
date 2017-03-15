@@ -20,7 +20,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace LibTVRefCommmonPortable.Utils
+namespace LibTVRefCommonPortable.Utils
 {
     public interface IApplicationManagerAPIs
     {

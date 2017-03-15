@@ -20,10 +20,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-using LibTVRefCommmonPortable.Utils;
+using LibTVRefCommonPortable.Utils;
 using Xamarin.Forms;
 
-namespace LibTVRefCommmonPortable.Utils
+namespace LibTVRefCommonPortable.Utils
 {
     public sealed class PackageManagerUtils
     {

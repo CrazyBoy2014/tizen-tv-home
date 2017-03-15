@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-using LibTVRefCommmonPortable.DataModels;
+using LibTVRefCommonPortable.DataModels;
 using System.Windows.Input;
 
 namespace LibTVRefCommonPortable.DataModels

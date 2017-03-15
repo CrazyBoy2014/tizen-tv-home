@@ -17,9 +17,9 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using LibTVRefCommmonPortable.DataModels;
+using LibTVRefCommonPortable.DataModels;
 
-namespace LibTVRefCommmonPortable.Models
+namespace LibTVRefCommonPortable.Models
 {
     public class SettingShortcutController
     {

@@ -19,7 +19,7 @@ using System.Collections.Generic;
 using System.Xml.Serialization;
 
 
-namespace LibTVRefCommmonPortable.DataModels
+namespace LibTVRefCommonPortable.DataModels
 {
     public class AppShortcutInfo : ShortcutInfo
     {

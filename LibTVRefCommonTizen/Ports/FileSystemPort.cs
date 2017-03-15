@@ -23,7 +23,7 @@ using System.IO;
 
 using Tizen;
 using Tizen.Applications;
-using LibTVRefCommmonPortable.Utils;
+using LibTVRefCommonPortable.Utils;
 
 namespace LibTVRefCommonTizen.Ports
 {

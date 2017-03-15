@@ -21,7 +21,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.IO;
 
-namespace LibTVRefCommmonPortable.Utils
+namespace LibTVRefCommonPortable.Utils
 {
     //
     // 요약:

@@ -18,9 +18,9 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Xml.Serialization;
-using LibTVRefCommmonPortable.Utils;
+using LibTVRefCommonPortable.Utils;
 
-namespace LibTVRefCommmonPortable.DataModels
+namespace LibTVRefCommonPortable.DataModels
 {
     public abstract class ShortcutInfo : INotifyPropertyChanged
     {

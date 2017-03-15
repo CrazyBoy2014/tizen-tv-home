@@ -15,10 +15,9 @@
  */
 
 using System;
-using LibTVRefCommmonPortable.Utils;
+using LibTVRefCommonPortable.Utils;
 using TVHome.Views;
 using Xamarin.Forms;
-using LibTVRefCommonPortable.Utils;
 
 namespace TVHome
 {

@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-using LibTVRefCommmonPortable.Models;
+using LibTVRefCommonPortable.Models;
 
-namespace LibTVRefCommmonPortable.Utils
+namespace LibTVRefCommonPortable.Utils
 {
     public class TVHomeImpl : ITVHome
     {

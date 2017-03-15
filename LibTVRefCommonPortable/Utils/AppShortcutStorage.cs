@@ -22,12 +22,12 @@ using System.Xml;
 using System.Xml.Serialization;
 using System.IO;
 
-using LibTVRefCommmonPortable.DataModels;
-using LibTVRefCommmonPortable.Utils;
+using LibTVRefCommonPortable.DataModels;
+using LibTVRefCommonPortable.Utils;
 
 using Xamarin.Forms;
 
-namespace LibTVRefCommmonPortable.Utils
+namespace LibTVRefCommonPortable.Utils
 {
     public class AppShortcutStorage
     {

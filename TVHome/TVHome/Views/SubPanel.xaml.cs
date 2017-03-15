@@ -19,10 +19,10 @@ using System.Collections.Generic;
 using System.Windows.Input;
 using System.ComponentModel;
 using TVHome.Controls;
-using LibTVRefCommmonPortable.DataModels;
+using LibTVRefCommonPortable.DataModels;
 using TVHome.ViewModels;
 using Xamarin.Forms;
-using LibTVRefCommmonPortable.Utils;
+using LibTVRefCommonPortable.Utils;
 
 namespace TVHome.Views
 {

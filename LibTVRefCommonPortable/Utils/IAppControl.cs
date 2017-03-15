@@ -15,7 +15,7 @@
  */
 
 
-namespace LibTVRefCommmonPortable.Utils
+namespace LibTVRefCommonPortable.Utils
 {
     public interface IAppControl
     {

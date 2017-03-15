@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-using LibTVRefCommmonPortable.DataModels;
-using LibTVRefCommmonPortable.Utils;
+using LibTVRefCommonPortable.DataModels;
+using LibTVRefCommonPortable.Utils;
 using System.Collections.Generic;
 using System.ComponentModel;
 using Xamarin.Forms;

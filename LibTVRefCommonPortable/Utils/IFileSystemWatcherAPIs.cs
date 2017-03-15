@@ -15,9 +15,9 @@
  */
 
 using System;
-using LibTVRefCommmonPortable.DataModels;
+using LibTVRefCommonPortable.DataModels;
 
-namespace LibTVRefCommmonPortable.Utils
+namespace LibTVRefCommonPortable.Utils
 {
     public interface IFileSystemWatcherAPIs
     {

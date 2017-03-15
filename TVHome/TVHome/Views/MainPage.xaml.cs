@@ -18,9 +18,9 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Windows.Input;
-using LibTVRefCommmonPortable.DataModels;
-using LibTVRefCommmonPortable.Models;
-using LibTVRefCommmonPortable.Utils;
+using LibTVRefCommonPortable.DataModels;
+using LibTVRefCommonPortable.Models;
+using LibTVRefCommonPortable.Utils;
 using Xamarin.Forms;
 
 namespace TVHome.Views

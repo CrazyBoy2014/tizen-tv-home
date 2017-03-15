@@ -18,7 +18,6 @@ using Xamarin.Forms;
 using TVApps.Views;
 using LibTVRefCommonPortable.Utils;
 using System;
-using LibTVRefCommmonPortable.Utils;
 
 namespace TVApps
 {

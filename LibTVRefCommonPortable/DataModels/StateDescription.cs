@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-namespace LibTVRefCommmonPortable.DataModels
+namespace LibTVRefCommonPortable.DataModels
 {
     public class StateDescription
     {

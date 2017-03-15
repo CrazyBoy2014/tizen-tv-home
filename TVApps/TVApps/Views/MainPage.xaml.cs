@@ -19,7 +19,7 @@ using Xamarin.Forms;
 
 using TVApps.ViewModels;
 using System.ComponentModel;
-using LibTVRefCommmonPortable.Utils;
+using LibTVRefCommonPortable.Utils;
 using System.Threading;
 using System.Threading.Tasks;
 

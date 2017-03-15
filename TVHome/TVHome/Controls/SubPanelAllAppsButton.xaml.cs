@@ -16,7 +16,7 @@
 
 using System;
 
-using LibTVRefCommmonPortable.Utils;
+using LibTVRefCommonPortable.Utils;
 
 using Xamarin.Forms;
 

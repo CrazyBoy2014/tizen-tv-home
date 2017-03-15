@@ -15,9 +15,9 @@
  */
 
 using System.Collections.Generic;
-using LibTVRefCommmonPortable.DataModels;
+using LibTVRefCommonPortable.DataModels;
 
-namespace LibTVRefCommmonPortable.Utils
+namespace LibTVRefCommonPortable.Utils
 {
     public interface IDBAPIs
     {

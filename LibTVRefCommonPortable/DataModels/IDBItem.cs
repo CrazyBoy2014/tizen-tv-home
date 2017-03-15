@@ -16,7 +16,7 @@
 
 using System.Collections.Generic;
 
-namespace LibTVRefCommmonPortable.DataModels
+namespace LibTVRefCommonPortable.DataModels
 {
     public interface IDBItem
     {
