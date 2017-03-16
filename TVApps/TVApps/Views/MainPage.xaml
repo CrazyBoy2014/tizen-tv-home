@@ -51,9 +51,8 @@
 
   <Grid>
     <Grid.RowDefinitions>
-      <RowDefinition Height="145*" />
-      <RowDefinition Height="5*" />
-      <RowDefinition Height="274*" />
+      <RowDefinition Height="95*" />
+      <RowDefinition Height="329*" />
       <RowDefinition Height="52*" />
       <RowDefinition Height="64*" />
     </Grid.RowDefinitions>
@@ -68,7 +67,6 @@
              Text="APPS" />
 
     <Grid Grid.Row="0">
-
       <Grid.RowDefinitions>
         <RowDefinition Height="37*" />
         <RowDefinition Height="34*" />
@@ -81,16 +79,32 @@
         <ColumnDefinition Width="50*" />
       </Grid.ColumnDefinitions>
 
+      <!-- This StackLayout is temporary code for Long Press test -->
+      <Button Grid.Row="0" Grid.Column="1"
+              Text="Set LongPress"
+              FontSize="30"
+              Style="{StaticResource button}"
+              Command="{Binding SetLongPressCommand}"
+              CommandParameter="org.tizen.example.TVHome.TizenTV"
+              VerticalOptions="FillAndExpand"
+              HorizontalOptions="FillAndExpand"/>
+      <Button Grid.Row="2" Grid.Column="1"
+              Text="UnSet LongPress"
+              FontSize="30"
+              Style="{StaticResource button}"
+              Command="{Binding UnSetLongPressCommand}"
+              CommandParameter="org.tizen.example.TVHome.TizenTV"
+              VerticalOptions="FillAndExpand"
+              HorizontalOptions="FillAndExpand"/>
+
       <StackLayout Grid.Row="1" Grid.Column="1"
                    VerticalOptions="FillAndExpand"
                    HorizontalOptions="StartAndExpand"
                    Orientation="Horizontal">
-
         <Image Source="ic_tizen_apps_additional_back.png"
                WidthRequest="40"
                HeightRequest="40"
                VerticalOptions="Center"/>
-
         <Label x:Name="BackKeyInfo"
                Style="{StaticResource backKeyInfoText}"
                Margin="6, 0, 0, 0"
@@ -98,11 +112,10 @@
                HorizontalOptions="End"
                HorizontalTextAlignment="Start"/>
       </StackLayout>
-
     </Grid>
 
     <Controls:AppListView x:Name="AppList"
-                          Grid.Row="2"
+                          Grid.Row="1"
                           ItemsSource="{Binding InstalledAppList}">
       <Controls:AppListView.ItemTemplate>
         <DataTemplate>
@@ -111,15 +124,15 @@
       </Controls:AppListView.ItemTemplate>
     </Controls:AppListView>
 
-    <Views:FooterNormalStatus Grid.Row="4"
+    <Views:FooterNormalStatus Grid.Row="3"
                                 x:Name="FooterNormal"
                                 IsVisible="true" />
 
-    <Views:FooterPinStatus Grid.Row="4"
+    <Views:FooterPinStatus Grid.Row="3"
                              x:Name="FooterPin"
                              IsVisible="false" />
 
-    <Views:FooterDeleteStatus Grid.Row="4"
+    <Views:FooterDeleteStatus Grid.Row="3"
                                x:Name="FooterDelete"
                                IsVisible="false" />
   </Grid>

@@ -46,6 +46,13 @@ namespace TVApps.Controls
             set { SetValue(IsCheckedProperty, value); }
         }
 
+        public static readonly BindableProperty IsShowOptionsProperty = BindableProperty.Create("IsShowOptions", typeof(bool), typeof(AppItemCell), default(bool));
+        public bool IsShowOptions
+        {
+            get { return (bool)GetValue(IsShowOptionsProperty); }
+            set { SetValue(IsShowOptionsProperty, value); }
+        }
+
         public AppItemCell()
         {
             InitializeComponent();
@@ -87,6 +94,21 @@ namespace TVApps.Controls
                 }
 
                 return;
+            }
+            else if (e.PropertyName.CompareTo("IsShowOptions") == 0)
+            {
+                if (IsShowOptions)
+                {
+                    ButtonImage.TranslateTo(0, -50, 100);
+                    TextArea.TranslateTo(0, -50, 100);
+                    TextArea.FadeTo(0.0, 100);
+                }
+                else
+                {
+                    ButtonImage.TranslateTo(0, 0, 100);
+                    TextArea.TranslateTo(0, 0, 100);
+                    TextArea.FadeTo(0.99, 100);
+                }
             }
         }
 

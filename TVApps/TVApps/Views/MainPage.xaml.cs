@@ -66,6 +66,12 @@ namespace TVApps.Views
                     FooterDelete.IsVisible = true;
                     BackKeyInfo.Text = "Back";
                     break;
+                case AppsStatus.LongPress:
+                    FooterNormal.IsVisible = true;
+                    FooterPin.IsVisible = false;
+                    FooterDelete.IsVisible = false;
+                    BackKeyInfo.Text = "Back";
+                    break;
             }
 
             AppList.InitializeFocus();

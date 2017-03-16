@@ -6,27 +6,32 @@
             x:Class="TVApps.Controls.AppListView"
             HorizontalOptions="Fill"
             Orientation="Horizontal">
-  <Grid x:Name="AppListGrid"
-        HorizontalOptions="Start"
-        Padding="58,0,58,0">
-    <Grid.RowDefinitions>
-      <RowDefinition Height="133*" />
-      <RowDefinition Height="8*" />
-      <RowDefinition Height="133*" />
-    </Grid.RowDefinitions>
-    <Grid.RowSpacing>0</Grid.RowSpacing>
-    <Grid.ColumnSpacing>0</Grid.ColumnSpacing>
+
+  <RelativeLayout x:Name="AppListGrid"
+                  HorizontalOptions="Start"
+                  RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1}"
+                  RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
+                  RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0}"
+                  RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0}"
+                  Padding="58, 0, 58, 0">
 
     <StackLayout x:Name="AppUpperList"
-                 Grid.Row="0"
+                 RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.4772}"
+                 RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
+                 RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0}"
+                 RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0}"
                  Orientation="Horizontal"
                  HorizontalOptions="Start"
                  Spacing="16"/>
 
     <StackLayout x:Name="AppLowerList"
-                 Grid.Row="2"
+                 RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.4772}"
+                 RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
+                 RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToView, ElementName=AppUpperList, Property=Height, Factor=1, Constant=20}"
+                 RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0}"
                  Orientation="Horizontal"
                  HorizontalOptions="Start"
                  Spacing="16"/>
-  </Grid>
+
+  </RelativeLayout>
 </ScrollView>

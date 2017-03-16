@@ -28,6 +28,7 @@ namespace TVApps.ViewModels
         Default = 0,
         Pin,
         Delete,
+        LongPress,
     };
 
     public enum SortingOptions
@@ -56,6 +57,11 @@ namespace TVApps.ViewModels
         public Command ButtonDeleteAppCommand { get; set; }
         public Command ButtonPinOkCommand { get; set; }
         public Command ButtonPinCancelCommand { get; set; }
+
+        //This command is temporary for option menu test
+        public Command SetLongPressCommand { get; set; }
+        //This command is temporary for option menu test
+        public Command UnSetLongPressCommand { get; set; }
 
         public AppsStatus CurrentStatus { get; private set; }
 
@@ -129,6 +135,31 @@ namespace TVApps.ViewModels
             {
                 appsHolder.ResetPinnedApps();
                 ChangeCurrentStatus(AppsStatus.Default);
+            });
+
+            SetLongPressCommand = new Command((appId) =>
+            {
+                DebuggingUtils.Dbg(" === Set LongPress AppID : " + appId);
+
+                // 1. ItemCell will be dimmed
+                appsHolder.SetAppItemDim((string) appId);
+
+                // 2. The selected icon on apps list will be moved
+                appsHolder.ShowLongPressOption((string)appId);
+                // 3. The option menu will be shown
+
+            });
+
+            UnSetLongPressCommand = new Command((appId) =>
+            {
+                DebuggingUtils.Dbg(" === Unset LongPress AppID : " + appId);
+
+                // 1. The option menu will be hidden
+                // 2. The selected icon will be moved
+                appsHolder.HideLongPressOption((string)appId);
+
+                // 3. ItemCell will be changed to normal
+                appsHolder.UnsetAppItemDim((string) appId);
             });
 
             App.SetBackKeyListener((s, e) =>

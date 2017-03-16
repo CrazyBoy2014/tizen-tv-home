@@ -35,6 +35,15 @@ namespace LibTVRefCommonPortable.DataModels
         public bool IsRemovable { get; set; }
 
         [XmlIgnore]
+        public bool IsVisible { get; set; } = true;
+
+        [XmlIgnore]
+        public bool IsDim { get; set; }
+
+        [XmlIgnore]
+        public bool IsShowOptions { get; set; }
+
+        [XmlIgnore]
         public DateTime Installed { get; set; }
 
         [XmlIgnore]
@@ -55,6 +64,30 @@ namespace LibTVRefCommonPortable.DataModels
         {
             IsPinned = value;
             OnPropertyChanged("IsPinned");
+        }
+
+        public void SetVisible(bool value)
+        {
+            IsVisible = value;
+            OnPropertyChanged("IsVisible");
+        }
+
+        public void SetDim(bool value)
+        {
+            IsDim = value;
+            OnPropertyChanged("IsDim");
+        }
+
+        public void  ShowOptions()
+        {
+            IsShowOptions = true;
+            OnPropertyChanged("IsShowOptions");
+        }
+
+        public void HideOptions()
+        {
+            IsShowOptions = false;
+            OnPropertyChanged("IsShowOptions");
         }
     }
 }

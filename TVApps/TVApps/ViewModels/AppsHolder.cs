@@ -104,6 +104,22 @@ namespace TVApps.ViewModels
                 };
 
                 item.StateDescriptions.Add(AppsStatus.Delete.ToString().ToLower(), deleteStateDescription);
+
+                var longPressStateDescription = new StateDescription()
+                {
+                    Label = item.CurrentStateDescription.Label,
+                    IconPath = item.CurrentStateDescription.IconPath,
+                    Action = new CommandAction()
+                    {
+                        NextStateDescription = AppsStatus.LongPress.ToString().ToLower(),
+                        Command = new Command<string>((key) =>
+                        {
+                            LongPressApp(key);
+                        }),
+                        CommandParameter = item.AppID
+                    }
+                };
+                item.StateDescriptions.Add(AppsStatus.LongPress.ToString().ToLower(), longPressStateDescription);
             }
 
             InstalledApps = installedApps.ToList();
@@ -156,6 +172,12 @@ namespace TVApps.ViewModels
 
                 RefreshApps();
             }
+        }
+
+        private void LongPressApp(string AppID)
+        {
+            // TODO:
+            DebuggingUtils.Dbg(" +++++ long press app : " + AppID);
         }
 
         public void UpdateStateDescription(AppsStatus status)
@@ -222,6 +244,72 @@ namespace TVApps.ViewModels
             {
                 PinnedApps.Remove(AppID);
                 UpdatePinnedApps();
+            }
+        }
+
+        public void HideLongPressedApp(string appId)
+        {
+            InstalledApps = new List<AppShortcutInfo>(InstalledApps);
+            AppShortcutInfo longPressedApp = InstalledApps.Find(app => app.AppID.Equals(appId));
+            if (longPressedApp != null)
+            {
+                DebuggingUtils.Dbg("Hide the app icon : " + longPressedApp.AppID);
+                longPressedApp.SetVisible(false);
+            }
+        }
+
+        public void ShowLongPressedApp(string appId)
+        {
+            InstalledApps = new List<AppShortcutInfo>(InstalledApps);
+            AppShortcutInfo longPressedApp = InstalledApps.Find(app => app.AppID.Equals(appId));
+            if (longPressedApp != null)
+            {
+                DebuggingUtils.Dbg("Show the app icon : " + longPressedApp.AppID);
+                longPressedApp.SetVisible(true);
+            }
+        }
+
+        public void SetAppItemDim(string appId)
+        {
+            InstalledApps = new List<AppShortcutInfo>(InstalledApps);
+            foreach(AppShortcutInfo app in InstalledApps)
+            {
+                if (!app.AppID.Equals(appId))
+                {
+                    app.SetDim(true);
+                }
+            }
+        }
+
+        public void UnsetAppItemDim(string appId)
+        {
+            InstalledApps = new List<AppShortcutInfo>(InstalledApps);
+            foreach(AppShortcutInfo app in InstalledApps)
+            {
+                if (!app.AppID.Equals(appId))
+                {
+                    app.SetDim(false);
+                }
+            }
+        }
+
+        public void ShowLongPressOption(string appId)
+        {
+            InstalledApps = new List<AppShortcutInfo>(InstalledApps);
+            AppShortcutInfo longPressedApp = InstalledApps.Find(app => app.AppID.Equals(appId));
+            if (longPressedApp != null)
+            {
+                longPressedApp.ShowOptions();
+            }
+        }
+
+    public void HideLongPressOption(string appId)
+        {
+            InstalledApps = new List<AppShortcutInfo>(InstalledApps);
+            AppShortcutInfo longPressedApp = InstalledApps.Find(app => app.AppID.Equals(appId));
+            if (longPressedApp != null)
+            {
+                longPressedApp.HideOptions();
             }
         }
     }
