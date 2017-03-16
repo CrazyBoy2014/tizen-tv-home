@@ -77,10 +77,12 @@ namespace TVHome.Views
             this.TranslateTo(0, 1, 0);
 #pragma warning restore CS4014
             await this.FadeTo(0, 0);
+            IsVisible = false;
         }
 
         public override async void ShowPanel()
         {
+            IsVisible = true;
             isFocused = false;
             foreach (var item in PanelButtonStack.Children)
             {

@@ -8,6 +8,7 @@
 	<privilege>http://tizen.org/privilege/packagemanager.admin</privilege>
     <privilege>http://tizen.org/privilege/appmanager.launch</privilege>
     <privilege>http://tizen.org/privilege/externalstorage</privilege>
+	<privilege>http://tizen.org/privilege/keygrab</privilege>
   </privileges>
   <profile name="common" />
   <ui-application appid="org.tizen.example.TVHome.TizenTV" 

@@ -19,7 +19,9 @@ namespace LibTVRefCommonPortable.Utils
 {
     public interface IPlatformNotification
     {
-        void OnAppInstalled(string pkgID);
+        void OnHomeKeyPressed();
+
+	void OnAppInstalled(string pkgID);
 
         void OnAppUninstalled(string pkgID);
 

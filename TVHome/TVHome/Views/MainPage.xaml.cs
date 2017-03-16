@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2017 Samsung Electronics Co., Ltd
  *
  * Licensed under the Flora License, Version 1.1 (the "License");
@@ -35,6 +35,18 @@ namespace TVHome.Views
         private Panel currentSubPanel;
         public ICommand ChangeSubPanelCommand;
 
+        private async void PlayHideAnimation()
+        {
+            currentSubPanel?.TranslateTo(0.0, 100, 150);
+            await PageMainPanel.ScaleTo(0.0, 150);
+        }
+
+        private async void PlayShowAnimation()
+        {
+            currentSubPanel?.TranslateTo(0.0, 0.0, 150);
+            await PageMainPanel.ScaleTo(1.0, 150);
+        }
+
         public MainPage()
         {
             InitializeComponent();
@@ -43,16 +55,34 @@ namespace TVHome.Views
             SubPanelDictionary.Add("Apps", AppsSubPanel);
             SubPanelDictionary.Add("Settings", SettingsSubPanel);
 
+            App.SetHomeKeyListener((e, arg) => {
+                DebuggingUtils.Dbg("FIRED!!");
+                if (IsVisible)
+                {
+                    PlayHideAnimation();
+                    IsVisible = !IsVisible;
+                }
+                else
+                {
+                    IsVisible = !IsVisible;
+                    PageMainPanel.InitialFocusing();
+                    PlayShowAnimation();
+                }
+            });
+
             PageMainPanel.OnFocusedCommand = new Command<string>((key) =>
             {
                 DebuggingUtils.Dbg("MainPage : " + key);
-                if (currentSubPanel != null)
+                foreach (KeyValuePair<string, Panel> aPair in SubPanelDictionary)
                 {
-                    currentSubPanel.HidePanel();
+                    if (aPair.Key != key)
+                        aPair.Value.HidePanel();
+                    else
+                    {
+                        currentSubPanel = aPair.Value;
+                        currentSubPanel.ShowPanel();
+                    }
                 }
-
-                currentSubPanel = SubPanelDictionary[key];
-                currentSubPanel.ShowPanel();
             });
 
             RecentSubPanel.OnFocusedCommand = new Command(() =>

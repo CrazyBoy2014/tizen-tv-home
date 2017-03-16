@@ -5,11 +5,7 @@
              xmlns:Views="clr-namespace:TVHome.Views"
              xmlns:ViewModels="clr-namespace:TVHome.ViewModels"
              xmlns:Controls="clr-namespace:TVHome.Controls"
-             Appearing="OnAppearing"
-             BackgroundImage="background.jpg">
-    <ContentPage.BackgroundColor>
-        <Color>White</Color>
-    </ContentPage.BackgroundColor>
+             Appearing="OnAppearing">
     <ContentPage.BindingContext>
         <ViewModels:MainPageViewModel />
     </ContentPage.BindingContext>
@@ -21,7 +17,7 @@
                   RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0}"
                   RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0}"
                   Source="bg_dimmed.png"
-                  Opacity="0.95"/>
+                  Opacity="0.5"/>
 
             <Views:MainPanel x:Name="PageMainPanel"
                              RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.22}"

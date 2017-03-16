@@ -14,15 +14,19 @@
  * limitations under the License.
  */
 
+using System;
+using System.Threading;
 using LibTVRefCommonPortable.Utils;
 using LibTVRefCommonTizen.Ports;
 using Tizen.Applications;
+
 
 namespace TVHome.TizenTV
 {
     class Program : global::Xamarin.Forms.Platform.Tizen.FormsApplication
     {
         IPlatformNotification notification;
+        private Timer timerForKeyGrab;
 
         public static string AppResourcePath
         {
@@ -34,6 +38,14 @@ namespace TVHome.TizenTV
         {
             get;
             private set;
+        }
+
+        private void CallbackForKeyGrab(Object state)
+        {
+            MainWindow.KeyGrab(ElmSharp.EvasKeyEventArgs.PlatformHomeButtonName, true);
+            timerForKeyGrab.Dispose();
+            timerForKeyGrab = null;
+            DebuggingPort.D("KeyGrab finished");
         }
 
         protected override void OnCreate()
@@ -49,7 +61,26 @@ namespace TVHome.TizenTV
             LoadApplication(app);
 
             PackageManagerPort.RegisterCallbacks(notification);
-            MainWindow.KeyGrab(ElmSharp.EvasKeyEventArgs.PlatformHomeButtonName, true);
+
+	    MainWindow.KeyUp += KeyUpListener;
+            MainWindow.Alpha = true;
+
+            TimerCallback timerDelegate = new TimerCallback(CallbackForKeyGrab);
+            timerForKeyGrab = new Timer(timerDelegate, MainWindow, 3000, 0);
+
+        }
+
+        private void KeyUpListener(object sender, ElmSharp.EvasKeyEventArgs e)
+        {
+            DebuggingPort.D("Key Pressed :" + e.KeyName);
+            if (e.KeyName.CompareTo(ElmSharp.EvasKeyEventArgs.PlatformHomeButtonName) == 0)
+            {
+                MainWindow.Active();
+                if (notification != null)
+                {
+                    notification.OnHomeKeyPressed();
+                }
+            }
         }
 
         protected override void OnTerminate()
