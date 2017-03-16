@@ -44,7 +44,6 @@ namespace TVHome.Controls
 
         public override async void OnFocused(object sender, FocusEventArgs e)
         {
-            DebuggingUtils.Dbg(View.Width.ToString() + ", " + View.Height.ToString());
             if (OnFocusedCommand != null)
             {
                 OnFocusedCommand.Execute("");

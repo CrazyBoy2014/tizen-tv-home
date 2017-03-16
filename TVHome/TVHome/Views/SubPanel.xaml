@@ -3,13 +3,13 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:Views="clr-namespace:TVHome.Views"
              x:Class="TVHome.Views.SubPanel">
-    <ScrollView x:Name="PanelScrollView"
-                Orientation="Horizontal"
-                HorizontalOptions="Center">
-        <StackLayout x:Name="PanelButtonStack"
-                     Orientation="Horizontal"
-                     Padding="96,22,96,26"
-                     Spacing="78">
-        </StackLayout>
-    </ScrollView>
+  <ScrollView x:Name="PanelScrollView"
+              Orientation="Horizontal"
+              HorizontalOptions="Center">
+    <StackLayout x:Name="PanelButtonStack"
+                 Orientation="Horizontal"
+                 Padding="74,0,74,26"
+                 Spacing="34">
+    </StackLayout>
+  </ScrollView>
 </Views:Panel>
