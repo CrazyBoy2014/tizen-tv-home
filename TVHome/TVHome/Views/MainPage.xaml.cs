@@ -100,9 +100,9 @@ namespace TVHome.Views
             TVHomeImpl.GetInstance.AppShortcutControllerInstance.UpdatePinnedApps(pinnedAppList);
         }
 
-        public void RemovePinnedApp(string AppID)
+        public async void RemovePinnedApp(string AppID)
         {
-            Dictionary<string, string> PinnedApps = TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPinnedAppsAppIDs();
+            Dictionary<string, string> PinnedApps = await TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPinnedAppsAppIDs();
             if (PinnedApps.ContainsKey(AppID))
             {
                 PinnedApps.Remove(AppID);

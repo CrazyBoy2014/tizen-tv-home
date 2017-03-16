@@ -18,6 +18,8 @@ namespace TVApps.ViewModels
 {
     interface IAppsViewModel
     {
+        AppsStatus CurrentStatus { get; }
+
         void OnPropertyChanged(string name);
         void ChangeCurrentStatus(AppsStatus newStatus);
     }

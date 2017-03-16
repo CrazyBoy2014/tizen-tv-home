@@ -28,9 +28,9 @@ namespace TVHome
 
     public class App : Application, IPlatformNotification
     {
-        private static EventHandler<TVHomeEventArgs> BackKeyListener;
         private static EventHandler<TVHomeEventArgs> AppInstalledListener;
         private static EventHandler<TVHomeEventArgs> AppUninstalledListener;
+        private static EventHandler<TVHomeEventArgs> AppPinnedNotificationListener;
 
         public App()
         {
@@ -52,11 +52,6 @@ namespace TVHome
 
         }
 
-        public static void SetBackKeyListener(EventHandler<TVHomeEventArgs> listener)
-        {
-            BackKeyListener += listener;
-        }
-
         public static void SetAppInstalledListener(EventHandler<TVHomeEventArgs> listener)
         {
             AppInstalledListener += listener;
@@ -66,14 +61,9 @@ namespace TVHome
         {
             AppUninstalledListener += listener;
         }
-
-        public void OnBackKeyPressed()
+        public static void SetAppPinnedNotificationListener(EventHandler<TVHomeEventArgs> listener)
         {
-            DebuggingUtils.Dbg("[[[ Back Key ]]] ");
-            BackKeyListener.Invoke(this, new TVHomeEventArgs()
-            {
-                arg = "",
-            });
+            AppPinnedNotificationListener += listener;
         }
 
         public void OnAppInstalled(string pkgID)
@@ -91,6 +81,20 @@ namespace TVHome
             AppUninstalledListener.Invoke(this, new TVHomeEventArgs()
             {
                 arg = pkgID,
+            });
+        }
+
+        public void OnPinAppRequestReceived()
+        {
+
+        }
+
+        public void OnAppPinnedNotificationReceived(String AppID)
+        {
+            DebuggingUtils.Dbg("[[[ App Pinned ]]] " + AppID);
+            AppPinnedNotificationListener.Invoke(this, new TVHomeEventArgs()
+            {
+                arg = AppID,
             });
         }
     }

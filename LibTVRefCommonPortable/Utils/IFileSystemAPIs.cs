@@ -39,8 +39,13 @@ namespace LibTVRefCommonPortable.Utils
     public interface IFileSystemAPIs
     {
         Stream OpenFile(string filePath, UtilFileMode mode);
+
         void Flush(Stream stream);
+
         void CloseFile(Stream stream);
 
+        bool IsFileExist(String fileName);
+
+        bool IsFileReady(String fileName);
     }
 }

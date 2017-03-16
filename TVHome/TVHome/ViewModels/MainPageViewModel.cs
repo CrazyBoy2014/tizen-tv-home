@@ -82,26 +82,40 @@ namespace TVHome.ViewModels
             MakeRecentButtons();
 
             DebuggingUtils.Dbg("Reading Apps list");
-            AppList = TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPinnedAppsWithDefaultShortcuts();
+            AppList = TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetDefaultShortcuts();
             OnPropertyChanged("AppList");
+            UpdateAppList(null, null);
 
             //SettingsList = TVHomeImpl.GetInstance.AppShortcutControllerInstnace.ReadFromFile();
             SettingsList = TVHomeImpl.GetInstance.SettingShortcutControllerInstance.GetList();
             OnPropertyChanged("SettingsList");
 
-            TVHomeImpl.GetInstance.AppShortcutControllerInstance.AddFileSystemChangedListener(TestFunction);
+            TVHomeImpl.GetInstance.AppShortcutControllerInstance.AddFileSystemChangedListener(UpdateAppList);
+
+            App.SetAppPinnedNotificationListener((s, e) =>
+            {
+                // TODO : Make this for Move a pinned app/Show pinned apps(scroll to last)
+                if (e.arg.Length > 0)
+                {
+                    DebuggingUtils.Dbg("Move, AppID : " + e.arg);
+                }
+                else
+                {
+                    DebuggingUtils.Dbg("Show, Pinned Apps");
+                }
+            });
         }
 
 
-        private void TestFunction(object sender, EventArgs e)
+        private async void UpdateAppList(object sender, EventArgs e)
         {
-            AppList = TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPinnedAppsWithDefaultShortcuts();
+            AppList = await TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPinnedAppsWithDefaultShortcuts();
             OnPropertyChanged("AppList");
         }
 
-        private void MakeRecentButtons()
+        private async void MakeRecentButtons()
         {
-            RecentList = TVHomeImpl.GetInstance.RecentShortcutControllerInstance.GetList();
+            RecentList = await TVHomeImpl.GetInstance.RecentShortcutControllerInstance.GetList();
             if (RecentList != null)
             {
                 OnPropertyChanged("RecentList");

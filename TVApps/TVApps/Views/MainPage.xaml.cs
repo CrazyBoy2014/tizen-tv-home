@@ -85,16 +85,10 @@ namespace TVApps.Views
             }
         }
 
-        // TODO : Remove this if focus issue is solved!!!
-        static bool isBackKeyUsed = false;
-
         private async Task<bool> OnBackKeyPressedAtMain()
         {
-            // TODO : Remove isBackKeyUsed if focus issue is solved!!!
-            if (!AppList.IsFirstItemFocused &&
-                isBackKeyUsed == false)
+            if (!AppList.IsFirstItemFocused)
             {
-                isBackKeyUsed = true;
                 DebuggingUtils.Dbg("OnBackKeyPressedAtMain - focus move");
                 AppList.InitializeFocus();
                 return true;
@@ -110,7 +104,7 @@ namespace TVApps.Views
             }
             return true;
         }
-
+        /*
         protected override bool OnBackButtonPressed()
         {
             DebuggingUtils.Dbg("OnBackButtonPressed");
@@ -120,5 +114,6 @@ namespace TVApps.Views
             }, "");
             return true;
         }
+        */
     }
 }

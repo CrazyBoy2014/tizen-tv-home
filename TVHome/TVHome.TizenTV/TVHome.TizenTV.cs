@@ -16,6 +16,7 @@
 
 using LibTVRefCommonPortable.Utils;
 using LibTVRefCommonTizen.Ports;
+using Tizen.Applications;
 
 namespace TVHome.TizenTV
 {
@@ -49,18 +50,6 @@ namespace TVHome.TizenTV
 
             PackageManagerPort.RegisterCallbacks(notification);
             MainWindow.KeyGrab(ElmSharp.EvasKeyEventArgs.PlatformHomeButtonName, true);
-            MainWindow.KeyUp += KeyUpListener;
-        }
-
-        private void KeyUpListener(object sender, ElmSharp.EvasKeyEventArgs e)
-        {
-            if (e.KeyName.CompareTo(ElmSharp.EvasKeyEventArgs.PlatformBackButtonName) == 0)
-            {
-                if (notification != null)
-                {
-                    notification.OnBackKeyPressed();
-                }
-            }
         }
 
         protected override void OnTerminate()
@@ -70,7 +59,27 @@ namespace TVHome.TizenTV
             notification = null;
             PackageManagerPort.DeregisterCallbacks();
             MainWindow.KeyUngrab(ElmSharp.EvasKeyEventArgs.PlatformHomeButtonName);
-            MainWindow.KeyUp -= KeyUpListener;
+        }
+
+        protected override void OnAppControlReceived(AppControlReceivedEventArgs e)
+        {
+            DebuggingPort.D("OnAppControlReceived, " + e.ReceivedAppControl.Operation);
+            DebuggingPort.D("ApplicationId = " + e.ReceivedAppControl.ApplicationId);
+            DebuggingPort.D("CallerApplicationId = " + e.ReceivedAppControl.CallerApplicationId);
+
+            if (AppControlPort.AppAddedNotifyOperation.CompareTo(e.ReceivedAppControl.Operation) == 0)
+            {
+                DebuggingPort.D("App Added Notification");
+                string pinnedApp;
+                if (e.ReceivedAppControl.ExtraData.TryGet(AppControlPort.KeyAddedAppID, out pinnedApp))
+                {
+                    notification.OnAppPinnedNotificationReceived(pinnedApp);
+                }
+                else
+                {
+                    notification.OnAppPinnedNotificationReceived("");
+                }
+            }
         }
 
         static void Main(string[] args)

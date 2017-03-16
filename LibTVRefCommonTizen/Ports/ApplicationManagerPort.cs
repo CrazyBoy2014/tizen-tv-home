@@ -26,6 +26,8 @@ namespace LibTVRefCommonTizen.Ports
 {
     public class ApplicationManagerPort : IApplicationManagerAPIs
     {
+        private static String DefaultAppIcon = "AppIcon.png";
+
         public ApplicationManagerPort()
         {
             ApplicationManager.ApplicationLaunched += new EventHandler<ApplicationLaunchedEventArgs>(OnApplicationLaunched);
@@ -51,7 +53,7 @@ namespace LibTVRefCommonTizen.Ports
 
                 result[0] = (appInfo.Label != null) ? appInfo.Label : null;
                 result[1] = (appInfo.ApplicationId != null) ? appInfo.ApplicationId : null;
-                result[2] = (System.IO.File.Exists(appInfo.IconPath)) ? appInfo.IconPath : "AppIcon.png";
+                result[2] = (System.IO.File.Exists(appInfo.IconPath)) ? appInfo.IconPath : DefaultAppIcon;
                 resultList.Add(appInfo.ApplicationId, result);
             }
 
@@ -62,8 +64,6 @@ namespace LibTVRefCommonTizen.Ports
         {
             Dictionary<string, string> result = null;
             ApplicationInfo appInfo = null;
-            string[] icons = { "ic_black.png", "ic_blue.png", "ic_green.png", "ic_red.png", "ic_yellow.png", "AppIcon.png" };
-            Random random = new Random();
 
             try
             {
@@ -77,7 +77,7 @@ namespace LibTVRefCommonTizen.Ports
                 result = new Dictionary<string, string>();
                 result.Add("Label", appInfo.Label);
                 result.Add("ApplicationId", appInfo.ApplicationId);
-                result.Add("IconPath", (System.IO.File.Exists(appInfo.IconPath)) ? appInfo.IconPath : icons[random.Next(0, 6)]);
+                result.Add("IconPath", (System.IO.File.Exists(appInfo.IconPath)) ? appInfo.IconPath : DefaultAppIcon);
             }
             catch (Exception exception)
             {
@@ -126,7 +126,7 @@ namespace LibTVRefCommonTizen.Ports
 
                     result[0] = (appInfo.Label != null) ? appInfo.Label : null;
                     result[1] = (appInfo.ApplicationId != null) ? appInfo.ApplicationId : null;
-                    result[2] = (System.IO.File.Exists(appInfo.IconPath)) ? appInfo.IconPath : "AppIcon.png";
+                    result[2] = (System.IO.File.Exists(appInfo.IconPath)) ? appInfo.IconPath : DefaultAppIcon;
                     resultList.Add(appInfo.ApplicationId, result);
                 }
 

@@ -18,6 +18,7 @@ using LibTVRefCommonPortable.DataModels;
 using LibTVRefCommonPortable.Utils;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Xamarin.Forms;
 
 namespace TVApps.ViewModels
@@ -58,8 +59,13 @@ namespace TVApps.ViewModels
 
         private async void SetApps()
         {
-            PinnedApps = TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPinnedAppsAppIDs();
-            var installedApps = await TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetInstalledApps();
+            var pinnedAppsGettingTask = TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPinnedAppsAppIDs();
+            var installedAppsGettingTask = TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetInstalledApps();
+
+            await Task.WhenAll(pinnedAppsGettingTask, installedAppsGettingTask);
+
+            PinnedApps = pinnedAppsGettingTask.Result;
+            var installedApps = installedAppsGettingTask.Result;
 
             foreach (AppShortcutInfo item in installedApps)
             {
@@ -124,6 +130,7 @@ namespace TVApps.ViewModels
 
             InstalledApps = installedApps.ToList();
             SortApps(SortingOption);
+            UpdateStateDescription(ViewModel.CurrentStatus);
         }
 
         private void PinToggle(string key)
@@ -218,9 +225,9 @@ namespace TVApps.ViewModels
             RefreshApps();
         }
 
-        public void ResetPinnedApps()
+        public async void ResetPinnedApps()
         {
-            PinnedApps = TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPinnedAppsAppIDs();
+            PinnedApps = await TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPinnedAppsAppIDs();
         }
 
         public void UpdatePinnedApps()

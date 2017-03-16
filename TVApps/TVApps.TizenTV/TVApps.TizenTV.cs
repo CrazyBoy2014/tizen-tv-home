@@ -14,12 +14,14 @@
  * limitations under the License.
  */
 
+using System;
 using LibTVRefCommonPortable.Utils;
 using LibTVRefCommonTizen.Ports;
+using Tizen.Applications;
 
 namespace TVApps.TizenTV
 {
-    public class Program : Xamarin.Forms.Platform.Tizen.FormsApplication
+    public class Program : Xamarin.Forms.Platform.Tizen.FormsApplication, IAppLifeControl
     {
         IPlatformNotification notification;
 
@@ -48,18 +50,6 @@ namespace TVApps.TizenTV
             LoadApplication(app);
 
             PackageManagerPort.RegisterCallbacks(notification);
-            MainWindow.KeyUp += KeyUpListener;
-        }
-
-        private void KeyUpListener(object sender, ElmSharp.EvasKeyEventArgs e)
-        {
-            if (e.KeyName.CompareTo(ElmSharp.EvasKeyEventArgs.PlatformBackButtonName) == 0)
-            {
-                if (notification != null)
-                {
-                    notification.OnBackKeyPressed();
-                }
-            }
         }
 
         protected override void OnTerminate()
@@ -69,7 +59,17 @@ namespace TVApps.TizenTV
             notification = null;
             PackageManagerPort.DeregisterCallbacks();
             MainWindow.KeyUngrab(ElmSharp.EvasKeyEventArgs.PlatformBackButtonName);
-            MainWindow.KeyUp -= KeyUpListener;
+        }
+
+        protected override void OnAppControlReceived(AppControlReceivedEventArgs e)
+        {
+            DebuggingPort.D("OnAppControlReceived, " + e.ReceivedAppControl.Operation);
+
+            if (AppControlPort.AddAppOperation.CompareTo(e.ReceivedAppControl.Operation) == 0)
+            {
+                DebuggingPort.D("Add App Request");
+                notification.OnPinAppRequestReceived();
+            }
         }
 
         static void Main(string[] args)
@@ -78,6 +78,7 @@ namespace TVApps.TizenTV
 
             Xamarin.Forms.DependencyService.Register<DebuggingPort>();
             Xamarin.Forms.DependencyService.Register<DBPort>();
+            Xamarin.Forms.DependencyService.Register<IAppLifeControl>();
             Xamarin.Forms.DependencyService.Register<AppControlPort>();
             Xamarin.Forms.DependencyService.Register<PackageManagerPort>();
             Xamarin.Forms.DependencyService.Register<WifiModulePort>();
@@ -92,5 +93,9 @@ namespace TVApps.TizenTV
 
         }
 
+        public void SelfTerminate()
+        {
+            Exit();
+        }
     }
 }

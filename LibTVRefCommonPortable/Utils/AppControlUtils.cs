@@ -14,7 +14,6 @@
  * limitations under the License.
  */
 
-using LibTVRefCommonPortable.Utils;
 using Xamarin.Forms;
 
 namespace LibTVRefCommonPortable.Utils
@@ -29,6 +28,36 @@ namespace LibTVRefCommonPortable.Utils
             }
 
             DependencyService.Get<IAppControl>().SendLaunchRequest(PkgID);
+        }
+
+        public static void SendAddAppRequestToApps()
+        {
+            if (DependencyService.Get<IAppControl>() == null)
+            {
+                return;
+            }
+
+            DependencyService.Get<IAppControl>().SendAddAppRequestToApps();
+        }
+
+        public static void SendAppAddedNotificationToHome(string addedAddID)
+        {
+            if (DependencyService.Get<IAppControl>() == null)
+            {
+                return;
+            }
+
+            DependencyService.Get<IAppControl>().SendAppAddedNotificationToHome(addedAddID);
+        }
+
+        public static void SelfTerminate()
+        {
+            if (DependencyService.Get<IAppLifeControl>() == null)
+            {
+                return;
+            }
+
+            DependencyService.Get<IAppLifeControl>().SelfTerminate();
         }
     }
 }

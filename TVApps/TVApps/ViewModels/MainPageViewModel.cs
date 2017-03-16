@@ -103,6 +103,8 @@ namespace TVApps.ViewModels
 
         public event PropertyChangedEventHandler PropertyChanged;
 
+        private bool IsPinAppRequested;
+
         public MainPageViewModel()
         {
             DebuggingUtils.Dbg(">MainPageViewModel - Start");
@@ -127,14 +129,25 @@ namespace TVApps.ViewModels
             ButtonPinOkCommand = new Command(() =>
             {
                 appsHolder.UpdatePinnedApps();
-
                 ChangeCurrentStatus(AppsStatus.Default);
+
+                if(IsPinAppRequested)
+                {
+                    // TODO : check pinneed apps and a number of pinned apps
+                    AppControlUtils.SendAppAddedNotificationToHome("org.tizen.settings");
+                    AppControlUtils.SelfTerminate();
+                }
             });
 
             ButtonPinCancelCommand = new Command(() =>
             {
                 appsHolder.ResetPinnedApps();
                 ChangeCurrentStatus(AppsStatus.Default);
+
+                if (IsPinAppRequested)
+                {
+                    AppControlUtils.SelfTerminate();
+                }
             });
 
             SetLongPressCommand = new Command((appId) =>
@@ -162,10 +175,12 @@ namespace TVApps.ViewModels
                 appsHolder.UnsetAppItemDim((string) appId);
             });
 
-            App.SetBackKeyListener((s, e) =>
+
+            App.SetPinAppRequestListener((s, e) =>
             {
                 // TODO : check concurrency
-                ChangeCurrentStatus(AppsStatus.Default);
+                IsPinAppRequested = true;
+                ChangeCurrentStatus(AppsStatus.Pin);
             });
 
             DebuggingUtils.Dbg("<MainPageViewModel - End");

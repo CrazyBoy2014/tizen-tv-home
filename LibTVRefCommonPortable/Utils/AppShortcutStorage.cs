@@ -15,17 +15,14 @@
  */
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Xml;
 using System.Xml.Serialization;
 using System.IO;
 
 using LibTVRefCommonPortable.DataModels;
-using LibTVRefCommonPortable.Utils;
 
 using Xamarin.Forms;
+using System.Threading.Tasks;
+using System.Diagnostics;
 
 namespace LibTVRefCommonPortable.Utils
 {
@@ -100,76 +97,58 @@ namespace LibTVRefCommonPortable.Utils
             return pinnedAppsInfo;
         }
 
-        public static List<AppShortcutInfo> Read()
+        public static async Task<IEnumerable<AppShortcutInfo>> Read()
         {
             IFileSystemAPIs fileSystem = DependencyService.Get<IFileSystemAPIs>();
-            XmlSerializer serializer = new XmlSerializer(typeof(List<AppShortcutInfo>));
-            Stream fileStream = null;
 
-            try
+            if (fileSystem.IsFileExist(storagePath) == false)
             {
-                fileStream = fileSystem.OpenFile(storagePath, UtilFileMode.Open);
-                if (fileStream == null)
-                {
-                    DebuggingUtils.Dbg("OpenFile failed : " + storagePath);
-                    // TODO : Remove later, below lines are sample apps for demonstration.
-                    List<AppShortcutInfo> result = GetSampleList();
-                    Write(result);
-                    return result;
-                }
-
-                StreamReader streamReader = new StreamReader(fileStream);
-                List<AppShortcutInfo> list = (List<AppShortcutInfo>)serializer.Deserialize(streamReader);
-
-                return list;
-            }
-            catch (Exception e)
-            {
-                // TODO : recover xml file here!
-                DebuggingUtils.Err("XML Desearialize is failed, " + storagePath + ", " + e.Message);
+                // TODO : Modify default pinned Apps
+                DebuggingUtils.Err("Set Default Pinned Apps" + storagePath);
                 List<AppShortcutInfo> result = GetSampleList();
                 Write(result);
                 return result;
             }
-            finally
+
+            for (int i = 0; i < 5; i++)
             {
-                if (fileStream != null)
+                if (fileSystem.IsFileReady(storagePath))
                 {
-                    fileSystem.CloseFile(fileStream);
+                    break;
                 }
+                if (i >= 4)
+                {
+                    DebuggingUtils.Err("Can't open storage" + storagePath);
+                    return new List<AppShortcutInfo>();
+                }
+                await Task.Delay(100);
+                DebuggingUtils.Dbg("[" + i + "/5] Waiting for Writting" + storagePath);
+            }
+
+            using (Stream fileStream = fileSystem.OpenFile(storagePath, UtilFileMode.Open))
+            {
+                Debug.Assert(fileStream != null);
+
+                XmlSerializer serializer = new XmlSerializer(typeof(List<AppShortcutInfo>));
+                StreamReader streamReader = new StreamReader(fileStream);
+                List<AppShortcutInfo> list = (List<AppShortcutInfo>)serializer.Deserialize(streamReader);
+
+                return list;
             }
         }
 
         public static bool Write(IEnumerable<AppShortcutInfo> pinnedAppInfo)
         {
             IFileSystemAPIs fileSystem = DependencyService.Get<IFileSystemAPIs>();
-            XmlSerializer serializer = new XmlSerializer(typeof(List<AppShortcutInfo>));
-            Stream fileStream = null;
 
-            try
+            using (Stream fileStream = fileSystem.OpenFile(storagePath, UtilFileMode.Create))
             {
-                fileStream = fileSystem.OpenFile(storagePath, UtilFileMode.Create);
-                if (fileStream == null)
-                {
-                    return false;
-                }
+                Debug.Assert(fileStream != null);
 
+                XmlSerializer serializer = new XmlSerializer(typeof(List<AppShortcutInfo>));
                 StreamWriter streamWriter = new StreamWriter(fileStream);
                 serializer.Serialize(streamWriter, pinnedAppInfo);
                 streamWriter.Flush();
-            }
-            catch (Exception e)
-            {
-                DebuggingUtils.Err("XML Searialize is failed, " + storagePath + ", " + e.Message);
-                return false;
-            }
-            finally
-            {
-                if (fileStream != null)
-                {
-                    fileSystem.CloseFile(fileStream);
-                }
-
             }
 
             return true;

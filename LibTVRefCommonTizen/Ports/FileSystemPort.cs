@@ -32,11 +32,10 @@ namespace LibTVRefCommonTizen.Ports
         public Stream OpenFile(string filePath, UtilFileMode mode)
         {
             Stream fileStream = null;
-            DebuggingPort.D("Opening the file... " + filePath);
+            DebuggingPort.D("[" + mode.ToString() + "] Opening the file, " + filePath);
             try
             {
                 fileStream = new FileStream(filePath, (FileMode)mode);
-                DebuggingPort.D("Opened.");
             }
             catch (Exception exception)
             {
@@ -56,6 +55,33 @@ namespace LibTVRefCommonTizen.Ports
         {
             var fileStream = stream as FileStream;
             fileStream.Dispose();
+        }
+
+        public bool IsFileExist(String fileName)
+        {
+            return File.Exists(fileName);
+        }
+
+        public bool IsFileReady(String fileName)
+        {
+            try
+            {
+                using (FileStream inputStream = File.Open(fileName, FileMode.Open, FileAccess.Read, FileShare.None))
+                {
+                    if (inputStream.Length > 0)
+                    {
+                        return true;
+                    }
+                    else
+                    {
+                        return false;
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                return false;
+            }
         }
     }
 }

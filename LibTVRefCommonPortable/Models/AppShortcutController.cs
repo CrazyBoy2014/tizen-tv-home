@@ -26,6 +26,8 @@ namespace LibTVRefCommonPortable.Models
 {
     public class AppShortcutController
     {
+        private static String DefaultAppIcon = "AppIcon.png";
+
         public AppShortcutController()
         {
 
@@ -33,7 +35,6 @@ namespace LibTVRefCommonPortable.Models
 
         public async Task<IEnumerable<AppShortcutInfo>> GetInstalledApps()
         {
-            DebuggingUtils.Dbg(">AppShortcutController, GetInstalledApps - start");
             IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
             List<AppShortcutInfo> appShortcutInfoList = new List<AppShortcutInfo>();
 
@@ -64,11 +65,10 @@ namespace LibTVRefCommonPortable.Models
                 appShortcutInfoList.Add(appShortcutInfo);
             }
 
-            DebuggingUtils.Dbg("<AppShortcutController, GetInstalledApps - end");
             return appShortcutInfoList;
         }
 
-        private void AddAllAppsAndMediaHubShortcut(ref List<AppShortcutInfo> returnPinnedAppsInfo)
+        private void AddAllAppsAndMediaHubShortcut(ref List<ShortcutInfo> returnPinnedAppsInfo)
         {
             var allAppsStateDescription = new StateDescription()
             {
@@ -104,15 +104,20 @@ namespace LibTVRefCommonPortable.Models
             returnPinnedAppsInfo.Insert(1, mediaHubShortcutInfo);
         }
 
-        private void AppendAddPinShortcut(ref List<AppShortcutInfo> returnPinnedAppsInfo)
+        private void AppendAddPinShortcut(ref List<ShortcutInfo> returnPinnedAppsInfo)
         {
             var addPinStateDescription = new StateDescription()
             {
                 Label = "Add pin",
                 IconPath = "ic_tizen_home_list_addpin_normal.png",
-                Action = new AppControlAction
+                Action = new CommandAction()
                 {
-                    AppID = "org.tizen.example.TVApps.TizenTV",
+                    NextStateDescription = "default",
+                    Command = new Command<string>((key) =>
+                    {
+                        AppControlUtils.SendAddAppRequestToApps();
+                    }),
+                    CommandParameter = "",
                 }
             };
 
@@ -124,13 +129,12 @@ namespace LibTVRefCommonPortable.Models
             returnPinnedAppsInfo.Add(addPinShortcutInfo);
         }
 
-        private List<AppShortcutInfo> GetPinnedApps()
+        private async Task<List<ShortcutInfo>> GetPinnedApps()
         {
             IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
-            IEnumerable<AppShortcutInfo> pinned_apps_info = AppShortcutStorage.Read();
-            string[] icons = { "ic_black.png", "ic_blue.png", "ic_green.png", "ic_red.png", "ic_yellow.png", "AppIcon.png" };
+            IEnumerable<AppShortcutInfo> pinned_apps_info = await AppShortcutStorage.Read();
 
-            List<AppShortcutInfo> returnPinnedAppsInfo = new List<AppShortcutInfo>();
+            List<ShortcutInfo> returnPinnedAppsInfo = new List<ShortcutInfo>();
 
             foreach (AppShortcutInfo appShortcutInfo in pinned_apps_info)
             {
@@ -147,12 +151,11 @@ namespace LibTVRefCommonPortable.Models
                 appInfo.TryGetValue("Label", out appLabel);
                 appInfo.TryGetValue("IconPath", out appIconPath);
 
-                DebuggingUtils.Dbg("AppID: " + appShortcutInfo.AppID + ", Label : " + appLabel + " IconPath : " + appIconPath);
-                Random random = new Random();
+                DebuggingUtils.Dbg("AppID: " + appShortcutInfo.AppID + ", Label : " + appLabel);
                 var defaultStateDescription = new StateDescription()
                 {
                     Label = appLabel,
-                    IconPath = appIconPath ?? icons[random.Next(0, 6)],
+                    IconPath = appIconPath ?? DefaultAppIcon,
                     Action = new AppControlAction
                     {
                         AppID = appShortcutInfo.AppID,
@@ -168,9 +171,9 @@ namespace LibTVRefCommonPortable.Models
             return returnPinnedAppsInfo;
         }
 
-        public IEnumerable<AppShortcutInfo> GetPinnedAppsWithDefaultShortcuts()
+        public IEnumerable<ShortcutInfo> GetDefaultShortcuts()
         {
-            List<AppShortcutInfo> returnPinnedAppsInfo = GetPinnedApps();
+            List<ShortcutInfo> returnPinnedAppsInfo = new List<ShortcutInfo>();
 
             AddAllAppsAndMediaHubShortcut(ref returnPinnedAppsInfo);
             AppendAddPinShortcut(ref returnPinnedAppsInfo);
@@ -178,11 +181,20 @@ namespace LibTVRefCommonPortable.Models
             return returnPinnedAppsInfo;
         }
 
-        public Dictionary<string, string> GetPinnedAppsAppIDs()
+        public async Task<IEnumerable<ShortcutInfo>> GetPinnedAppsWithDefaultShortcuts()
+        {
+            List<ShortcutInfo> returnPinnedAppsInfo = await GetPinnedApps();
+
+            AddAllAppsAndMediaHubShortcut(ref returnPinnedAppsInfo);
+            AppendAddPinShortcut(ref returnPinnedAppsInfo);
+
+            return returnPinnedAppsInfo;
+        }
+
+        public async Task<Dictionary<string, string>> GetPinnedAppsAppIDs()
         {
             IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
-            IEnumerable<AppShortcutInfo> pinned_apps_info = AppShortcutStorage.Read();
-            string[] icons = { "ic_black.png", "ic_blue.png", "ic_green.png", "ic_red.png", "ic_yellow.png", "AppIcon.png" };
+            IEnumerable<AppShortcutInfo> pinned_apps_info = await AppShortcutStorage.Read();
 
             Dictionary<string, string> pinnedAppsDictionary = new Dictionary<string, string>();
 
@@ -197,12 +209,6 @@ namespace LibTVRefCommonPortable.Models
         public void UpdatePinnedApps(IEnumerable<AppShortcutInfo> pinnedAppsInfo)
         {
             AppShortcutStorage.Write(pinnedAppsInfo);
-        }
-
-        private bool AddAppShortcutChangedListener()
-        {
-            // TODO : register to Tizen app framework to get notification of app list change.
-            return false;
         }
 
         public void AddFileSystemChangedListener(EventHandler<EventArgs> eventListener)

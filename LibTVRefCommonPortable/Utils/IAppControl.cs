@@ -20,5 +20,9 @@ namespace LibTVRefCommonPortable.Utils
     public interface IAppControl
     {
         void SendLaunchRequest(string PkgID);
+
+        void SendAddAppRequestToApps();
+
+        void SendAppAddedNotificationToHome(string addedAddID);
     }
 }
