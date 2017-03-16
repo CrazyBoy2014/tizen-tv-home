@@ -5,7 +5,10 @@
              xmlns:Views="clr-namespace:TVHome.Views"
              xmlns:ViewModels="clr-namespace:TVHome.ViewModels"
              xmlns:Controls="clr-namespace:TVHome.Controls"
-             Appearing="OnAppearing">
+             Appearing="OnAppearing"
+             BackgroundImage="background.jpg"
+             CurrentStatus="{Binding CurrentStatus}"
+             SelectedMenuName="{Binding SelectedMenuName}">
     <ContentPage.BindingContext>
         <ViewModels:MainPageViewModel />
     </ContentPage.BindingContext>
@@ -24,12 +27,14 @@
                              RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0.21875}"
                              RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.6537}"
                              RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0.390625}"
+                             OnFocusedCommand="{Binding MainPanelFocusedCommand}"
                              ItemsSource="{Binding MainList}"/>
 
             <Views:SubThumbnailPanel x:Name="RecentSubPanel"
                             RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.224}"
                             RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
                             RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.89}"
+                            OnFocusedCommand="{Binding SubPanelFocusedCommand}"
                             ItemsSource="{Binding RecentList}" >
                 <Views:SubThumbnailPanel.ItemTemplate>
                     <DataTemplate>
@@ -42,6 +47,7 @@
                             RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.2370}"
                             RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
                             RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.8981}"
+                            OnFocusedCommand="{Binding SubPanelFocusedCommand}"
                             ItemsSource="{Binding AppList}">
             </Views:SubPanel>
 
@@ -49,6 +55,7 @@
                             RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.2370}"
                             RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
                             RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.8981}"
+                            OnFocusedCommand="{Binding SubPanelFocusedCommand}"
                             ItemsSource="{Binding SettingsList}">
                 <Views:SubPanel.ItemTemplate>
                     <DataTemplate>

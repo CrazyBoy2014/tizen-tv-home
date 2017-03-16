@@ -23,6 +23,7 @@ using LibTVRefCommonPortable.DataModels;
 using LibTVRefCommonPortable.Utils;
 using TVHome.ViewModels;
 using Xamarin.Forms;
+using System.Threading.Tasks;
 
 namespace TVHome.Views
 {
@@ -44,22 +45,28 @@ namespace TVHome.Views
                 return;
             }
 
+            HomeMenuItem menuIndex = HomeMenuItem.Recent;
             var index = 0;
             PanelButtonGrid.Children.Clear();
             foreach (ShortcutInfo item in ItemsSource)
             {
                 var button = new MainPanelButton();
                 button.View.BindingContext = item;
+                button.SetBinding(MainPanelButton.StatusProperty, new Binding("BindingContext.Status", source: button.View));
+                HomeMenuItem ItemName = menuIndex;
                 button.OnFocusedCommand = new Command(() =>
                 {
                     FocusPanel();
-                    OnFocusedCommand.Execute(item.StateDescriptions["default"].Label);
+                    OnFocusedCommand.Execute(ItemName);
                 });
                 button.OnClickedCommand = new Command(() =>
                 {
                     item.DoAction();
                 });
-                PanelButtonGrid.Children.Add(button.View, index++, 0);
+                PanelButtonGrid.Children.Add(button.View, index, 0);
+
+                index++;
+                menuIndex++;
             }
         }
 
@@ -71,22 +78,23 @@ namespace TVHome.Views
 
         public override async void FocusPanel()
         {
-            await PanelButtonGrid.TranslateTo(0, 0);
+            await this.TranslateTo(0, 0, 300);
         }
 
         public override async void HidePanel()
         {
-            await PanelButtonGrid.ScaleTo(0, 0);
+            await this.ScaleTo(0, 0);
         }
 
         public async void SelectPanel()
         {
-            await PanelButtonGrid.TranslateTo(0, -78);
+            await Task.Delay(300);
+            await this.TranslateTo(0, -78, 300);
         }
 
         public override async void ShowPanel()
         {
-            await PanelButtonGrid.ScaleTo(1, 0);
+            await this.ScaleTo(1, 0);
         }
     }
 }

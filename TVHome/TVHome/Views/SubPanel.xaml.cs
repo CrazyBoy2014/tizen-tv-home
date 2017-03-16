@@ -23,6 +23,7 @@ using LibTVRefCommonPortable.DataModels;
 using TVHome.ViewModels;
 using Xamarin.Forms;
 using LibTVRefCommonPortable.Utils;
+using System.Threading.Tasks;
 
 namespace TVHome.Views
 {
@@ -60,9 +61,9 @@ namespace TVHome.Views
                     button = new SubPanelReservedButton();
                 }
                 else
-				{
+                {
                     button = new SubPanelButton();
-				}
+                }
 
                 button.View.BindingContext = item;
                 button.OnFocusedCommand = new Command(() =>
@@ -150,6 +151,7 @@ namespace TVHome.Views
                 item.FindByName<Image>("ButtonDimmedImage").Opacity = 0;
             }
 
+            await Task.Delay(300);
 #pragma warning disable CS4014
             this.TranslateTo(0, -146, 300);
 #pragma warning restore CS4014

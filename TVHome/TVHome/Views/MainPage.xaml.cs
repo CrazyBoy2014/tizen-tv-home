@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Copyright (c) 2017 Samsung Electronics Co., Ltd
  *
  * Licensed under the Flora License, Version 1.1 (the "License");
@@ -22,6 +22,8 @@ using LibTVRefCommonPortable.DataModels;
 using LibTVRefCommonPortable.Models;
 using LibTVRefCommonPortable.Utils;
 using Xamarin.Forms;
+using TVHome.ViewModels;
+using System.Linq;
 
 namespace TVHome.Views
 {
@@ -30,32 +32,45 @@ namespace TVHome.Views
     /// </summary>
     public partial class MainPage : ContentPage
     {
+        public static readonly BindableProperty CurrentStatusProperty = BindableProperty.Create("CurrentStatus", typeof(HomeStatus), typeof(MainPage), default(HomeStatus));
+        public HomeStatus CurrentStatus
+        {
+            get { return (HomeStatus)GetValue(CurrentStatusProperty); }
+            set { SetValue(CurrentStatusProperty, value); }
+        }
 
-        private Dictionary<string, Panel> SubPanelDictionary;
-        private Panel currentSubPanel;
-        public ICommand ChangeSubPanelCommand;
+        public static readonly BindableProperty SelectedMenuNameProperty = BindableProperty.Create("SelectedMenuName", typeof(HomeMenuItem), typeof(MainPage), default(HomeMenuItem));
+        public HomeMenuItem SelectedMenuName
+        {
+            get { return (HomeMenuItem)GetValue(SelectedMenuNameProperty); }
+            set { SetValue(SelectedMenuNameProperty, value); }
+        }
+
+        private Dictionary<HomeMenuItem, Panel> SubPanelDictionary;
 
         private async void PlayHideAnimation()
         {
-            currentSubPanel?.TranslateTo(0.0, 100, 150);
+            SubPanelDictionary[SelectedMenuName]?.TranslateTo(0.0, 100, 150);
             await PageMainPanel.ScaleTo(0.0, 150);
         }
 
         private async void PlayShowAnimation()
         {
-            currentSubPanel?.TranslateTo(0.0, 0.0, 150);
+            SubPanelDictionary[SelectedMenuName]?.TranslateTo(0.0, 0.0, 150);
             await PageMainPanel.ScaleTo(1.0, 150);
         }
 
         public MainPage()
         {
             InitializeComponent();
-            SubPanelDictionary = new Dictionary<string, Panel>();
-            SubPanelDictionary.Add("Recent", RecentSubPanel);
-            SubPanelDictionary.Add("Apps", AppsSubPanel);
-            SubPanelDictionary.Add("Settings", SettingsSubPanel);
+            SubPanelDictionary = new Dictionary<HomeMenuItem, Panel>();
+            SubPanelDictionary.Add(HomeMenuItem.Recent, RecentSubPanel);
+            SubPanelDictionary.Add(HomeMenuItem.Apps, AppsSubPanel);
+            SubPanelDictionary.Add(HomeMenuItem.Settings, SettingsSubPanel);
+            PropertyChanged += MainPage_PropertyChanged;
 
-            App.SetHomeKeyListener((e, arg) => {
+            App.SetHomeKeyListener((e, arg) =>
+            {
                 DebuggingUtils.Dbg("FIRED!!");
                 if (IsVisible)
                 {
@@ -70,40 +85,62 @@ namespace TVHome.Views
                 }
             });
 
-            PageMainPanel.OnFocusedCommand = new Command<string>((key) =>
-            {
-                DebuggingUtils.Dbg("MainPage : " + key);
-                foreach (KeyValuePair<string, Panel> aPair in SubPanelDictionary)
-                {
-                    if (aPair.Key != key)
-                        aPair.Value.HidePanel();
-                    else
-                    {
-                        currentSubPanel = aPair.Value;
-                        currentSubPanel.ShowPanel();
-                    }
-                }
-            });
-
-            RecentSubPanel.OnFocusedCommand = new Command(() =>
-            {
-                PageMainPanel.SelectPanel();
-            });
-
-            AppsSubPanel.OnFocusedCommand = new Command(() =>
-            {
-                PageMainPanel.SelectPanel();
-            });
-
             AppsSubPanel.OnUnpinCommand = new Command<string>((appId) =>
             {
                 UnpinAppShortcutInfo(appId);
             });
+        }
 
-            SettingsSubPanel.OnFocusedCommand = new Command(() =>
+        private void MainPage_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+            DebuggingUtils.Dbg(e.PropertyName);
+            if (e.PropertyName.CompareTo("CurrentStatus") == 0)
             {
-                PageMainPanel.SelectPanel();
-            });
+                SetCurrentStatus(CurrentStatus);
+            }
+            else if (e.PropertyName.CompareTo("SelectedMenuName") == 0)
+            {
+                SelectMenu(SelectedMenuName);
+            }
+        }
+
+        private void SetCurrentStatus(HomeStatus status)
+        {
+            switch (status)
+            {
+                case HomeStatus.Default:
+                    break;
+                case HomeStatus.MainPanelFocused:
+                    PageMainPanel.ShowPanel();
+                    SelectMenu(SelectedMenuName);
+                    break;
+                case HomeStatus.SubPanelFocused:
+                    PageMainPanel.SelectPanel();
+                    break;
+                case HomeStatus.Move:
+                    break;
+                case HomeStatus.UnPin:
+                    break;
+            }
+        }
+
+        private void SelectMenu(HomeMenuItem panelName)
+        {
+            if (panelName == HomeMenuItem.NotSelected)
+            {
+                return;
+            }
+
+            IEnumerable<Panel> panels = from pair in SubPanelDictionary
+                                        where pair.Key != panelName
+                                        select pair.Value;
+
+            foreach (Panel panel in panels)
+            {
+                panel.HidePanel();
+            }
+
+            SubPanelDictionary[panelName].ShowPanel();
         }
 
         private void OnAppearing(object sender, EventArgs e)

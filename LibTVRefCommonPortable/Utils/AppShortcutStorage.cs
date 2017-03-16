@@ -116,11 +116,12 @@ namespace LibTVRefCommonPortable.Utils
                 {
                     break;
                 }
-                if (i >= 4)
+                else if (i >= 4)
                 {
                     DebuggingUtils.Err("Can't open storage" + storagePath);
                     return new List<AppShortcutInfo>();
                 }
+
                 await Task.Delay(100);
                 DebuggingUtils.Dbg("[" + i + "/5] Waiting for Writting" + storagePath);
             }

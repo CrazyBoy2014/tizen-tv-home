@@ -40,6 +40,7 @@ namespace TVHome.Views
             get { return (ICommand)GetValue(OnUnpinCommandProperty); }
             set { SetValue(OnUnpinCommandProperty, value); }
         }
+
         public static readonly BindableProperty ItemsSourceProperty = BindableProperty.Create("ItemsSource", typeof(IEnumerable<ShortcutInfo>), typeof(MainPanel));
 
         public IEnumerable<ShortcutInfo> ItemsSource

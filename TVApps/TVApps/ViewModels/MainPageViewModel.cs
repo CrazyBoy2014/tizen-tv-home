@@ -131,7 +131,7 @@ namespace TVApps.ViewModels
                 appsHolder.UpdatePinnedApps();
                 ChangeCurrentStatus(AppsStatus.Default);
 
-                if(IsPinAppRequested)
+                if (IsPinAppRequested)
                 {
                     // TODO : check pinneed apps and a number of pinned apps
                     AppControlUtils.SendAppAddedNotificationToHome("org.tizen.settings");
@@ -155,7 +155,7 @@ namespace TVApps.ViewModels
                 DebuggingUtils.Dbg(" === Set LongPress AppID : " + appId);
 
                 // 1. ItemCell will be dimmed
-                appsHolder.SetAppItemDim((string) appId);
+                appsHolder.SetAppItemDim((string)appId);
 
                 // 2. The selected icon on apps list will be moved
                 appsHolder.ShowLongPressOption((string)appId);
@@ -172,7 +172,7 @@ namespace TVApps.ViewModels
                 appsHolder.HideLongPressOption((string)appId);
 
                 // 3. ItemCell will be changed to normal
-                appsHolder.UnsetAppItemDim((string) appId);
+                appsHolder.UnsetAppItemDim((string)appId);
             });
 
 

@@ -279,7 +279,7 @@ namespace TVApps.ViewModels
         public void SetAppItemDim(string appId)
         {
             InstalledApps = new List<AppShortcutInfo>(InstalledApps);
-            foreach(AppShortcutInfo app in InstalledApps)
+            foreach (AppShortcutInfo app in InstalledApps)
             {
                 if (!app.AppID.Equals(appId))
                 {
@@ -291,7 +291,7 @@ namespace TVApps.ViewModels
         public void UnsetAppItemDim(string appId)
         {
             InstalledApps = new List<AppShortcutInfo>(InstalledApps);
-            foreach(AppShortcutInfo app in InstalledApps)
+            foreach (AppShortcutInfo app in InstalledApps)
             {
                 if (!app.AppID.Equals(appId))
                 {
@@ -310,7 +310,7 @@ namespace TVApps.ViewModels
             }
         }
 
-    public void HideLongPressOption(string appId)
+        public void HideLongPressOption(string appId)
         {
             InstalledApps = new List<AppShortcutInfo>(InstalledApps);
             AppShortcutInfo longPressedApp = InstalledApps.Find(app => app.AppID.Equals(appId));

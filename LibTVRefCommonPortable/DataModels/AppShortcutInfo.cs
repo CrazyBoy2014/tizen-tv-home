@@ -78,7 +78,7 @@ namespace LibTVRefCommonPortable.DataModels
             OnPropertyChanged("IsDim");
         }
 
-        public void  ShowOptions()
+        public void ShowOptions()
         {
             IsShowOptions = true;
             OnPropertyChanged("IsShowOptions");

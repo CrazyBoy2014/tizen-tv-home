@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+using LibTVRefCommonPortable.Utils;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -24,9 +25,18 @@ namespace LibTVRefCommonPortable.DataModels
 {
     public class HomeMenuAppShortcutInfo : ShortcutInfo
     {
+        public string Status { get; set; }
+
         public override void UpdateState()
         {
             SetCurrentState("default");
+        }
+
+        public void ChangeStatus(string status)
+        {
+            Status = status;
+            OnPropertyChanged("Status");
+            SetCurrentState(status);
         }
     }
 }

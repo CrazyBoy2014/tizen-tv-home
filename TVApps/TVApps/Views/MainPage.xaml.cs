@@ -102,8 +102,10 @@ namespace TVApps.Views
                 await this.Navigation.PopAsync();
                 return true;
             }
+
             return true;
         }
+
         /*
         protected override bool OnBackButtonPressed()
         {

@@ -61,6 +61,7 @@ namespace TVApps
         {
             AppUninstalledListener += listener;
         }
+
         public static void SetPinAppRequestListener(EventHandler<TVAppsEventArgs> listener)
         {
             PinAppRequestListener += listener;
@@ -91,6 +92,10 @@ namespace TVApps
         }
 
         public void OnAppPinnedNotificationReceived(string appID)
+        {
+        }
+
+        public void OnHomeKeyPressed()
         {
         }
     }
