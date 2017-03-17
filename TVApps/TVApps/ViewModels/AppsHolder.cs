@@ -197,11 +197,17 @@ namespace TVApps.ViewModels
                 item.CurrentStateDescription = item.StateDescriptions[tag];
                 switch (status)
                 {
+                    case AppsStatus.Default:
+                        item.SetChecked(false);
+                        item.SetDim(false);
+                        break;
                     case AppsStatus.Pin:
                         item.SetChecked(item.IsPinned);
                         break;
-
-                    default:
+                    case AppsStatus.LongPress:
+                        item.SetDim(true);
+                        break;
+                    case AppsStatus.Delete:
                         item.SetChecked(false);
                         break;
                 }
@@ -254,65 +260,18 @@ namespace TVApps.ViewModels
             }
         }
 
-        public void HideLongPressedApp(string appId)
-        {
-            InstalledApps = new List<AppShortcutInfo>(InstalledApps);
-            AppShortcutInfo longPressedApp = InstalledApps.Find(app => app.AppID.Equals(appId));
-            if (longPressedApp != null)
-            {
-                DebuggingUtils.Dbg("Hide the app icon : " + longPressedApp.AppID);
-                longPressedApp.SetVisible(false);
-            }
-        }
-
-        public void ShowLongPressedApp(string appId)
-        {
-            InstalledApps = new List<AppShortcutInfo>(InstalledApps);
-            AppShortcutInfo longPressedApp = InstalledApps.Find(app => app.AppID.Equals(appId));
-            if (longPressedApp != null)
-            {
-                DebuggingUtils.Dbg("Show the app icon : " + longPressedApp.AppID);
-                longPressedApp.SetVisible(true);
-            }
-        }
-
-        public void SetAppItemDim(string appId)
-        {
-            InstalledApps = new List<AppShortcutInfo>(InstalledApps);
-            foreach (AppShortcutInfo app in InstalledApps)
-            {
-                if (!app.AppID.Equals(appId))
-                {
-                    app.SetDim(true);
-                }
-            }
-        }
-
-        public void UnsetAppItemDim(string appId)
-        {
-            InstalledApps = new List<AppShortcutInfo>(InstalledApps);
-            foreach (AppShortcutInfo app in InstalledApps)
-            {
-                if (!app.AppID.Equals(appId))
-                {
-                    app.SetDim(false);
-                }
-            }
-        }
-
         public void ShowLongPressOption(string appId)
         {
-            InstalledApps = new List<AppShortcutInfo>(InstalledApps);
             AppShortcutInfo longPressedApp = InstalledApps.Find(app => app.AppID.Equals(appId));
             if (longPressedApp != null)
             {
+                longPressedApp.SetDim(false);
                 longPressedApp.ShowOptions();
             }
         }
 
         public void HideLongPressOption(string appId)
         {
-            InstalledApps = new List<AppShortcutInfo>(InstalledApps);
             AppShortcutInfo longPressedApp = InstalledApps.Find(app => app.AppID.Equals(appId));
             if (longPressedApp != null)
             {

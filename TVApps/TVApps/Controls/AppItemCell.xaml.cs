@@ -18,6 +18,7 @@ using LibTVRefCommonPortable.DataModels;
 using LibTVRefCommonPortable.Utils;
 using System;
 using System.ComponentModel;
+using System.Threading.Tasks;
 using System.Windows.Input;
 using Xamarin.Forms;
 
@@ -51,6 +52,13 @@ namespace TVApps.Controls
         {
             get { return (bool)GetValue(IsShowOptionsProperty); }
             set { SetValue(IsShowOptionsProperty, value); }
+        }
+
+        public static readonly BindableProperty IsDimProperty = BindableProperty.Create("IsDim", typeof(bool), typeof(AppItemCell), default(bool));
+        public bool IsDim
+        {
+            get { return (bool)GetValue(IsDimProperty); }
+            set { SetValue(IsDimProperty, value); }
         }
 
         public AppItemCell()
@@ -97,6 +105,12 @@ namespace TVApps.Controls
             }
             else if (e.PropertyName.CompareTo("IsShowOptions") == 0)
             {
+
+                // Set the icon status to default
+                ButtonImage.ScaleTo(1.0, 50);
+                ButtonImage.TranslateTo(0.0, 0.0, 50);
+                TextArea.TranslateTo(0.0, 0.0, 50);
+
                 if (IsShowOptions)
                 {
                     ButtonImage.TranslateTo(0, -50, 100);
@@ -108,6 +122,17 @@ namespace TVApps.Controls
                     ButtonImage.TranslateTo(0, 0, 100);
                     TextArea.TranslateTo(0, 0, 100);
                     TextArea.FadeTo(0.99, 100);
+                }
+            }
+            else if (e.PropertyName.CompareTo("IsDim") == 0)
+            {
+                if (IsDim)
+                {
+                    ItemDim.FadeTo(0.5, 100);
+                }
+                else
+                {
+                    ItemDim.FadeTo(0.0, 100);
                 }
             }
         }

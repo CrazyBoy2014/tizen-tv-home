@@ -154,11 +154,13 @@ namespace TVApps.ViewModels
             {
                 DebuggingUtils.Dbg(" === Set LongPress AppID : " + appId);
 
-                // 1. ItemCell will be dimmed
-                appsHolder.SetAppItemDim((string)appId);
+                // 1. Change Apps status to LongPress
+                // LongPress of AppsStatus will change ItemCell to be dimmed
+                ChangeCurrentStatus(AppsStatus.LongPress);
 
                 // 2. The selected icon on apps list will be moved
                 appsHolder.ShowLongPressOption((string)appId);
+
                 // 3. The option menu will be shown
 
             });
@@ -167,12 +169,15 @@ namespace TVApps.ViewModels
             {
                 DebuggingUtils.Dbg(" === Unset LongPress AppID : " + appId);
 
-                // 1. The option menu will be hidden
-                // 2. The selected icon will be moved
+                // 1. change Apps status to Default
+                // Default of AppsStatus will change ItemCell to be normal
+                ChangeCurrentStatus(AppsStatus.Default);
+
+                // 2. The option menu will be hidden
+
+                // 3. The selected icon will be moved
                 appsHolder.HideLongPressOption((string)appId);
 
-                // 3. ItemCell will be changed to normal
-                appsHolder.UnsetAppItemDim((string)appId);
             });
 
 
