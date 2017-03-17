@@ -56,8 +56,9 @@ namespace TVApps.Controls
             set;
         }
 
-        private static String ButtonImagePressed = "btn_tizen_dropdown_line_dimmed.9.png";
-        private static String ButtonImageReleased = "btn_tizen_dropdown_line_normal.9.png";
+        // TODO : revert this after 9 patch image is displaying properly
+        //private static String ButtonImagePressed = "btn_tizen_dropdown_line_dimmed.9.png";
+        //private static String ButtonImageReleased = "btn_tizen_dropdown_line_normal.9.png";
 
         public TVButton()
         {
@@ -69,13 +70,13 @@ namespace TVApps.Controls
 
         public void ButtonUpListener(Object sender, EventArgs e)
         {
-            BackgroundImage.Source = ButtonImageReleased;
+            //BackgroundImage.Source = ButtonImageReleased;
             Command?.Execute(CommandParameter);
         }
 
         public void ButtonDownListener(Object sender, EventArgs e)
         {
-            BackgroundImage.Source = ButtonImagePressed;
+            //BackgroundImage.Source = ButtonImagePressed;
         }
 
 

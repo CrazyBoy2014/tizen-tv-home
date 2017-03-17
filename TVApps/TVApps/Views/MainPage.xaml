@@ -81,16 +81,12 @@
 
       <!-- This StackLayout is temporary code for Long Press test -->
       <Button Grid.Row="0" Grid.Column="1"
-              Text="Set LongPress"
-              FontSize="30"
               Style="{StaticResource button}"
               Command="{Binding SetLongPressCommand}"
               CommandParameter="org.tizen.example.TVHome.TizenTV"
               VerticalOptions="FillAndExpand"
               HorizontalOptions="FillAndExpand"/>
       <Button Grid.Row="2" Grid.Column="1"
-              Text="UnSet LongPress"
-              FontSize="30"
               Style="{StaticResource button}"
               Command="{Binding UnSetLongPressCommand}"
               CommandParameter="org.tizen.example.TVHome.TizenTV"

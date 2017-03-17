@@ -85,10 +85,15 @@ namespace TVApps.Views
             }
         }
 
+        // TODO : remove this
+        private static bool IsBackKeyPressed;
+
         private async Task<bool> OnBackKeyPressedAtMain()
         {
-            if (!AppList.IsFirstItemFocused)
+            if (!AppList.IsFirstItemFocused &&
+                IsBackKeyPressed == false)
             {
+                IsBackKeyPressed = true;
                 DebuggingUtils.Dbg("OnBackKeyPressedAtMain - focus move");
                 AppList.InitializeFocus();
                 return true;
@@ -98,15 +103,13 @@ namespace TVApps.Views
             if (answer)
             {
                 DebuggingUtils.Dbg("OnBackKeyPressedAtMain - Yes");
-                // TODO : app screen inconized.
-                await this.Navigation.PopAsync();
+                AppControlUtils.SelfTerminate();
                 return true;
             }
 
             return true;
         }
 
-        /*
         protected override bool OnBackButtonPressed()
         {
             DebuggingUtils.Dbg("OnBackButtonPressed");
@@ -116,6 +119,5 @@ namespace TVApps.Views
             }, "");
             return true;
         }
-        */
     }
 }

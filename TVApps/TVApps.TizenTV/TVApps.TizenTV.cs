@@ -23,7 +23,8 @@ namespace TVApps.TizenTV
 {
     public class Program : Xamarin.Forms.Platform.Tizen.FormsApplication, IAppLifeControl
     {
-        IPlatformNotification notification;
+        private static Program instance;
+        private IPlatformNotification notification;
 
         public static string AppResourcePath
         {
@@ -74,11 +75,11 @@ namespace TVApps.TizenTV
 
         static void Main(string[] args)
         {
-            var app = new Program();
+            instance = new Program();
 
             Xamarin.Forms.DependencyService.Register<DebuggingPort>();
             Xamarin.Forms.DependencyService.Register<DBPort>();
-            Xamarin.Forms.DependencyService.Register<IAppLifeControl>();
+            Xamarin.Forms.DependencyService.Register<Program>();
             Xamarin.Forms.DependencyService.Register<AppControlPort>();
             Xamarin.Forms.DependencyService.Register<PackageManagerPort>();
             Xamarin.Forms.DependencyService.Register<WifiModulePort>();
@@ -87,15 +88,15 @@ namespace TVApps.TizenTV
             Xamarin.Forms.DependencyService.Register<ApplicationManagerPort>();
             Xamarin.Forms.DependencyService.Register<FileSystemPort>();
             // TODO : add true argument at end.
-            Xamarin.Forms.Platform.Tizen.Forms.Init(app);
+            Xamarin.Forms.Platform.Tizen.Forms.Init(instance);
 
-            app.Run(args);
+            instance.Run(args);
 
         }
 
         public void SelfTerminate()
         {
-            Exit();
+            instance.Exit();
         }
     }
 }

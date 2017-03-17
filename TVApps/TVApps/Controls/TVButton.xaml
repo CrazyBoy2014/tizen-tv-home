@@ -28,12 +28,13 @@
            HorizontalOptions="Center"
            TextColor="#F7F7F7"></Label>
 
+    <!--
     <Image Grid.Row="0" Grid.Column="0"
            x:Name="BackgroundImage"
            VerticalOptions="FillAndExpand"
            HorizontalOptions="FillAndExpand"
            Source="btn_tizen_dropdown_line_normal.9.png"/>
-
+    -->
     <Controls:CustomButton Grid.Row="0" Grid.Column="0"
                            x:Name="HiddenButton"
                            VerticalOptions="FillAndExpand"
