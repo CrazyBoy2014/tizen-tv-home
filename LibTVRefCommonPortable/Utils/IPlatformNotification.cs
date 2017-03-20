@@ -21,7 +21,9 @@ namespace LibTVRefCommonPortable.Utils
     {
         void OnHomeKeyPressed();
 
-	void OnAppInstalled(string pkgID);
+        void OnMenuKeyPressed();
+
+        void OnAppInstalled(string pkgID);
 
         void OnAppUninstalled(string pkgID);
 

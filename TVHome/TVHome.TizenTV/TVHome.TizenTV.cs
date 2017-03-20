@@ -43,6 +43,7 @@ namespace TVHome.TizenTV
         private void CallbackForKeyGrab(Object state)
         {
             MainWindow.KeyGrab(ElmSharp.EvasKeyEventArgs.PlatformHomeButtonName, true);
+            MainWindow.KeyGrab(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName, true);
             timerForKeyGrab.Dispose();
             timerForKeyGrab = null;
             DebuggingPort.D("KeyGrab finished");
@@ -81,6 +82,13 @@ namespace TVHome.TizenTV
                     notification.OnHomeKeyPressed();
                 }
             }
+            else if (e.KeyName.CompareTo(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName) == 0)
+            {
+                if (notification != null)
+                {
+                    notification.OnMenuKeyPressed();
+                }
+            }
         }
 
         protected override void OnTerminate()
@@ -90,6 +98,7 @@ namespace TVHome.TizenTV
             notification = null;
             PackageManagerPort.DeregisterCallbacks();
             MainWindow.KeyUngrab(ElmSharp.EvasKeyEventArgs.PlatformHomeButtonName);
+            MainWindow.KeyUngrab(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName);
         }
 
         protected override void OnAppControlReceived(AppControlReceivedEventArgs e)

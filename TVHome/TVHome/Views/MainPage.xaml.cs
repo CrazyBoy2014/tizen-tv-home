@@ -85,9 +85,22 @@ namespace TVHome.Views
                 }
             });
 
+            // TODO : this is for the unpin test.
+            App.SetMenuKeyListener((e, arg) =>
+            {
+                AppShortcutInfo item = null;
+                item = AppsSubPanel.GetFocusedItem() as AppShortcutInfo;
+
+                DebuggingUtils.Dbg("Menu key is pressed : " + item.AppID);
+                if (item != null && item.AppID != null)
+                {
+                    UnpinAppShortcutInfo(item.AppID);
+                }
+            });
+
             AppsSubPanel.OnUnpinCommand = new Command<string>((appId) =>
             {
-                UnpinAppShortcutInfo(appId);
+                //UnpinAppShortcutInfo(appId);
             });
         }
 
@@ -167,7 +180,7 @@ namespace TVHome.Views
             TVHomeImpl.GetInstance.AppShortcutControllerInstance.UpdatePinnedApps(pinnedAppList);
         }
 
-        public async void RemovePinnedApp(string AppID)
+        private async void RemovePinnedApp(string AppID)
         {
             Dictionary<string, string> PinnedApps = await TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPinnedAppsAppIDs();
             if (PinnedApps.ContainsKey(AppID))

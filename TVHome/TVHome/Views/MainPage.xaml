@@ -6,7 +6,6 @@
              xmlns:ViewModels="clr-namespace:TVHome.ViewModels"
              xmlns:Controls="clr-namespace:TVHome.Controls"
              Appearing="OnAppearing"
-             BackgroundImage="background.jpg"
              CurrentStatus="{Binding CurrentStatus}"
              SelectedMenuName="{Binding SelectedMenuName}">
     <ContentPage.BindingContext>

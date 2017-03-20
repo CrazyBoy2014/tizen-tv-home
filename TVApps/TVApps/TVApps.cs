@@ -98,5 +98,9 @@ namespace TVApps
         public void OnHomeKeyPressed()
         {
         }
+
+        public void OnMenuKeyPressed()
+        {
+        }
     }
 }

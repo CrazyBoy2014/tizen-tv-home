@@ -32,11 +32,17 @@ namespace TVHome.Views
     /// </summary>
     public partial class SubPanel : Panel
     {
+        private ShortcutInfo focusedItem;
         public SubPanel()
         {
             InitializeComponent();
             isFocused = false;
             PropertyChanged += OnItemsSourcePropertyChanged;
+        }
+
+        public ShortcutInfo GetFocusedItem()
+        {
+            return focusedItem;
         }
 
         private void OnItemsSourcePropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -68,25 +74,12 @@ namespace TVHome.Views
                 button.View.BindingContext = item;
                 button.OnFocusedCommand = new Command(() =>
                 {
+                    focusedItem = item;
                     FocusPanel();
                 });
                 button.OnClickedCommand = new Command(() =>
                 {
-                    if (item is AppShortcutInfo)
-                    {
-                        if (button is SubPanelAllAppsButton || button is SubPanelReservedButton)
-                        {
-                            item.DoAction();
-                        }
-                        else
-                        {
-                            OnUnpinCommand.Execute((item as AppShortcutInfo).AppID);
-                        }
-                    }
-                    else
-                    {
-                        item.DoAction();
-                    }
+                    item.DoAction();
                 });
                 PanelButtonStack.Children.Add(button.View);
             }

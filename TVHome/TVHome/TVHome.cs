@@ -29,6 +29,7 @@ namespace TVHome
     public class App : Application, IPlatformNotification
     {
         private static EventHandler<TVHomeEventArgs> HomeKeyListener;
+        private static EventHandler<TVHomeEventArgs> MenuKeyListener;
         private static EventHandler<TVHomeEventArgs> AppInstalledListener;
         private static EventHandler<TVHomeEventArgs> AppUninstalledListener;
         private static EventHandler<TVHomeEventArgs> AppPinnedNotificationListener;
@@ -58,7 +59,12 @@ namespace TVHome
             HomeKeyListener += listener;
         }
 
-	public static void SetAppInstalledListener(EventHandler<TVHomeEventArgs> listener)
+        public static void SetMenuKeyListener(EventHandler<TVHomeEventArgs> listener)
+        {
+            MenuKeyListener += listener;
+        }
+
+        public static void SetAppInstalledListener(EventHandler<TVHomeEventArgs> listener)
         {
             AppInstalledListener += listener;
         }
@@ -68,7 +74,7 @@ namespace TVHome
             AppUninstalledListener += listener;
         }
         
-	public static void SetAppPinnedNotificationListener(EventHandler<TVHomeEventArgs> listener)
+        public static void SetAppPinnedNotificationListener(EventHandler<TVHomeEventArgs> listener)
         {
             AppPinnedNotificationListener += listener;
         }
@@ -77,6 +83,15 @@ namespace TVHome
         {
             DebuggingUtils.Dbg("[[[ Home Key ]]] ");
             HomeKeyListener.Invoke(this, new TVHomeEventArgs()
+            {
+                arg = "",
+            });
+        }
+
+        public void OnMenuKeyPressed()
+        {
+            DebuggingUtils.Dbg("\" Menu Key \" ");
+            MenuKeyListener.Invoke(this, new TVHomeEventArgs()
             {
                 arg = "",
             });
