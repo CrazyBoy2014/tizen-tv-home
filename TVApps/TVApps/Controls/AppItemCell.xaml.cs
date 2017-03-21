@@ -108,20 +108,22 @@ namespace TVApps.Controls
 
                 // Set the icon status to default
                 ButtonImage.ScaleTo(1.0, 50);
-                ButtonImage.TranslateTo(0.0, 0.0, 50);
+                ButtonImage.TranslateTo(0.0, 0.0, 100);
                 TextArea.TranslateTo(0.0, 0.0, 50);
 
                 if (IsShowOptions)
                 {
-                    ButtonImage.TranslateTo(0, -50, 100);
-                    TextArea.TranslateTo(0, -50, 100);
+                    ButtonImage.TranslateTo(0, -80, 100);
+                    TextArea.TranslateTo(0, -80, 100);
                     TextArea.FadeTo(0.0, 100);
+                    OptionMenuArea.TranslateTo(0, -144, 100);
                 }
                 else
                 {
                     ButtonImage.TranslateTo(0, 0, 100);
                     TextArea.TranslateTo(0, 0, 100);
                     TextArea.FadeTo(0.99, 100);
+                    OptionMenuArea.TranslateTo(0, 0, 100);
                 }
             }
             else if (e.PropertyName.CompareTo("IsDim") == 0)
