@@ -128,9 +128,9 @@ namespace TVApps.Controls
         private async void ScrollToIndex(int index)
         {
             var StartX = AppUpperList.Children[index].X;
-            var LowerBound = StartX - 16 - 57 - (256 * 6) + 58;
+            var LowerBound = StartX - (240 * 6) - (16 * 7) - 56;
             LowerBound = LowerBound > 0 ? LowerBound : 0;
-            var UpperBound = StartX - 16 - 57 + 58;
+            var UpperBound = StartX - 16 - 56;
             UpperBound = UpperBound > 0 ? UpperBound : 0;
 
             // Is Focusable.
