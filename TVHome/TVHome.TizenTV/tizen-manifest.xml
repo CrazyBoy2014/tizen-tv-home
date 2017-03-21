@@ -1,35 +1,35 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <manifest package="TVHome.TizenTV" version="1.0.0" api-version="3.0" xmlns="http://tizen.org/ns/packages">
   <privileges>
     <privilege>http://tizen.org/privilege/bluetooth</privilege>
     <privilege>http://tizen.org/privilege/network.get</privilege>
     <privilege>http://tizen.org/privilege/network.set</privilege>
     <privilege>http://tizen.org/privilege/packagemanager.info</privilege>
-	<privilege>http://tizen.org/privilege/packagemanager.admin</privilege>
+    <privilege>http://tizen.org/privilege/packagemanager.admin</privilege>
     <privilege>http://tizen.org/privilege/appmanager.launch</privilege>
     <privilege>http://tizen.org/privilege/externalstorage</privilege>
-	<privilege>http://tizen.org/privilege/keygrab</privilege>
+    <privilege>http://tizen.org/privilege/keygrab</privilege>
   </privileges>
-  <profile name="common" />
-  <ui-application appid="org.tizen.example.TVHome.TizenTV" 
-					exec="TVHome.TizenTV.exe" 
-					multiple="false" 
-					nodisplay="false" 
-					taskmanage="true" 
-					type="dotnet" 
-					launch_mode="single">
+  <profile name="tv" />
+  <ui-application appid="org.tizen.example.TVHome.TizenTV"
+                  exec="TVHome.TizenTV.exe"
+                  multiple="false"
+                  nodisplay="false"
+                  taskmanage="true"
+                  type="dotnet"
+                  launch_mode="single">
     <icon>TVHome.TizenTV.png</icon>
     <label>Home</label>
   </ui-application>
   <ui-application appid="org.tizen.example.TVApps.TizenTV"
-					exec="TVApps.TizenTV.exe"
-					type="dotnet"
-					multiple="false"
-					taskmanage="false"
-					nodisplay="true"
-					launch_mode="single">
-	<icon>TVApps.TizenTV.png</icon>
-	<label>Apps</label>
-	</ui-application>
+                  exec="TVApps.TizenTV.exe"
+                  type="dotnet"
+                  multiple="false"
+                  taskmanage="false"
+                  nodisplay="true"
+                  launch_mode="single">
+    <icon>TVApps.TizenTV.png</icon>
+    <label>Apps</label>
+  </ui-application>
   <shortcut-list />
 </manifest>
