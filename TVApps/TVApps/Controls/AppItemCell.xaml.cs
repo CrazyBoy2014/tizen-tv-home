@@ -113,8 +113,8 @@ namespace TVApps.Controls
 
                 if (IsShowOptions)
                 {
-                    ButtonImage.TranslateTo(0, -80, 100);
-                    TextArea.TranslateTo(0, -80, 100);
+                    ButtonImage.TranslateTo(0, -90, 100);
+                    TextArea.TranslateTo(0, -90, 100);
                     TextArea.FadeTo(0.0, 100);
                     OptionMenuArea.TranslateTo(0, -144, 100);
                 }
