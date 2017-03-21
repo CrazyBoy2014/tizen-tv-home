@@ -49,10 +49,15 @@ namespace LibTVRefCommonTizen.Ports
 
             foreach (ApplicationInfo appInfo in applicationList)
             {
-                result = new string[3];
+                if (appInfo.Label == null ||
+                    appInfo.ApplicationId == null)
+                {
+                    continue;
+                }
 
-                result[0] = (appInfo.Label != null) ? appInfo.Label : null;
-                result[1] = (appInfo.ApplicationId != null) ? appInfo.ApplicationId : null;
+                result = new string[3];
+                result[0] = appInfo.Label;
+                result[1] = appInfo.ApplicationId;
                 result[2] = (System.IO.File.Exists(appInfo.IconPath)) ? appInfo.IconPath : DefaultAppIcon;
                 resultList.Add(appInfo.ApplicationId, result);
             }
@@ -96,17 +101,13 @@ namespace LibTVRefCommonTizen.Ports
                 Task<IEnumerable<ApplicationInfo>> task = ApplicationManager.GetInstalledApplicationsAsync();
                 string[] result;
 
-                if (task == null)
-                {
-                    DebuggingPort.D("GetInstalledApplication failed");
-                    return null;
-                }
-
                 IEnumerable<ApplicationInfo> installedList = await task;
 
                 foreach (var appInfo in installedList)
                 {
-                    if (appInfo.IsNoDisplay)
+                    if (appInfo.Label == null ||
+                    appInfo.ApplicationId == null ||
+                    appInfo.IsNoDisplay)
                     {
                         continue;
                     }
@@ -124,8 +125,8 @@ namespace LibTVRefCommonTizen.Ports
 
                     result = new string[3];
 
-                    result[0] = (appInfo.Label != null) ? appInfo.Label : null;
-                    result[1] = (appInfo.ApplicationId != null) ? appInfo.ApplicationId : null;
+                    result[0] = appInfo.Label;
+                    result[1] = appInfo.ApplicationId;
                     result[2] = (System.IO.File.Exists(appInfo.IconPath)) ? appInfo.IconPath : DefaultAppIcon;
                     resultList.Add(appInfo.ApplicationId, result);
                 }

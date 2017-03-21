@@ -121,18 +121,12 @@ namespace TVHome.Views
         {
             switch (status)
             {
-                case HomeStatus.Default:
-                    break;
                 case HomeStatus.MainPanelFocused:
                     PageMainPanel.ShowPanel();
                     SelectMenu(SelectedMenuName);
                     break;
                 case HomeStatus.SubPanelFocused:
                     PageMainPanel.SelectPanel();
-                    break;
-                case HomeStatus.Move:
-                    break;
-                case HomeStatus.UnPin:
                     break;
             }
         }

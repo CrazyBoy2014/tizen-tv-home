@@ -79,10 +79,15 @@ namespace LibTVRefCommonTizen.Ports
 
             foreach (var item in packages)
             {
-                result = new string[3];
+                if (item.Label == null ||
+                    item.Id == null)
+                {
+                    continue;
+                }
 
-                result[0] = (item.Label != null) ? item.Label : null;
-                result[1] = (item.Id != null) ? item.Id : null;
+                result = new string[3];
+                result[0] = item.Label;
+                result[1] = item.Id;
                 result[2] = (System.IO.File.Exists(item.IconPath)) ? item.IconPath : "AppIcon.png";
 
                 pkgList.Add(item.Label, result);
