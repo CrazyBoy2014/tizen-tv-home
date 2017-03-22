@@ -22,6 +22,7 @@ using System.ComponentModel;
 using LibTVRefCommonPortable.Utils;
 using System.Threading;
 using System.Threading.Tasks;
+using TVApps.Controls;
 
 namespace TVApps.Views
 {
@@ -42,6 +43,17 @@ namespace TVApps.Views
             InitializeComponent();
             PropertyChanged += MainPage_PropertyChanged;
             SetCurrntStatus(AppsStatus.Default);
+
+            // TODO: This code is temporary for menu option test
+            App.SetMenuKeyListener((e, arg) =>
+            {
+                DebuggingUtils.Dbg("[Apps] Menu key is pressed");
+
+                if (CurrentStatus != AppsStatus.LongPress)
+                {
+                    MessagingCenter.Send<MainPage, string>(this, "ChangeCurrentStatus", AppsStatus.LongPress.ToString());
+                }
+            });
         }
 
         private void SetCurrntStatus(AppsStatus status)
@@ -53,6 +65,7 @@ namespace TVApps.Views
                     FooterPin.IsVisible = false;
                     FooterDelete.IsVisible = false;
                     BackKeyInfo.Text = "Quit";
+                    AppList.InitializeFocus();
                     break;
                 case AppsStatus.Pin:
                     FooterNormal.IsVisible = false;
@@ -73,8 +86,6 @@ namespace TVApps.Views
                     BackKeyInfo.Text = "Back";
                     break;
             }
-
-            AppList.InitializeFocus();
         }
 
         private void MainPage_PropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -85,9 +96,6 @@ namespace TVApps.Views
             }
         }
 
-        // TODO : remove this
-        private static bool IsBackKeyPressed;
-
         private async Task<bool> OnBackKeyPressedAtMain()
         {
             DebuggingUtils.Dbg("OnBackKeyPressedAtMain - first item focused? " + AppList.IsFirstItemFocused);
@@ -97,10 +105,8 @@ namespace TVApps.Views
                 MessagingCenter.Send<MainPage, string>(this, "ChangeCurrentStatus", AppsStatus.Default.ToString());
             }
 
-            if (!AppList.IsFirstItemFocused &&
-                IsBackKeyPressed == false)
+            if (!AppList.IsFirstItemFocused)
             {
-                IsBackKeyPressed = true;
                 DebuggingUtils.Dbg("OnBackKeyPressedAtMain - focus move");
                 AppList.InitializeFocus();
                 return true;

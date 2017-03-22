@@ -18,6 +18,7 @@ using System;
 using LibTVRefCommonPortable.Utils;
 using LibTVRefCommonTizen.Ports;
 using Tizen.Applications;
+using System.Threading;
 
 namespace TVApps.TizenTV
 {
@@ -25,6 +26,7 @@ namespace TVApps.TizenTV
     {
         private static Program instance;
         private IPlatformNotification notification;
+        private Timer timerForKeyGrab;
 
         public static string AppResourcePath
         {
@@ -36,6 +38,13 @@ namespace TVApps.TizenTV
         {
             get;
             private set;
+        }
+        private void CallbackForKeyGrab(Object state)
+        {
+            MainWindow.KeyGrab(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName, true);
+            timerForKeyGrab.Dispose();
+            timerForKeyGrab = null;
+            DebuggingUtils.Dbg("KeyGrab finished");
         }
 
         protected override void OnCreate()
@@ -51,6 +60,23 @@ namespace TVApps.TizenTV
             LoadApplication(app);
 
             PackageManagerPort.RegisterCallbacks(notification);
+
+            MainWindow.KeyUp += KeyUpListener;
+
+            TimerCallback timerDelegate = new TimerCallback(CallbackForKeyGrab);
+            timerForKeyGrab = new Timer(timerDelegate, MainWindow, 3000, 0);
+        }
+
+        private void KeyUpListener(object sender, ElmSharp.EvasKeyEventArgs e)
+        {
+            DebuggingUtils.Dbg("[TVApps.TizenTV.cs] Key Pressed :" + e.KeyName);
+            if (e.KeyName.CompareTo(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName) == 0)
+            {
+                if (notification != null)
+                {
+                    notification.OnMenuKeyPressed();
+                }
+            }
         }
 
         protected override void OnTerminate()
@@ -60,6 +86,8 @@ namespace TVApps.TizenTV
             notification = null;
             PackageManagerPort.DeregisterCallbacks();
             MainWindow.KeyUngrab(ElmSharp.EvasKeyEventArgs.PlatformBackButtonName);
+            MainWindow.KeyUngrab(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName);
+
         }
 
         protected override void OnAppControlReceived(AppControlReceivedEventArgs e)

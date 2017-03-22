@@ -61,6 +61,13 @@ namespace TVApps.Controls
             set { SetValue(IsDimProperty, value); }
         }
 
+        public static readonly BindableProperty IsFocusedProperty = BindableProperty.Create("IsFocused", typeof(bool), typeof(AppItemCell), default(bool), BindingMode.TwoWay);
+        public bool IsFocused
+        {
+            get { return (bool)GetValue(IsFocusedProperty); }
+            set { SetValue(IsFocusedProperty, value); }
+        }
+
         public AppItemCell()
         {
             InitializeComponent();
@@ -105,11 +112,7 @@ namespace TVApps.Controls
             }
             else if (e.PropertyName.CompareTo("IsShowOptions") == 0)
             {
-
-                // Set the icon status to default
-                ButtonImage.ScaleTo(1.0, 50);
-                ButtonImage.TranslateTo(0.0, 0.0, 100);
-                TextArea.TranslateTo(0.0, 0.0, 50);
+                changeDefaultIconSize();
 
                 if (IsShowOptions)
                 {
@@ -139,6 +142,33 @@ namespace TVApps.Controls
             }
         }
 
+        public void changeDefaultIconSize()
+        {
+            ButtonImage.ScaleTo(1.0, 50);
+            ButtonImage.TranslateTo(0.0, 0.0, 100);
+            TextArea.TranslateTo(0.0, 0.0, 50);
+        }
+
+        public void ShowOptionMenu()
+        {
+            changeDefaultIconSize();
+
+            ButtonImage.TranslateTo(0, -90, 100);
+            TextArea.TranslateTo(0, -90, 100);
+            TextArea.FadeTo(0.0, 100);
+            OptionMenuArea.TranslateTo(0, -144, 100);
+        }
+
+        public void HideOptionMenu()
+        {
+            changeDefaultIconSize();
+
+            ButtonImage.TranslateTo(0, 0, 100);
+            TextArea.TranslateTo(0, 0, 100);
+            TextArea.FadeTo(0.99, 100);
+            OptionMenuArea.TranslateTo(0, 0, 100);
+        }
+
         private void ButtonTitle_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             if (e.PropertyName == "Width")
@@ -154,6 +184,9 @@ namespace TVApps.Controls
 
         private void OnFocused(object sender, EventArgs e)
         {
+            IsFocused = true;
+            OnPropertyChanged("IsFocused");
+
             OnFocusedCommand?.Execute("");
             ButtonImage.ScaleTo(1.32, 300);
             ButtonImage.TranslateTo(0.0, 2.0, 300);
@@ -169,6 +202,9 @@ namespace TVApps.Controls
 
         private void OnUnFocused(object sender, EventArgs e)
         {
+            IsFocused = false;
+            OnPropertyChanged("IsFocused");
+
             ButtonImage.ScaleTo(1.0, 300);
             ButtonImage.TranslateTo(0.0, 0.0, 300);
             TextArea.TranslateTo(0.0, 0.0, 300);

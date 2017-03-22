@@ -48,6 +48,12 @@ namespace TVApps.Controls
         }
 
         private int AppCount;
+        private ViewCell FocusedItem;
+
+        public ViewCell GetFocusedItem()
+        {
+            return FocusedItem;
+        }
 
         public bool IsFirstItemFocused
         {
@@ -58,10 +64,9 @@ namespace TVApps.Controls
                     return true;
                 }
 
-                return AppUpperList.Children[0].IsFocused;
+                return AppUpperList.Children[0].FindByName<Button>("ButtonFocusArea").IsFocused;
             }
         }
-
 
         public AppListView()
         {
@@ -99,6 +104,7 @@ namespace TVApps.Controls
                 viewCell.SetBinding(AppItemCell.IsCheckedProperty, new Binding("BindingContext.IsChecked", source: viewCell.View));
                 viewCell.SetBinding(AppItemCell.IsShowOptionsProperty, new Binding("BindingContext.IsShowOptions", source: viewCell.View));
                 viewCell.SetBinding(AppItemCell.IsDimProperty, new Binding("BindingContext.IsDim", source: viewCell.View));
+                viewCell.SetBinding(AppItemCell.IsFocusedProperty, new Binding("BindingContext.IsFocused", mode: BindingMode.TwoWay, source: viewCell.View));
                 viewCell.OnClickedCommand = new Command(() =>
 
                 {
@@ -107,6 +113,7 @@ namespace TVApps.Controls
                 var index = AppCount / 2;
                 viewCell.OnFocusedCommand = new Command(() =>
                 {
+                    FocusedItem = viewCell;
                     ScrollToIndex(index);
                 });
                 if (AppCount % 2 == 0)

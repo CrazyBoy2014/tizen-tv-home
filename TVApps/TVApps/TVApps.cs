@@ -28,6 +28,7 @@ namespace TVApps
 
     public class App : Application, IPlatformNotification
     {
+        private static EventHandler<TVAppsEventArgs> MenuKeyListener;
         private static EventHandler<TVAppsEventArgs> AppInstalledListener;
         private static EventHandler<TVAppsEventArgs> AppUninstalledListener;
         private static EventHandler<TVAppsEventArgs> PinAppRequestListener;
@@ -50,6 +51,11 @@ namespace TVApps
         protected override void OnResume()
         {
 
+        }
+
+        public static void SetMenuKeyListener(EventHandler<TVAppsEventArgs> listener)
+        {
+            MenuKeyListener += listener;
         }
 
         public static void SetAppInstalledListener(EventHandler<TVAppsEventArgs> listener)
@@ -101,6 +107,12 @@ namespace TVApps
 
         public void OnMenuKeyPressed()
         {
+            DebuggingUtils.Dbg("[APPS] Menu Key is pressed");
+            MenuKeyListener.Invoke(this, new TVAppsEventArgs()
+            {
+                arg = "",
+            });
         }
+
     }
 }

@@ -15,9 +15,7 @@
  */
 
 using System;
-using System.Collections.Generic;
 using System.Xml.Serialization;
-
 
 namespace LibTVRefCommonPortable.DataModels
 {
@@ -87,6 +85,27 @@ namespace LibTVRefCommonPortable.DataModels
                 {
                     isVisible = value;
                     OnPropertyChanged("IsVisible");
+                }
+            }
+        }
+
+        [XmlIgnore]
+        private bool isFocused { get; set; }
+
+        [XmlIgnore]
+        public bool IsFocused
+        {
+            get
+            {
+                return isFocused;
+            }
+
+            set
+            {
+                if (isFocused != value)
+                {
+                    isFocused = value;
+                    OnPropertyChanged("IsFocused");
                 }
             }
         }

@@ -153,31 +153,12 @@ namespace TVApps.ViewModels
 
             SetLongPressCommand = new Command((appId) =>
             {
-                DebuggingUtils.Dbg(" === Set LongPress AppID : " + appId);
-
-                // 1. Change Apps status to LongPress
-                // LongPress of AppsStatus will change ItemCell to be dimmed
                 ChangeCurrentStatus(AppsStatus.LongPress);
-
-                // 2. The selected icon on apps list will be moved
-                appsHolder.ShowLongPressOption(appId.ToString());
-
-                // 3. The option menu will be shown
-
             });
 
             UnSetLongPressCommand = new Command((appId) =>
             {
-                DebuggingUtils.Dbg(" === Unset LongPress AppID : " + appId);
-
-                // 1. change Apps status to Default
-                // Default of AppsStatus will change ItemCell to be normal
-                // 2. The option menu will be hidden
                 ChangeCurrentStatus(AppsStatus.Default);
-
-                // 3. The selected icon will be moved
-                //appsHolder.HideLongPressOption(appId.ToString());
-
             });
 
 

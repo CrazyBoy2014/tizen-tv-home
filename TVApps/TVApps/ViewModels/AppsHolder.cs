@@ -213,7 +213,14 @@ namespace TVApps.ViewModels
                         item.IsChecked = item.IsPinned;
                         break;
                     case AppsStatus.LongPress:
-                        item.IsDim = true;
+                        if (item.IsFocused)
+                        {
+                            item.IsShowOptions = true;
+                        }
+                        else
+                        {
+                            item.IsDim = true;
+                        }
                         break;
                     case AppsStatus.Delete:
                         item.IsChecked = false;

@@ -79,7 +79,7 @@
         <ColumnDefinition Width="50*" />
       </Grid.ColumnDefinitions>
 
-      <!-- This StackLayout is temporary code for Long Press test -->
+      <!-- TODO: This StackLayout is temporary code for Long Press test -->
       <Button Grid.Row="0" Grid.Column="1"
               Style="{StaticResource button}"
               Command="{Binding SetLongPressCommand}"
@@ -89,7 +89,6 @@
       <Button Grid.Row="2" Grid.Column="1"
               Style="{StaticResource button}"
               Command="{Binding UnSetLongPressCommand}"
-              CommandParameter="org.tizen.example.TVHome.TizenTV"
               VerticalOptions="FillAndExpand"
               HorizontalOptions="FillAndExpand"/>
 
