@@ -46,7 +46,7 @@ namespace TVHome.Views
             }
 
             HomeMenuItem menuIndex = HomeMenuItem.Recent;
-            var index = 0;
+            var index = 1;
             PanelButtonGrid.Children.Clear();
             foreach (ShortcutInfo item in ItemsSource)
             {
@@ -56,6 +56,7 @@ namespace TVHome.Views
                 HomeMenuItem ItemName = menuIndex;
                 button.OnFocusedCommand = new Command(() =>
                 {
+                    PanelButtonGrid.RaiseChild(button.View);
                     FocusPanel();
                     OnFocusedCommand.Execute(ItemName);
                 });
@@ -63,11 +64,12 @@ namespace TVHome.Views
                 {
                     item.DoAction();
                 });
-                PanelButtonGrid.Children.Add(button.View, index, 0);
+                PanelButtonGrid.Children.Add(button.View,index,0);
 
                 index++;
                 menuIndex++;
             }
+            PanelButtonGrid.ForceLayout();
         }
 
         public void InitialFocusing()
