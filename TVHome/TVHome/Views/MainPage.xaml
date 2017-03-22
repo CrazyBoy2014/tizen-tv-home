@@ -33,12 +33,8 @@
                             RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
                             RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.89}"
                             OnFocusedCommand="{Binding SubPanelFocusedCommand}"
-                            ItemsSource="{Binding RecentList}" >
-                <Views:SubThumbnailPanel.ItemTemplate>
-                    <DataTemplate>
-                        <Controls:SubPanelThumbnailButton/>
-                    </DataTemplate>
-                </Views:SubThumbnailPanel.ItemTemplate>
+                            ItemsSource="{Binding RecentList}"
+                            ShowNoContentsInfo="{Binding IsShowNoRecentContents}">
             </Views:SubThumbnailPanel>
 
             <Views:SubPanel x:Name="AppsSubPanel"

@@ -31,6 +31,12 @@ namespace TVHome.Views
     /// </summary>
     public partial class SubThumbnailPanel : Panel
     {
+        public static readonly BindableProperty ShowNoContentsInfoProperty = BindableProperty.Create("ShowNoContentsInfo", typeof(bool), typeof(SubThumbnailPanel), default(bool));
+        public bool ShowNoContentsInfo
+        {
+            get { return (bool)GetValue(ShowNoContentsInfoProperty); }
+            set { SetValue(ShowNoContentsInfoProperty, value); }
+        }
         public SubThumbnailPanel()
         {
             InitializeComponent();
@@ -40,7 +46,22 @@ namespace TVHome.Views
 
         private void OnItemsSourcePropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName != "ItemsSource")
+            if (e.PropertyName == "ShowNoContentsInfo")
+            {
+                if (ShowNoContentsInfo)
+                {
+                    PanelScrollView.IsVisible = false;
+                    NoContentInfo.IsVisible = true;
+                    HidePanel();
+                    return;
+                }
+                else
+                {
+                    PanelScrollView.IsVisible = true;
+                    NoContentInfo.IsVisible = false;
+                }
+            }
+            else if (e.PropertyName != "ItemsSource")
             {
                 return;
             }
@@ -48,7 +69,7 @@ namespace TVHome.Views
             PanelButtonStack.Children.Clear();
             foreach (ShortcutInfo item in ItemsSource)
             {
-                var button = ItemTemplate.CreateContent() as PanelButton;
+                PanelButton button = new SubPanelThumbnailButton();
                 button.View.BindingContext = item;
                 button.OnFocusedCommand = new Command(() =>
                 {
@@ -66,33 +87,49 @@ namespace TVHome.Views
 
         public override async void HidePanel()
         {
-            isFocused = false;
-            foreach (var item in PanelButtonStack.Children)
+            if (NoContentInfo.IsVisible)
             {
-                item.IsEnabled = false;
+#pragma warning disable CS4014
+                this.TranslateTo(0, 1, 0);
+#pragma warning restore CS4014
+                await this.FadeTo(0, 0);
             }
+            else
+            {
+                isFocused = false;
+                foreach (var item in PanelButtonStack.Children)
+                {
+                    item.IsEnabled = false;
+                }
 
 #pragma warning disable CS4014
-            PanelScrollView.ScrollToAsync(0, 0, true);
-            this.TranslateTo(0, 1, 0);
+                PanelScrollView.ScrollToAsync(0, 0, true);
+                this.TranslateTo(0, 1, 0);
 #pragma warning restore CS4014
-            await this.FadeTo(0, 0);
-            IsVisible = false;
+                await this.FadeTo(0, 0);
+            }
         }
 
         public override async void ShowPanel()
         {
-            IsVisible = true;
-            isFocused = false;
-            foreach (var item in PanelButtonStack.Children)
+            if (NoContentInfo.IsVisible)
             {
-                item.IsEnabled = true;
+                NoContentInfo.IsEnabled = false;
+                await this.FadeTo(0.8, 0);
             }
+            else
+            {
+                isFocused = false;
+                foreach (var item in PanelButtonStack.Children)
+                {
+                    item.IsEnabled = true;
+                }
 
 #pragma warning disable CS4014
-            this.TranslateTo(0, 0, 0);
+                this.TranslateTo(0, 0, 0);
 #pragma warning restore CS4014
-            await this.FadeTo(0.3, 0);
+                await this.FadeTo(0.3, 0);
+            }
         }
 
         public override async void FocusPanel()

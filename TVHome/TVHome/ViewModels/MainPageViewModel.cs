@@ -20,6 +20,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows.Input;
 using System.Threading.Tasks;
+using System.Linq;
 using LibTVRefCommonPortable.DataModels;
 using LibTVRefCommonPortable.Utils;
 using Xamarin.Forms;
@@ -56,6 +57,8 @@ namespace TVHome.ViewModels
 
         public HomeStatus CurrentStatus { get; private set; }
         public HomeMenuItem SelectedMenuName { get; private set; }
+
+        public bool IsShowNoRecentContents { get; set;}
 
         public event PropertyChangedEventHandler PropertyChanged;
 
@@ -207,10 +210,16 @@ namespace TVHome.ViewModels
         private async void MakeRecentButtons()
         {
             RecentList = await TVHomeImpl.GetInstance.RecentShortcutControllerInstance.GetList();
-            if (RecentList != null)
+            if (RecentList.Count<ShortcutInfo>() > 0)
             {
+                IsShowNoRecentContents = false;
                 OnPropertyChanged("RecentList");
             }
+            else
+            {
+                IsShowNoRecentContents = true;
+            }
+            OnPropertyChanged("IsShowNoRecentContents");
         }
 
         public void OnPropertyChanged(string name)
