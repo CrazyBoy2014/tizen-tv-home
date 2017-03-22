@@ -50,6 +50,7 @@
     <Compile Include="Ports\BTModulePort.cs" />
     <Compile Include="Ports\DBPort.cs" />
     <Compile Include="Ports\DebuggingPort.cs" />
+    <Compile Include="Ports\ElmPort.cs" />
     <Compile Include="Ports\FileSystemPort.cs" />
     <Compile Include="Ports\FileSystemWatcherPort.cs" />
     <Compile Include="Ports\PackageManagerPort.cs" />

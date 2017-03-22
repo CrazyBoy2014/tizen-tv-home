@@ -6,7 +6,7 @@
     <RelativeLayout Opacity="0.99">
         <BoxView x:Name="ButtonBox"
                 WidthRequest="320"
-                HeightRequest="160"
+                HeightRequest="180"
                 Opacity="0"/>
         <Image x:Name="ThumbnailImage"
                 RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToView, ElementName=ButtonBox, Property=Width, Factor=1}"

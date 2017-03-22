@@ -19,6 +19,7 @@ using System.Threading;
 using LibTVRefCommonPortable.Utils;
 using LibTVRefCommonTizen.Ports;
 using Tizen.Applications;
+using ElmSharp;
 
 
 namespace TVHome.TizenTV
@@ -27,6 +28,7 @@ namespace TVHome.TizenTV
     {
         IPlatformNotification notification;
         private Timer timerForKeyGrab;
+        private Timer timerForIconified;
 
         public static string AppResourcePath
         {
@@ -44,9 +46,17 @@ namespace TVHome.TizenTV
         {
             MainWindow.KeyGrab(ElmSharp.EvasKeyEventArgs.PlatformHomeButtonName, true);
             MainWindow.KeyGrab(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName, true);
+            ElmPort.SetKeyGrabExclusively((IntPtr)(MainWindow), ElmSharp.EvasKeyEventArgs.PlatformHomeButtonName);
             timerForKeyGrab.Dispose();
             timerForKeyGrab = null;
             DebuggingPort.D("KeyGrab finished");
+        }
+
+        private void CallbackForIconified(Object state)
+        {
+            ElmPort.SetIconified((IntPtr)MainWindow, true);
+            timerForIconified.Dispose();
+            timerForIconified = null;
         }
 
         protected override void OnCreate()
@@ -63,12 +73,11 @@ namespace TVHome.TizenTV
 
             PackageManagerPort.RegisterCallbacks(notification);
 
-	    MainWindow.KeyUp += KeyUpListener;
+            MainWindow.KeyUp += KeyUpListener;
             MainWindow.Alpha = true;
 
             TimerCallback timerDelegate = new TimerCallback(CallbackForKeyGrab);
-            timerForKeyGrab = new Timer(timerDelegate, MainWindow, 3000, 0);
-
+            timerForKeyGrab = new Timer(timerDelegate, null, 3000, 0);
         }
 
         private void KeyUpListener(object sender, ElmSharp.EvasKeyEventArgs e)
@@ -76,10 +85,17 @@ namespace TVHome.TizenTV
             DebuggingPort.D("Key Pressed :" + e.KeyName);
             if (e.KeyName.CompareTo(ElmSharp.EvasKeyEventArgs.PlatformHomeButtonName) == 0)
             {
-                MainWindow.Active();
-                if (notification != null)
+                if (ElmPort.GetIconified((IntPtr)MainWindow) == true)
+                {
+                    ElmPort.SetIconified((IntPtr)MainWindow, false);
+                    MainWindow.Active();
+                    notification.OnHomeKeyPressed();
+                }
+                else
                 {
                     notification.OnHomeKeyPressed();
+                    TimerCallback timerDelegate = new TimerCallback(CallbackForIconified);
+                    timerForIconified = new Timer(timerDelegate, null, 200, 0);
                 }
             }
             else if (e.KeyName.CompareTo(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName) == 0)

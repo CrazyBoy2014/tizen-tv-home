@@ -1,6 +1,6 @@
 ﻿{
   "dependencies": {
-    "ElmSharp": "1.1.0-beta-014",
+    "ElmSharp": "1.1.0-beta-015",
     "Microsoft.NETCore.App": "1.1.0",
     "Tizen.Library": "1.0.0-pre2",
     "Xamarin.Forms": "2.3.3.193",

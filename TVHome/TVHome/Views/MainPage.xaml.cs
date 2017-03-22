@@ -32,6 +32,7 @@ namespace TVHome.Views
     /// </summary>
     public partial class MainPage : ContentPage
     {
+        private bool Iconified = false;
         public static readonly BindableProperty CurrentStatusProperty = BindableProperty.Create("CurrentStatus", typeof(HomeStatus), typeof(MainPage), default(HomeStatus));
         public HomeStatus CurrentStatus
         {
@@ -71,18 +72,16 @@ namespace TVHome.Views
 
             App.SetHomeKeyListener((e, arg) =>
             {
-                DebuggingUtils.Dbg("FIRED!!");
-                if (IsVisible)
+                if (Iconified == true)
                 {
-                    PlayHideAnimation();
-                    IsVisible = !IsVisible;
-                }
-                else
-                {
-                    IsVisible = !IsVisible;
                     PageMainPanel.InitialFocusing();
                     PlayShowAnimation();
                 }
+                else
+                {
+                    PlayHideAnimation();
+                }
+                Iconified = !Iconified;
             });
 
             // TODO : this is for the unpin test.
