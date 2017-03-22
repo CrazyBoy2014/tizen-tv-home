@@ -75,7 +75,7 @@ namespace TVApps.ViewModels
                     continue;
                 }
 
-                item.SetPinned(PinnedApps.ContainsKey(item.AppID));
+                item.IsPinned = PinnedApps.ContainsKey(item.AppID);
 
                 var pinStateDescription = new StateDescription()
                 {
@@ -135,18 +135,25 @@ namespace TVApps.ViewModels
 
         private void PinToggle(string key)
         {
+            AppShortcutInfo selectedApp = InstalledApps.FirstOrDefault(a => a.AppID == key);
+            if (selectedApp == null)
+            {
+                DebuggingUtils.Err("Failed to Pin!!!, Nothing selected, AppID = " + key);
+                return;
+            }
+
             if (PinnedApps.ContainsKey(key))
             {
                 DebuggingUtils.Dbg("UnPin!");
-                InstalledApps.FirstOrDefault(a => a.AppID == key)?.SetChecked(false);
-                InstalledApps.FirstOrDefault(a => a.AppID == key)?.SetPinned(false);
+                selectedApp.IsChecked = false;
+                selectedApp.IsPinned = false;
                 PinnedApps.Remove(key);
             }
             else
             {
                 DebuggingUtils.Dbg("Pin!");
-                InstalledApps.FirstOrDefault(a => a.AppID == key)?.SetChecked(true);
-                InstalledApps.FirstOrDefault(a => a.AppID == key)?.SetPinned(true);
+                selectedApp.IsChecked = true;
+                selectedApp.IsPinned = true;
                 PinnedApps.Add(key, key);
             }
         }
@@ -198,29 +205,30 @@ namespace TVApps.ViewModels
                 switch (status)
                 {
                     case AppsStatus.Default:
-                        item.SetChecked(false);
-                        item.SetDim(false);
+                        item.IsChecked = false;
+                        item.IsDim = false;
+                        item.IsShowOptions = false;
                         break;
                     case AppsStatus.Pin:
-                        item.SetChecked(item.IsPinned);
+                        item.IsChecked = item.IsPinned;
                         break;
                     case AppsStatus.LongPress:
-                        item.SetDim(true);
+                        item.IsDim = true;
                         break;
                     case AppsStatus.Delete:
-                        item.SetChecked(false);
+                        item.IsChecked = false;
                         break;
                 }
 
-                item.SetPinned(PinnedApps.ContainsKey(item.AppID));
+                item.IsPinned = PinnedApps.ContainsKey(item.AppID);
             }
 
             ViewModel.OnPropertyChanged("InstalledAppList");
         }
 
-        // Just use to update list view which is binding
         private void RefreshApps()
         {
+            // Only updating elements of InstalledApps is not update the GUI.
             InstalledApps = new List<AppShortcutInfo>(InstalledApps);
             ViewModel.OnPropertyChanged("InstalledAppList");
         }
@@ -265,8 +273,8 @@ namespace TVApps.ViewModels
             AppShortcutInfo longPressedApp = InstalledApps.Find(app => app.AppID.Equals(appId));
             if (longPressedApp != null)
             {
-                longPressedApp.SetDim(false);
-                longPressedApp.ShowOptions();
+                longPressedApp.IsDim = false;
+                longPressedApp.IsShowOptions = true;
             }
         }
 
@@ -275,7 +283,7 @@ namespace TVApps.ViewModels
             AppShortcutInfo longPressedApp = InstalledApps.Find(app => app.AppID.Equals(appId));
             if (longPressedApp != null)
             {
-                longPressedApp.HideOptions();
+                longPressedApp.IsShowOptions = false;
             }
         }
     }

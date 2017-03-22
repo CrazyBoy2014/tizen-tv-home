@@ -20,6 +20,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using Xamarin.Forms;
 using System;
+using TVApps.Views;
 
 namespace TVApps.ViewModels
 {
@@ -159,7 +160,7 @@ namespace TVApps.ViewModels
                 ChangeCurrentStatus(AppsStatus.LongPress);
 
                 // 2. The selected icon on apps list will be moved
-                appsHolder.ShowLongPressOption((string)appId);
+                appsHolder.ShowLongPressOption(appId.ToString());
 
                 // 3. The option menu will be shown
 
@@ -171,12 +172,11 @@ namespace TVApps.ViewModels
 
                 // 1. change Apps status to Default
                 // Default of AppsStatus will change ItemCell to be normal
+                // 2. The option menu will be hidden
                 ChangeCurrentStatus(AppsStatus.Default);
 
-                // 2. The option menu will be hidden
-
                 // 3. The selected icon will be moved
-                appsHolder.HideLongPressOption((string)appId);
+                //appsHolder.HideLongPressOption(appId.ToString());
 
             });
 
@@ -188,6 +188,20 @@ namespace TVApps.ViewModels
                 ChangeCurrentStatus(AppsStatus.Pin);
             });
 
+            // TODO : Need to double check this view dependency violates the MVVM policy
+            MessagingCenter.Subscribe<MainPage, string>(this, "ChangeCurrentStatus", (sender, arg) =>
+            {
+                try
+                {
+                    AppsStatus newStatus = (AppsStatus)Enum.Parse(typeof(AppsStatus), arg);
+                    ChangeCurrentStatus(newStatus);
+                }
+                catch (Exception e)
+                {
+                    DebuggingUtils.Err("Invalid argument!!!, " + arg + ", " + e.Message);
+                }
+
+            });
             DebuggingUtils.Dbg("<MainPageViewModel - End");
         }
 
@@ -215,6 +229,7 @@ namespace TVApps.ViewModels
                 handler(this, new PropertyChangedEventArgs(name));
             }
         }
+
 
     }
 }

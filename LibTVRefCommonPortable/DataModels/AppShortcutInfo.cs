@@ -26,22 +26,112 @@ namespace LibTVRefCommonPortable.DataModels
         public string AppID { get; set; }
 
         [XmlIgnore]
-        public bool IsChecked { get; set; }
+        private bool isChecked;
 
         [XmlIgnore]
-        public bool IsPinned { get; set; }
+        public bool IsChecked
+        {
+            get
+            {
+                return isChecked;
+            }
+
+            set
+            {
+                if (isChecked != value)
+                {
+                    isChecked = value;
+                    OnPropertyChanged("IsChecked");
+                }
+            }
+        }
+
+        [XmlIgnore]
+        private bool isPinned;
+
+        [XmlIgnore]
+        public bool IsPinned
+        {
+            get
+            {
+                return isPinned;
+            }
+
+            set
+            {
+                if (isPinned != value)
+                {
+                    isPinned = value;
+                    OnPropertyChanged("IsPinned");
+                }
+            }
+        }
 
         [XmlIgnore]
         public bool IsRemovable { get; set; }
 
         [XmlIgnore]
-        public bool IsVisible { get; set; } = true;
+        private bool isVisible = true;
 
         [XmlIgnore]
-        public bool IsDim { get; set; }
+        public bool IsVisible
+        {
+            get
+            {
+                return isVisible;
+            }
+
+            set
+            {
+                if (isVisible != value)
+                {
+                    isVisible = value;
+                    OnPropertyChanged("IsVisible");
+                }
+            }
+        }
 
         [XmlIgnore]
-        public bool IsShowOptions { get; set; }
+        private bool isDim;
+
+        [XmlIgnore]
+        public bool IsDim
+        {
+            get
+            {
+                return isDim;
+            }
+
+            set
+            {
+                if (isDim != value)
+                {
+                    isDim = value;
+                    OnPropertyChanged("IsDim");
+                }
+            }
+        }
+
+        [XmlIgnore]
+        private bool isShowOptions;
+
+        [XmlIgnore]
+        public bool IsShowOptions
+        {
+            get
+            {
+                return isShowOptions;
+            }
+
+            set
+            {
+                if (isShowOptions != value)
+                {
+                    isShowOptions = value;
+                    OnPropertyChanged("IsShowOptions");
+                }
+            }
+        }
 
         [XmlIgnore]
         public DateTime Installed { get; set; }
@@ -52,42 +142,6 @@ namespace LibTVRefCommonPortable.DataModels
         public override void UpdateState()
         {
             SetCurrentState("default");
-        }
-
-        public void SetChecked(bool value)
-        {
-            IsChecked = value;
-            OnPropertyChanged("IsChecked");
-        }
-
-        public void SetPinned(bool value)
-        {
-            IsPinned = value;
-            OnPropertyChanged("IsPinned");
-        }
-
-        public void SetVisible(bool value)
-        {
-            IsVisible = value;
-            OnPropertyChanged("IsVisible");
-        }
-
-        public void SetDim(bool value)
-        {
-            IsDim = value;
-            OnPropertyChanged("IsDim");
-        }
-
-        public void ShowOptions()
-        {
-            IsShowOptions = true;
-            OnPropertyChanged("IsShowOptions");
-        }
-
-        public void HideOptions()
-        {
-            IsShowOptions = false;
-            OnPropertyChanged("IsShowOptions");
         }
     }
 }

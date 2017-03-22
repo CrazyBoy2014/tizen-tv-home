@@ -90,6 +90,13 @@ namespace TVApps.Views
 
         private async Task<bool> OnBackKeyPressedAtMain()
         {
+            DebuggingUtils.Dbg("OnBackKeyPressedAtMain - first item focused? " + AppList.IsFirstItemFocused);
+
+            if (CurrentStatus != AppsStatus.Default)
+            {
+                MessagingCenter.Send<MainPage, string>(this, "ChangeCurrentStatus", AppsStatus.Default.ToString());
+            }
+
             if (!AppList.IsFirstItemFocused &&
                 IsBackKeyPressed == false)
             {
