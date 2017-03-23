@@ -87,7 +87,7 @@ namespace TVHome.Views
 
             if (!isFocused)
             {
-                HidePanel();
+                ShowPanel();
             }
             else
             {

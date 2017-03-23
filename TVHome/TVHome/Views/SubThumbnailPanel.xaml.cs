@@ -14,15 +14,11 @@
  * limitations under the License.
  */
 
-using System;
-using System.Collections.Generic;
-using System.Windows.Input;
 using System.ComponentModel;
 using TVHome.Controls;
 using LibTVRefCommonPortable.DataModels;
-using TVHome.ViewModels;
 using Xamarin.Forms;
-using LibTVRefCommonPortable.Utils;
+using System.Threading.Tasks;
 
 namespace TVHome.Views
 {
@@ -143,9 +139,10 @@ namespace TVHome.Views
             OnFocusedCommand.Execute("");
 
             isFocused = true;
-            var button = PanelButtonStack.Children[1];
+            var button = PanelButtonStack.Children[0];
             button.FindByName<Button>("ButtonFocusArea").Focus();
 
+            await Task.Delay(300);
 #pragma warning disable CS4014
             this.TranslateTo(0, -140, 300);
 #pragma warning restore CS4014
