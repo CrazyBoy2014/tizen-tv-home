@@ -107,7 +107,6 @@ namespace TVApps.TizenTV
             instance = new Program();
 
             Xamarin.Forms.DependencyService.Register<DebuggingPort>();
-            Xamarin.Forms.DependencyService.Register<DBPort>();
             Xamarin.Forms.DependencyService.Register<Program>();
             Xamarin.Forms.DependencyService.Register<AppControlPort>();
             Xamarin.Forms.DependencyService.Register<PackageManagerPort>();

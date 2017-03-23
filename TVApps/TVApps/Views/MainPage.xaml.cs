@@ -37,16 +37,18 @@ namespace TVApps.Views
             get { return (AppsStatus)GetValue(CurrentStatusProperty); }
             set { SetValue(CurrentStatusProperty, value); }
         }
-
+        /*
         private async void PlayHideAnimation()
         {
             // TODO : Apps Out Animation.
         }
-
+        */
         private async void PlayShowAnimation()
         {
             await AppList.TranslateTo(0, 12, 0);
+#pragma warning disable CS4014
             AppList.TranslateTo(0, 0, 667);
+#pragma warning restore CS4014
             await PageDimBox.FadeTo(0.0, 667);
             PageDimBox.IsVisible = false;
             await Task.Delay(1);

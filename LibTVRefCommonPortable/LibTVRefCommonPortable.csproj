@@ -70,7 +70,6 @@
     <Compile Include="Utils\IAppLifeControl.cs" />
     <Compile Include="Utils\IPlatformNotification.cs" />
     <Compile Include="Utils\IBTAPIs.cs" />
-    <Compile Include="Utils\IDBAPIs.cs" />
     <Compile Include="Utils\IDebuggingAPIs.cs" />
     <Compile Include="Utils\IFileSystemAPIs.cs" />
     <Compile Include="Utils\IFileSystemWatcherAPIs.cs" />

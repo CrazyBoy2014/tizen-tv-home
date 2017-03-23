@@ -48,7 +48,6 @@
     <Compile Include="Ports\AppControlPort.cs" />
     <Compile Include="Ports\ApplicationManagerPort.cs" />
     <Compile Include="Ports\BTModulePort.cs" />
-    <Compile Include="Ports\DBPort.cs" />
     <Compile Include="Ports\DebuggingPort.cs" />
     <Compile Include="Ports\ElmPort.cs" />
     <Compile Include="Ports\FileSystemPort.cs" />
