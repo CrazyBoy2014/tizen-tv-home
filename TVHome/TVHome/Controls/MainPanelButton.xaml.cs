@@ -35,13 +35,55 @@ namespace TVHome.Controls
             set { SetValue(StatusProperty, value); }
         }
 
+        private Animation SelectedAnimation;
+        private Animation[] SelectedAnimationFrames;
+
         public MainPanelButton()
         {
             InitializeComponent();
             PropertyChanged += MainPanelButton_PropertyChanged;
         }
 
-        private async void MainPanelButton_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        private void SetSelecetedAnimation()
+        {
+            SelectedAnimation = new Animation();
+            SelectedAnimationFrames = new Animation[10];
+            SelectedAnimationFrames[0] = new Animation((v) =>
+            {
+                ButtonBlurImage.Opacity = 0.99;
+            });
+
+            for (int i = 1; i <= 8; i++)
+            {
+                var index = i;
+                SelectedAnimationFrames[i] = new Animation((v) =>
+                {
+                    DebuggingUtils.Dbg("" + index);
+                    ButtonBlurImage.Source = "home_icon_bg_0" + index + ".png";
+                });
+            }
+
+            SelectedAnimationFrames[9] = new Animation((v) =>
+            {
+                ButtonBlurImage.Opacity = 0;
+                ButtonBgImage.Opacity = 0;
+                ButtonTitle.Opacity = 0;
+                ButtonBlurImage.Source = "home_icon_bg_01.png";
+            });
+
+            SelectedAnimation.Add(0.000, 0.001, SelectedAnimationFrames[0]);
+            SelectedAnimation.Add(0.111, 0.112, SelectedAnimationFrames[1]);
+            SelectedAnimation.Add(0.222, 0.223, SelectedAnimationFrames[2]);
+            SelectedAnimation.Add(0.333, 0.334, SelectedAnimationFrames[3]);
+            SelectedAnimation.Add(0.444, 0.445, SelectedAnimationFrames[4]);
+            SelectedAnimation.Add(0.555, 0.556, SelectedAnimationFrames[5]);
+            SelectedAnimation.Add(0.666, 0.667, SelectedAnimationFrames[6]);
+            SelectedAnimation.Add(0.777, 0.778, SelectedAnimationFrames[7]);
+            SelectedAnimation.Add(0.888, 0.889, SelectedAnimationFrames[8]);
+            SelectedAnimation.Add(0.999, 1.000, SelectedAnimationFrames[9]);
+        }
+
+        private void MainPanelButton_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
             if (e.PropertyName.CompareTo("Status") == 0)
             {
@@ -49,49 +91,22 @@ namespace TVHome.Controls
                 switch (Status)
                 {
                     case "selected":
-                        await ButtonBlurImage.FadeTo(0.99, 1);
-                        uint delay = 10;
-                        ButtonBlurImage.Source = "home_icon_bg_01.png";
-                        await ButtonBgImage.FadeTo(0.875, delay);
-
-                        ButtonBlurImage.Source = "home_icon_bg_02.png";
-                        await ButtonBgImage.FadeTo(0.750, delay);
-
-                        ButtonBlurImage.Source = "home_icon_bg_03.png";
-                        await ButtonBgImage.FadeTo(0.625, delay);
-
-                        ButtonBlurImage.Source = "home_icon_bg_04.png";
-                        await ButtonBgImage.FadeTo(0.500, delay);
-
-                        ButtonBlurImage.Source = "home_icon_bg_05.png";
-                        await ButtonBgImage.FadeTo(0.375, delay);
-
-                        ButtonBlurImage.Source = "home_icon_bg_06.png";
-                        await ButtonBgImage.FadeTo(0.250, delay);
-
-                        ButtonBlurImage.Source = "home_icon_bg_07.png";
-                        await ButtonBgImage.FadeTo(0.125, delay);
-
-                        ButtonBlurImage.Source = "home_icon_bg_08.png";
-                        await ButtonBgImage.FadeTo(0.125, delay);
-                        ButtonBgImage.FadeTo(0.0, 1);
-                        ButtonTitle.FadeTo(0.0, 1);
-                        await ButtonBlurImage.FadeTo(0.0, 1);
-                        ButtonBlurImage.Source = "home_icon_bg_01.png";
+                        SetSelecetedAnimation();
+                        SelectedAnimation.Commit(ButtonBlurImage, "SelectedAnimation", 16, 300);
                         break;
                     case "focused":
                         ButtonTitle.FadeTo(0.8, 100);
                         ButtonBgImage.FadeTo(0.99, 100);
                         ButtonBgImage.ScaleTo(1.0, 100);
                         ButtonBlurImage.ScaleTo(1.0, 100);
-                        await View.FadeTo(0.6, 100);
+                        View.FadeTo(0.6, 100);
                         break;
                     default:
                         ButtonTitle.FadeTo(0, 100);
                         ButtonBgImage.FadeTo(0, 100);
                         ButtonBgImage.ScaleTo(0.01, 100);
                         ButtonBlurImage.ScaleTo(0.01, 100);
-                        await View.FadeTo(0.3, 100);
+                        View.FadeTo(0.3, 100);
                         break;
                 }
 #pragma warning restore CS4014

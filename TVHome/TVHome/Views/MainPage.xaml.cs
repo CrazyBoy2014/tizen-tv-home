@@ -28,7 +28,7 @@ using System.Linq;
 namespace TVHome.Views
 {
     /// <summary>
-    /// Root Page of Application
+    /// Root Page of TV Home Application
     /// </summary>
     public partial class MainPage : ContentPage
     {
@@ -81,6 +81,7 @@ namespace TVHome.Views
                 {
                     PlayHideAnimation();
                 }
+
                 Iconified = !Iconified;
             });
 

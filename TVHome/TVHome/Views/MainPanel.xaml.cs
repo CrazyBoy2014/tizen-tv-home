@@ -56,7 +56,6 @@ namespace TVHome.Views
                 HomeMenuItem ItemName = menuIndex;
                 button.OnFocusedCommand = new Command(() =>
                 {
-                    PanelButtonGrid.RaiseChild(button.View);
                     FocusPanel();
                     OnFocusedCommand.Execute(ItemName);
                 });
@@ -69,6 +68,7 @@ namespace TVHome.Views
                 index++;
                 menuIndex++;
             }
+
             PanelButtonGrid.ForceLayout();
         }
 

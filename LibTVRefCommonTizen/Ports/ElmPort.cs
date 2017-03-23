@@ -26,30 +26,30 @@ namespace LibTVRefCommonTizen.Ports
             internal delegate bool EcoreEventHanlderCallback(IntPtr data, int type, IntPtr ei);
 
             [DllImport("libelementary.so.1", EntryPoint = "elm_win_keygrab_set", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern IntPtr elm_win_keygrab_set(IntPtr obj, string key, ulong modifiers, ulong  not_modifiers, int proirity, int grab_mode);
+            internal static extern IntPtr Elm_win_keygrab_set(IntPtr obj, string key, ulong modifiers, ulong not_modifiers, int proirity, int grab_mode);
 
             [DllImport("libelementary.so.1", EntryPoint = "elm_win_iconified_set", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern void elm_win_iconified_set(IntPtr obj, bool iconified);
+            internal static extern void Elm_win_iconified_set(IntPtr obj, bool iconified);
 
             [DllImport("libelementary.so.1", EntryPoint = "elm_win_iconified_get", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern bool elm_win_iconified_get(IntPtr obj);
+            internal static extern bool Elm_win_iconified_get(IntPtr obj);
         }
 
         public static void SetKeyGrabExclusively(IntPtr window, string key)
         {
             DebuggingPort.D("Grab Key Event for :" + key);
-            Elm.elm_win_keygrab_set(window, key, 0, 0, 0, 1024);
+            Elm.Elm_win_keygrab_set(window, key, 0, 0, 0, 1024);
         }
 
         public static void SetIconified(IntPtr window, bool iconified)
         {
             DebuggingPort.D("Iconified :" + iconified);
-            Elm.elm_win_iconified_set(window, iconified);
+            Elm.Elm_win_iconified_set(window, iconified);
         }
 
         public static bool GetIconified(IntPtr window)
         {
-            return Elm.elm_win_iconified_get(window);
+            return Elm.Elm_win_iconified_get(window);
         }
     }
 }

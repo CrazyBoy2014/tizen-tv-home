@@ -128,8 +128,6 @@ namespace TVApps.Controls
                 AppCount = AppCount + 1;
             }
             //}
-
-            InitializeFocus();
         }
 
         private async void ScrollToIndex(int index)

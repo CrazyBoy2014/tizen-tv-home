@@ -43,7 +43,8 @@ namespace LibTVRefCommonPortable.Models
                                 {
                                     Label = "Settings",
                                     IconPath = "ic_tizen_home_menu_settings_selected.png",
-                                    Action = new AppControlAction() {
+                                    Action = new AppControlAction()
+                                    {
                                         AppID = "org.tizen.settings"
                                     },
                                 }

@@ -27,7 +27,7 @@ using TVApps.Controls;
 namespace TVApps.Views
 {
     /// <summary>
-    /// hahaha
+    /// Root Page of TV Apps Application
     /// </summary>
     public partial class MainPage : ContentPage
     {
@@ -38,11 +38,27 @@ namespace TVApps.Views
             set { SetValue(CurrentStatusProperty, value); }
         }
 
+        private async void PlayHideAnimation()
+        {
+            // TODO : Apps Out Animation.
+        }
+
+        private async void PlayShowAnimation()
+        {
+            await AppList.TranslateTo(0, 12, 0);
+            AppList.TranslateTo(0, 0, 667);
+            await PageDimBox.FadeTo(0.0, 667);
+            PageDimBox.IsVisible = false;
+            await Task.Delay(1);
+            AppList.InitializeFocus();
+        }
+
         public MainPage()
         {
             InitializeComponent();
             PropertyChanged += MainPage_PropertyChanged;
             SetCurrntStatus(AppsStatus.Default);
+            PlayShowAnimation();
 
             // TODO: This code is temporary for menu option test
             App.SetMenuKeyListener((e, arg) =>

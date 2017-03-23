@@ -90,7 +90,7 @@ namespace LibTVRefCommonPortable.DataModels
         }
 
         [XmlIgnore]
-        private bool isFocused { get; set; }
+        private bool isFocused;
 
         [XmlIgnore]
         public bool IsFocused

@@ -37,6 +37,7 @@ namespace TVHome.Views
             get { return (bool)GetValue(ShowNoContentsInfoProperty); }
             set { SetValue(ShowNoContentsInfoProperty, value); }
         }
+
         public SubThumbnailPanel()
         {
             InitializeComponent();

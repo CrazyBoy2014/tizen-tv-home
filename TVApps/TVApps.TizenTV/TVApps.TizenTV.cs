@@ -39,6 +39,7 @@ namespace TVApps.TizenTV
             get;
             private set;
         }
+
         private void CallbackForKeyGrab(Object state)
         {
             MainWindow.KeyGrab(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName, true);

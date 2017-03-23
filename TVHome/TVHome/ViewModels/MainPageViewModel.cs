@@ -58,7 +58,7 @@ namespace TVHome.ViewModels
         public HomeStatus CurrentStatus { get; private set; }
         public HomeMenuItem SelectedMenuName { get; private set; }
 
-        public bool IsShowNoRecentContents { get; set;}
+        public bool IsShowNoRecentContents { get; set; }
 
         public event PropertyChangedEventHandler PropertyChanged;
 
@@ -219,6 +219,7 @@ namespace TVHome.ViewModels
             {
                 IsShowNoRecentContents = true;
             }
+
             OnPropertyChanged("IsShowNoRecentContents");
         }
 

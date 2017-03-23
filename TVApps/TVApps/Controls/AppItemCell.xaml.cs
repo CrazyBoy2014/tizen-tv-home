@@ -112,7 +112,7 @@ namespace TVApps.Controls
             }
             else if (e.PropertyName.CompareTo("IsShowOptions") == 0)
             {
-                changeDefaultIconSize();
+                ChangeDefaultIconSize();
 
                 if (IsShowOptions)
                 {
@@ -142,7 +142,7 @@ namespace TVApps.Controls
             }
         }
 
-        public void changeDefaultIconSize()
+        public void ChangeDefaultIconSize()
         {
             ButtonImage.ScaleTo(1.0, 50);
             ButtonImage.TranslateTo(0.0, 0.0, 100);
@@ -151,7 +151,7 @@ namespace TVApps.Controls
 
         public void ShowOptionMenu()
         {
-            changeDefaultIconSize();
+            ChangeDefaultIconSize();
 
             ButtonImage.TranslateTo(0, -90, 100);
             TextArea.TranslateTo(0, -90, 100);
@@ -161,7 +161,7 @@ namespace TVApps.Controls
 
         public void HideOptionMenu()
         {
-            changeDefaultIconSize();
+            ChangeDefaultIconSize();
 
             ButtonImage.TranslateTo(0, 0, 100);
             TextArea.TranslateTo(0, 0, 100);

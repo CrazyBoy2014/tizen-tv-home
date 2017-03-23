@@ -221,6 +221,7 @@ namespace TVApps.ViewModels
                         {
                             item.IsDim = true;
                         }
+
                         break;
                     case AppsStatus.Delete:
                         item.IsChecked = false;
