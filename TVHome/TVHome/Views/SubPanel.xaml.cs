@@ -58,7 +58,8 @@ namespace TVHome.Views
                 PanelButton button;
 
                 if (item.StateDescriptions["default"].Label.Equals("All apps")
-                    || item.StateDescriptions["default"].Label.Equals("Add pin"))
+                    || item.StateDescriptions["default"].Label.Equals("Add pin")
+                    || item.StateDescriptions["default"].Label.Equals("Settings"))
                 {
                     button = new SubPanelAllAppsButton();
                 }

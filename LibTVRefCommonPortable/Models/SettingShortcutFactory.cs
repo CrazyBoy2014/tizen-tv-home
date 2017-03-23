@@ -20,6 +20,7 @@ namespace LibTVRefCommonPortable.Models
 {
     public enum SettingID
     {
+        SETTINGS,
         WiFi,
         BLUETOOTH
     };
@@ -31,6 +32,27 @@ namespace LibTVRefCommonPortable.Models
             ShortcutInfo sc;
             switch (id)
             {
+                case SettingID.SETTINGS:
+                    sc = new AppShortcutInfo()
+                    {
+                        StateDescriptions =
+                        {
+                            {
+                                "default",
+                                new StateDescription
+                                {
+                                    Label = "Settings",
+                                    IconPath = "ic_tizen_home_menu_settings_selected.png",
+                                    Action = new AppControlAction() {
+                                        AppID = "org.tizen.settings"
+                                    },
+                                }
+                            },
+                        }
+                    };
+                    sc.UpdateState();
+                    return sc;
+
                 case SettingID.WiFi:
                     sc = new WiFiSettingShortcutInfo()
                     {

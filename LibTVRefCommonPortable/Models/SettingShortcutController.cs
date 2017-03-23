@@ -27,6 +27,9 @@ namespace LibTVRefCommonPortable.Models
 
         public SettingShortcutController()
         {
+            ShortcutInfo settings = SettingShortcutFactory.Get(SettingID.SETTINGS);
+            settingShortcutList.Add(settings);
+
             ShortcutInfo wifi = SettingShortcutFactory.Get(SettingID.WiFi);
             settingShortcutList.Add(wifi);
 
