@@ -125,30 +125,33 @@ namespace TVApps.Controls
 
         private async void ScrollToIndex(int index)
         {
-            var StartX = AppUpperList.Children[index].X;
-            var LowerBound = StartX - (240 * 6) - (16 * 7) - 56;
-            LowerBound = LowerBound > 0 ? LowerBound : 0;
-            var UpperBound = StartX - 16 - 56;
-            UpperBound = UpperBound > 0 ? UpperBound : 0;
-
-            // Is Focusable.
-            if (ScrollX >= LowerBound && ScrollX <= UpperBound)
+            if (AppUpperList.Children.Count > index)
             {
-                return;
-            }
+                var StartX = AppUpperList.Children[index].X;
+                var LowerBound = StartX - (240 * 6) - (16 * 7) - 56;
+                LowerBound = LowerBound > 0 ? LowerBound : 0;
+                var UpperBound = StartX - 16 - 56;
+                UpperBound = UpperBound > 0 ? UpperBound : 0;
 
-            var Ldiff = Math.Abs(ScrollX - LowerBound);
-            var Rdiff = Math.Abs(ScrollX - UpperBound);
+                // Is Focusable.
+                if (ScrollX >= LowerBound && ScrollX <= UpperBound)
+                {
+                    return;
+                }
 
-            if (Ldiff > Rdiff)
-            {
-                await Task.Delay(1);
-                await ScrollToAsync(UpperBound, 0, true);
-            }
-            else
-            {
-                await Task.Delay(1);
-                await ScrollToAsync(LowerBound, 0, true);
+                var Ldiff = Math.Abs(ScrollX - LowerBound);
+                var Rdiff = Math.Abs(ScrollX - UpperBound);
+
+                if (Ldiff > Rdiff)
+                {
+                    await Task.Delay(1);
+                    await ScrollToAsync(UpperBound, 0, true);
+                }
+                else
+                {
+                    await Task.Delay(1);
+                    await ScrollToAsync(LowerBound, 0, true);
+                }
             }
         }
 
