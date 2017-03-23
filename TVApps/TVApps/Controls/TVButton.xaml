@@ -17,7 +17,8 @@
     </ResourceDictionary>
   </StackLayout.Resources>
 
-  <Grid BackgroundColor="#770000FF"
+  <Grid x:Name="ButtonGrid"
+        BackgroundColor="#000000FF"
         VerticalOptions="FillAndExpand"
         HorizontalOptions="FillAndExpand">
 
