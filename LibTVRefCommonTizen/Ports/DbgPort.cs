@@ -22,13 +22,13 @@ namespace LibTVRefCommonTizen.Ports
 {
     /// <summary>
     /// Platform dependent implementation for the Logging and the Popup displaying.
-    /// DebuggingPort is implementing IDebuggingAPIs which is defined in Calculator shared project.
+    /// DbgPort is implementing IDebuggingAPIs which is defined in Calculator shared project.
     /// </summary>
     /// <remarks>
     /// Please refer to Xamarin Dependency Service
     /// https://developer.xamarin.com/guides/xamarin-forms/dependency-service/introduction/
     /// </remarks>
-    public class DebuggingPort : IDebuggingAPIs
+    public class DbgPort : IDebuggingAPIs
     {
         /// <summary>
         /// A TV Home Windows reference. This is used to display a Dialog</summary>
@@ -42,12 +42,18 @@ namespace LibTVRefCommonTizen.Ports
         /// A Logging Tag. </summary>
         public static string TAG = "home";
 
+        public static string Prefix
+        {
+            set;
+            get;
+        }
+
         /// <summary>
         /// A method displays a debugging log. </summary>
         /// <param name="message"> A debugging message.</param>
         public void Dbg(string message)
         {
-            Log.Debug(TAG, message);
+            D(message);
         }
 
         /// <summary>
@@ -55,7 +61,7 @@ namespace LibTVRefCommonTizen.Ports
         /// <param name="message"> A error message.</param>
         public void Err(string message)
         {
-            Log.Error(TAG, message);
+            E(message);
         }
 
         /// <summary>
@@ -81,12 +87,13 @@ namespace LibTVRefCommonTizen.Ports
 
         public static void D(string message)
         {
-            Log.Debug(TAG, message);
+            Log.Debug(TAG, Prefix + ", " + message);
+
         }
 
         public static void E(string message)
         {
-            Log.Error(TAG, message);
+            Log.Error(TAG, Prefix + ", " + message);
         }
 
     }

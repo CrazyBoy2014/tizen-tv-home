@@ -75,7 +75,7 @@ namespace LibTVRefCommonTizen.Ports
                 appInfo = ApplicationManager.GetInstalledApplication(applicationId);
                 if (appInfo == null)
                 {
-                    DebuggingPort.D("GetInstalledApplication failed");
+                    DbgPort.D("GetInstalledApplication failed");
                     return null;
                 }
 
@@ -86,7 +86,7 @@ namespace LibTVRefCommonTizen.Ports
             }
             catch (Exception exception)
             {
-                DebuggingPort.E("Exception " + applicationId + " :" + exception.Message);
+                DbgPort.E("Exception " + applicationId + " :" + exception.Message);
                 return null;
             }
 
@@ -135,7 +135,7 @@ namespace LibTVRefCommonTizen.Ports
             }
             catch (Exception exception)
             {
-                DebuggingPort.E(exception.Message);
+                DbgPort.E(exception.Message);
                 return null;
             }
         }

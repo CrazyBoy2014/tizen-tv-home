@@ -177,6 +177,11 @@ namespace TVApps.ViewModels
                 appsHolder.DeleteApp(arg);
             });
 
+            TVHomeImpl.GetInstance.AppShortcutControllerInstance.AddFileSystemChangedListener((sender, arg) =>
+            {
+                RefreshView();
+            });
+
             DebuggingUtils.Dbg("<MainPageViewModel - End");
         }
 
@@ -187,6 +192,12 @@ namespace TVApps.ViewModels
             // TODO : set default value as RecentlyInstalled
             SortingOption = SortingOptions.Ascending;
             ChangeCurrentStatus(AppsStatus.Default);
+        }
+
+        private void RefreshView()
+        {
+            appsHolder.ResetPinnedApps();
+            ChangeCurrentStatus(CurrentStatus);
         }
 
         public void ChangeCurrentStatus(AppsStatus newStatus)

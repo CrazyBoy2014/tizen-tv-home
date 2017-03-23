@@ -57,7 +57,7 @@ namespace TVApps.TizenTV
             AppResourcePath = DirectoryInfo.Resource;
             AppDataPath = DirectoryInfo.Data;
 
-            DebuggingPort.D("Apps application is being loaded...");
+            DbgPort.D("Apps application is being loaded...");
             LoadApplication(app);
 
             PackageManagerPort.RegisterCallbacks(notification);
@@ -93,11 +93,11 @@ namespace TVApps.TizenTV
 
         protected override void OnAppControlReceived(AppControlReceivedEventArgs e)
         {
-            DebuggingPort.D("OnAppControlReceived, " + e.ReceivedAppControl.Operation);
+            DbgPort.D("OnAppControlReceived, " + e.ReceivedAppControl.Operation);
 
             if (AppControlPort.AddAppOperation.CompareTo(e.ReceivedAppControl.Operation) == 0)
             {
-                DebuggingPort.D("Add App Request");
+                DbgPort.D("Add App Request");
                 notification.OnPinAppRequestReceived();
             }
         }
@@ -106,7 +106,9 @@ namespace TVApps.TizenTV
         {
             instance = new Program();
 
-            Xamarin.Forms.DependencyService.Register<DebuggingPort>();
+            DbgPort.Prefix = "Apps";
+
+            Xamarin.Forms.DependencyService.Register<DbgPort>();
             Xamarin.Forms.DependencyService.Register<Program>();
             Xamarin.Forms.DependencyService.Register<AppControlPort>();
             Xamarin.Forms.DependencyService.Register<PackageManagerPort>();

@@ -47,10 +47,10 @@ namespace LibTVRefCommonTizen.Ports
             args = new FileSystemEventCustomArgs((WatcherType)e.ChangeType, e.FullPath, e.Name);
             if (e.ChangeType.Equals(WatcherChangeTypes.Changed))
             {
-                CustomChanged(this, args);
+                CustomChanged.Invoke(this, args);
             }
 
-            DebuggingPort.D(e.ChangeType + ", " + e.Name);
+            DbgPort.D(e.ChangeType + ", " + e.Name);
         }
     }
 }

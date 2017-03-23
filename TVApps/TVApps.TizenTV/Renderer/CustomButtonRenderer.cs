@@ -47,14 +47,14 @@ namespace TVApps.TizenTV.Renderer
 
         private void KeyUp(object sender, EventArgs e)
         {
-            DebuggingPort.D("KeyUp");
+            DbgPort.D("KeyUp");
             CustomButton BtnElement = Element as CustomButton;
             BtnElement.OnButtonUp.Invoke(sender, e);
         }
 
         private void KeyDown(object sender, EventArgs e)
         {
-            DebuggingPort.D("KeyDown");
+            DbgPort.D("KeyDown");
             CustomButton BtnElement = Element as CustomButton;
             BtnElement.OnButtonDown.Invoke(sender, e);
         }

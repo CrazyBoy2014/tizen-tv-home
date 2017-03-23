@@ -32,14 +32,14 @@ namespace LibTVRefCommonTizen.Ports
         public Stream OpenFile(string filePath, UtilFileMode mode)
         {
             Stream fileStream = null;
-            DebuggingPort.D("[" + mode.ToString() + "] Opening the file, " + filePath);
+            DbgPort.D("[" + mode.ToString() + "] Opening the file, " + filePath);
             try
             {
                 fileStream = new FileStream(filePath, (FileMode)mode);
             }
             catch (Exception exception)
             {
-                DebuggingPort.E("Exception!! " + exception.Message);
+                DbgPort.E("Exception!! " + exception.Message);
             }
 
             return fileStream;

@@ -50,7 +50,7 @@ namespace TVHome.TizenTV
             AppResourcePath = DirectoryInfo.Resource;
             AppDataPath = DirectoryInfo.Data;
 
-            DebuggingPort.D("Home application is being loaded...");
+            DbgPort.D("Home application is being loaded...");
             LoadApplication(app);
 
             PackageManagerPort.RegisterCallbacks(notification);
@@ -69,7 +69,7 @@ namespace TVHome.TizenTV
 
         private void KeyUpListener(object sender, ElmSharp.EvasKeyEventArgs e)
         {
-            DebuggingPort.D("Key Pressed :" + e.KeyName);
+            DbgPort.D("Key Pressed :" + e.KeyName);
             if (e.KeyName.CompareTo(ElmSharp.EvasKeyEventArgs.PlatformHomeButtonName) == 0)
             {
                 if (notification != null)
@@ -98,13 +98,13 @@ namespace TVHome.TizenTV
 
         protected override void OnAppControlReceived(AppControlReceivedEventArgs e)
         {
-            DebuggingPort.D("OnAppControlReceived, " + e.ReceivedAppControl.Operation);
-            DebuggingPort.D("ApplicationId = " + e.ReceivedAppControl.ApplicationId);
-            DebuggingPort.D("CallerApplicationId = " + e.ReceivedAppControl.CallerApplicationId);
+            DbgPort.D("OnAppControlReceived, " + e.ReceivedAppControl.Operation);
+            DbgPort.D("ApplicationId = " + e.ReceivedAppControl.ApplicationId);
+            DbgPort.D("CallerApplicationId = " + e.ReceivedAppControl.CallerApplicationId);
 
             if (AppControlPort.AppAddedNotifyOperation.CompareTo(e.ReceivedAppControl.Operation) == 0)
             {
-                DebuggingPort.D("App Added Notification");
+                DbgPort.D("App Added Notification");
                 string pinnedApp;
                 if (e.ReceivedAppControl.ExtraData.TryGet(AppControlPort.KeyAddedAppID, out pinnedApp))
                 {
@@ -120,7 +120,10 @@ namespace TVHome.TizenTV
         static void Main(string[] args)
         {
             var app = new Program();
-            global::Xamarin.Forms.DependencyService.Register<DebuggingPort>();
+
+            DbgPort.Prefix = "Home";
+
+            global::Xamarin.Forms.DependencyService.Register<DbgPort>();
             global::Xamarin.Forms.DependencyService.Register<AppControlPort>();
             global::Xamarin.Forms.DependencyService.Register<PackageManagerPort>();
             global::Xamarin.Forms.DependencyService.Register<WifiModulePort>();
