@@ -14,7 +14,6 @@
  * limitations under the License.
  */
 
-using System;
 using Xamarin.Forms;
 
 using TVApps.ViewModels;
@@ -22,7 +21,6 @@ using System.ComponentModel;
 using LibTVRefCommonPortable.Utils;
 using System.Threading;
 using System.Threading.Tasks;
-using TVApps.Controls;
 
 namespace TVApps.Views
 {
@@ -67,7 +65,7 @@ namespace TVApps.Views
             {
                 DebuggingUtils.Dbg("[Apps] Menu key is pressed");
 
-                if (CurrentStatus != AppsStatus.LongPress)
+                if (CurrentStatus == AppsStatus.Default)
                 {
                     MessagingCenter.Send<MainPage, string>(this, "ChangeCurrentStatus", AppsStatus.LongPress.ToString());
                 }

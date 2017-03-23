@@ -48,12 +48,6 @@ namespace TVApps.Controls
         }
 
         private int AppCount;
-        private ViewCell FocusedItem;
-
-        public ViewCell GetFocusedItem()
-        {
-            return FocusedItem;
-        }
 
         public bool IsFirstItemFocused
         {
@@ -106,16 +100,15 @@ namespace TVApps.Controls
                 viewCell.SetBinding(AppItemCell.IsDimProperty, new Binding("BindingContext.IsDim", source: viewCell.View));
                 viewCell.SetBinding(AppItemCell.IsFocusedProperty, new Binding("BindingContext.IsFocused", mode: BindingMode.TwoWay, source: viewCell.View));
                 viewCell.OnClickedCommand = new Command(() =>
-
                 {
                     item.DoAction();
                 });
                 var index = AppCount / 2;
                 viewCell.OnFocusedCommand = new Command(() =>
                 {
-                    FocusedItem = viewCell;
                     ScrollToIndex(index);
                 });
+
                 if (AppCount % 2 == 0)
                 {
                     AppUpperList.Children.Add(viewCell.View);

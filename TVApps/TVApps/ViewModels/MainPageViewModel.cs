@@ -52,17 +52,11 @@ namespace TVApps.ViewModels
             }
         }
 
-        public Command OptionCommand { get; set; }
         public Command ButtonDeleteCancelCommand { get; set; }
         public Command ButtonPinAppCommand { get; set; }
         public Command ButtonDeleteAppCommand { get; set; }
         public Command ButtonPinOkCommand { get; set; }
         public Command ButtonPinCancelCommand { get; set; }
-
-        //This command is temporary for option menu test
-        public Command SetLongPressCommand { get; set; }
-        //This command is temporary for option menu test
-        public Command UnSetLongPressCommand { get; set; }
 
         public AppsStatus CurrentStatus { get; private set; }
 
@@ -151,17 +145,6 @@ namespace TVApps.ViewModels
                 }
             });
 
-            SetLongPressCommand = new Command((appId) =>
-            {
-                ChangeCurrentStatus(AppsStatus.LongPress);
-            });
-
-            UnSetLongPressCommand = new Command((appId) =>
-            {
-                ChangeCurrentStatus(AppsStatus.Default);
-            });
-
-
             App.SetPinAppRequestListener((s, e) =>
             {
                 // TODO : check concurrency
@@ -183,6 +166,17 @@ namespace TVApps.ViewModels
                 }
 
             });
+
+            MessagingCenter.Subscribe<AppShortcutInfo, string>(this, "OptionMenuPinToggle", (sender, arg) =>
+            {
+                appsHolder.OptionMenuPinToggle(arg);
+            });
+
+            MessagingCenter.Subscribe<AppShortcutInfo, string>(this, "OptionMenuDelete", (sender, arg) =>
+            {
+                appsHolder.DeleteApp(arg);
+            });
+
             DebuggingUtils.Dbg("<MainPageViewModel - End");
         }
 

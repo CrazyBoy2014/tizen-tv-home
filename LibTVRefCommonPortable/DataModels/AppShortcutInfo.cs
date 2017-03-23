@@ -14,14 +14,19 @@
  * limitations under the License.
  */
 
+using LibTVRefCommonPortable.Utils;
 using System;
 using System.Xml.Serialization;
+using Xamarin.Forms;
 
 namespace LibTVRefCommonPortable.DataModels
 {
     public class AppShortcutInfo : ShortcutInfo
     {
         public string AppID { get; set; }
+
+        [XmlIgnore]
+        public string Status { get; set; }
 
         [XmlIgnore]
         private bool isChecked;
@@ -67,27 +72,6 @@ namespace LibTVRefCommonPortable.DataModels
 
         [XmlIgnore]
         public bool IsRemovable { get; set; }
-
-        [XmlIgnore]
-        private bool isVisible = true;
-
-        [XmlIgnore]
-        public bool IsVisible
-        {
-            get
-            {
-                return isVisible;
-            }
-
-            set
-            {
-                if (isVisible != value)
-                {
-                    isVisible = value;
-                    OnPropertyChanged("IsVisible");
-                }
-            }
-        }
 
         [XmlIgnore]
         private bool isFocused;
@@ -157,6 +141,25 @@ namespace LibTVRefCommonPortable.DataModels
 
         [XmlIgnore]
         public DateTime LastUsed { get; set; }
+
+        [XmlIgnore]
+        public Command OptionMenuPinToggleCommand { get; set; }
+
+        [XmlIgnore]
+        public Command OptionMenuDeleteCommand { get; set; }
+
+        public AppShortcutInfo()
+        {
+            OptionMenuPinToggleCommand = new Command(() =>
+            {
+                MessagingCenter.Send<AppShortcutInfo, string>(this, "OptionMenuPinToggle", AppID);
+            });
+
+            OptionMenuDeleteCommand = new Command(() =>
+            {
+                MessagingCenter.Send<AppShortcutInfo, string>(this, "OptionMenuDelete", AppID);
+            });
+        }
 
         public override void UpdateState()
         {

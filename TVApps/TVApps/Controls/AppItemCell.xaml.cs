@@ -14,11 +14,9 @@
  * limitations under the License.
  */
 
-using LibTVRefCommonPortable.DataModels;
-using LibTVRefCommonPortable.Utils;
 using System;
 using System.ComponentModel;
-using System.Threading.Tasks;
+using System.Globalization;
 using System.Windows.Input;
 using Xamarin.Forms;
 
@@ -27,8 +25,14 @@ namespace TVApps.Controls
     /// <summary>
     /// hahaha
     /// </summary>
+    public enum IconSize
+    {
+        Normal = 0,
+        Focused,
+    };
+
     public partial class AppItemCell : ViewCell
-    {        
+    {
         public ICommand OnClickedCommand { get; set; }
 
         public ICommand OnFocusedCommand { get; set; }
@@ -71,6 +75,8 @@ namespace TVApps.Controls
         public AppItemCell()
         {
             InitializeComponent();
+            OptionMenuPinToggleButton.Text = IsPinned ? "UNPIN" : "PIN";
+
             PropertyChanged += AppItemCell_PropertyChanged;
             ButtonTitle.PropertyChanged += ButtonTitle_PropertyChanged;
         }
@@ -79,94 +85,45 @@ namespace TVApps.Controls
         {
             if (e.PropertyName.CompareTo("IsPinned") == 0)
             {
-                if (IsPinned)
-                {
-                    PinnedIcon.FadeTo(0.99, 300);
-                }
-                else
-                {
-                    PinnedIcon.FadeTo(0.0, 300);
-                }
+                PinnedIcon.FadeTo((IsPinned) ? 0.99 : 0.0, 300);
+                OptionMenuPinToggleButton.Text = (IsPinned) ? "UNPIN" : "PIN";
 
                 return;
             }
             else if (e.PropertyName.CompareTo("IsChecked") == 0)
             {
-                if (IsChecked)
-                {
-                    CheckImage.FadeTo(0.99, 300);
-                    DimImage.FadeTo(0.99, 300);
-                    DimImage.TranslateTo(0.0, 2.0, 300);
-                    DimImage.ScaleTo(1.32, 300);
-                }
-                else
-                {
-                    // TODO : Change Animation (Add Pin Contents Item : Unselected)
-                    CheckImage.FadeTo(0.0, 300);
-                    DimImage.FadeTo(0.0, 300);
-                    DimImage.TranslateTo(0.0, 0.0, 300);
-                    DimImage.ScaleTo(0.0, 300);
-                }
+                // TODO : Change Animation (Add Pin Contents Item : Unselected)
+                CheckImage.FadeTo((IsChecked) ? 0.99 : 0.0, 300);
+                DimImage.FadeTo((IsChecked) ? 0.99 : 0.0, 300);
+                DimImage.TranslateTo(0.0, (IsChecked) ? 2.0 : 0.0, 300);
+                DimImage.ScaleTo((IsChecked) ? 1.32 : 0.0, 300);
 
                 return;
             }
             else if (e.PropertyName.CompareTo("IsShowOptions") == 0)
             {
-                ChangeDefaultIconSize();
-
-                if (IsShowOptions)
-                {
-                    ButtonImage.TranslateTo(0, -90, 100);
-                    TextArea.TranslateTo(0, -90, 100);
-                    TextArea.FadeTo(0.0, 100);
-                    OptionMenuArea.TranslateTo(0, -144, 100);
-                }
-                else
-                {
-                    ButtonImage.TranslateTo(0, 0, 100);
-                    TextArea.TranslateTo(0, 0, 100);
-                    TextArea.FadeTo(0.99, 100);
-                    OptionMenuArea.TranslateTo(0, 0, 100);
-                }
+                ChangeIconSize(IconSize.Normal);
+                ShowOptionMenu(IsShowOptions);
             }
             else if (e.PropertyName.CompareTo("IsDim") == 0)
             {
-                if (IsDim)
-                {
-                    ItemDim.FadeTo(0.5, 100);
-                }
-                else
-                {
-                    ItemDim.FadeTo(0.0, 100);
-                }
+                ItemDim.FadeTo((IsDim) ? 0.5 : 0.0, 100);
             }
         }
 
-        public void ChangeDefaultIconSize()
+        public void ChangeIconSize(IconSize size)
         {
-            ButtonImage.ScaleTo(1.0, 50);
-            ButtonImage.TranslateTo(0.0, 0.0, 100);
-            TextArea.TranslateTo(0.0, 0.0, 50);
+            ButtonImage.ScaleTo((size == IconSize.Normal) ? 1.0 : 1.32, 50);
+            ButtonImage.TranslateTo(0.0, (size == IconSize.Normal) ? 0.0 : 2.0, 100);
+            TextArea.TranslateTo(0.0, (size == IconSize.Normal) ? 0.0 : 26.0, 50);
         }
 
-        public void ShowOptionMenu()
+        public void ShowOptionMenu(bool isShow)
         {
-            ChangeDefaultIconSize();
-
-            ButtonImage.TranslateTo(0, -90, 100);
-            TextArea.TranslateTo(0, -90, 100);
-            TextArea.FadeTo(0.0, 100);
-            OptionMenuArea.TranslateTo(0, -144, 100);
-        }
-
-        public void HideOptionMenu()
-        {
-            ChangeDefaultIconSize();
-
-            ButtonImage.TranslateTo(0, 0, 100);
-            TextArea.TranslateTo(0, 0, 100);
-            TextArea.FadeTo(0.99, 100);
-            OptionMenuArea.TranslateTo(0, 0, 100);
+            ButtonImage.TranslateTo(0, (isShow) ? -90 : 0, 100);
+            TextArea.TranslateTo(0, (isShow) ? -90 : 0, 100);
+            TextArea.FadeTo((isShow) ? 0.0 : 0.99, 100);
+            OptionMenuArea.TranslateTo(0, (isShow) ? -144 : 0, 100);
         }
 
         private void ButtonTitle_PropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -188,9 +145,11 @@ namespace TVApps.Controls
             OnPropertyChanged("IsFocused");
 
             OnFocusedCommand?.Execute("");
-            ButtonImage.ScaleTo(1.32, 300);
-            ButtonImage.TranslateTo(0.0, 2.0, 300);
-            TextArea.TranslateTo(0.0, 26.0, 300);
+
+            if (!IsShowOptions)
+            {
+                ChangeIconSize(IconSize.Focused);
+            }
 
             if (IsChecked)
             {
@@ -205,9 +164,10 @@ namespace TVApps.Controls
             IsFocused = false;
             OnPropertyChanged("IsFocused");
 
-            ButtonImage.ScaleTo(1.0, 300);
-            ButtonImage.TranslateTo(0.0, 0.0, 300);
-            TextArea.TranslateTo(0.0, 0.0, 300);
+            if (!IsShowOptions)
+            {
+                ChangeIconSize(IconSize.Normal);
+            }
 
             if (IsChecked)
             {

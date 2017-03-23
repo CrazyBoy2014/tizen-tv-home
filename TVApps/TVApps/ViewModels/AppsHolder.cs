@@ -144,21 +144,47 @@ namespace TVApps.ViewModels
 
             if (PinnedApps.ContainsKey(key))
             {
-                DebuggingUtils.Dbg("UnPin!");
+                DebuggingUtils.Dbg("UnPin! : " + selectedApp);
                 selectedApp.IsChecked = false;
                 selectedApp.IsPinned = false;
                 PinnedApps.Remove(key);
             }
             else
             {
-                DebuggingUtils.Dbg("Pin!");
+                DebuggingUtils.Dbg("Pin! : " + selectedApp);
                 selectedApp.IsChecked = true;
                 selectedApp.IsPinned = true;
                 PinnedApps.Add(key, key);
             }
         }
 
-        private void DeleteApp(string AppID)
+        public void OptionMenuPinToggle(string key)
+        {
+            AppShortcutInfo SelectedApp = InstalledApps.FirstOrDefault(a => a.AppID.Equals(key));
+            if (SelectedApp == null)
+            {
+                DebuggingUtils.Err("Failed to get selected app : " + key);
+                return;
+            }
+
+            if (PinnedApps.ContainsKey(key))
+            {
+                DebuggingUtils.Dbg("Unpin : " + key);
+                SelectedApp.IsPinned = false;
+                PinnedApps.Remove(key);
+            }
+            else
+            {
+                DebuggingUtils.Dbg("Pin : " + key);
+                SelectedApp.IsPinned = true;
+                PinnedApps.Add(key, key);
+            }
+
+            this.UpdatePinnedApps();
+            ViewModel.ChangeCurrentStatus(AppsStatus.Default);
+        }
+
+        public void DeleteApp(string AppID)
         {
             DebuggingUtils.Dbg("Delete, " + AppID);
 
@@ -197,6 +223,18 @@ namespace TVApps.ViewModels
         public void UpdateStateDescription(AppsStatus status)
         {
             string tag = status.ToString().ToLower();
+
+            // TODO : remove this code. this code is temporary.
+            if (status == AppsStatus.LongPress)
+            {
+                AppShortcutInfo focuesedApp = InstalledApps.Find(a => a.IsFocused);
+                if (focuesedApp == null)
+                {
+                    DebuggingUtils.Dbg("FocusedApp is not exist. Change app status to default");
+                    ViewModel.ChangeCurrentStatus(AppsStatus.Default);
+                    return;
+                }
+            }
 
             DebuggingUtils.Dbg("AppsListStateUpdate, status = " + status.ToString() + ", tag = " + tag);
             foreach (AppShortcutInfo item in InstalledApps)
