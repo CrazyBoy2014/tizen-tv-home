@@ -27,8 +27,7 @@ namespace TVHome.TizenTV
     class Program : global::Xamarin.Forms.Platform.Tizen.FormsApplication
     {
         IPlatformNotification notification;
-        private Timer timerForKeyGrab;
-        private Timer timerForIconified;
+        WindowPort windowPort;
 
         public static string AppResourcePath
         {
@@ -40,23 +39,6 @@ namespace TVHome.TizenTV
         {
             get;
             private set;
-        }
-
-        private void CallbackForKeyGrab(Object state)
-        {
-            MainWindow.KeyGrab(ElmSharp.EvasKeyEventArgs.PlatformHomeButtonName, true);
-            MainWindow.KeyGrab(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName, true);
-            ElmPort.SetKeyGrabExclusively((IntPtr)(MainWindow), ElmSharp.EvasKeyEventArgs.PlatformHomeButtonName);
-            timerForKeyGrab.Dispose();
-            timerForKeyGrab = null;
-            DebuggingPort.D("KeyGrab finished");
-        }
-
-        private void CallbackForIconified(Object state)
-        {
-            ElmPort.SetIconified((IntPtr)MainWindow, true);
-            timerForIconified.Dispose();
-            timerForIconified = null;
         }
 
         protected override void OnCreate()
@@ -76,8 +58,13 @@ namespace TVHome.TizenTV
             MainWindow.KeyUp += KeyUpListener;
             MainWindow.Alpha = true;
 
-            TimerCallback timerDelegate = new TimerCallback(CallbackForKeyGrab);
-            timerForKeyGrab = new Timer(timerDelegate, null, 3000, 0);
+            windowPort = new WindowPort();
+            windowPort.MainWindow = MainWindow;
+
+            // Grab key events
+            MainWindow.KeyGrab(ElmSharp.EvasKeyEventArgs.PlatformHomeButtonName, true);
+            MainWindow.KeyGrab(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName, true);
+            windowPort.SetKeyGrabExclusively(ElmSharp.EvasKeyEventArgs.PlatformHomeButtonName);
         }
 
         private void KeyUpListener(object sender, ElmSharp.EvasKeyEventArgs e)
@@ -85,17 +72,9 @@ namespace TVHome.TizenTV
             DebuggingPort.D("Key Pressed :" + e.KeyName);
             if (e.KeyName.CompareTo(ElmSharp.EvasKeyEventArgs.PlatformHomeButtonName) == 0)
             {
-                if (ElmPort.GetIconified((IntPtr)MainWindow) == true)
-                {
-                    ElmPort.SetIconified((IntPtr)MainWindow, false);
-                    MainWindow.Active();
-                    notification.OnHomeKeyPressed();
-                }
-                else
+                if (notification != null)
                 {
                     notification.OnHomeKeyPressed();
-                    TimerCallback timerDelegate = new TimerCallback(CallbackForIconified);
-                    timerForIconified = new Timer(timerDelegate, null, 200, 0);
                 }
             }
             else if (e.KeyName.CompareTo(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName) == 0)
@@ -149,6 +128,7 @@ namespace TVHome.TizenTV
             global::Xamarin.Forms.DependencyService.Register<FileSystemWatcherPort>();
             global::Xamarin.Forms.DependencyService.Register<ApplicationManagerPort>();
             global::Xamarin.Forms.DependencyService.Register<FileSystemPort>();
+            global::Xamarin.Forms.DependencyService.Register<WindowPort>();
             global::Xamarin.Forms.Platform.Tizen.Forms.Init(app);
             app.Run(args);
         }

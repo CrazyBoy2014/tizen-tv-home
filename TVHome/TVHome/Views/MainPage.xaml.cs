@@ -32,7 +32,6 @@ namespace TVHome.Views
     /// </summary>
     public partial class MainPage : ContentPage
     {
-        private bool Iconified = false;
         public static readonly BindableProperty CurrentStatusProperty = BindableProperty.Create("CurrentStatus", typeof(HomeStatus), typeof(MainPage), default(HomeStatus));
         public HomeStatus CurrentStatus
         {
@@ -49,16 +48,37 @@ namespace TVHome.Views
 
         private Dictionary<HomeMenuItem, Panel> SubPanelDictionary;
 
-        private async void PlayHideAnimation()
+        private async void Iconified()
         {
+#pragma warning disable CS4014
             SubPanelDictionary[SelectedMenuName]?.TranslateTo(0.0, 100, 150);
+            DimmedBgImage.FadeTo(0.0, 150);
+#pragma warning restore CS4014
             await PageMainPanel.ScaleTo(0.0, 150);
+            DependencyService.Get<IWindowAPIs>().SetIconified(true);
         }
 
-        private async void PlayShowAnimation()
+        private async void Uniconified()
         {
+#pragma warning disable CS4014
             SubPanelDictionary[SelectedMenuName]?.TranslateTo(0.0, 0.0, 150);
+            DimmedBgImage.FadeTo(0.5, 150);
+#pragma warning restore CS4014
             await PageMainPanel.ScaleTo(1.0, 150);
+            DependencyService.Get<IWindowAPIs>().SetIconified(false);
+        }
+
+        private void ToggleIconified()
+        {
+            if (DependencyService.Get<IWindowAPIs>().GetIconified() == true)
+            {
+                PageMainPanel.InitialFocusing();
+                Uniconified();
+            }
+            else
+            {
+                Iconified();
+            }
         }
 
         public MainPage()
@@ -72,17 +92,7 @@ namespace TVHome.Views
 
             App.SetHomeKeyListener((e, arg) =>
             {
-                if (Iconified == true)
-                {
-                    PageMainPanel.InitialFocusing();
-                    PlayShowAnimation();
-                }
-                else
-                {
-                    PlayHideAnimation();
-                }
-
-                Iconified = !Iconified;
+                ToggleIconified();
             });
 
             // TODO : this is for the unpin test.
@@ -182,6 +192,12 @@ namespace TVHome.Views
                 PinnedApps.Remove(AppID);
                 UpdatePinnedApps(PinnedApps);
             }
+        }
+
+        protected override bool OnBackButtonPressed()
+        {
+            ToggleIconified();
+            return true;
         }
     }
 }
