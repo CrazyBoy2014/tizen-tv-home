@@ -142,7 +142,6 @@ namespace TVHome.TizenTV
         {
             var app = new Program();
             global::Xamarin.Forms.DependencyService.Register<DebuggingPort>();
-            global::Xamarin.Forms.DependencyService.Register<DBPort>();
             global::Xamarin.Forms.DependencyService.Register<AppControlPort>();
             global::Xamarin.Forms.DependencyService.Register<PackageManagerPort>();
             global::Xamarin.Forms.DependencyService.Register<WifiModulePort>();
