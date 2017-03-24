@@ -119,6 +119,7 @@ namespace TVApps.Views
             if (CurrentStatus != AppsStatus.Default)
             {
                 MessagingCenter.Send<MainPage, string>(this, "ChangeCurrentStatus", AppsStatus.Default.ToString());
+                return true;
             }
 
             if (!AppList.IsFirstItemFocused)
