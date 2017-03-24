@@ -16,14 +16,20 @@
     <ColumnDefinition Width="500*" />
   </Grid.ColumnDefinitions>
 
-  <Label x:Name="FooterAdditionalText"
-         Grid.Row="0"
-         Grid.Column="1"
-         FontSize="56"
-         TextColor="White"
-         HorizontalTextAlignment="Start"
-         VerticalTextAlignment="Center"
-         Text="3 Pinned" />
+  <StackLayout Grid.Row="0" Grid.Column="1"
+               Orientation="Horizontal">
+    <Label x:Name="FooterAdditionalText"
+           FontSize="56"
+           TextColor="White"
+           HorizontalTextAlignment="Start"
+           VerticalTextAlignment="Center"
+           Text="{Binding SumOfCheckedApp}" />
+    <Label FontSize="56"
+           TextColor="White"
+           HorizontalTextAlignment="Start"
+           VerticalTextAlignment="Center"
+           Text=" Pinned" />
+  </StackLayout>
 
   <StackLayout Grid.Row="0" Grid.Column="2"
                Orientation="Horizontal">

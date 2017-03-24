@@ -52,6 +52,14 @@ namespace TVApps.ViewModels
             }
         }
 
+        public int SumOfCheckedApp
+        {
+            get
+            {
+                return appsHolder.PinnedApps.Count;
+            }
+        }
+
         public Command ButtonDeleteCancelCommand { get; set; }
         public Command ButtonPinAppCommand { get; set; }
         public Command ButtonDeleteAppCommand { get; set; }
@@ -138,6 +146,8 @@ namespace TVApps.ViewModels
             {
                 appsHolder.ResetPinnedApps();
                 ChangeCurrentStatus(AppsStatus.Default);
+
+                OnPropertyChanged("SumOfCheckedApp");
 
                 if (IsPinAppRequested)
                 {

@@ -33,7 +33,6 @@ namespace TVApps.ViewModels
 
         public Dictionary<string, string> PinnedApps;
 
-
         public AppsHolder(IAppsViewModel ViewModel)
         {
             this.ViewModel = ViewModel;
@@ -65,6 +64,8 @@ namespace TVApps.ViewModels
             await Task.WhenAll(pinnedAppsGettingTask, installedAppsGettingTask);
 
             PinnedApps = pinnedAppsGettingTask.Result;
+            ViewModel.OnPropertyChanged("SumOfCheckedApp");
+
             var installedApps = installedAppsGettingTask.Result;
 
             foreach (AppShortcutInfo item in installedApps)
@@ -156,6 +157,8 @@ namespace TVApps.ViewModels
                 selectedApp.IsPinned = true;
                 PinnedApps.Add(key, key);
             }
+
+            ViewModel.OnPropertyChanged("SumOfCheckedApp");
         }
 
         public void OptionMenuPinToggle(string key)
@@ -179,6 +182,8 @@ namespace TVApps.ViewModels
                 SelectedApp.IsPinned = true;
                 PinnedApps.Add(key, key);
             }
+
+            ViewModel.OnPropertyChanged("SumOfCheckedApp");
 
             this.UpdatePinnedApps();
             ViewModel.ChangeCurrentStatus(AppsStatus.Default);

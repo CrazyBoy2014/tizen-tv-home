@@ -23,6 +23,13 @@ namespace TVApps.Views
     /// </summary>
     public partial class FooterPinStatus : Grid
     {
+        public static readonly BindableProperty SumOfCheckedAppProperty = BindableProperty.Create("SumOfCheckedApp", typeof(int), typeof(FooterPinStatus), default(int));
+        public int SumOfCheckedApp
+        {
+            get { return (int)GetValue(SumOfCheckedAppProperty); }
+            set { SetValue(SumOfCheckedAppProperty, value); }
+        }
+
         public FooterPinStatus()
         {
             InitializeComponent();
