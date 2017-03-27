@@ -14,7 +14,7 @@
   <ui-application appid="org.tizen.example.TVHome.TizenTV"
                   exec="TVHome.TizenTV.exe"
                   multiple="false"
-                  nodisplay="false"
+                  nodisplay="true"
                   taskmanage="true"
                   type="dotnet"
                   launch_mode="single">
