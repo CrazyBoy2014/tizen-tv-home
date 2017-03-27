@@ -56,32 +56,12 @@ namespace LibTVRefCommonPortable.Utils
 
             pinnedAppsInfo.Add(new AppShortcutInfo()
             {
-                AppID = "org.tizen.chromium-efl.ubrowser",
-            });
-
-            pinnedAppsInfo.Add(new AppShortcutInfo()
-            {
                 AppID = "org.tizen.dpm-toolkit",
             });
 
             pinnedAppsInfo.Add(new AppShortcutInfo()
             {
-                AppID = "org.tizen.infosquare",
-            });
-
-            pinnedAppsInfo.Add(new AppShortcutInfo()
-            {
                 AppID = "org.tizen.mediahub",
-            });
-
-            pinnedAppsInfo.Add(new AppShortcutInfo()
-            {
-                AppID = "org.tizen.heremaps-uc",
-            });
-
-            pinnedAppsInfo.Add(new AppShortcutInfo()
-            {
-                AppID = "org.tizen.ode",
             });
 
             pinnedAppsInfo.Add(new AppShortcutInfo()

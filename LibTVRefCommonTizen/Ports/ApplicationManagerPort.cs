@@ -39,27 +39,30 @@ namespace LibTVRefCommonTizen.Ports
             DebuggingUtils.Dbg(launchedEventArgs.ApplicationRunningContext.ApplicationId + " launched");
         }
 
-        public async Task<Dictionary<string, string[]>> GetRecentApplications()
+        public IEnumerable<RecentApp> GetRecentApplications()
         {
-            // RUA가 지원되지 않으므로 일단 설치된 app들을 가져와 본다
-            // TODO: RUA로 대체한다
-            Dictionary<string, string[]> resultList = new Dictionary<string, string[]>();
-            var applicationList = await ApplicationManager.GetInstalledApplicationsAsync();
-            string[] result;
+            List<RecentApp> resultList = new List<RecentApp>();
+            IEnumerable<RecentApplicationInfo> recentApps = ApplicationManager.GetRecentApplications();
 
-            foreach (ApplicationInfo appInfo in applicationList)
+            foreach (var app in recentApps)
             {
-                if (appInfo.Label == null ||
-                    appInfo.ApplicationId == null)
+                if (app.IsNoDisplay ||
+                    app.ApplicationId == null ||
+                    app.ApplicationId.Length < 1)
                 {
                     continue;
                 }
 
-                result = new string[3];
-                result[0] = appInfo.Label;
-                result[1] = appInfo.ApplicationId;
-                result[2] = (System.IO.File.Exists(appInfo.IconPath)) ? appInfo.IconPath : DefaultAppIcon;
-                resultList.Add(appInfo.ApplicationId, result);
+                resultList.Add(new RecentApp()
+                {
+                    instanceID = app.InstanceId,
+                    instanceLabel = app.InstanceName,
+                    appID = app.ApplicationId,
+                    applabel = (app.Label == null || app.Label.Length < 1) ? "No Name" : app.Label,
+                    iconPath = app.IconPath,
+                    launchedTime = app.LaunchTime,
+                    uri = app.Uri,
+                });
             }
 
             return resultList;

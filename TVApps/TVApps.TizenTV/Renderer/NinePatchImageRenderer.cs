@@ -42,6 +42,7 @@ namespace TVApps.TizenTV.Renderer
             {
                 UpdateBorder();
             }
+
             base.OnElementPropertyChanged(sender, e);
         }
 

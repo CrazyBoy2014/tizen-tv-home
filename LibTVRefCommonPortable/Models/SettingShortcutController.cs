@@ -27,6 +27,7 @@ namespace LibTVRefCommonPortable.Models
 
         public SettingShortcutController()
         {
+            // TODO : read from file!!!
             ShortcutInfo settings = SettingShortcutFactory.Get(SettingID.SETTINGS);
             settingShortcutList.Add(settings);
 
@@ -41,7 +42,7 @@ namespace LibTVRefCommonPortable.Models
 
         public IEnumerable<ShortcutInfo> GetList()
         {
-            return settingShortcutList ?? null;
+            return new List<ShortcutInfo>(settingShortcutList);
         }
 
     }

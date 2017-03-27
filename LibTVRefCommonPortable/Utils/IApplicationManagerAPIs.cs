@@ -22,10 +22,21 @@ using System.Threading.Tasks;
 
 namespace LibTVRefCommonPortable.Utils
 {
+    public class RecentApp
+    {
+        public String instanceID;
+        public String instanceLabel;
+        public String appID;
+        public String applabel;
+        public String iconPath;
+        public DateTime launchedTime;
+        public String uri;
+    }
+
     public interface IApplicationManagerAPIs
     {
         Task<Dictionary<string, string[]>> GetAllInstalledApplication();
-        Task<Dictionary<string, string[]>> GetRecentApplications();
+        IEnumerable<RecentApp> GetRecentApplications();
         Dictionary<string, string> GetInstalledApplication(string applicationId);
     }
 }

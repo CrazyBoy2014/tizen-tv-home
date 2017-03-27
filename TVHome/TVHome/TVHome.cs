@@ -26,8 +26,17 @@ namespace TVHome
         public string arg;
     }
 
+    public enum TVHomeStatus
+    {
+        OnStart,
+        OnSleep,
+        OnResume,
+    }
+
     public class App : Application, IPlatformNotification
     {
+        public static readonly string AppStatus = "appstatus";
+
         private static EventHandler<TVHomeEventArgs> HomeKeyListener;
         private static EventHandler<TVHomeEventArgs> MenuKeyListener;
         private static EventHandler<TVHomeEventArgs> AppInstalledListener;
@@ -41,17 +50,17 @@ namespace TVHome
 
         protected override void OnStart()
         {
-
+            MessagingCenter.Send<App, TVHomeStatus>(this, "appstatus", TVHomeStatus.OnStart);
         }
 
         protected override void OnSleep()
         {
-
+            MessagingCenter.Send<App, TVHomeStatus>(this, "appstatus", TVHomeStatus.OnSleep);
         }
 
         protected override void OnResume()
         {
-
+            MessagingCenter.Send<App, TVHomeStatus>(this, "appstatus", TVHomeStatus.OnResume);
         }
 
         public static void SetHomeKeyListener(EventHandler<TVHomeEventArgs> listener)

@@ -50,7 +50,9 @@ namespace TVHome.TizenTV
             AppResourcePath = DirectoryInfo.Resource;
             AppDataPath = DirectoryInfo.Data;
 
+            DbgPort.D("-----------------------------------");
             DbgPort.D("Home application is being loaded...");
+            DbgPort.D("-----------------------------------");
             LoadApplication(app);
 
             PackageManagerPort.RegisterCallbacks(notification);
@@ -98,10 +100,6 @@ namespace TVHome.TizenTV
 
         protected override void OnAppControlReceived(AppControlReceivedEventArgs e)
         {
-            DbgPort.D("OnAppControlReceived, " + e.ReceivedAppControl.Operation);
-            DbgPort.D("ApplicationId = " + e.ReceivedAppControl.ApplicationId);
-            DbgPort.D("CallerApplicationId = " + e.ReceivedAppControl.CallerApplicationId);
-
             if (AppControlPort.AppAddedNotifyOperation.CompareTo(e.ReceivedAppControl.Operation) == 0)
             {
                 DbgPort.D("App Added Notification");

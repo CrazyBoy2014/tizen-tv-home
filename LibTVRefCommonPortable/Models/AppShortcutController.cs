@@ -148,10 +148,13 @@ namespace LibTVRefCommonPortable.Models
                 string appLabel;
                 string appIconPath;
 
-                appInfo.TryGetValue("Label", out appLabel);
+                if (appInfo.TryGetValue("Label", out appLabel) == false)
+                {
+                    appLabel = "No Name";
+                }
+
                 appInfo.TryGetValue("IconPath", out appIconPath);
 
-                DebuggingUtils.Dbg("AppID: " + appShortcutInfo.AppID + ", Label : " + appLabel);
                 var defaultStateDescription = new StateDescription()
                 {
                     Label = appLabel,

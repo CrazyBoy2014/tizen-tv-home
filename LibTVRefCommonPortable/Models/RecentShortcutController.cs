@@ -47,21 +47,21 @@ namespace LibTVRefCommonPortable.Models
             return false;
         }
 
-        public async Task<IEnumerable<RecentShortcutInfo>> GetList()
+        public IEnumerable<RecentShortcutInfo> GetList()
         {
             IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
             List<RecentShortcutInfo> recentShortcutInfoList = new List<RecentShortcutInfo>();
 
-            var applicationList = await applicationManagerPort.GetRecentApplications();
-            foreach (KeyValuePair<string, string[]> item in applicationList)
+            var recentApps = applicationManagerPort.GetRecentApplications();
+            foreach (var item in recentApps)
             {
                 var defaultStateDescription = new StateDescription()
                 {
-                    Label = item.Value[0],
-                    IconPath = item.Value[2],
+                    Label = item.instanceLabel,
+                    IconPath = item.iconPath,
                     Action = new AppControlAction()
                     {
-                        AppID = item.Key
+                        AppID = item.appID,
                     }
                 };
                 var recentShortcutInfo = new RecentShortcutInfo();

@@ -88,6 +88,11 @@ namespace TVHome.Views
             SubPanelDictionary.Add(HomeMenuItem.Recent, RecentSubPanel);
             SubPanelDictionary.Add(HomeMenuItem.Apps, AppsSubPanel);
             SubPanelDictionary.Add(HomeMenuItem.Settings, SettingsSubPanel);
+
+            RecentSubPanel.HidePanel();
+            AppsSubPanel.ShowPanel();
+            SettingsSubPanel.HidePanel();
+
             PropertyChanged += MainPage_PropertyChanged;
 
             App.SetHomeKeyListener((e, arg) =>
@@ -112,11 +117,18 @@ namespace TVHome.Views
             {
                 //UnpinAppShortcutInfo(appId);
             });
+
+            MessagingCenter.Subscribe<App, TVHomeStatus>(this, App.AppStatus, (sender, arg) =>
+            {
+                if (arg == TVHomeStatus.OnSleep)
+                {
+                    PageMainPanel.InitialFocusing();
+                }
+            });
         }
 
         private void MainPage_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
-            DebuggingUtils.Dbg(e.PropertyName);
             if (e.PropertyName.CompareTo("CurrentStatus") == 0)
             {
                 SetCurrentStatus(CurrentStatus);
@@ -143,26 +155,17 @@ namespace TVHome.Views
 
         private void SelectMenu(HomeMenuItem panelName)
         {
+            foreach (var panelItem in SubPanelDictionary)
+            {
+                panelItem.Value.HidePanel();
+            }
+
             if (panelName == HomeMenuItem.NotSelected)
             {
                 return;
             }
 
-            IEnumerable<Panel> panels = from pair in SubPanelDictionary
-                                        where pair.Key != panelName
-                                        select pair.Value;
-
-            foreach (Panel panel in panels)
-            {
-                panel.HidePanel();
-            }
-
             SubPanelDictionary[panelName].ShowPanel();
-        }
-
-        private void OnAppearing(object sender, EventArgs e)
-        {
-            PageMainPanel.InitialFocusing();
         }
 
         private void UnpinAppShortcutInfo(string appId)

@@ -41,7 +41,7 @@
             RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToView, ElementName=BackgroundBox ,Property=Width, Factor=0.28858}"
             Text="No Content to display"
             HorizontalTextAlignment="Center"
-            FontSize="56"
+            FontSize="40"
             TextColor="White" />
     </RelativeLayout>
   </RelativeLayout>

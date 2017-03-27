@@ -9,6 +9,6 @@ namespace TVHome.ViewModels
     interface IHomeViewModel
     {
         void OnPropertyChanged(string name);
-        void ChangeCurrentStatus(HomeStatus newStatus);
+        void ChangeCurrentStatus(HomeStatus newStatus, bool isForceUpdate);
     }
 }

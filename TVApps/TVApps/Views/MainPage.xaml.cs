@@ -35,12 +35,14 @@ namespace TVApps.Views
             get { return (AppsStatus)GetValue(CurrentStatusProperty); }
             set { SetValue(CurrentStatusProperty, value); }
         }
+
         /*
         private async void PlayHideAnimation()
         {
             // TODO : Apps Out Animation.
         }
         */
+
         private async void PlayShowAnimation()
         {
             await AppList.TranslateTo(0, 12, 0);
@@ -114,8 +116,6 @@ namespace TVApps.Views
 
         private async Task<bool> OnBackKeyPressedAtMain()
         {
-            DebuggingUtils.Dbg("OnBackKeyPressedAtMain - first item focused? " + AppList.IsFirstItemFocused);
-
             if (CurrentStatus != AppsStatus.Default)
             {
                 MessagingCenter.Send<MainPage, string>(this, "ChangeCurrentStatus", AppsStatus.Default.ToString());
@@ -124,7 +124,6 @@ namespace TVApps.Views
 
             if (!AppList.IsFirstItemFocused)
             {
-                DebuggingUtils.Dbg("OnBackKeyPressedAtMain - focus move");
                 AppList.InitializeFocus();
                 return true;
             }
@@ -132,7 +131,6 @@ namespace TVApps.Views
             var answer = await DisplayAlert("QUIT", "Do you want to quit?", "YES", "NO");
             if (answer)
             {
-                DebuggingUtils.Dbg("OnBackKeyPressedAtMain - Yes");
                 AppControlUtils.SelfTerminate();
                 return true;
             }
@@ -142,7 +140,6 @@ namespace TVApps.Views
 
         protected override bool OnBackButtonPressed()
         {
-            DebuggingUtils.Dbg("OnBackButtonPressed");
             SynchronizationContext.Current.Post(async (o) =>
             {
                 await OnBackKeyPressedAtMain();

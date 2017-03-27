@@ -15,11 +15,8 @@
  */
 
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Windows.Input;
-using System.Threading.Tasks;
 using System.Linq;
 using LibTVRefCommonPortable.DataModels;
 using LibTVRefCommonPortable.Utils;
@@ -64,25 +61,23 @@ namespace TVHome.ViewModels
 
         public MainPageViewModel()
         {
-            Init();
-            InitCommands();
+            // Init sequence
+            // MainPage ( MainPageViewModel -> MainPanel -> SubPanel )
             MakeMainMenuItems();
-            MakeRecentButtons();
+            InitStatus();
+            InitCommands();
+            SetDefaultAppList();
+            MakeSettingsButtons();
 
-            DebuggingUtils.Dbg("Reading Apps list");
-            TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetDefaultShortcuts();
-            OnPropertyChanged("AppList");
             UpdateAppList(null, null);
-
-            //SettingsList = TVHomeImpl.GetInstance.AppShortcutControllerInstnace.ReadFromFile();
-            SettingsList = TVHomeImpl.GetInstance.SettingShortcutControllerInstance.GetList();
-            OnPropertyChanged("SettingsList");
 
             TVHomeImpl.GetInstance.AppShortcutControllerInstance.AddFileSystemChangedListener(UpdateAppList);
 
             App.SetAppPinnedNotificationListener((s, e) =>
             {
                 // TODO : Make this for Move a pinned app/Show pinned apps(scroll to last)
+                ChangeCurrentStatus(HomeStatus.SubPanelFocused);
+                ChangeSelectedPanelName(HomeMenuItem.Apps);
                 if (e.arg.Length > 0)
                 {
                     DebuggingUtils.Dbg("Move, AppID : " + e.arg);
@@ -92,12 +87,24 @@ namespace TVHome.ViewModels
                     DebuggingUtils.Dbg("Show, Pinned Apps");
                 }
             });
+
+            MessagingCenter.Subscribe<App, TVHomeStatus>(this, App.AppStatus, (sender, arg) =>
+            {
+                switch (arg)
+                {
+                    case TVHomeStatus.OnResume:
+                        MakeRecentButtons();
+                        break;
+                    case TVHomeStatus.OnSleep:
+                        ChangeCurrentStatus(HomeStatus.Default, true);
+                        break;
+                }
+            });
         }
 
-        private void Init()
+        private void InitStatus()
         {
-            CurrentStatus = HomeStatus.Default;
-            SelectedMenuName = HomeMenuItem.NotSelected;
+            ChangeCurrentStatus(HomeStatus.Default, true);
         }
 
         private void InitCommands()
@@ -137,7 +144,7 @@ namespace TVHome.ViewModels
             string[] AppUnselectIconPath = { "ic_tizen_home_menu_recent_unselect.png", "ic_tizen_home_menu_apps_unselect.png", "ic_tizen_home_menu_settings_unselect.png" };
 
             List<ShortcutInfo> TempList = new List<ShortcutInfo>();
-            for (int i = 0; i < 3; i++)
+            for (int i = 0; i < AppName.Length; i++)
             {
                 ShortcutInfo shortcutInfo = new HomeMenuAppShortcutInfo()
                 {
@@ -201,15 +208,27 @@ namespace TVHome.ViewModels
             OnPropertyChanged("MainList");
         }
 
+        private void SetDefaultAppList()
+        {
+            AppList = TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetDefaultShortcuts();
+            OnPropertyChanged("AppList");
+        }
+
         private async void UpdateAppList(object sender, EventArgs e)
         {
             AppList = await TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPinnedAppsWithDefaultShortcuts();
             OnPropertyChanged("AppList");
         }
 
-        private async void MakeRecentButtons()
+        private void MakeSettingsButtons()
         {
-            RecentList = await TVHomeImpl.GetInstance.RecentShortcutControllerInstance.GetList();
+            SettingsList = TVHomeImpl.GetInstance.SettingShortcutControllerInstance.GetList();
+            OnPropertyChanged("SettingsList");
+        }
+
+        private void MakeRecentButtons()
+        {
+            RecentList = TVHomeImpl.GetInstance.RecentShortcutControllerInstance.GetList();
             if (RecentList.Count<ShortcutInfo>() > 0)
             {
                 IsShowNoRecentContents = false;
@@ -232,25 +251,43 @@ namespace TVHome.ViewModels
             }
         }
 
-        public void ChangeCurrentStatus(HomeStatus newStatus)
+        public void ChangeCurrentStatus(HomeStatus newStatus, bool isForceUpdate = false)
         {
-            if (CurrentStatus.CompareTo(newStatus) != 0)
+            if (isForceUpdate ||
+                CurrentStatus.CompareTo(newStatus) != 0)
             {
                 CurrentStatus = newStatus;
-                if (CurrentStatus.CompareTo(HomeStatus.MainPanelFocused) == 0)
+                if (CurrentStatus.CompareTo(HomeStatus.Default) == 0)
                 {
-                    HomeMenuItem index = HomeMenuItem.Recent;
                     foreach (HomeMenuAppShortcutInfo item in MainList)
                     {
-                        DebuggingUtils.Dbg(index.ToString());
-                        if (index == SelectedMenuName)
+                        if (item.CurrentStateDescription.Label.CompareTo("Apps") == 0)
                         {
-                            DebuggingUtils.Dbg("To Focused");
+                            DebuggingUtils.Dbg(item.CurrentStateDescription.Label + " To Focused");
                             item.ChangeStatus("focused");
                         }
                         else
                         {
-                            DebuggingUtils.Dbg("To Default");
+                            DebuggingUtils.Dbg(item.CurrentStateDescription.Label + " To Default");
+                            item.ChangeStatus("default");
+                        }
+                    }
+
+                    ChangeSelectedPanelName(HomeMenuItem.Apps, isForceUpdate);
+                }
+                else if (CurrentStatus.CompareTo(HomeStatus.MainPanelFocused) == 0)
+                {
+                    HomeMenuItem index = HomeMenuItem.Recent;
+                    foreach (HomeMenuAppShortcutInfo item in MainList)
+                    {
+                        if (index == SelectedMenuName)
+                        {
+                            DebuggingUtils.Dbg(index.ToString() + " To Focused");
+                            item.ChangeStatus("focused");
+                        }
+                        else
+                        {
+                            DebuggingUtils.Dbg(index.ToString() + " To Default");
                             item.ChangeStatus("default");
                         }
 
@@ -262,15 +299,14 @@ namespace TVHome.ViewModels
                     HomeMenuItem index = HomeMenuItem.Recent;
                     foreach (HomeMenuAppShortcutInfo item in MainList)
                     {
-                        DebuggingUtils.Dbg(index.ToString());
                         if (index == SelectedMenuName)
                         {
-                            DebuggingUtils.Dbg("To be selected");
+                            DebuggingUtils.Dbg(index.ToString() + " To be selected");
                             item.ChangeStatus("selected");
                         }
                         else
                         {
-                            DebuggingUtils.Dbg("To be unselect");
+                            DebuggingUtils.Dbg(index.ToString() + " To be unselect");
                             item.ChangeStatus("unselect");
                         }
 
@@ -282,23 +318,23 @@ namespace TVHome.ViewModels
             }
         }
 
-        public void ChangeSelectedPanelName(HomeMenuItem panelName)
+        public void ChangeSelectedPanelName(HomeMenuItem panelName, bool isForceUpdate = false)
         {
-            if (SelectedMenuName.CompareTo(panelName) != 0)
+            if (isForceUpdate ||
+                SelectedMenuName.CompareTo(panelName) != 0)
             {
                 SelectedMenuName = panelName;
                 HomeMenuItem index = HomeMenuItem.Recent;
                 foreach (HomeMenuAppShortcutInfo item in MainList)
                 {
-                    DebuggingUtils.Dbg(index.ToString());
                     if (index == panelName)
                     {
-                        DebuggingUtils.Dbg("To Focused");
+                        DebuggingUtils.Dbg(index.ToString() + " To Focused");
                         item.ChangeStatus("focused");
                     }
                     else
                     {
-                        DebuggingUtils.Dbg("To Default");
+                        DebuggingUtils.Dbg(index.ToString() + " To Default");
                         item.ChangeStatus("default");
                     }
 
