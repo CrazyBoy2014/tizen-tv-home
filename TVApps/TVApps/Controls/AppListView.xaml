@@ -18,8 +18,8 @@
                      RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0}"
                      Orientation="Horizontal"
                      HorizontalOptions="Start"
-                     Padding="58, 0, 58, 0"
-                     Spacing="16"/>
+                     Padding="134, 0, 134, 0"
+                     Spacing="37"/>
 
         <StackLayout x:Name="AppLowerList"
                      RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.4772}"
@@ -27,8 +27,8 @@
                      RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0}"
                      Orientation="Horizontal"
                      HorizontalOptions="Start"
-                     Padding="58, 0, 58, 0"
-                     Spacing="16"/>
+                     Padding="134, 0, 134, 0"
+                     Spacing="37"/>
 
     </RelativeLayout>
 </ScrollView>

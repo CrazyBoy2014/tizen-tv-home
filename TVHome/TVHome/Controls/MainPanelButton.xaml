@@ -4,8 +4,8 @@
                       xmlns:Controls="clr-namespace:TVHome.Controls"
                       x:Class="TVHome.Controls.MainPanelButton">
     <RelativeLayout Opacity="0.01"
-                    HeightRequest="240"
-                    WidthRequest="236"
+                    HeightRequest="557"
+                    WidthRequest="547"
                     HorizontalOptions="Center"
                     VerticalOptions="Center">
         <Image x:Name="ButtonBgImage"

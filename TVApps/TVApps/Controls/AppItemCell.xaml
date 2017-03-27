@@ -4,8 +4,8 @@
           x:Class="TVApps.Controls.AppItemCell">
 
   <RelativeLayout BackgroundColor="#000000"
-             HeightRequest="342"
-             WidthRequest="240">
+             HeightRequest="793"
+             WidthRequest="557">
     <Image x:Name="ButtonImage"
            RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.4795}"
            RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0.6833}"
@@ -38,9 +38,9 @@
       </Grid.RowDefinitions>
       <Grid.ColumnDefinitions>
         <ColumnDefinition Width="*" />
-        <ColumnDefinition Width="18" />
+        <ColumnDefinition Width="42" />
         <ColumnDefinition Width="Auto" />
-        <ColumnDefinition Width="18" />
+        <ColumnDefinition Width="42" />
         <ColumnDefinition Width="*" />
       </Grid.ColumnDefinitions>
       <Grid.RowSpacing>0</Grid.RowSpacing>
