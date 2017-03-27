@@ -91,7 +91,7 @@ namespace TVHome.Views
         public async void SelectPanel()
         {
             await Task.Delay(300);
-            await this.TranslateTo(0, -78, 300);
+            await this.TranslateTo(0, -180.87, 300);
         }
 
         public override async void ShowPanel()

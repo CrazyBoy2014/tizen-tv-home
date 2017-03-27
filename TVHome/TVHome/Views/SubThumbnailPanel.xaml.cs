@@ -101,9 +101,9 @@ namespace TVHome.Views
 
 #pragma warning disable CS4014
                 PanelScrollView.ScrollToAsync(0, 0, true);
-                this.TranslateTo(0, 1, 0);
+                this.TranslateTo(0, 324.6377, 300);
 #pragma warning restore CS4014
-                await this.FadeTo(0, 0);
+                await this.FadeTo(0, 300);
             }
         }
 
@@ -123,9 +123,9 @@ namespace TVHome.Views
                 }
 
 #pragma warning disable CS4014
-                this.TranslateTo(0, 0, 0);
+                this.TranslateTo(0, 0, 300);
 #pragma warning restore CS4014
-                await this.FadeTo(0.3, 0);
+                await this.FadeTo(0.3, 300);
             }
         }
 
@@ -144,7 +144,7 @@ namespace TVHome.Views
 
             await Task.Delay(300);
 #pragma warning disable CS4014
-            this.TranslateTo(0, -140, 300);
+            this.TranslateTo(0, -324.6377, 300);
 #pragma warning restore CS4014
             await this.FadeTo(0.99, 300);
         }
