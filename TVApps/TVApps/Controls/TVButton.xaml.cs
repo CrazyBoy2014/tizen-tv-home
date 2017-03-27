@@ -145,6 +145,7 @@ namespace TVApps.Controls
         {
             BackgroundImage.Source = ButtonImagePressed;
         }
+
         protected override void LayoutChildren(double x, double y, double width, double height)
         {
             base.LayoutChildren(x, y, width, height);

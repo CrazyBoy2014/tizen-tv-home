@@ -9,6 +9,10 @@ using Xamarin.Forms.Xaml;
 
 namespace TVApps.Controls
 {
+
+    /// <summary>
+    /// Custom Control for Nine Patch Image
+    /// </summary>
     [XamlCompilation(XamlCompilationOptions.Compile)]
     public partial class NinePatchImage : Image
     {

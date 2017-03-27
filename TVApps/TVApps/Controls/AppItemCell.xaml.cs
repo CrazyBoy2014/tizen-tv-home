@@ -22,15 +22,15 @@ using Xamarin.Forms;
 
 namespace TVApps.Controls
 {
-    /// <summary>
-    /// hahaha
-    /// </summary>
     public enum IconSize
     {
         Normal = 0,
         Focused,
     };
 
+    /// <summary>
+    /// Custom Control for Apps List Item Template
+    /// </summary>
     public partial class AppItemCell : ViewCell
     {
         public ICommand OnClickedCommand { get; set; }
@@ -95,7 +95,7 @@ namespace TVApps.Controls
                 // TODO : Change Animation (Add Pin Contents Item : Unselected)
                 CheckImage.FadeTo((IsChecked) ? 0.99 : 0.0, 300);
                 DimImage.FadeTo((IsChecked) ? 0.99 : 0.0, 300);
-                DimImage.TranslateTo(0.0, (IsChecked) ? 2.0 : 0.0, 300);
+                DimImage.TranslateTo(0.0, (IsChecked) ? 4.64 : 0.0, 300);
                 DimImage.ScaleTo((IsChecked) ? 1.32 : 0.0, 300);
 
                 return;
@@ -114,16 +114,16 @@ namespace TVApps.Controls
         public void ChangeIconSize(IconSize size)
         {
             ButtonImage.ScaleTo((size == IconSize.Normal) ? 1.0 : 1.32, 50);
-            ButtonImage.TranslateTo(0.0, (size == IconSize.Normal) ? 0.0 : 2.0, 100);
-            TextArea.TranslateTo(0.0, (size == IconSize.Normal) ? 0.0 : 26.0, 50);
+            ButtonImage.TranslateTo(0.0, (size == IconSize.Normal) ? 0.0 : 4.64, 100);
+            TextArea.TranslateTo(0.0, (size == IconSize.Normal) ? 0.0 : 64.93, 50);
         }
 
         public void ShowOptionMenu(bool isShow)
         {
-            ButtonImage.TranslateTo(0, (isShow) ? -90 : 0, 100);
-            TextArea.TranslateTo(0, (isShow) ? -90 : 0, 100);
+            ButtonImage.TranslateTo(0, (isShow) ? -208.7 : 0, 100);
+            TextArea.TranslateTo(0, (isShow) ? -208.7 : 0, 100);
             TextArea.FadeTo((isShow) ? 0.0 : 0.99, 100);
-            OptionMenuArea.TranslateTo(0, (isShow) ? -144 : 0, 100);
+            OptionMenuArea.TranslateTo(0, (isShow) ? -333.91 : 0, 100);
         }
 
         private void ButtonTitle_PropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -154,8 +154,8 @@ namespace TVApps.Controls
             if (IsChecked)
             {
                 DimImage.ScaleTo(1.32, 300);
-                DimImage.TranslateTo(0.0, 2.0, 300);
-                CheckImage.TranslateTo(0.0, 2.0, 300);
+                DimImage.TranslateTo(0.0, 4.64, 300);
+                CheckImage.TranslateTo(0.0, 4.64, 300);
             }
         }
 
