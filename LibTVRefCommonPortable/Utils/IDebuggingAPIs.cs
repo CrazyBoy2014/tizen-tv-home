@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+using System;
+
 namespace LibTVRefCommonPortable.Utils
 {
     /// <summary>
@@ -35,11 +37,11 @@ namespace LibTVRefCommonPortable.Utils
         /// <summary>
         /// A method displays a error log. </summary>
         /// <param name="message"> A error message.</param>
-        void Dbg(string message);
+        void Dbg(string message, String file, String func, Int32 line);
 
         /// <summary>
         /// A method displays a dialog with a given message. </summary>
         /// <param name="message"> A debugging message.</param>
-        void Err(string message);
+        void Err(string message, String file, String func, Int32 line);
     }
 }

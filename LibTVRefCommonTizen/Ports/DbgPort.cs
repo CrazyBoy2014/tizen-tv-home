@@ -17,6 +17,8 @@
 using Xamarin.Forms.Platform.Tizen.Native;
 using Tizen;
 using LibTVRefCommonPortable.Utils;
+using System.Runtime.CompilerServices;
+using System;
 
 namespace LibTVRefCommonTizen.Ports
 {
@@ -51,17 +53,17 @@ namespace LibTVRefCommonTizen.Ports
         /// <summary>
         /// A method displays a debugging log. </summary>
         /// <param name="message"> A debugging message.</param>
-        public void Dbg(string message)
+        public void Dbg(string message, String file, String func, Int32 line)
         {
-            D(message);
+            D(message, file, func, line);
         }
 
         /// <summary>
         /// A method displays a error log. </summary>
         /// <param name="message"> A error message.</param>
-        public void Err(string message)
+        public void Err(string message, String file, String func, Int32 line)
         {
-            E(message);
+            E(message, file, func, line);
         }
 
         /// <summary>
@@ -85,15 +87,15 @@ namespace LibTVRefCommonTizen.Ports
             toast.Show();
         }
 
-        public static void D(string message)
+        public static void D(string message, [CallerFilePath] System.String file = "", [CallerMemberName] System.String func = "", [CallerLineNumber] System.Int32 line = 0)
         {
-            Log.Debug(TAG, Prefix + ", " + message);
+            Log.Debug(TAG, Prefix + ", " + message, file, func, line);
 
         }
 
-        public static void E(string message)
+        public static void E(string message, [CallerFilePath] System.String file = "", [CallerMemberName] System.String func = "", [CallerLineNumber] System.Int32 line = 0)
         {
-            Log.Error(TAG, Prefix + ", " + message);
+            Log.Error(TAG, Prefix + ", " + message, file, func, line);
         }
 
     }

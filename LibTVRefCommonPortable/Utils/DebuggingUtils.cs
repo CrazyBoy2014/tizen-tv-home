@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+using System;
+using System.Runtime.CompilerServices;
 using Xamarin.Forms;
 
 namespace LibTVRefCommonPortable.Utils
@@ -38,11 +40,11 @@ namespace LibTVRefCommonPortable.Utils
         /// This is required for the unit testing of the Calculator application. </summary>
         private class DefaultSM : IDebuggingAPIs
         {
-            public void Dbg(string message)
+            public void Dbg(string message, String file, String func, Int32 line)
             {
             }
 
-            public void Err(string message)
+            public void Err(string message, String file, String func, Int32 line)
             {
             }
 
@@ -68,17 +70,17 @@ namespace LibTVRefCommonPortable.Utils
         /// <summary>
         /// A method displays a debugging message </summary>
         /// <param name="message"> A list of command line arguments.</param>
-        public static void Dbg(string message)
+        public static void Dbg(string message, [CallerFilePath] System.String file = "", [CallerMemberName] System.String func = "", [CallerLineNumber] System.Int32 line = 0)
         {
-            ism.Dbg(message);
+            ism.Dbg(message, file, func, line);
         }
 
         /// <summary>
         /// A method displays a error message </summary>
         /// <param name="message"> A list of command line arguments.</param>
-        public static void Err(string message)
+        public static void Err(string message, [CallerFilePath] System.String file = "", [CallerMemberName] System.String func = "", [CallerLineNumber] System.Int32 line = 0)
         {
-            ism.Err(message);
+            ism.Err(message, file, func, line);
         }
 
         /// <summary>
