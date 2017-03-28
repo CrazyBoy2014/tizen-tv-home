@@ -3,9 +3,8 @@
           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
           x:Class="TVApps.Controls.AppItemCell">
 
-    <RelativeLayout
-               HeightRequest="793"
-               WidthRequest="557">
+    <RelativeLayout HeightRequest="793"
+                    WidthRequest="557">
         <Image x:Name="ButtonImage"
                RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.4795}"
                RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0.6833}"
