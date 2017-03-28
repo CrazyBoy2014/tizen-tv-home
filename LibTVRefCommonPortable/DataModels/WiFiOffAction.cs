@@ -14,12 +14,17 @@
  * limitations under the License.
  */
 
-using System;
 
 namespace LibTVRefCommonPortable.DataModels
 {
+    /// <summary>
+    /// A WiFi Off Action
+    /// </summary>
     class WiFiOffAction : IAction
     {
+        /// <summary>
+        /// A method turns off the WiFi. </summary>
+        /// <returns>A next statue of a Shortcut.</returns>
         public string Execute()
         {
             // Turn WiFi Off

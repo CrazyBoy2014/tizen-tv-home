@@ -14,24 +14,32 @@
  * limitations under the License.
  */
 
-using LibTVRefCommonPortable.Utils;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace LibTVRefCommonPortable.DataModels
 {
+    /// <summary>
+    /// A Home Menu AppShortcut information
+    /// </summary>
+    /// <seealso cref="ShortcutInfo"/>
     public class HomeMenuAppShortcutInfo : ShortcutInfo
     {
+        /// <summary>
+        /// A Shortcut status
+        /// </summary>
         public string Status { get; set; }
 
+        /// <summary>
+        /// A methods initialize a status of a Shortcut.
+        /// </summary>
         public override void UpdateState()
         {
             SetCurrentState("default");
         }
 
+        /// <summary>
+        /// A methods changes current status of a Shortcut.
+        /// </summary>
+        /// <param name="status">A new status</param>
         public void ChangeStatus(string status)
         {
             Status = status;

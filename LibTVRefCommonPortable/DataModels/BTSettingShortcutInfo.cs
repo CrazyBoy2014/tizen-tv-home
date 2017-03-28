@@ -18,14 +18,15 @@ using System;
 
 namespace LibTVRefCommonPortable.DataModels
 {
+    /// <summary>
+    /// BT Setting shortcut information
+    /// <seealso cref="ShortcutInfo"/>
+    /// </summary>
     public class BTSettingShortcutInfo : ShortcutInfo
     {
-        public void RegisterSettingStateChangeListener()
-        {
-            // Register BT status change listener
-            throw new NotImplementedException();
-        }
-
+        /// <summary>
+        /// Update State of a shortcut.
+        /// </summary>
         public override void UpdateState()
         {
             // 1. Check Current BT Status.

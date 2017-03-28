@@ -22,22 +22,23 @@ using LibTVRefCommonPortable.Utils;
 
 namespace LibTVRefCommonPortable.DataModels
 {
+    /// <summary>
+    /// TVHome and TVApps has several buttons that represent Apps, Contents, Settings.
+    /// The ShortcutInfo is a model for those buttons with detail information of the represented object.
+    /// </summary>
     public abstract class ShortcutInfo : INotifyPropertyChanged
     {
+        /// <summary>
+        /// A event handler for handing property changed. </summary>
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        /// <summary>
+        /// State descriptions of Shortcut. </summary>
         [XmlIgnore]
         private Dictionary<String, StateDescription> stateDescriptions = new Dictionary<String, StateDescription>();
 
-        public event PropertyChangedEventHandler PropertyChanged;
-
-        protected void OnPropertyChanged(string propertyName)
-        {
-            var handler = PropertyChanged;
-            if (handler != null)
-            {
-                handler(this, new PropertyChangedEventArgs(propertyName));
-            }
-        }
-
+        /// <summary>
+        /// State descriptions of Shortcut. </summary>
         [XmlIgnore]
         public Dictionary<String, StateDescription> StateDescriptions
         {
@@ -47,6 +48,20 @@ namespace LibTVRefCommonPortable.DataModels
             }
         }
 
+        /// <summary>
+        /// A method notifies property changed event. </summary>
+        /// <param name="propertyName"> A property name.</param>
+        protected void OnPropertyChanged(string propertyName)
+        {
+            var handler = PropertyChanged;
+            if (handler != null)
+            {
+                handler(this, new PropertyChangedEventArgs(propertyName));
+            }
+        }
+
+        /// <summary>
+        /// A current state description of a Shortcut. </summary>
         [XmlIgnore]
         public StateDescription CurrentStateDescription
         {
@@ -54,6 +69,10 @@ namespace LibTVRefCommonPortable.DataModels
             set;
         }
 
+        /// <summary>
+        /// A current state description of a Shortcut. </summary>
+        /// <param name="state"> A property name.</param>
+        /// <returns> A result of state transition</returns>
         protected bool SetCurrentState(string state)
         {
             if (stateDescriptions.ContainsKey(state) == false)
@@ -83,8 +102,15 @@ namespace LibTVRefCommonPortable.DataModels
             return true;
         }
 
+        /// <summary>
+        /// Initialize State of a shortcut.
+        /// </summary>
         abstract public void UpdateState();
 
+        /// <summary>
+        /// A method executes a action.
+        /// After execution of the action, status will be changed if returned status is avaiable. </summary>
+        /// <returns> A result of action invocation. </returns>
         public bool DoAction()
         {
             if (CurrentStateDescription == null)

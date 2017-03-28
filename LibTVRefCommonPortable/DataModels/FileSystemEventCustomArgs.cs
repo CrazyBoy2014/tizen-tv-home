@@ -18,22 +18,17 @@ using System;
 
 namespace LibTVRefCommonPortable.DataModels
 {
+    /// <summary>
+    /// A class contains file system event arguments.
+    /// </summary>
     public class FileSystemEventCustomArgs : EventArgs
     {
-        //
-        // Summary:
-        //     Initializes a new instance of the System.IO.FileSystemEventArgs class.
-        //
-        // Parameters:
-        //   changeType:
-        //     One of the System.IO.WatcherChangeTypes values, which represents the kind of
-        //     change detected in the file system.
-        //
-        //   directory:
-        //     The root directory of the affected file or directory.
-        //
-        //   name:
-        //     The name of the affected file or directory.
+        /// <summary>
+        /// Initializes a new instance of the System.IO.FileSystemEventArgs class.
+        /// </summary>
+        /// <param name="changeType">One of the System.IO.WatcherChangeTypes values, which represents the kind of change detected in the file system.</param>
+        /// <param name="directory">The root directory of the affected file or directory.</param>
+        /// <param name="name">The name of the affected file or directory.</param>
         public FileSystemEventCustomArgs(WatcherType changeType, string directory, string name)
         {
             ChangeType = changeType;
@@ -41,27 +36,23 @@ namespace LibTVRefCommonPortable.DataModels
             Name = name;
         }
 
-        //
-        // Summary:
-        //     Gets the type of directory event that occurred.
-        //
-        // Returns:
-        //     One of the System.IO.WatcherChangeTypes values that represents the kind of change
-        //     detected in the file system.
+        /// <summary>
+        /// Gets the type of directory event that occurred.
+        /// One of the System.IO.WatcherChangeTypes values that represents the kind of change 
+        /// detected in the file system.
+        /// </summary>
         public WatcherType ChangeType { set; get; }
-        //
-        // Summary:
-        //     Gets the fully qualifed path of the affected file or directory.
-        //
-        // Returns:
-        //     The path of the affected file or directory.
+
+        /// <summary>
+        /// Gets the fully qualifed path of the affected file or directory.
+        /// The path of the affected file or directory.
+        /// </summary>
         public string FullPath { set; get; }
-        //
-        // Summary:
-        //     Gets the name of the affected file or directory.
-        //
-        // Returns:
-        //     The name of the affected file or directory.
+
+        /// <summary>
+        /// Gets the name of the affected file or directory.
+        /// The name of the affected file or directory.
+        /// </summary>
         public string Name { set; get; }
     }
 }

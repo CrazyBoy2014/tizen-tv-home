@@ -21,16 +21,31 @@ using Xamarin.Forms;
 
 namespace LibTVRefCommonPortable.DataModels
 {
+    /// <summary>
+    /// A class defines App Shortcut button
+    /// </summary>
     public class AppShortcutInfo : ShortcutInfo
     {
+        /// <summary>
+        /// A application ID of the App Shortcut.
+        /// </summary>
         public string AppID { get; set; }
 
+        /// <summary>
+        /// A App Shortcut status.
+        /// </summary>
         [XmlIgnore]
         public string Status { get; set; }
 
+        /// <summary>
+        /// A flag indicates that a App Shortcut is checked or not.
+        /// </summary>
         [XmlIgnore]
         private bool isChecked;
 
+        /// <summary>
+        /// A flag indicates that a App Shortcut is checked or not.
+        /// </summary>
         [XmlIgnore]
         public bool IsChecked
         {
@@ -49,9 +64,15 @@ namespace LibTVRefCommonPortable.DataModels
             }
         }
 
+        /// <summary>
+        /// A flag indicates that a App Shortcut is pinned or not.
+        /// </summary>
         [XmlIgnore]
         private bool isPinned;
 
+        /// <summary>
+        /// A flag indicates that a App Shortcut is pinned or not.
+        /// </summary>
         [XmlIgnore]
         public bool IsPinned
         {
@@ -70,12 +91,21 @@ namespace LibTVRefCommonPortable.DataModels
             }
         }
 
+        /// <summary>
+        /// A flag indicates that a App Shortcut can be removed.
+        /// </summary>
         [XmlIgnore]
         public bool IsRemovable { get; set; }
 
+        /// <summary>
+        /// A flag indicates that a App Shortcut is focused or not.
+        /// </summary>
         [XmlIgnore]
         private bool isFocused;
 
+        /// <summary>
+        /// A flag indicates that a App Shortcut is focused or not.
+        /// </summary>
         [XmlIgnore]
         public bool IsFocused
         {
@@ -94,9 +124,15 @@ namespace LibTVRefCommonPortable.DataModels
             }
         }
 
+        /// <summary>
+        /// A flag indicates that a App Shortcut is dimmed or not.
+        /// </summary>
         [XmlIgnore]
         private bool isDim;
 
+        /// <summary>
+        /// A flag indicates that a App Shortcut is dimmed or not.
+        /// </summary>
         [XmlIgnore]
         public bool IsDim
         {
@@ -115,9 +151,15 @@ namespace LibTVRefCommonPortable.DataModels
             }
         }
 
+        /// <summary>
+        /// A flag indicates that a App Shortcut is showing options or not.
+        /// </summary>
         [XmlIgnore]
         private bool isShowOptions;
 
+        /// <summary>
+        /// A flag indicates that a App Shortcut is showing options or not.
+        /// </summary>
         [XmlIgnore]
         public bool IsShowOptions
         {
@@ -136,18 +178,33 @@ namespace LibTVRefCommonPortable.DataModels
             }
         }
 
+        /// <summary>
+        /// A app installed time.
+        /// </summary>
         [XmlIgnore]
         public DateTime Installed { get; set; }
 
+        /// <summary>
+        /// A app's last used time.
+        /// </summary>
         [XmlIgnore]
         public DateTime LastUsed { get; set; }
 
+        /// <summary>
+        /// A pin command of the Option menu.
+        /// </summary>
         [XmlIgnore]
         public Command OptionMenuPinToggleCommand { get; set; }
 
+        /// <summary>
+        /// A deleting app command of the Option menu.
+        /// </summary>
         [XmlIgnore]
         public Command OptionMenuDeleteCommand { get; set; }
 
+        /// <summary>
+        /// A initializer.
+        /// </summary>
         public AppShortcutInfo()
         {
             OptionMenuPinToggleCommand = new Command(() =>
@@ -161,6 +218,9 @@ namespace LibTVRefCommonPortable.DataModels
             });
         }
 
+        /// <summary>
+        /// Update State of a shortcut.
+        /// </summary>
         public override void UpdateState()
         {
             SetCurrentState("default");

@@ -16,28 +16,31 @@
 
 namespace LibTVRefCommonPortable.DataModels
 {
+    /// <summary>
+    /// A File Watcher type enumeration.
+    /// </summary>
     public enum WatcherType
     {
-        //
-        // Summary:
-        //     The creation of a file or folder.
+        /// <summary>
+        /// The creation of a file or folder.
+        /// </summary>
         Created = 1,
-        //
-        // Summary:
-        //     The deletion of a file or folder.
+        /// <summary>
+        /// The deletion of a file or folder.
+        /// </summary>
         Deleted = 2,
-        //
-        // Summary:
-        //     The change of a file or folder. The types of changes include: changes to size,
-        //     attributes, security settings, last write, and last access time.
+        /// <summary>
+        /// The change of a file or folder. The types of changes include: changes to size,
+        /// attributes, security settings, last write, and last access time.
+        /// </summary>
         Changed = 4,
-        //
-        // Summary:
-        //     The renaming of a file or folder.
+        /// <summary>
+        /// The renaming of a file or folder.
+        /// </summary>
         Renamed = 8,
-        //
-        // Summary:
-        //     The creation, deletion, change, or renaming of a file or folder.
+        /// <summary>
+        /// The creation, deletion, change, or renaming of a file or folder.
+        /// </summary>
         All = 15
     }
 }

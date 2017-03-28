@@ -14,16 +14,34 @@
  * limitations under the License.
  */
 
-using LibTVRefCommonPortable.DataModels;
 using System.Windows.Input;
 
 namespace LibTVRefCommonPortable.DataModels
 {
+    /// <summary>
+    /// A Action class which can invoke a Command
+    /// </summary>
     public class CommandAction : IAction
     {
+        /// <summary>
+        /// A next description after invocation of the Command.
+        /// </summary>
         public string NextStateDescription { get; set; }
+
+        /// <summary>
+        /// A Command.
+        /// </summary>
         public ICommand Command { get; set; }
+
+        /// <summary>
+        /// A Command parameter.
+        /// </summary>
         public string CommandParameter { get; set; }
+
+        /// <summary>
+        /// A method execute a action.
+        /// </summary>
+        /// <returns>A next statue of a Shortcut.</returns>
         public string Execute()
         {
             Command.Execute(CommandParameter);

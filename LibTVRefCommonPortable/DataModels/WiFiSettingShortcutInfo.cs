@@ -18,14 +18,14 @@ using System;
 
 namespace LibTVRefCommonPortable.DataModels
 {
+    /// <summary>
+    /// A class represnts the WiFi setting Shortcut.
+    /// </summary>
     public class WiFiSettingShortcutInfo : ShortcutInfo
     {
-        public void RegisterSettingStateChangeListener()
-        {
-            // Register Wi-Fi status change listener
-            throw new NotImplementedException();
-        }
-
+        /// <summary>
+        /// A methods initailizes the status of a Shortcut.
+        /// </summary>
         public override void UpdateState()
         {
             // 1. Check Current Wi-Fi Status.

@@ -18,8 +18,15 @@ using System;
 
 namespace LibTVRefCommonPortable.DataModels
 {
+    /// <summary>
+    /// A Media ControlAction.
+    /// </summary>
     class MediaControlAction : IAction
     {
+        /// <summary>
+        /// A method execute a action.
+        /// </summary>
+        /// <returns>A next statue of a Shortcut.</returns>
         public string Execute()
         {
             throw new NotImplementedException();

@@ -14,12 +14,17 @@
  * limitations under the License.
  */
 
-using System;
-
 namespace LibTVRefCommonPortable.DataModels
 {
+    /// <summary>
+    /// A Bluetooth On Action
+    /// </summary>
     class BTOnAction : IAction
     {
+        /// <summary>
+        /// A method turns on Bluetooth.
+        /// </summary>
+        /// <returns>A next statue of a Shortcut.</returns>
         public string Execute()
         {
             // Turn BT On

@@ -20,8 +20,16 @@ using Xamarin.Forms;
 
 namespace LibTVRefCommonPortable.DataModels
 {
+    /// <summary>
+    /// A Actionto shows a WiFi settings
+    /// </summary>
     class WiFiLaunchAction : IAction
     {
+        /// <summary>
+        /// A method execute a action.
+        /// This method will launch the WiFi settings app.
+        /// </summary>
+        /// <returns>A next statue of a Shortcut.</returns>
         public string Execute()
         {
             // Launch WiFi Setting

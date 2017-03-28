@@ -16,26 +16,41 @@
 
 namespace LibTVRefCommonPortable.DataModels
 {
+    /// <summary>
+    /// A class represnts a state of a Shortcut.
+    /// </summary>
     public class StateDescription
     {
+        /// <summary>
+        /// Constructor.
+        /// </summary>
         public StateDescription()
         {
             Label = "";
             IconPath = "";
         }
 
+        /// <summary>
+        /// A Shortcut label.
+        /// </summary>
         public string Label
         {
             get;
             set;
         }
 
+        /// <summary>
+        /// A Shortcut icon path.
+        /// </summary>
         public string IconPath
         {
             get;
             set;
         }
 
+        /// <summary>
+        /// A Action instance to be called when a Shortcut is pressed.
+        /// </summary>
         public IAction Action
         {
             get;

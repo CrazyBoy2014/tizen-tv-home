@@ -14,17 +14,23 @@
  * limitations under the License.
  */
 
-using System;
 using LibTVRefCommonPortable.Utils;
 using Xamarin.Forms;
 
 namespace LibTVRefCommonPortable.DataModels
 {
+    /// <summary>
+    /// A Bluetooth Shortcut
+    /// </summary>
     class BTLaunchAction : IAction
     {
+        /// <summary>
+        /// A method execute a action.
+        /// In this method Bluetooth settings app will be launched.
+        /// </summary>
+        /// <returns>A next statue of a Shortcut.</returns>
         public string Execute()
         {
-            // Launch BT setting
             IBTAPIs ibtapis;
 
             ibtapis = DependencyService.Get<IBTAPIs>();

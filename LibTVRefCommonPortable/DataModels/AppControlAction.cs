@@ -19,9 +19,20 @@ using LibTVRefCommonPortable.Utils;
 
 namespace LibTVRefCommonPortable.DataModels
 {
+    /// <summary>
+    /// A class defines App Control behavior.
+    /// </summary>
     public class AppControlAction : IAction
     {
+        /// <summary>
+        /// A target application ID
+        /// </summary>
         public string AppID { get; set; }
+
+        /// <summary>
+        /// A method which invoke a App Control to the application of the AppID
+        /// </summary>
+        /// <returns>a next state after App Control invocation</returns>
         public string Execute()
         {
             string result = "default";

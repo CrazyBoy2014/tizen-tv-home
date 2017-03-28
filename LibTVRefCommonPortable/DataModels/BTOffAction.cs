@@ -14,12 +14,18 @@
  * limitations under the License.
  */
 
-using System;
 
 namespace LibTVRefCommonPortable.DataModels
 {
+    /// <summary>
+    /// A Bluetooth Off Action
+    /// </summary>
     class BTOffAction : IAction
     {
+        /// <summary>
+        /// A method turns off Bluetooth.
+        /// </summary>
+        /// <returns>A next statue of a Shortcut.</returns>
         public string Execute()
         {
             // Turn BT Off

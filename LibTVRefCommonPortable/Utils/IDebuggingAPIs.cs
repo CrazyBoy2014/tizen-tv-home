@@ -37,11 +37,17 @@ namespace LibTVRefCommonPortable.Utils
         /// <summary>
         /// A method displays a error log. </summary>
         /// <param name="message"> A error message.</param>
+        /// <param name="file"> A file name.</param>
+        /// <param name="func"> A function name.</param>
+        /// <param name="line"> A line number.</param>
         void Dbg(string message, String file, String func, Int32 line);
 
         /// <summary>
         /// A method displays a dialog with a given message. </summary>
         /// <param name="message"> A debugging message.</param>
+        /// <param name="file"> A file name.</param>
+        /// <param name="func"> A function name.</param>
+        /// <param name="line"> A line number.</param>
         void Err(string message, String file, String func, Int32 line);
     }
 }

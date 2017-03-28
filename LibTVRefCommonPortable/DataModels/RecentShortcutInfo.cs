@@ -18,12 +18,24 @@ using System;
 
 namespace LibTVRefCommonPortable.DataModels
 {
+    /// <summary>
+    /// A Recent Shortcut information
+    /// </summary>
     public class RecentShortcutInfo : ShortcutInfo
     {
+        /// <summary>
+        /// A Last used Time
+        /// </summary>
         public DateTime Date { get; set; }
 
+        /// <summary>
+        /// A Screenshot image path
+        /// </summary>
         public string ScreenshotPath { get; set; }
 
+        /// <summary>
+        /// Initialize State of a shortcut.
+        /// </summary>
         public override void UpdateState()
         {
             SetCurrentState("default");
