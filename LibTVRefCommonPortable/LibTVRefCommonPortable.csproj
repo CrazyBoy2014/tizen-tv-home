@@ -42,11 +42,9 @@
     <Compile Include="DataModels\BTOnAction.cs" />
     <Compile Include="DataModels\BTSettingShortcutInfo.cs" />
     <Compile Include="DataModels\CommandAction.cs" />
-    <Compile Include="DataModels\DBItem.cs" />
     <Compile Include="DataModels\FileSystemEventCustomArgs.cs" />
     <Compile Include="DataModels\HomeMenuAppShortcutInfo.cs" />
     <Compile Include="DataModels\IAction.cs" />
-    <Compile Include="DataModels\IDBItem.cs" />
     <Compile Include="DataModels\MediaControlAction.cs" />
     <Compile Include="DataModels\RecentShortcutInfo.cs" />
     <Compile Include="DataModels\ShortcutInfo.cs" />
