@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Copyright (c) 2017 Samsung Electronics Co., Ltd
  *
  * Licensed under the Flora License, Version 1.1 (the "License");
@@ -22,7 +22,7 @@ using Tizen.Applications;
 namespace LibTVRefCommonTizen.Ports
 {
     /// <summary>
-    /// This class is for AppControl API
+    /// Handles the Appcontrol APIs
     /// </summary>
     public class AppControlPort : IAppControl
     {
@@ -38,11 +38,13 @@ namespace LibTVRefCommonTizen.Ports
         public static string TVAppsAppID = "org.tizen.example.TVApps.TizenTV";
 
         /// <summary>
+        /// Represents the operation to be performed between TVHome and TVApps
         /// This operation is sended from TVHomes to TVApps
         /// </summary>
         public static string AddAppOperation = "http://xahome.tizen.org/appcontrol/operation/add_app";
 
         /// <summary>
+        /// Represents the operation to be performed between TVHome and TVApps
         /// This operation is sended from TVApps to TVHome
         /// </summary>
         public static string AppAddedNotifyOperation = "http://xahome.tizen.org/appcontrol/operation/app_added";
