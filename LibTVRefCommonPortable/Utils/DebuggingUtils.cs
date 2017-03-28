@@ -70,6 +70,9 @@ namespace LibTVRefCommonPortable.Utils
         /// <summary>
         /// A method displays a debugging message </summary>
         /// <param name="message"> A list of command line arguments.</param>
+        /// <param name="file"> A file name.</param>
+        /// <param name="func"> A function name.</param>
+        /// <param name="line"> A line number.</param>
         public static void Dbg(string message, [CallerFilePath] System.String file = "", [CallerMemberName] System.String func = "", [CallerLineNumber] System.Int32 line = 0)
         {
             ism.Dbg(message, file, func, line);
@@ -78,6 +81,9 @@ namespace LibTVRefCommonPortable.Utils
         /// <summary>
         /// A method displays a error message </summary>
         /// <param name="message"> A list of command line arguments.</param>
+        /// <param name="file"> A file name.</param>
+        /// <param name="func"> A function name.</param>
+        /// <param name="line"> A line number.</param>
         public static void Err(string message, [CallerFilePath] System.String file = "", [CallerMemberName] System.String func = "", [CallerLineNumber] System.Int32 line = 0)
         {
             ism.Err(message, file, func, line);
