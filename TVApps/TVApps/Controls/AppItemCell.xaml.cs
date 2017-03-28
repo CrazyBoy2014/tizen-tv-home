@@ -16,7 +16,6 @@
 
 using System;
 using System.ComponentModel;
-using System.Globalization;
 using System.Windows.Input;
 using Xamarin.Forms;
 
@@ -33,10 +32,19 @@ namespace TVApps.Controls
     /// </summary>
     public partial class AppItemCell : ViewCell
     {
+        /// <summary>
+        /// The command will be excuted if the button is clicked
+        /// </summary>
         public ICommand OnClickedCommand { get; set; }
 
+        /// <summary>
+        /// The command will be excuted if the button is focused
+        /// </summary>
         public ICommand OnFocusedCommand { get; set; }
 
+        /// <summary>
+        /// The property for pinned state
+        /// </summary>
         public static readonly BindableProperty IsPinnedProperty = BindableProperty.Create("IsPinned", typeof(bool), typeof(AppItemCell), default(bool));
         public bool IsPinned
         {
@@ -44,6 +52,9 @@ namespace TVApps.Controls
             set { SetValue(IsPinnedProperty, value); }
         }
 
+        /// <summary>
+        /// The property for checked state
+        /// </summary>
         public static readonly BindableProperty IsCheckedProperty = BindableProperty.Create("IsChecked", typeof(bool), typeof(AppItemCell), default(bool));
         public bool IsChecked
         {
@@ -51,6 +62,9 @@ namespace TVApps.Controls
             set { SetValue(IsCheckedProperty, value); }
         }
 
+        /// <summary>
+        /// The property for show state of option menu
+        /// </summary>
         public static readonly BindableProperty IsShowOptionsProperty = BindableProperty.Create("IsShowOptions", typeof(bool), typeof(AppItemCell), default(bool));
         public bool IsShowOptions
         {
@@ -58,6 +72,9 @@ namespace TVApps.Controls
             set { SetValue(IsShowOptionsProperty, value); }
         }
 
+        /// <summary>
+        /// The property for dim state
+        /// </summary>
         public static readonly BindableProperty IsDimProperty = BindableProperty.Create("IsDim", typeof(bool), typeof(AppItemCell), default(bool));
         public bool IsDim
         {
@@ -65,6 +82,9 @@ namespace TVApps.Controls
             set { SetValue(IsDimProperty, value); }
         }
 
+        /// <summary>
+        /// The property for focused state
+        /// </summary>
         public static readonly BindableProperty IsFocusedProperty = BindableProperty.Create("IsFocused", typeof(bool), typeof(AppItemCell), default(bool), BindingMode.TwoWay);
         public bool IsFocused
         {
@@ -72,16 +92,24 @@ namespace TVApps.Controls
             set { SetValue(IsFocusedProperty, value); }
         }
 
+        /// <summary>
+        /// Constructor
+        /// </summary>
         public AppItemCell()
         {
             InitializeComponent();
             OptionMenuPinToggleButton.Text = IsPinned ? "UNPIN" : "PIN";
-
-            PropertyChanged += AppItemCell_PropertyChanged;
-            ButtonTitle.PropertyChanged += ButtonTitle_PropertyChanged;
+            PropertyChanged += AppItemCellPropertyChanged;
+            ButtonTitle.PropertyChanged += ButtonTitlePropertyChanged;
         }
 
-        private void AppItemCell_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        /// <summary>
+        /// Handles AppItemCell Property Changed event
+        /// Runs animation according to property change of AppItemCell
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occurred when property of AppItemCell is changed</param>
+        private void AppItemCellPropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             if (e.PropertyName.CompareTo("IsPinned") == 0)
             {
@@ -95,6 +123,7 @@ namespace TVApps.Controls
                 // TODO : Change Animation (Add Pin Contents Item : Unselected)
                 if (IsFocused)
                 {
+                    View.AbortAnimation("CheckedAnimation");
                     View.Animate("CheckedAnimation", (v) =>
                     {
                         var scale = 1.32 - (0.22) * v;
@@ -134,6 +163,10 @@ namespace TVApps.Controls
             }
         }
 
+        /// <summary>
+        /// Changes positon and scale of ButtomImage and TextArea
+        /// </summary>
+        /// <param name="size">Icon Size for changing</param>
         public void ChangeIconSize(IconSize size)
         {
             ButtonImage.ScaleTo((size == IconSize.Normal) ? 1.0 : 1.32, 50);
@@ -141,6 +174,10 @@ namespace TVApps.Controls
             TextArea.TranslateTo(0.0, (size == IconSize.Normal) ? 0.0 : 64.93, 50);
         }
 
+        /// <summary>
+        /// Shows option menu
+        /// </summary>
+        /// <param name="isShow">A flag indicates whether the option menu should be showed or not</param>
         public void ShowOptionMenu(bool isShow)
         {
             ButtonImage.TranslateTo(0, (isShow) ? -208.7 : 0, 100);
@@ -149,7 +186,12 @@ namespace TVApps.Controls
             OptionMenuArea.TranslateTo(0, (isShow) ? -333.91 : 0, 100);
         }
 
-        private void ButtonTitle_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        /// <summary>
+        /// Handles button title Property Changed event
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occurred when property of ButtonTitle is changed</param>
+        private void ButtonTitlePropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             if (e.PropertyName == "Width")
             {
@@ -157,11 +199,21 @@ namespace TVApps.Controls
             }
         }
 
+        /// <summary>
+        /// Handles Button Clicked event
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occurred when button is clicked</param>
         private void OnClicked(object sender, EventArgs e)
         {
             OnClickedCommand?.Execute("");
         }
 
+        /// <summary>
+        /// Handles Button Focused event
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occurred when button is focused</param>
         private void OnFocused(object sender, EventArgs e)
         {
             IsFocused = true;
@@ -182,6 +234,11 @@ namespace TVApps.Controls
             }
         }
 
+        /// <summary>
+        /// Handles Button Unfocused event
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occured when button is unfocused</param>
         private void OnUnFocused(object sender, EventArgs e)
         {
             IsFocused = false;

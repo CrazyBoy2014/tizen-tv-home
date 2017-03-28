@@ -14,15 +14,9 @@
  * limitations under the License.
  */
 
-using LibTVRefCommonPortable.Utils;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Input;
 using Xamarin.Forms;
-using Xamarin.Forms.Xaml;
 
 namespace TVApps.Controls
 {
@@ -31,17 +25,25 @@ namespace TVApps.Controls
     /// </summary>
     public partial class TVButton : StackLayout
     {
+        /// <summary>
+        /// The title of TVButton
+        /// </summary>
         public string Text
         {
             get { return TitleText.Text; }
             set { TitleText.Text = value; }
         }
 
+        /// <summary>
+        /// The bindable property for command
+        /// </summary>
+        /// <see cref="Command"/>
         public static readonly BindableProperty CommandProperty =
            BindableProperty.Create(nameof(Command), typeof(ICommand), typeof(TVButton), null, BindingMode.TwoWay);
 
         /// <summary>
-        /// A command will be executed if the button is touched. </summary>
+        /// A command will be executed if the button is touched.
+        /// </summary>
         public ICommand Command
         {
             get { return (ICommand)GetValue(CommandProperty); }
@@ -49,17 +51,29 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// A command parameter will be passed when the Command is executed. </summary>
+        /// A command parameter will be passed when the Command is executed.
+        /// </summary>
         /// <see cref="CommandButton.Command"/>
-        public String CommandParameter
+        public string CommandParameter
         {
             get;
             set;
         }
 
-        private static String ButtonImagePressed = "btn_tizen_dropdown_line_dimmed.9.png";
-        private static String ButtonImageReleased = "btn_tizen_dropdown_line_normal.9.png";
 
+        /// <summary>
+        /// The image path for button is pressed
+        /// </summary>
+        private static readonly string ButtonImagePressed = "btn_tizen_dropdown_line_dimmed.9.png";
+
+        /// <summary>
+        /// The image path for button is released
+        /// </summary>
+        private static readonly string ButtonImageReleased = "btn_tizen_dropdown_line_normal.9.png";
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
         public TVButton()
         {
             InitializeComponent();
@@ -70,6 +84,11 @@ namespace TVApps.Controls
             HiddenButton.OnButtonDown += ButtonDownListener;
         }
 
+        /// <summary>
+        /// Handles Button Clicked event
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occured when button is clicked</param>
         private void ButtonClickListener(object sender, EventArgs e)
         {
             // Stops playing animation
@@ -103,6 +122,11 @@ namespace TVApps.Controls
             });
         }
 
+        /// <summary>
+        /// Handles Button Focused event
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The event that is occured when button is focused</param>
         private void ButtonFocusedListener(object sender, FocusEventArgs e)
         {
             // Stops playing animation
@@ -119,6 +143,11 @@ namespace TVApps.Controls
             length: 150);
         }
 
+        /// <summary>
+        /// Handles Button Unfocused event
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occured when button is unfocused</param>
         private void ButtonUnfocusedListener(object sender, FocusEventArgs e)
         {
             // Stops playing animation
@@ -135,17 +164,34 @@ namespace TVApps.Controls
             length: 150);
         }
 
-        public void ButtonUpListener(Object sender, EventArgs e)
+        /// <summary>
+        /// Handles Button Up event
+        /// </summary>
+        /// <param name="sender">The event sender</param>
+        /// <param name="e">The event that is occured when button is released</param>
+        public void ButtonUpListener(object sender, EventArgs e)
         {
             BackgroundImage.Source = ButtonImageReleased;
             Command?.Execute(CommandParameter);
         }
 
-        public void ButtonDownListener(Object sender, EventArgs e)
+        /// <summary>
+        /// Handles Button Down event
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occured when button is pressed</param>
+        public void ButtonDownListener(object sender, EventArgs e)
         {
             BackgroundImage.Source = ButtonImagePressed;
         }
 
+        /// <summary>
+        /// Positions and Sizes the children
+        /// </summary>
+        /// <param name="x">The x position for the children</param>
+        /// <param name="y">The y position for the children</param>
+        /// <param name="width">The width for the children</param>
+        /// <param name="height">The height for the children</param>
         protected override void LayoutChildren(double x, double y, double width, double height)
         {
             base.LayoutChildren(x, y, width, height);

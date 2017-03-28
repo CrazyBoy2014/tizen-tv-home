@@ -14,14 +14,9 @@
  * limitations under the License.
  */
 
-using System.Linq;
-
 using Xamarin.Forms;
-using System.Collections.ObjectModel;
-using System.Collections.Specialized;
 using System.ComponentModel;
 using LibTVRefCommonPortable.DataModels;
-using LibTVRefCommonPortable.Utils;
 using System.Collections.Generic;
 using System;
 using System.Threading.Tasks;
@@ -33,6 +28,9 @@ namespace TVApps.Controls
     /// </summary>
     public partial class AppListView : ScrollView
     {
+        /// <summary>
+        /// The property for source of list items
+        /// </summary>
         public static readonly BindableProperty ItemsSourceProperty = BindableProperty.Create("ItemsSource", typeof(IEnumerable<ShortcutInfo>), typeof(AppListView), default(IEnumerable<ShortcutInfo>));
         public IEnumerable<ShortcutInfo> ItemsSource
         {
@@ -40,6 +38,9 @@ namespace TVApps.Controls
             set { SetValue(ItemsSourceProperty, value); }
         }
 
+        /// <summary>
+        /// The property for template of list items
+        /// </summary>
         public static readonly BindableProperty ItemTemplateProperty = BindableProperty.Create("ItemTemplate", typeof(DataTemplate), typeof(AppListView), default(DataTemplate));
         public DataTemplate ItemTemplate
         {
@@ -47,8 +48,14 @@ namespace TVApps.Controls
             set { SetValue(ItemTemplateProperty, value); }
         }
 
+        /// <summary>
+        /// The total count of items in list
+        /// </summary>
         private int AppCount;
 
+        /// <summary>
+        /// Checks first item in list is focused
+        /// </summary>
         public bool IsFirstItemFocused
         {
             get
@@ -62,22 +69,33 @@ namespace TVApps.Controls
             }
         }
 
+        /// <summary>
+        /// Constructor
+        /// </summary>
         public AppListView()
         {
             InitializeComponent();
             AppCount = 0;
-            PropertyChanged += OnPropertyChange;
+            PropertyChanged += OnPropertyChanged;
         }
 
-        void OnPropertyChange(object sender, PropertyChangedEventArgs e)
+        /// <summary>
+        /// Handles AppListView Property Changed event
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occured when property of AppListView is changed</param>
+        void OnPropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             if (e.PropertyName == "ItemsSource" || e.PropertyName == "ItemTemplate")
             {
-                LoadItems();
+                CreateAppItemCells();
             }
         }
 
-        void LoadItems()
+        /// <summary>
+        /// Creates and Adds AppItemCells binded with ItemsSource
+        /// </summary>
+        void CreateAppItemCells()
         {
             AppCount = 0;
             AppUpperList.Children.Clear();
@@ -123,38 +141,46 @@ namespace TVApps.Controls
             //}
         }
 
+        /// <summary>
+        /// Scrolls the list with spacing
+        /// </summary>
+        /// <param name="index">The index of focused item cell</param>
         private async void ScrollToIndex(int index)
         {
             if (AppUpperList.Children.Count > index)
             {
                 var StartX = AppUpperList.Children[index].X;
-                var LowerBound = StartX - (240 * 6) - (16 * 7) - 56;
-                LowerBound = LowerBound > 0 ? LowerBound : 0;
-                var UpperBound = StartX - 16 - 56;
-                UpperBound = UpperBound > 0 ? UpperBound : 0;
+                var lowerScrollX = StartX - (240 * 6) - (16 * 7) - 56;
+                lowerScrollX = lowerScrollX > 0 ? lowerScrollX : 0;
+                var upperScrollX = StartX - 16 - 56;
+                upperScrollX = upperScrollX > 0 ? upperScrollX : 0;
 
                 // Is Focusable.
-                if (ScrollX >= LowerBound && ScrollX <= UpperBound)
+                if (ScrollX >= lowerScrollX && ScrollX <= upperScrollX)
                 {
                     return;
                 }
 
-                var Ldiff = Math.Abs(ScrollX - LowerBound);
-                var Rdiff = Math.Abs(ScrollX - UpperBound);
+                var lowerDistance = Math.Abs(ScrollX - lowerScrollX);
+                var upperDistance = Math.Abs(ScrollX - upperScrollX);
 
-                if (Ldiff > Rdiff)
+                if (lowerDistance > upperDistance)
                 {
                     await Task.Delay(1);
-                    await ScrollToAsync(UpperBound, 0, true);
+                    await ScrollToAsync(upperScrollX, 0, true);
                 }
                 else
                 {
                     await Task.Delay(1);
-                    await ScrollToAsync(LowerBound, 0, true);
+                    await ScrollToAsync(lowerScrollX, 0, true);
                 }
             }
         }
 
+        /// <summary>
+        /// Focusing Initialize
+        /// Focus first item in apps list
+        /// </summary>
         public void InitializeFocus()
         {
             if (AppUpperList.Children.Count > 0)

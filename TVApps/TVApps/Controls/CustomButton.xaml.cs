@@ -23,12 +23,21 @@ namespace TVApps.Controls
     /// <summary>
     /// Custom Button for TVButton to get pressed/release status
     /// </summary>
-    ///
     public partial class CustomButton : Button
     {
+        /// <summary>
+        /// The event handler for button released event
+        /// </summary>
         public EventHandler OnButtonUp;
+
+        /// <summary>
+        /// The event handler for button pressed event
+        /// </summary>
         public EventHandler OnButtonDown;
 
+        /// <summary>
+        /// Constructor
+        /// </summary>
         public CustomButton()
         {
             InitializeComponent();
