@@ -63,7 +63,7 @@ namespace LibTVRefCommonTizen.Ports
 
                 if (AppId == null || AppId.Length <= 0)
                 {
-                    DebuggingUtils.Err("The AppID is null or black");
+                    DebuggingUtils.Err("The AppID is null or blank");
                     return;
                 }
 

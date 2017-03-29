@@ -100,8 +100,8 @@ namespace LibTVRefCommonTizen.Ports
         /// <summary>
         /// Gets the information of the specified application with the app ID
         /// </summary>
-        /// <param name="appID">The app Id you want to get</param>
-        /// <returns>The information of the installed applications</returns>
+        /// <param name="appID">The app Id to get</param>
+        /// <returns>The information of the installed application</returns>
         public Dictionary<string, string> GetInstalledApplication(string appID)
         {
             Dictionary<string, string> result = null;

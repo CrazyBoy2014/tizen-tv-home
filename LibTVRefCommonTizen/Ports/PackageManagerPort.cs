@@ -18,9 +18,13 @@ using System.Collections.Generic;
 using Tizen.Applications;
 
 using LibTVRefCommonPortable.Utils;
+using System;
 
 namespace LibTVRefCommonTizen.Ports
 {
+    /// <summary>
+    /// Handles PackageManager APIs
+    /// </summary>
     public class PackageManagerPort : IPackageManager
     {
         private static IPlatformNotification Notification
@@ -29,11 +33,18 @@ namespace LibTVRefCommonTizen.Ports
             set;
         }
 
+        /// <summary>
+        /// The constructor for this class
+        /// </summary>
         public PackageManagerPort()
         {
 
         }
 
+        /// <summary>
+        /// Registers a callback function to be invoked when the package is installed or uninstalled
+        /// </summary>
+        /// <param name="app"></param>
         public static void RegisterCallbacks(IPlatformNotification app)
         {
             Notification = app;
@@ -41,13 +52,22 @@ namespace LibTVRefCommonTizen.Ports
             PackageManager.UninstallProgressChanged += PackageManager_UninstallProgressChanged;
         }
 
-        public static void DeregisterCallbacks()
+        /// <summary>
+        /// Unregisters the callback function
+        /// </summary>
+        public static void UnregisterCallbacks()
         {
             Notification = null;
             PackageManager.InstallProgressChanged -= PackageManager_InstallProgressChanged;
             PackageManager.UninstallProgressChanged -= PackageManager_UninstallProgressChanged;
         }
 
+        /// <summary>
+        /// UninstallProgressChanged event
+        /// This event is occurred when a package is getting uninstalled and the progress of the request to the package manager changes
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">An object that contains no event data</param>
         private static void PackageManager_UninstallProgressChanged(object sender, PackageManagerEventArgs e)
         {
             if (e.State == PackageEventState.Completed)
@@ -59,6 +79,12 @@ namespace LibTVRefCommonTizen.Ports
             }
         }
 
+        /// <summary>
+        /// InstallProgressChanged event
+        /// This event is occurred when a package is getting installed and the progress of the request to the package manager changes
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">An object that contains no event data</param>
         private static void PackageManager_InstallProgressChanged(object sender, PackageManagerEventArgs e)
         {
             if (e.State == PackageEventState.Completed)
@@ -70,6 +96,10 @@ namespace LibTVRefCommonTizen.Ports
             }
         }
 
+        /// <summary>
+        /// Retrieves package information of all installed packages
+        /// </summary>
+        /// <returns>The list of packages.</returns>
         public Dictionary<string, string[]> GetPackageList()
         {
             Dictionary<string, string[]> pkgList = new Dictionary<string, string[]>();
@@ -79,14 +109,13 @@ namespace LibTVRefCommonTizen.Ports
 
             foreach (var item in packages)
             {
-                if (item.Label == null ||
-                    item.Id == null)
+                if (item.Id == null)
                 {
                     continue;
                 }
 
                 result = new string[3];
-                result[0] = item.Label;
+                result[0] = (item.Label == null || item.Label.Length <= 0) ? "No Name" : item.Label;
                 result[1] = item.Id;
                 result[2] = (System.IO.File.Exists(item.IconPath)) ? item.IconPath : "AppIcon.png";
 
@@ -96,34 +125,68 @@ namespace LibTVRefCommonTizen.Ports
             return pkgList;
         }
 
-        public string GetPackage(string PkgID)
+        /// <summary>
+        /// Gets the package information for the given package
+        /// </summary>
+        /// <param name="pkgID">The ID of the package</param>
+        /// <returns>The package name for the given package ID</returns>
+        public string GetPackage(string pkgID)
         {
-            Package tempItem = PackageManager.GetPackage(PkgID);
+            try
+            {
+                Package tempItem = PackageManager.GetPackage(pkgID);
 
-            return (tempItem != null) ? tempItem.Label : null;
+                return tempItem.Label;
+            }
+            catch (Exception e)
+            {
+                DebuggingUtils.Err("Failed to get package information(" + pkgID + ") : " + e.Message);
+
+                return null;
+            }
         }
 
+        /// <summary>
+        /// Uninstalls package with the given package
+        /// </summary>
+        /// <param name="pkgID">The ID of the package to be uninstalled</param>
+        /// <returns>Returns true if uninstalltion request is successful, false otherwise</returns>
         public bool UninstallPackage(string pkgID)
         {
-            Package tempItem = PackageManager.GetPackage(pkgID);
-            if (tempItem == null)
+            try
             {
+                Package tempItem = PackageManager.GetPackage(pkgID);
+
+                return PackageManager.Uninstall(tempItem.Id, tempItem.PackageType);
+            }
+            catch (Exception e)
+            {
+                DebuggingUtils.Err("Failed to get package information(" + pkgID + ") : " + e.Message);
+
                 return false;
             }
 
-            return PackageManager.Uninstall(tempItem.Id, tempItem.PackageType);
         }
 
+        /// <summary>
+        /// Uninstalls package with the given  app ID
+        /// </summary>
+        /// <param name="appID">The app ID to be uninstalled<</param>
+        /// <returns>Returns true if uninstallation request is successful, false otherwise</returns>
         public bool UninstallPackageByAppID(string appID)
         {
-            string pkgID = PackageManager.GetPackageIdByApplicationId(appID);
-            if (pkgID == null ||
-                pkgID.Length == 0)
+            try
             {
+                string pkgID = PackageManager.GetPackageIdByApplicationId(appID);
+
+                return UninstallPackage(pkgID);
+            }
+            catch (Exception e)
+            {
+                DebuggingUtils.Err("Failed to uninstall by AppID(" + appID + ") : " + e.Message);
+
                 return false;
             }
-
-            return UninstallPackage(pkgID);
         }
     }
 }

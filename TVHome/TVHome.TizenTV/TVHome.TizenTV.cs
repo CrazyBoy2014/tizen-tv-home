@@ -93,7 +93,7 @@ namespace TVHome.TizenTV
             base.OnTerminate();
 
             notification = null;
-            PackageManagerPort.DeregisterCallbacks();
+            PackageManagerPort.UnregisterCallbacks();
             MainWindow.KeyUngrab(ElmSharp.EvasKeyEventArgs.PlatformHomeButtonName);
             MainWindow.KeyUngrab(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName);
         }

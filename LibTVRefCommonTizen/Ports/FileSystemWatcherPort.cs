@@ -22,12 +22,22 @@ using LibTVRefCommonPortable.DataModels;
 
 namespace LibTVRefCommonTizen.Ports
 {
+    /// <summary>
+    /// Handles FileSystemWatcher APIs
+    /// </summary>
     public class FileSystemWatcherPort : IFileSystemWatcherAPIs
     {
         static FileSystemWatcher watcher;
         public event EventHandler<EventArgs> CustomChanged;
         private FileSystemEventCustomArgs args;
 
+        /// <summary>
+        /// Listens to the file system change notifications and raises events when a directory, or file in a directory, changes
+        /// If the 'pinned_apps_info.xml' is created, changed, or deleted, invokes event handler method
+        /// </summary>
+        /// <remarks>
+        /// https://msdn.microsoft.com/en-us/library/system.io.filesystemwatcher(v=vs.110).aspx
+        /// </remarks>
         public void Run()
         {
             watcher = new FileSystemWatcher();
@@ -42,6 +52,14 @@ namespace LibTVRefCommonTizen.Ports
             watcher.EnableRaisingEvents = true;
         }
 
+        /// <summary>
+        /// Represents the method that will handle the Changed, Created, or Deleted event of a FileSystemWatcher class
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The FileSystemEventArgs that contains the event data</param>
+        /// <remarks>
+        /// https://msdn.microsoft.com/en-us/library/system.io.filesystemeventhandler(v=vs.110).aspx
+        /// </remarks>
         private void WatcherChanged(object sender, FileSystemEventArgs e)
         {
             args = new FileSystemEventCustomArgs((WatcherType)e.ChangeType, e.FullPath, e.Name);

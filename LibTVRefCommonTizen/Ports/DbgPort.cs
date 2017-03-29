@@ -77,7 +77,7 @@ namespace LibTVRefCommonTizen.Ports
         }
 
         /// <summary>
-        ///Displays a dialog with a given message
+        /// Displays a dialog with a given message
         /// </summary>
         /// <param name="message"> A debugging message </param>
         public void Popup(string message)

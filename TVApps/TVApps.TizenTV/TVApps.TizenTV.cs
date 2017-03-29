@@ -85,7 +85,7 @@ namespace TVApps.TizenTV
             base.OnTerminate();
 
             notification = null;
-            PackageManagerPort.DeregisterCallbacks();
+            PackageManagerPort.UnregisterCallbacks();
             MainWindow.KeyUngrab(ElmSharp.EvasKeyEventArgs.PlatformBackButtonName);
             MainWindow.KeyUngrab(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName);
 
