@@ -15,23 +15,29 @@
  */
 
 using System;
-
 using LibTVRefCommonPortable.Utils;
-
 using Xamarin.Forms;
 
 namespace TVHome.Controls
 {
     /// <summary>
-    /// haha
+    /// Custom Control for Button in Sub Panel
     /// </summary>
     public partial class SubPanelAllAppsButton : PanelButton
     {
+        /// <summary>
+        /// Constructor
+        /// </summary>
         public SubPanelAllAppsButton()
         {
             InitializeComponent();
         }
 
+        /// <summary>
+        /// Handles Button Clicked event
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occurred when button is clicked</param>
         public override async void OnClicked(object sender, EventArgs e)
         {
             if (OnClickedCommand != null)
@@ -42,6 +48,11 @@ namespace TVHome.Controls
             await View.FadeTo(0.99, 300);
         }
 
+        /// <summary>
+        /// Handles Button Focused event
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occurred when button is focused</param>
         public override async void OnFocused(object sender, FocusEventArgs e)
         {
             if (OnFocusedCommand != null)

@@ -24,6 +24,9 @@ namespace TVHome.Controls
     /// </summary>
     public partial class MainPanelButton : PanelButton
     {
+        /// <summary>
+        /// The property for checking button's status
+        /// </summary>
         public static readonly BindableProperty StatusProperty = BindableProperty.Create("Status", typeof(string), typeof(PanelButton), default(string));
 
         public string Status
@@ -32,12 +35,21 @@ namespace TVHome.Controls
             set { SetValue(StatusProperty, value); }
         }
 
+        /// <summary>
+        /// The constructor of this class
+        /// </summary>
         public MainPanelButton()
         {
             InitializeComponent();
             PropertyChanged += MainPanelButton_PropertyChanged;
         }
 
+        /// <summary>
+        /// Handles MainPanelButton Property Changed event
+        /// Runs animation according to property change of MainPanelButton
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occurred when property of MainPanelButton is changed</param>
         private void MainPanelButton_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
             if (e.PropertyName.CompareTo("Status") == 0)
@@ -79,6 +91,11 @@ namespace TVHome.Controls
             }
         }
 
+        /// <summary>
+        /// Handles Button Focused event
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occurred when button is focused</param>
         public override void OnFocused(object sender, FocusEventArgs e)
         {
             if (OnFocusedCommand != null)
@@ -87,10 +104,20 @@ namespace TVHome.Controls
             }
         }
 
+        /// <summary>
+        /// Handles Button Unfocused event
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occurred when button is unfocused</param>
         public override void OnUnfocused(object sender, FocusEventArgs e)
         {
         }
 
+        /// <summary>
+        /// Handles Button Clicked event
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occurred when button is clicked</param>
         public override void OnClicked(object sender, EventArgs e)
         {
             if (OnClickedCommand != null)

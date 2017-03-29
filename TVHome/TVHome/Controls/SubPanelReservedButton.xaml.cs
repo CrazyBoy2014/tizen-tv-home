@@ -26,11 +26,19 @@ namespace TVHome.Controls
     /// </summary>
     public partial class SubPanelReservedButton : PanelButton
     {
+        /// <summary>
+        /// Constructor
+        /// </summary>
         public SubPanelReservedButton()
         {
             InitializeComponent();
         }
 
+        /// <summary>
+        /// Handles Button Clicked event
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occurred when button is clicked</param>
         public override async void OnClicked(object sender, EventArgs e)
         {
             if (OnClickedCommand != null)
@@ -41,6 +49,11 @@ namespace TVHome.Controls
             await View.FadeTo(0.99, 300);
         }
 
+        /// <summary>
+        /// Handles Button Focused event
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occurred when button is focused</param>
         public override async void OnFocused(object sender, FocusEventArgs e)
         {
             if (OnFocusedCommand != null)
@@ -56,6 +69,11 @@ namespace TVHome.Controls
             await ButtonBgImage.ScaleTo(1.3, 300);
         }
 
+        /// <summary>
+        /// Handles Button Unfocused event
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occurred when button is unfocused</param>
         public override async void OnUnfocused(object sender, FocusEventArgs e)
         {
 #pragma warning disable CS4014

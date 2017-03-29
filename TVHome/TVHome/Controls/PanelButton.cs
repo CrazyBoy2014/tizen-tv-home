@@ -20,17 +20,41 @@ using Xamarin.Forms;
 
 namespace TVHome.Controls
 {
+    /// <summary>
+    /// TVHome has two panels, MainPanel and SubPanel. The panels have several panel buttons.
+    /// The class for handling panel button's events
+    /// </summary>
     public abstract class PanelButton : ViewCell
     {
-
+        /// <summary>
+        /// A Command will be executed the button is focused.
+        /// </summary>
         public ICommand OnFocusedCommand { get; set; }
 
+        /// <summary>
+        /// A Command will be executed the button is clicked.
+        /// </summary>
         public ICommand OnClickedCommand { get; set; }
 
+        /// <summary>
+        /// Handles Button Focused event
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occurred when button is focused</param>
         public abstract void OnFocused(object sender, FocusEventArgs e);
 
+        /// <summary>
+        /// Handles Button Unfocused event
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occurred when button is unfocused</param>
         public abstract void OnUnfocused(object sender, FocusEventArgs e);
 
+        /// <summary>
+        /// Handles Button Clicked event
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occurred when button is clicked</param>
         public abstract void OnClicked(object sender, EventArgs e);
     }
 }

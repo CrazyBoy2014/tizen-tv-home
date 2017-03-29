@@ -23,6 +23,9 @@ namespace TVHome.Controls
     /// </summary>
     public partial class SubPanelThumbnailButton : PanelButton
     {
+        /// <summary>
+        /// Constructor
+        /// </summary>
         public SubPanelThumbnailButton()
         {
             InitializeComponent();
@@ -32,6 +35,11 @@ namespace TVHome.Controls
         {
         }
 
+        /// <summary>
+        /// Handles Button Clicked event
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occurred when button is clicked</param>
         public override async void OnClicked(object sender, EventArgs e)
         {
             if (OnClickedCommand != null)
@@ -42,6 +50,11 @@ namespace TVHome.Controls
             await View.FadeTo(0.9, 300);
         }
 
+        /// <summary>
+        /// Handles Button Focused event
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occurred when button is focused</param>
         public override async void OnFocused(object sender, FocusEventArgs e)
         {
             if (OnFocusedCommand != null)
@@ -69,6 +82,11 @@ namespace TVHome.Controls
             await View.ScaleTo(1.11, 300);
         }
 
+        /// <summary>
+        /// Handles Button Unfocused event
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occurred when button is unfocused</param>
         public override async void OnUnfocused(object sender, FocusEventArgs e)
         {
             // Height, Width 확장 Animiation
