@@ -14,31 +14,40 @@
  * limitations under the License.
  */
 
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace LibTVRefCommonPortable.Utils
 {
     /// <summary>
-    /// A interface contains debugging methods which are using platform subsystems.
+    /// A interface for package manager subsystem.
     /// </summary>
-    /// <remarks>
-    /// Implementing this class should be occurred in platform project.
-    /// Also the implementation should be registered to the DependencyService in a app initialization.
-    /// Please refer to Xamarin Dependency Service
-    /// https://developer.xamarin.com/guides/xamarin-forms/dependency-service/introduction/
-    /// </remarks>
     public interface IPackageManager
     {
+        /// <summary>
+        /// A method provides installed package list.
+        /// </summary>
+        /// <returns>A package list</returns>
         Dictionary<string, string[]> GetPackageList();
 
+        /// <summary>
+        /// A method provides a detail information (TBD)
+        /// </summary>
+        /// <param name="PkgID">A package ID</param>
+        /// <returns>A package label</returns>
         string GetPackage(string PkgID);
 
+        /// <summary>
+        /// A method removes the package.
+        /// </summary>
+        /// <param name="pkgID">A package ID</param>
+        /// <returns>A status of uninstall</returns>
         bool UninstallPackage(string pkgID);
 
+        /// <summary>
+        /// A method remove the package by using a app ID.
+        /// </summary>
+        /// <param name="appID">A app ID</param>
+        /// <returns>A status of uninstall</returns>
         bool UninstallPackageByAppID(string appID);
     }
 }

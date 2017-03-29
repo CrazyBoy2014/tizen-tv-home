@@ -16,27 +16,73 @@
 
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace LibTVRefCommonPortable.Utils
 {
+    /// <summary>
+    /// A class to store RecentApp information.
+    /// </summary>
     public class RecentApp
     {
+        /// <summary>
+        /// A Recent instance ID
+        /// </summary>
         public String instanceID;
+
+        /// <summary>
+        /// A Recent instance label
+        /// </summary>
         public String instanceLabel;
+
+        /// <summary>
+        /// A app ID
+        /// </summary>
         public String appID;
+
+        /// <summary>
+        /// A app label
+        /// </summary>
         public String applabel;
+
+        /// <summary>
+        /// A app icon path
+        /// </summary>
         public String iconPath;
+
+        /// <summary>
+        /// A last launched data
+        /// </summary>
         public DateTime launchedTime;
+
+        /// <summary>
+        /// A URI of accessible content if the Recent is a content.
+        /// </summary>
         public String uri;
     }
 
+    /// <summary>
+    /// A interface for Application Manager feature
+    /// </summary>
     public interface IApplicationManagerAPIs
     {
+        /// <summary>
+        /// A method provides installed application list.
+        /// </summary>
+        /// <returns>A installed application list</returns>
         Task<Dictionary<string, string[]>> GetAllInstalledApplication();
+
+        /// <summary>
+        /// A method provides a recent application list.
+        /// </summary>
+        /// <returns>A Recent application list.</returns>
         IEnumerable<RecentApp> GetRecentApplications();
+
+        /// <summary>
+        /// A method provides application information which is matched with the given app ID.
+        /// </summary>
+        /// <param name="applicationId">A application ID</param>
+        /// <returns>A installed application information</returns>
         Dictionary<string, string> GetInstalledApplication(string applicationId);
     }
 }

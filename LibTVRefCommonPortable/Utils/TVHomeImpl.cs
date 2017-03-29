@@ -18,9 +18,25 @@ using LibTVRefCommonPortable.Models;
 
 namespace LibTVRefCommonPortable.Utils
 {
+    /// <summary>
+    /// A main instance class of the TVHome, TVApps to providing the Model functions.
+    /// This class is a kind of the Singleton class and includes major Model classes
+    /// such as the AppShortcutController, the RecentShortcutController, and the SettingShortcutcontroller
+    /// that are providing major functions related with TVHome, TVApps using scenarios.
+    /// </summary>
+    /// <see cref="AppShortcutController"/>
+    /// <see cref="RecentShortcutController"/>
+    /// <see cref="SettingShortcutController"/>
     public class TVHomeImpl : ITVHome
     {
+        /// <summary>
+        /// A instance of the TVHomeImpl
+        /// </summary>
         private static readonly TVHomeImpl instance = new TVHomeImpl();
+
+        /// <summary>
+        /// A instance of the TVHomeImpl
+        /// </summary>
         public static ITVHome GetInstance
         {
             get
@@ -29,11 +45,18 @@ namespace LibTVRefCommonPortable.Utils
             }
         }
 
+        /// <summary>
+        /// A constructor of TVHomeImpl
+        /// Initializes Model implementations.
+        /// </summary>
         private TVHomeImpl()
         {
 
         }
 
+        /// <summary>
+        /// A instance of the AppShortcutController
+        /// </summary>
         private static readonly AppShortcutController appShortcutController = new AppShortcutController();
         public AppShortcutController AppShortcutControllerInstance
         {
@@ -43,6 +66,9 @@ namespace LibTVRefCommonPortable.Utils
             }
         }
 
+        /// <summary>
+        /// A instance of the RecentShortcutController
+        /// </summary>
         private static readonly RecentShortcutController recentShortcutController = new RecentShortcutController();
         public RecentShortcutController RecentShortcutControllerInstance
         {
@@ -52,6 +78,9 @@ namespace LibTVRefCommonPortable.Utils
             }
         }
 
+        /// <summary>
+        /// A instance of the SettingShortcutController
+        /// </summary>
         private static readonly SettingShortcutController settingShortcutController = new SettingShortcutController();
         public SettingShortcutController SettingShortcutControllerInstance
         {

@@ -27,9 +27,9 @@ namespace LibTVRefCommonPortable.Models
     /// <summary>
     /// A class provides Application related information to ViewModel.
     /// The TVHome shows the Pinned app list when the App Home Menu is pressed,
-    /// by invoking AppShortcutController's api to retrive the pinned app list.
-    /// The TVApps shows the installed Tizen UI apps in the main screen.
-    /// To provides the installed apps, the TVApps invokes a AppShortcutController's api.
+    /// by invoking AppShortcutController's API to retrieve the pinned app list.
+    /// The TVApps shows the installed the Tizen UI apps in the main screen.
+    /// To provides the installed apps, the TVApps invokes a AppShortcutController's API.
     /// </summary>
     public class AppShortcutController
     {
@@ -79,7 +79,7 @@ namespace LibTVRefCommonPortable.Models
         }
 
         /// <summary>
-        /// A method prepends a All Apps Shortcut and a MediaHub Shortcut in the given App Shortcut list.
+        /// A method appends a All Apps Shortcut and a MediaHub Shortcut at first in the given App Shortcut list.
         /// Actually this method is used for making the Pinned App Shortcut panel of the TVHome
         /// </summary>
         /// <seealso cref="GetDefaultShortcuts"/>
@@ -153,7 +153,7 @@ namespace LibTVRefCommonPortable.Models
         }
 
         /// <summary>
-        /// A method provides Pinned App Shrotcut list by retriving from the AppShortcutStorage.
+        /// A method provides Pinned App Shortcut list by retrieving from the AppShortcutStorage.
         /// This method provides only the Pinned App Shortcut list not including any additional Shortcuts
         /// such as the All Apps, the Media Hub, and the Add Pin.
         /// </summary>
@@ -234,9 +234,9 @@ namespace LibTVRefCommonPortable.Models
         }
 
         /// <summary>
-        /// A method provides only pinned app's app ID as a hashtable.
+        /// A method provides only pinned app's app ID as a hash table.
         /// </summary>
-        /// <returns>A hashtable includes pinned app's app ID.</returns>
+        /// <returns>A hash table includes pinned app's app ID.</returns>
         public async Task<Dictionary<string, string>> GetPinnedAppsAppIDs()
         {
             IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
@@ -264,7 +264,7 @@ namespace LibTVRefCommonPortable.Models
         /// <summary>
         /// A listener to get notification of the AppShortcutStorage.
         /// </summary>
-        /// <param name="eventListener">A Event Handler for the nofication of AppShortutStorage.</param>
+        /// <param name="eventListener">A Event Handler for the nonfiction of AppShortutStorage.</param>
         public void AddFileSystemChangedListener(EventHandler<EventArgs> eventListener)
         {
             if (AppShortcutStorage.Instance != null)

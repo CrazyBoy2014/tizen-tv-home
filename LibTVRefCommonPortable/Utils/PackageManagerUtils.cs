@@ -14,19 +14,20 @@
  * limitations under the License.
  */
 
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-using LibTVRefCommonPortable.Utils;
 using Xamarin.Forms;
 
 namespace LibTVRefCommonPortable.Utils
 {
+    /// <summary>
+    /// A class for package manager function.
+    /// </summary>
     public sealed class PackageManagerUtils
     {
+        /// <summary>
+        /// A method provides installed package list.
+        /// </summary>
+        /// <returns>A package list</returns>
         public static Dictionary<string, string[]> GetPackageList()
         {
             if (DependencyService.Get<IPackageManager>() == null)
@@ -37,6 +38,11 @@ namespace LibTVRefCommonPortable.Utils
             return DependencyService.Get<IPackageManager>().GetPackageList();
         }
 
+        /// <summary>
+        /// A method provides a detail information (TBD)
+        /// </summary>
+        /// <param name="PkgID">A package ID</param>
+        /// <returns>A package label</returns>
         public static string GetPackage(string PkgID)
         {
             if (DependencyService.Get<IPackageManager>() == null)
@@ -47,6 +53,11 @@ namespace LibTVRefCommonPortable.Utils
             return DependencyService.Get<IPackageManager>().GetPackage(PkgID);
         }
 
+        /// <summary>
+        /// A method removes the package.
+        /// </summary>
+        /// <param name="pkgID">A package ID</param>
+        /// <returns>A status of uninstall</returns>
         public static bool UninstallPackage(string pkgID)
         {
             if (DependencyService.Get<IPackageManager>() == null)
@@ -57,6 +68,11 @@ namespace LibTVRefCommonPortable.Utils
             return DependencyService.Get<IPackageManager>().UninstallPackage(pkgID);
         }
 
+        /// <summary>
+        /// A method remove the package by using a app ID.
+        /// </summary>
+        /// <param name="appID">A app ID</param>
+        /// <returns>A status of uninstall</returns>
         public static bool UninstallPackageByAppID(string appID)
         {
             if (DependencyService.Get<IPackageManager>() == null)

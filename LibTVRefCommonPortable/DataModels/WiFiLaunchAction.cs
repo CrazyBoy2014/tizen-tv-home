@@ -14,14 +14,13 @@
  * limitations under the License.
  */
 
-using System;
 using LibTVRefCommonPortable.Utils;
 using Xamarin.Forms;
 
 namespace LibTVRefCommonPortable.DataModels
 {
     /// <summary>
-    /// A Actionto shows a WiFi settings
+    /// A Action to shows a WiFi settings
     /// </summary>
     class WiFiLaunchAction : IAction
     {

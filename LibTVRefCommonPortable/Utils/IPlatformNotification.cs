@@ -17,18 +17,42 @@
 
 namespace LibTVRefCommonPortable.Utils
 {
+    /// <summary>
+    /// A interface for the platform notification.
+    /// </summary>
     public interface IPlatformNotification
     {
+        /// <summary>
+        /// A method will be called when the Home remote control key is pressed.
+        /// </summary>
         void OnHomeKeyPressed();
 
+        /// <summary>
+        /// A method will be called when the Menu remote control key is pressed.
+        /// </summary>
         void OnMenuKeyPressed();
 
+        /// <summary>
+        /// A method will be called if a app is installed.
+        /// </summary>
+        /// <param name="pkgID">A package ID of newly installed.</param>
         void OnAppInstalled(string pkgID);
 
+        /// <summary>
+        /// A method will be called if a app is uninstalled.
+        /// </summary>
+        /// <param name="pkgID">A package ID of uninstalled.</param>
         void OnAppUninstalled(string pkgID);
 
+        /// <summary>
+        /// A method will be called if the app gets a pin app App Control request.
+        /// </summary>
         void OnPinAppRequestReceived();
 
+        /// <summary>
+        /// A method will be called if the app gets a app pinned notification App Control request.
+        /// </summary>
+        /// <param name="appID">A pinned app ID</param>
         void OnAppPinnedNotificationReceived(string appID);
     }
 }

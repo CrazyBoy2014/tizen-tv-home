@@ -16,9 +16,21 @@
 
 namespace LibTVRefCommonPortable.Utils
 {
+    /// <summary>
+    /// A interface for the Window management.
+    /// </summary>
     public interface IWindowAPIs
     {
+        /// <summary>
+        /// A method minimizes the app's window.
+        /// </summary>
+        /// <param name="iconified">A minimize status</param>
         void SetIconified(bool iconified);
+
+        /// <summary>
+        /// A method provides a minimized status of the App.
+        /// </summary>
+        /// <returns>A status of minimized of app.</returns>
         bool GetIconified();
     }
 }

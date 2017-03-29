@@ -203,7 +203,8 @@ namespace LibTVRefCommonPortable.DataModels
         public Command OptionMenuDeleteCommand { get; set; }
 
         /// <summary>
-        /// A initializer.
+        /// A Constructor.
+        /// Initializes AppShortcutInfo.
         /// </summary>
         public AppShortcutInfo()
         {

@@ -109,7 +109,7 @@ namespace LibTVRefCommonPortable.DataModels
 
         /// <summary>
         /// A method executes a action.
-        /// After execution of the action, status will be changed if returned status is avaiable. </summary>
+        /// After execution of the action, status will be changed if returned status is available. </summary>
         /// <returns> A result of action invocation. </returns>
         public bool DoAction()
         {

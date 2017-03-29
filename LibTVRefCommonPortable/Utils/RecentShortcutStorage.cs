@@ -19,24 +19,36 @@ using LibTVRefCommonPortable.DataModels;
 
 namespace LibTVRefCommonPortable.Utils
 {
+    /// <summary>
+    /// A class to manage the Recent Shortcuts.
+    /// </summary>
     public class RecentShortcutStorage
     {
-        public RecentShortcutStorage()
-        {
-
-        }
-
+        /// <summary>
+        /// A method creates the Recent Shortcut.
+        /// </summary>
+        /// <returns>A status of Recent Shortcut creation.</returns>
         public static bool Create()
         {
+            // TODO : make a recent content
             return false;
         }
 
+        /// <summary>
+        /// A method provides a Recent Shortcut information which is matched with the given key.
+        /// </summary>
+        /// <param name="key">A recent shortcut's ID</param>
+        /// <returns>A Recent Shortcut Infomation</returns>
         public static RecentShortcutInfo Read(string key)
         {
             RecentShortcutInfo recentShortcutInfo = new RecentShortcutInfo();
             return recentShortcutInfo;
         }
 
+        /// <summary>
+        /// A method provides all Recent Shortcuts' information list.
+        /// </summary>
+        /// <returns>a Recent Shortcut information list.</returns>
         public static IEnumerable<RecentShortcutInfo> Read()
         {
             List<RecentShortcutInfo> list = new List<RecentShortcutInfo>();
@@ -44,20 +56,29 @@ namespace LibTVRefCommonPortable.Utils
             return list;
         }
 
+        /// <summary>
+        /// A method updates a Recent Shortcut.
+        /// </summary>
+        /// <param name="shortcut">A recent Shortcut</param>
+        /// <returns>A status of update.</returns>
         public static bool Update(ShortcutInfo shortcut)
         {
-            // 받은 인자는 조정이 필요함.
             return false;
         }
 
+        /// <summary>
+        /// A method deletes a Recent Shortcut.
+        /// </summary>
+        /// <param name="shortcut">A recent Shortcut</param>
         public static void Delete(ShortcutInfo shortcut)
         {
-            // 받은 인자는 조정이 필요함.
         }
 
+        /// <summary>
+        /// A method deletes all Recent Shortcuts.
+        /// </summary>
         public static void DeleteAll()
         {
-            // 받은 인자는 조정이 필요함.
         }
     }
 }

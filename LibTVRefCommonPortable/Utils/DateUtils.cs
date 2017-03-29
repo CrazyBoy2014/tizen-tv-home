@@ -18,10 +18,20 @@ using System;
 
 namespace LibTVRefCommonPortable.Utils
 {
+    /// <summary>
+    /// A class provides Date, Time related functions
+    /// </summary>
     public class DateUtils
     {
+        /// <summary>
+        /// A random seed
+        /// </summary>
         private static Random seed = new Random();
 
+        /// <summary>
+        /// A method provides a random date.
+        /// </summary>
+        /// <returns>A date</returns>
         public static DateTime GetRandomDate()
         {
             DateTime baseDate = new DateTime(2015, 1, 1);

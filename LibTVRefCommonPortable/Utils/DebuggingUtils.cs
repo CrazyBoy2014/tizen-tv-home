@@ -25,7 +25,14 @@ namespace LibTVRefCommonPortable.Utils
     /// </summary>
     public sealed class DebuggingUtils
     {
+        /// <summary>
+        /// A debugging API interface
+        /// </summary>
         private static IDebuggingAPIs ism;
+
+        /// <summary>
+        /// A instance of DebuggingUtils
+        /// </summary>
         private static readonly DebuggingUtils instance = new DebuggingUtils();
 
         /// <summary>
@@ -40,14 +47,29 @@ namespace LibTVRefCommonPortable.Utils
         /// This is required for the unit testing of the Calculator application. </summary>
         private class DefaultSM : IDebuggingAPIs
         {
+            /// <summary>
+            /// A method displays a error log. </summary>
+            /// <param name="message"> A error message.</param>
+            /// <param name="file"> A file name.</param>
+            /// <param name="func"> A function name.</param>
+            /// <param name="line"> A line number.</param>
             public void Dbg(string message, String file, String func, Int32 line)
             {
             }
 
+            /// <summary>
+            /// A method displays a dialog with a given message. </summary>
+            /// <param name="message"> A debugging message.</param>
+            /// <param name="file"> A file name.</param>
+            /// <param name="func"> A function name.</param>
+            /// <param name="line"> A line number.</param>
             public void Err(string message, String file, String func, Int32 line)
             {
             }
 
+            /// <summary>
+            /// A method displays a debugging log. </summary>
+            /// <param name="message"> A debugging message.</param>
             public void Popup(string message)
             {
             }

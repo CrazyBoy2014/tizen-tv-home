@@ -16,8 +16,14 @@
 
 namespace LibTVRefCommonPortable.Utils
 {
+    /// <summary>
+    /// A Interface for app life management.
+    /// </summary>
     public interface IAppLifeControl
     {
+        /// <summary>
+        /// A method terminates the caller app.
+        /// </summary>
         void SelfTerminate();
     }
 }

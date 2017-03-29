@@ -23,9 +23,9 @@ using System.IO;
 
 namespace LibTVRefCommonPortable.Utils
 {
-    //
-    // 요약:
-    //     운영 체제에서 파일을 여는 방법을 지정합니다.
+    /// <summary>
+    /// A enumeration for the file open mode.
+    /// </summary>
     public enum UtilFileMode
     {
         CreateNew = 1,
@@ -36,16 +36,43 @@ namespace LibTVRefCommonPortable.Utils
         Append = 6
     }
 
+    /// <summary>
+    /// A interface for the file operations
+    /// </summary>
     public interface IFileSystemAPIs
     {
+        /// <summary>
+        /// A method opens a file on the given mode.
+        /// </summary>
+        /// <param name="filePath">A file path</param>
+        /// <param name="mode">A opening mode</param>
+        /// <returns>A file descriptor</returns>
         Stream OpenFile(string filePath, UtilFileMode mode);
 
+        /// <summary>
+        /// A method flushing the stream to write remains.
+        /// </summary>
+        /// <param name="stream">A file descriptor</param>
         void Flush(Stream stream);
 
+        /// <summary>
+        /// A method closes the file.
+        /// </summary>
+        /// <param name="stream">A file descriptor</param>
         void CloseFile(Stream stream);
 
-        bool IsFileExist(String fileName);
+        /// <summary>
+        /// A method checks if a file existence in the file system.
+        /// </summary>
+        /// <param name="filePath">A file path</param>
+        /// <returns>A existence of the file</returns>
+        bool IsFileExist(String filePath);
 
-        bool IsFileReady(String fileName);
+        /// <summary>
+        /// A method checks if file is read to use.
+        /// </summary>
+        /// <param name="filePath">A file path</param>
+        /// <returns>A status of ready</returns>
+        bool IsFileReady(String filePath);
     }
 }

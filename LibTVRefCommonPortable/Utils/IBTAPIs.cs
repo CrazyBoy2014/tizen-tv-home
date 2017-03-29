@@ -16,12 +16,24 @@
 
 namespace LibTVRefCommonPortable.Utils
 {
+    /// <summary>
+    /// A Bluetooth interface.
+    /// </summary>
     public interface IBTAPIs
     {
+        /// <summary>
+        /// A method turns on the Bluetooth
+        /// </summary>
         void BTOn();
 
+        /// <summary>
+        /// A method turns off the Bluetooth
+        /// </summary>
         void BTOff();
 
+        /// <summary>
+        /// A method launches BT settings app.
+        /// </summary>
         void LaunchBTSetting();
     }
 }

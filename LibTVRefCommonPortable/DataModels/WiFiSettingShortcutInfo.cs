@@ -19,16 +19,16 @@ using System;
 namespace LibTVRefCommonPortable.DataModels
 {
     /// <summary>
-    /// A class represnts the WiFi setting Shortcut.
+    /// A class represents the WiFi setting Shortcut.
     /// </summary>
     public class WiFiSettingShortcutInfo : ShortcutInfo
     {
         /// <summary>
-        /// A method initailizes the status of a Shortcut.
+        /// A method initializes the status of a Shortcut.
         /// </summary>
         public override void UpdateState()
         {
-            // 1. Check Current Wi-Fi Status.
+            // 1. Check Current WiFi Status.
 
             // 2. Set Description
             SetCurrentState("off");

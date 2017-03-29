@@ -15,13 +15,22 @@
  */
 
 using System;
-using LibTVRefCommonPortable.DataModels;
 
 namespace LibTVRefCommonPortable.Utils
 {
+    /// <summary>
+    /// A interface for the file system watcher.
+    /// </summary>
     public interface IFileSystemWatcherAPIs
     {
+        /// <summary>
+        /// A EventHandler for the file system watcher.
+        /// </summary>
         event EventHandler<EventArgs> CustomChanged;
+
+        /// <summary>
+        /// A method starts the file system watcher.
+        /// </summary>
         void Run();
     }
 }

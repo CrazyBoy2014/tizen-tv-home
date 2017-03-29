@@ -17,12 +17,26 @@
 
 namespace LibTVRefCommonPortable.Utils
 {
+    /// <summary>
+    /// A interface for App Control feature
+    /// </summary>
     public interface IAppControl
     {
-        void SendLaunchRequest(string PkgID);
+        /// <summary>
+        /// A method makes the package ID's app to be launched.
+        /// </summary>
+        /// <param name="pkgID">A package ID of the targeted application.</param>
+        void SendLaunchRequest(string pkgID);
 
+        /// <summary>
+        /// A method sends a add pin request App Control to TVApps app.
+        /// </summary>
         void SendAddAppRequestToApps();
 
+        /// <summary>
+        /// A method sends a pin added notification App control to TVHome app.
+        /// </summary>
+        /// <param name="addedAddID">A app ID of newly added.</param>
         void SendAppAddedNotificationToHome(string addedAddID);
     }
 }

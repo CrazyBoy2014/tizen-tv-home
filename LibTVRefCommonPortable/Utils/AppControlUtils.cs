@@ -18,18 +18,28 @@ using Xamarin.Forms;
 
 namespace LibTVRefCommonPortable.Utils
 {
+    /// <summary>
+    /// A class provides App Control utility APIs.
+    /// </summary>
     public sealed class AppControlUtils
     {
-        public static void SendLaunchRequest(string PkgID)
+        /// <summary>
+        /// A method makes the package ID's app to be launched.
+        /// </summary>
+        /// <param name="pkgID">A package ID of the targeted application.</param>
+        public static void SendLaunchRequest(string pkgID)
         {
             if (DependencyService.Get<IAppControl>() == null)
             {
                 return;
             }
 
-            DependencyService.Get<IAppControl>().SendLaunchRequest(PkgID);
+            DependencyService.Get<IAppControl>().SendLaunchRequest(pkgID);
         }
 
+        /// <summary>
+        /// A method sends a add pin request App Control to TVApps app.
+        /// </summary>
         public static void SendAddAppRequestToApps()
         {
             if (DependencyService.Get<IAppControl>() == null)
@@ -40,6 +50,10 @@ namespace LibTVRefCommonPortable.Utils
             DependencyService.Get<IAppControl>().SendAddAppRequestToApps();
         }
 
+        /// <summary>
+        /// A method sends a pin added notification App control to TVHome app.
+        /// </summary>
+        /// <param name="addedAddID">A app ID of newly added.</param>
         public static void SendAppAddedNotificationToHome(string addedAddID)
         {
             if (DependencyService.Get<IAppControl>() == null)
@@ -50,6 +64,9 @@ namespace LibTVRefCommonPortable.Utils
             DependencyService.Get<IAppControl>().SendAppAddedNotificationToHome(addedAddID);
         }
 
+        /// <summary>
+        /// A method terminates caller application.
+        /// </summary>
         public static void SelfTerminate()
         {
             if (DependencyService.Get<IAppLifeControl>() == null)

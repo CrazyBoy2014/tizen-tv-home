@@ -38,13 +38,13 @@ namespace LibTVRefCommonPortable.DataModels
 
         /// <summary>
         /// Gets the type of directory event that occurred.
-        /// One of the System.IO.WatcherChangeTypes values that represents the kind of change 
+        /// One of the System.IO.WatcherChangeTypes values that represents the kind of change
         /// detected in the file system.
         /// </summary>
         public WatcherType ChangeType { set; get; }
 
         /// <summary>
-        /// Gets the fully qualifed path of the affected file or directory.
+        /// Gets the fully qualified path of the affected file or directory.
         /// The path of the affected file or directory.
         /// </summary>
         public string FullPath { set; get; }

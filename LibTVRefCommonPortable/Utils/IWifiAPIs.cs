@@ -16,12 +16,24 @@
 
 namespace LibTVRefCommonPortable.Utils
 {
+    /// <summary>
+    /// A class for the WiFi function control
+    /// </summary>
     public interface IWifiAPIs
     {
+        /// <summary>
+        /// A method turns on the WiFi.
+        /// </summary>
         void WifiOn();
 
+        /// <summary>
+        /// A method turns off the WiFi.
+        /// </summary>
         void WifiOff();
 
+        /// <summary>
+        /// A method launches the WiFi Settings app.
+        /// </summary>
         void LaunchWifiSetting();
     }
 }

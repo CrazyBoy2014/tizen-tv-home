@@ -46,7 +46,7 @@ namespace LibTVRefCommonPortable.Models
         }
 
         /// <summary>
-        /// A method revmoes all Recent Shortcuts.
+        /// A method removes all Recent Shortcuts.
         /// </summary>
         public void RemoveAll()
         {
@@ -66,7 +66,7 @@ namespace LibTVRefCommonPortable.Models
         /// <summary>
         /// A method provides a Recent Shortcut list.
         /// </summary>
-        /// <returns>A Recnet Shortcut list.</returns>
+        /// <returns>A Recent Shortcut list.</returns>
         public IEnumerable<RecentShortcutInfo> GetList()
         {
             IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();

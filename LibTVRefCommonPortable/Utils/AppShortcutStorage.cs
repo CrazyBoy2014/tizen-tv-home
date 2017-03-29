@@ -26,25 +26,48 @@ using System.Diagnostics;
 
 namespace LibTVRefCommonPortable.Utils
 {
+    /// <summary>
+    /// A class manages App Shortcuts by using subsystem.
+    /// </summary>
     public class AppShortcutStorage
     {
-        // TODO : Make this working proeprly, a accessing below directory is not permitted.
+        /// <summary>
+        /// A storage path.
+        /// </summary>
+        // TODO : Make this working properly, a accessing below directory is not permitted.
         // private String storagePath = "/home/owner/apps_rw/TVHome.TizenTV/res/pinned_apps_info.xml";
         private static String storagePath = "/opt/usr/home/owner/share/pinned_apps_info.xml";
 
+        /// <summary>
+        /// A file system watcher which checks if the targeted storage is changed.
+        /// </summary>
         private static IFileSystemWatcherAPIs fileSystemWatcher = DependencyService.Get<IFileSystemWatcherAPIs>();
+
+        /// <summary>
+        /// A instance of AppShortcutStorage.
+        /// </summary>
         private static AppShortcutStorage instance = new AppShortcutStorage();
 
+        /// <summary>
+        /// A instance of AppShortcutStorage.
+        /// </summary>
         public static AppShortcutStorage Instance
         {
             get { return instance; }
         }
 
+        /// <summary>
+        /// A constructor of AppShortcutStorage.
+        /// </summary>
         private AppShortcutStorage()
         {
             fileSystemWatcher.Run();
         }
 
+        /// <summary>
+        /// A method provides sample App Shortcuts.
+        /// </summary>
+        /// <returns>a App Shortcut list</returns>
         private static List<AppShortcutInfo> GetSampleList()
         {
             var pinnedAppsInfo = new List<AppShortcutInfo>();
@@ -77,6 +100,10 @@ namespace LibTVRefCommonPortable.Utils
             return pinnedAppsInfo;
         }
 
+        /// <summary>
+        /// A method provides a App Shortcut list.
+        /// </summary>
+        /// <returns>A App Shortcut list.</returns>
         public static async Task<IEnumerable<AppShortcutInfo>> Read()
         {
             IFileSystemAPIs fileSystem = DependencyService.Get<IFileSystemAPIs>();
@@ -103,7 +130,7 @@ namespace LibTVRefCommonPortable.Utils
                 }
 
                 await Task.Delay(100);
-                DebuggingUtils.Dbg("[" + i + "/5] Waiting for Writting" + storagePath);
+                DebuggingUtils.Dbg("[" + i + "/5] Waiting for Writing" + storagePath);
             }
 
             using (Stream fileStream = fileSystem.OpenFile(storagePath, UtilFileMode.Open))
@@ -118,6 +145,11 @@ namespace LibTVRefCommonPortable.Utils
             }
         }
 
+        /// <summary>
+        /// A method updates App Shortcuts of the storage
+        /// </summary>
+        /// <param name="pinnedAppInfo">A App Shortcuts that pinned by a user.</param>
+        /// <returns>A status of storage update.</returns>
         public static bool Write(IEnumerable<AppShortcutInfo> pinnedAppInfo)
         {
             IFileSystemAPIs fileSystem = DependencyService.Get<IFileSystemAPIs>();
@@ -135,6 +167,10 @@ namespace LibTVRefCommonPortable.Utils
             return true;
         }
 
+        /// <summary>
+        /// A method sets a event listener for the storage watcher
+        /// </summary>
+        /// <param name="eventListener">A event handler for the storage event </param>
         public void AddStorageChangedListener(EventHandler<EventArgs> eventListener)
         {
             fileSystemWatcher.CustomChanged += eventListener;
