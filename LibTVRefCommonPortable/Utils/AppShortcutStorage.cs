@@ -135,7 +135,7 @@ namespace LibTVRefCommonPortable.Utils
             return true;
         }
 
-        public void AddFileSystemChangedListener(EventHandler<EventArgs> eventListener)
+        public void AddStorageChangedListener(EventHandler<EventArgs> eventListener)
         {
             fileSystemWatcher.CustomChanged += eventListener;
         }

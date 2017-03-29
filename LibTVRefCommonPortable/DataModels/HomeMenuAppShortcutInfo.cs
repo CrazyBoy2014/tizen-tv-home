@@ -29,7 +29,7 @@ namespace LibTVRefCommonPortable.DataModels
         public string Status { get; set; }
 
         /// <summary>
-        /// A methods initialize a status of a Shortcut.
+        /// A method initializes a status of a Shortcut.
         /// </summary>
         public override void UpdateState()
         {
@@ -37,7 +37,7 @@ namespace LibTVRefCommonPortable.DataModels
         }
 
         /// <summary>
-        /// A methods changes current status of a Shortcut.
+        /// A method changes current status of a Shortcut.
         /// </summary>
         /// <param name="status">A new status</param>
         public void ChangeStatus(string status)

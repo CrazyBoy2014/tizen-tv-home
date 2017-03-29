@@ -24,7 +24,7 @@ namespace LibTVRefCommonPortable.DataModels
     public class WiFiSettingShortcutInfo : ShortcutInfo
     {
         /// <summary>
-        /// A methods initailizes the status of a Shortcut.
+        /// A method initailizes the status of a Shortcut.
         /// </summary>
         public override void UpdateState()
         {

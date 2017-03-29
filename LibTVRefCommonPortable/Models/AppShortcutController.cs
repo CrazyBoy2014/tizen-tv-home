@@ -24,15 +24,25 @@ using System.Threading.Tasks;
 
 namespace LibTVRefCommonPortable.Models
 {
+    /// <summary>
+    /// A class provides Application related information to ViewModel.
+    /// The TVHome shows the Pinned app list when the App Home Menu is pressed,
+    /// by invoking AppShortcutController's api to retrive the pinned app list.
+    /// The TVApps shows the installed Tizen UI apps in the main screen.
+    /// To provides the installed apps, the TVApps invokes a AppShortcutController's api.
+    /// </summary>
     public class AppShortcutController
     {
+        /// <summary>
+        /// A default app icon for no icon applications.
+        /// </summary>
         private static String DefaultAppIcon = "AppIcon.png";
 
-        public AppShortcutController()
-        {
-
-        }
-
+        /// <summary>
+        /// A method provides installed app list.
+        /// The returned app list has only Tizen UI apps not the system app or no display apps.
+        /// </summary>
+        /// <returns>A installed app list.</returns>
         public async Task<IEnumerable<AppShortcutInfo>> GetInstalledApps()
         {
             IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
@@ -68,6 +78,13 @@ namespace LibTVRefCommonPortable.Models
             return appShortcutInfoList;
         }
 
+        /// <summary>
+        /// A method prepends a All Apps Shortcut and a MediaHub Shortcut in the given App Shortcut list.
+        /// Actually this method is used for making the Pinned App Shortcut panel of the TVHome
+        /// </summary>
+        /// <seealso cref="GetDefaultShortcuts"/>
+        /// <seealso cref="GetPinnedAppsWithDefaultShortcuts"/>
+        /// <param name="returnPinnedAppsInfo">A App Shortcut list contains the additional Shortcuts.</param>
         private void AddAllAppsAndMediaHubShortcut(ref List<ShortcutInfo> returnPinnedAppsInfo)
         {
             var allAppsStateDescription = new StateDescription()
@@ -104,6 +121,12 @@ namespace LibTVRefCommonPortable.Models
             returnPinnedAppsInfo.Insert(1, mediaHubShortcutInfo);
         }
 
+        /// <summary>
+        /// A method appends a Add Pin Shortcut in the given App Shortcut list.
+        /// </summary>
+        /// <seealso cref="GetDefaultShortcuts"/>
+        /// <seealso cref="GetPinnedAppsWithDefaultShortcuts"/>
+        /// <param name="returnPinnedAppsInfo">A App Shortcut list contains the additional Shortcuts.</param>
         private void AppendAddPinShortcut(ref List<ShortcutInfo> returnPinnedAppsInfo)
         {
             var addPinStateDescription = new StateDescription()
@@ -129,6 +152,12 @@ namespace LibTVRefCommonPortable.Models
             returnPinnedAppsInfo.Add(addPinShortcutInfo);
         }
 
+        /// <summary>
+        /// A method provides Pinned App Shrotcut list by retriving from the AppShortcutStorage.
+        /// This method provides only the Pinned App Shortcut list not including any additional Shortcuts
+        /// such as the All Apps, the Media Hub, and the Add Pin.
+        /// </summary>
+        /// <returns>A Pinned App Shortcut list.</returns>
         private async Task<List<ShortcutInfo>> GetPinnedApps()
         {
             IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
@@ -174,6 +203,11 @@ namespace LibTVRefCommonPortable.Models
             return returnPinnedAppsInfo;
         }
 
+        /// <summary>
+        /// A method provides a App Shortcut list which contains default App Shortcuts
+        /// such as the All Apps, the Media Hub, and the Add Pin.
+        /// </summary>
+        /// <returns>A default App Shortcut list.</returns>
         public IEnumerable<ShortcutInfo> GetDefaultShortcuts()
         {
             List<ShortcutInfo> returnPinnedAppsInfo = new List<ShortcutInfo>();
@@ -184,6 +218,11 @@ namespace LibTVRefCommonPortable.Models
             return returnPinnedAppsInfo;
         }
 
+        /// <summary>
+        /// A method provides the App Shortcut list with the default App Shortcut icons.
+        /// The pinned apps, the All Apps, the MediaHub, and the Add Pin are included in the return App Shortcut list.
+        /// </summary>
+        /// <returns>App Shortcut list.</returns>
         public async Task<IEnumerable<ShortcutInfo>> GetPinnedAppsWithDefaultShortcuts()
         {
             List<ShortcutInfo> returnPinnedAppsInfo = await GetPinnedApps();
@@ -194,6 +233,10 @@ namespace LibTVRefCommonPortable.Models
             return returnPinnedAppsInfo;
         }
 
+        /// <summary>
+        /// A method provides only pinned app's app ID as a hashtable.
+        /// </summary>
+        /// <returns>A hashtable includes pinned app's app ID.</returns>
         public async Task<Dictionary<string, string>> GetPinnedAppsAppIDs()
         {
             IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
@@ -209,16 +252,24 @@ namespace LibTVRefCommonPortable.Models
             return pinnedAppsDictionary;
         }
 
+        /// <summary>
+        /// A method updates the pinned App list by using the AppShortcutStorage.
+        /// </summary>
+        /// <param name="pinnedAppsInfo">A pinned app list.</param>
         public void UpdatePinnedApps(IEnumerable<AppShortcutInfo> pinnedAppsInfo)
         {
             AppShortcutStorage.Write(pinnedAppsInfo);
         }
 
+        /// <summary>
+        /// A listener to get notification of the AppShortcutStorage.
+        /// </summary>
+        /// <param name="eventListener">A Event Handler for the nofication of AppShortutStorage.</param>
         public void AddFileSystemChangedListener(EventHandler<EventArgs> eventListener)
         {
             if (AppShortcutStorage.Instance != null)
             {
-                AppShortcutStorage.Instance.AddFileSystemChangedListener(eventListener);
+                AppShortcutStorage.Instance.AddStorageChangedListener(eventListener);
             }
             else
             {

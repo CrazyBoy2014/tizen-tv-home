@@ -14,10 +14,7 @@
  * limitations under the License.
  */
 
-using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 using LibTVRefCommonPortable.DataModels;
 using LibTVRefCommonPortable.Utils;
 
@@ -25,28 +22,51 @@ using Xamarin.Forms;
 
 namespace LibTVRefCommonPortable.Models
 {
+    /// <summary>
+    /// A class provides Recent Shortcut information to the ViewModel
+    /// The Recent Shortcut can be a app which is recently used and
+    /// a content which is recently consumed in the TV.
+    /// </summary>
     public class RecentShortcutController
     {
+        /// <summary>
+        /// A constructor
+        /// </summary>
         public RecentShortcutController()
         {
         }
 
+        /// <summary>
+        /// A method removes a Recent Shortcut.
+        /// </summary>
+        /// <param name="history">a Recent Shortcut to be removed.</param>
         public void Remove(RecentShortcutInfo history)
         {
             RecentShortcutStorage.Delete(history);
         }
 
+        /// <summary>
+        /// A method revmoes all Recent Shortcuts.
+        /// </summary>
         public void RemoveAll()
         {
             RecentShortcutStorage.DeleteAll();
         }
 
+        /// <summary>
+        /// A method updates Recent Shortcut.
+        /// </summary>
+        /// <param name="shortcut">A Recent Shortcut to be updated.</param>
+        /// <returns>A Status of Update</returns>
         public bool Update(RecentShortcutInfo shortcut)
         {
-            RecentShortcutStorage.Update(shortcut);
-            return false;
+            return RecentShortcutStorage.Update(shortcut);
         }
 
+        /// <summary>
+        /// A method provides a Recent Shortcut list.
+        /// </summary>
+        /// <returns>A Recnet Shortcut list.</returns>
         public IEnumerable<RecentShortcutInfo> GetList()
         {
             IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();

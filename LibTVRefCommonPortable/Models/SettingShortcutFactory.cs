@@ -18,6 +18,9 @@ using LibTVRefCommonPortable.DataModels;
 
 namespace LibTVRefCommonPortable.Models
 {
+    /// <summary>
+    /// A enumeration for Setting Shortcut making.
+    /// </summary>
     public enum SettingID
     {
         SETTINGS,
@@ -25,8 +28,16 @@ namespace LibTVRefCommonPortable.Models
         BLUETOOTH
     };
 
+    /// <summary>
+    /// A factory class to provide Setting Shortcuts.
+    /// </summary>
     public static class SettingShortcutFactory
     {
+        /// <summary>
+        /// A method provides Setting Shortcuts.
+        /// </summary>
+        /// <param name="id">A Setting ID</param>
+        /// <returns>A Setting Shortcut.</returns>
         public static ShortcutInfo Get(SettingID id)
         {
             ShortcutInfo sc;
