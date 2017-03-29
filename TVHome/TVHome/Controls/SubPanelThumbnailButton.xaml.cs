@@ -76,7 +76,7 @@ namespace TVHome.Controls
             //Animation.Commit(ThumbnailTitle, "FocusedAnimation", 16, 300);
 
 #pragma warning disable CS4014
-            ThumbnailTitle.FadeTo(0.8, 300);
+            //ThumbnailTitle.FadeTo(0.8, 300);
             ThumnailDimLayer.FadeTo(0.0, 300);
 #pragma warning restore CS4014
             await View.ScaleTo(1.11, 300);
@@ -104,7 +104,7 @@ namespace TVHome.Controls
             //Animation.Commit(ThumbnailTitle, "UnfocusedAnimation", 16, 300);
 
 #pragma warning disable CS4014
-            ThumbnailTitle.FadeTo(0.3, 300);
+            //ThumbnailTitle.FadeTo(0.3, 300);
             ThumnailDimLayer.FadeTo(0.99, 300);
 #pragma warning restore CS4014
             await View.ScaleTo(1.0, 300);
