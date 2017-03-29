@@ -44,7 +44,7 @@ namespace LibTVRefCommonTizen.Ports
         /// <summary>
         /// Registers a callback function to be invoked when the package is installed or uninstalled
         /// </summary>
-        /// <param name="app"></param>
+        /// <param name="app">The instance of TVApps</param>
         public static void RegisterCallbacks(IPlatformNotification app)
         {
             Notification = app;
