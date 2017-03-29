@@ -25,11 +25,18 @@ using System.Threading.Tasks;
 namespace TVApps.Views
 {
     /// <summary>
-    /// Root Page of TV Apps Application
+    /// A custom view for displaying main page of TV Apps
     /// </summary>
     public partial class MainPage : ContentPage
     {
+        /// <summary>
+        /// Identifies the CurrentStatus bindable property
+        /// </summary>
         public static readonly BindableProperty CurrentStatusProperty = BindableProperty.Create("CurrentStatus", typeof(AppsStatus), typeof(MainPage), default(AppsStatus));
+
+        /// <summary>
+        /// Gets or sets current status of MainPage
+        /// </summary>
         public AppsStatus CurrentStatus
         {
             get { return (AppsStatus)GetValue(CurrentStatusProperty); }
@@ -43,6 +50,9 @@ namespace TVApps.Views
         }
         */
 
+        /// <summary>
+        /// A method runs animation when TV Apps is started
+        /// </summary>
         private async void PlayShowAnimation()
         {
             await AppList.TranslateTo(0, 12, 0);
@@ -55,11 +65,15 @@ namespace TVApps.Views
             AppList.InitializeFocus();
         }
 
+        /// <summary>
+        /// A constructor
+        /// Adds PropertyChanged event handler and MenuKey event listener
+        /// </summary>
         public MainPage()
         {
             InitializeComponent();
-            PropertyChanged += MainPage_PropertyChanged;
-            SetCurrntStatus(AppsStatus.Default);
+            PropertyChanged += MainPagePropertyChanged;
+            SetCurrentStatus(AppsStatus.Default);
             PlayShowAnimation();
 
             // TODO: This code is temporary for menu option test
@@ -74,7 +88,12 @@ namespace TVApps.Views
             });
         }
 
-        private void SetCurrntStatus(AppsStatus status)
+        /// <summary>
+        /// A method sets current status of MainPage
+        /// Changes visibility of footers
+        /// </summary>
+        /// <param name="status">The next status name</param>
+        private void SetCurrentStatus(AppsStatus status)
         {
             switch (status)
             {
@@ -106,14 +125,24 @@ namespace TVApps.Views
             }
         }
 
-        private void MainPage_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        /// <summary>
+        /// This method is called when the properties of MainPage is changed
+        /// If CurrentStatus is changed, call SetCurrentStatus method
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occurred when property of MainPage is changed</param>
+        private void MainPagePropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             if (e.PropertyName.CompareTo("CurrentStatus") == 0)
             {
-                SetCurrntStatus(CurrentStatus);
+                SetCurrentStatus(CurrentStatus);
             }
         }
 
+        /// <summary>
+        /// A task for handling BackKey event
+        /// </summary>
+        /// <returns>Always returns true</returns>
         private async Task<bool> OnBackKeyPressedAtMain()
         {
             if (CurrentStatus != AppsStatus.Default)
@@ -138,6 +167,11 @@ namespace TVApps.Views
             return true;
         }
 
+        /// <summary>
+        /// This method is called when Back button is pressed
+        /// </summary>
+        /// <returns>Always returns true</returns>
+        /// <see cref="Page.OnBackButtonPressed"/>
         protected override bool OnBackButtonPressed()
         {
             SynchronizationContext.Current.Post(async (o) =>

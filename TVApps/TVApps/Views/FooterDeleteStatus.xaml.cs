@@ -15,15 +15,17 @@
  */
 
 using Xamarin.Forms;
-using TVApps.Controls;
 
 namespace TVApps.Views
 {
     /// <summary>
-    /// hahaha
+    /// A custom view for displaying footer when CurrentStatus of MainPage is AppsStatus.Delete
     /// </summary>
     public partial class FooterDeleteStatus : Grid
     {
+        /// <summary>
+        /// A constructor
+        /// </summary>
         public FooterDeleteStatus()
         {
             InitializeComponent();

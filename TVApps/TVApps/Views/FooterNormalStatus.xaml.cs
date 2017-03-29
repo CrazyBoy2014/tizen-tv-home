@@ -19,10 +19,13 @@ using Xamarin.Forms;
 namespace TVApps.Views
 {
     /// <summary>
-    /// hahaha
+    /// A custom view for displaying footer when CurrentStatus of MainPage is AppsStatus.Default
     /// </summary>
     public partial class FooterNormalStatus : Grid
     {
+        /// <summary>
+        /// A constructor
+        /// </summary>
         public FooterNormalStatus()
         {
             InitializeComponent();

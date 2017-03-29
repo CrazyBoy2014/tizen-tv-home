@@ -14,8 +14,6 @@
  * limitations under the License.
  */
 
-using LibTVRefCommonTizen.Ports;
-using System;
 using System.ComponentModel;
 
 using TVApps.Controls;
@@ -25,33 +23,52 @@ using Xamarin.Forms.Platform.Tizen;
 [assembly: ExportRenderer(typeof(NinePatchImage), typeof(NinePatchImageRenderer))]
 namespace TVApps.TizenTV.Renderer
 {
+    /// <summary>
+    /// A custom renderer for NinePatchImage
+    /// </summary>
+    /// <see cref="NinePatchImage"/>
     class NinePatchImageRenderer : ImageRenderer
     {
-        protected override void OnElementChanged(ElementChangedEventArgs<Xamarin.Forms.Image> e)
+        /// <summary>
+        /// Updates border when Element is changed
+        /// </summary>
+        /// <param name="args">A image element changed event's argument </param>
+        protected override void OnElementChanged(ElementChangedEventArgs<Xamarin.Forms.Image> args)
         {
-            base.OnElementChanged(e);
+            base.OnElementChanged(args);
             UpdateBorder();
         }
 
-        protected override void OnElementPropertyChanged(object sender, PropertyChangedEventArgs e)
+        /// <summary>
+        /// Updates border when ElementProperty is changed
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="args">A image element property changed event's argument </param>
+        protected override void OnElementPropertyChanged(object sender, PropertyChangedEventArgs args)
         {
-            if ((e.PropertyName == NinePatchImage.BorderBottomProperty.PropertyName)
-                || (e.PropertyName == NinePatchImage.BorderLeftProperty.PropertyName)
-                || (e.PropertyName == NinePatchImage.BorderRightProperty.PropertyName)
-                || (e.PropertyName == NinePatchImage.BorderTopProperty.PropertyName))
+            if ((args.PropertyName == NinePatchImage.BorderBottomProperty.PropertyName)
+                || (args.PropertyName == NinePatchImage.BorderLeftProperty.PropertyName)
+                || (args.PropertyName == NinePatchImage.BorderRightProperty.PropertyName)
+                || (args.PropertyName == NinePatchImage.BorderTopProperty.PropertyName))
             {
                 UpdateBorder();
             }
 
-            base.OnElementPropertyChanged(sender, e);
+            base.OnElementPropertyChanged(sender, args);
         }
 
+        /// <summary>
+        /// A method updates border of Control(Native Image)
+        /// </summary>
         void UpdateBorder()
         {
             var img = Element as NinePatchImage;
             Control.SetBorder(img.BorderLeft, img.BorderRight, img.BorderTop, img.BorderBottom);
         }
 
+        /// <summary>
+        /// A method updates border of Control(Native Image) after loading
+        /// </summary>
         protected override void UpdateAfterLoading()
         {
             base.UpdateAfterLoading();

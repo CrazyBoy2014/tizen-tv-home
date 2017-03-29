@@ -19,17 +19,27 @@ using Xamarin.Forms;
 namespace TVApps.Views
 {
     /// <summary>
-    /// hahaha
+    /// A custom view for displaying footer when CurrentStatus of MainPage is AppsStatus.Pin
     /// </summary>
     public partial class FooterPinStatus : Grid
     {
+        /// <summary>
+        /// Identifies the SumOfCheckedApp bindable property
+        /// </summary>
         public static readonly BindableProperty SumOfCheckedAppProperty = BindableProperty.Create("SumOfCheckedApp", typeof(int), typeof(FooterPinStatus), default(int));
+
+        /// <summary>
+        /// Gets or sets count of checked AppItemCell
+        /// </summary>
         public int SumOfCheckedApp
         {
             get { return (int)GetValue(SumOfCheckedAppProperty); }
             set { SetValue(SumOfCheckedAppProperty, value); }
         }
 
+        /// <summary>
+        /// A constructor
+        /// </summary>
         public FooterPinStatus()
         {
             InitializeComponent();

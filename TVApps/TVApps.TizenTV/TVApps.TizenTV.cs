@@ -22,32 +22,42 @@ using System.Threading;
 
 namespace TVApps.TizenTV
 {
+    /// <summary>
+    /// TV Apps application main entry point
+    /// </summary>
     public class Program : Xamarin.Forms.Platform.Tizen.FormsApplication, IAppLifeControl
     {
+        /// <summary>
+        /// The application instance
+        /// </summary>
         private static Program instance;
-        private IPlatformNotification notification;
-        private Timer timerForKeyGrab;
 
+        /// <summary>
+        /// A interface for the platform notification
+        /// </summary>
+        private IPlatformNotification notification;
+
+        /// <summary>
+        /// Gets and Sets application resource path
+        /// </summary>
         public static string AppResourcePath
         {
             get;
             private set;
         }
 
+        /// <summary>
+        /// Gets and Sets application data path
+        /// </summary>
         public static string AppDataPath
         {
             get;
             private set;
         }
 
-        private void CallbackForKeyGrab(Object state)
-        {
-            MainWindow.KeyGrab(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName, true);
-            timerForKeyGrab.Dispose();
-            timerForKeyGrab = null;
-            DebuggingUtils.Dbg("KeyGrab finished");
-        }
-
+        /// <summary>
+        /// A method will be called when application is created
+        /// </summary>
         protected override void OnCreate()
         {
             base.OnCreate();
@@ -64,14 +74,19 @@ namespace TVApps.TizenTV
 
             MainWindow.KeyUp += KeyUpListener;
 
-            TimerCallback timerDelegate = new TimerCallback(CallbackForKeyGrab);
-            timerForKeyGrab = new Timer(timerDelegate, MainWindow, 3000, 0);
+            MainWindow.KeyGrab(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName, true);
         }
 
-        private void KeyUpListener(object sender, ElmSharp.EvasKeyEventArgs e)
+        /// <summary>
+        /// A method will be called when application receives KeyUp event
+        /// </summary>
+
+        /// <param name="sender">The source of the event</param>
+        /// <param name="args">A EvasKey event's argument</param>
+        private void KeyUpListener(object sender, ElmSharp.EvasKeyEventArgs args)
         {
-            DebuggingUtils.Dbg("[TVApps.TizenTV.cs] Key Pressed :" + e.KeyName);
-            if (e.KeyName.CompareTo(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName) == 0)
+            DebuggingUtils.Dbg("[TVApps.TizenTV.cs] Key Pressed :" + args.KeyName);
+            if (args.KeyName.CompareTo(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName) == 0)
             {
                 if (notification != null)
                 {
@@ -80,17 +95,22 @@ namespace TVApps.TizenTV
             }
         }
 
+        /// <summary>
+        /// A method will be called when application is terminated
+        /// </summary>
         protected override void OnTerminate()
         {
             base.OnTerminate();
 
             notification = null;
             PackageManagerPort.UnregisterCallbacks();
-            MainWindow.KeyUngrab(ElmSharp.EvasKeyEventArgs.PlatformBackButtonName);
             MainWindow.KeyUngrab(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName);
-
         }
 
+        /// <summary>
+        /// A method will be called when application receives AppControl
+        /// </summary>
+        /// <param name="e">AppControl event argument</param>
         protected override void OnAppControlReceived(AppControlReceivedEventArgs e)
         {
             DbgPort.D("OnAppControlReceived, " + e.ReceivedAppControl.Operation);
@@ -102,6 +122,10 @@ namespace TVApps.TizenTV
             }
         }
 
+        /// <summary>
+        /// The entry point for the application
+        /// </summary>
+        /// <param name="args">A list of command line arguments</param>
         static void Main(string[] args)
         {
             instance = new Program();
@@ -121,9 +145,11 @@ namespace TVApps.TizenTV
             Xamarin.Forms.Platform.Tizen.Forms.Init(instance, true);
 
             instance.Run(args);
-
         }
 
+        /// <summary>
+        /// A method terminates application
+        /// </summary>
         public void SelfTerminate()
         {
             instance.Exit();

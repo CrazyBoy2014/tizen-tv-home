@@ -21,58 +21,114 @@ using System;
 
 namespace TVApps
 {
+    /// <summary>
+    /// A custom EventArgs with string field
+    /// </summary>
     public class TVAppsEventArgs : EventArgs
     {
         public string arg;
     }
 
+    /// <summary>
+    /// A class that represents TV Apps application.
+    /// </summary>
     public class App : Application, IPlatformNotification
     {
+        /// <summary>
+        /// A event handler for handling MenuKey event
+        /// </summary>
         private static EventHandler<TVAppsEventArgs> MenuKeyListener;
+
+        /// <summary>
+        /// A event handler for handling AppInstalled event
+        /// </summary>
         private static EventHandler<TVAppsEventArgs> AppInstalledListener;
+
+        /// <summary>
+        /// A event handler for handling AppUninstalled event
+        /// </summary>
         private static EventHandler<TVAppsEventArgs> AppUninstalledListener;
+
+        /// <summary>
+        /// A event handler for handling PinApp request for TV Home
+        /// </summary>
         private static EventHandler<TVAppsEventArgs> PinAppRequestListener;
 
+
+        /// <summary>
+        /// A constructor
+        /// Sets main page to MainPage instance
+        /// </summary>
+        /// <see cref="MainPage"/>
         public App()
         {
             MainPage = new MainPage();
         }
 
+        /// <summary>
+        /// This method is called when the application starts
+        /// </summary>
         protected override void OnStart()
         {
 
         }
 
+        /// <summary>
+        /// This method is called when the application enters the sleeping state
+        /// </summary>
         protected override void OnSleep()
         {
 
         }
 
+        /// <summary>
+        /// This method is called when the application resumes from a sleeping state
+        /// </summary>
         protected override void OnResume()
         {
 
         }
 
+        /// <summary>
+        /// A method adds EventHandler to MenuKeyListener
+        /// </summary>
+        /// <param name="listener">The EventHandler for adding</param>
         public static void SetMenuKeyListener(EventHandler<TVAppsEventArgs> listener)
         {
             MenuKeyListener += listener;
         }
 
+        /// <summary>
+        /// A method adds EventHandler to AppInstalledListener
+        /// </summary>
+        /// <param name="listener">The EventHandler for adding</param>
         public static void SetAppInstalledListener(EventHandler<TVAppsEventArgs> listener)
         {
             AppInstalledListener += listener;
         }
 
+        /// <summary>
+        /// A method adds EventHandler to AppUninstalledListener
+        /// </summary>
+        /// <param name="listener">The EventHandler for adding</param>
         public static void SetAppUninstalledListener(EventHandler<TVAppsEventArgs> listener)
         {
             AppUninstalledListener += listener;
         }
 
+        /// <summary>
+        /// A method adds EventHandler to PinAppRequestListener
+        /// </summary>
+        /// <param name="listener">The EventHandler for adding</param>
         public static void SetPinAppRequestListener(EventHandler<TVAppsEventArgs> listener)
         {
             PinAppRequestListener += listener;
         }
 
+        /// <summary>
+        /// A method will be called if a app is installed.
+        /// </summary>
+        /// <param name="pkgID">A package ID of newly installed.</param>
         public void OnAppInstalled(string pkgID)
         {
             DebuggingUtils.Dbg("[[[ App Installed ]]] " + pkgID);
@@ -82,6 +138,10 @@ namespace TVApps
             });
         }
 
+        /// <summary>
+        /// A method will be called if a app is uninstalled.
+        /// </summary>
+        /// <param name="pkgID">A package ID of uninstalled.</param>
         public void OnAppUninstalled(string pkgID)
         {
             DebuggingUtils.Dbg("[[[ App Uninstalled ]]] " + pkgID);
@@ -91,20 +151,33 @@ namespace TVApps
             });
         }
 
+        /// <summary>
+        /// A method will be called if the app gets a pin app App Control request.
+        /// </summary>
         public void OnPinAppRequestReceived()
         {
             DebuggingUtils.Dbg("[[[ Pin Add Request ]]] ");
             PinAppRequestListener.Invoke(this, new TVAppsEventArgs());
         }
 
+        /// <summary>
+        /// A method will be called if the app gets a app pinned notification App Control request.
+        /// </summary>
+        /// <param name="appID">A pinned app ID</param>/// <summary>
         public void OnAppPinnedNotificationReceived(string appID)
         {
         }
 
+        /// <summary>
+        /// A method will be called when the Home remote control key is pressed.
+        /// </summary>
         public void OnHomeKeyPressed()
         {
         }
 
+        /// <summary>
+        /// A method will be called when the Menu remote control key is pressed.
+        /// </summary>
         public void OnMenuKeyPressed()
         {
             DebuggingUtils.Dbg("[APPS] Menu Key is pressed");
