@@ -14,15 +14,10 @@
  * limitations under the License.
  */
 
-using System;
-using System.Collections.Generic;
-using System.Windows.Input;
 using System.ComponentModel;
 using TVHome.Controls;
 using LibTVRefCommonPortable.DataModels;
-using TVHome.ViewModels;
 using Xamarin.Forms;
-using LibTVRefCommonPortable.Utils;
 using System.Threading.Tasks;
 
 namespace TVHome.Views
@@ -32,7 +27,14 @@ namespace TVHome.Views
     /// </summary>
     public partial class SubPanel : Panel
     {
+        /// <summary>
+        /// A focused item in panel
+        /// </summary>
         private ShortcutInfo focusedItem;
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
         public SubPanel()
         {
             InitializeComponent();
@@ -40,11 +42,20 @@ namespace TVHome.Views
             PropertyChanged += OnItemsSourcePropertyChanged;
         }
 
+        /// <summary>
+        /// A method provides focused item in panel
+        /// </summary>
+        /// <returns>A focused item</returns>
         public ShortcutInfo GetFocusedItem()
         {
             return focusedItem;
         }
 
+        /// <summary>
+        /// A event handler for handling property changed event
+        /// </summary>
+        /// <param name="sender">A source of event</param>
+        /// <param name="e">The event that is occurred when property is changed</param>
         private void OnItemsSourcePropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             if (e.PropertyName != "ItemsSource")
@@ -97,6 +108,9 @@ namespace TVHome.Views
 
         }
 
+        /// <summary>
+        /// A method for hiding the panel
+        /// </summary>
         public override async void HidePanel()
         {
             isFocused = false;
@@ -112,6 +126,9 @@ namespace TVHome.Views
             await this.FadeTo(0, 0);
         }
 
+        /// <summary>
+        /// A method for showing the panel
+        /// </summary>
         public override async void ShowPanel()
         {
             isFocused = false;
@@ -127,6 +144,9 @@ namespace TVHome.Views
             await this.FadeTo(0.3, 300);
         }
 
+        /// <summary>
+        /// A method for handling panel focused event
+        /// </summary>
         public override async void FocusPanel()
         {
             if (isFocused)

@@ -14,13 +14,9 @@
  * limitations under the License.
  */
 
-using System;
-using System.Collections.Generic;
 using System.ComponentModel;
-using System.Windows.Input;
 using TVHome.Controls;
 using LibTVRefCommonPortable.DataModels;
-using LibTVRefCommonPortable.Utils;
 using TVHome.ViewModels;
 using Xamarin.Forms;
 using System.Threading.Tasks;
@@ -28,16 +24,24 @@ using System.Threading.Tasks;
 namespace TVHome.Views
 {
     /// <summary>
-    /// Main Panel in Main Page
+    /// A MainPanel view in Main Page
     /// </summary>
     public partial class MainPanel : Panel
     {
+        /// <summary>
+        /// Constructor
+        /// </summary>
         public MainPanel()
         {
             InitializeComponent();
             PropertyChanged += OnItemsSourcePropertyChanged;
         }
 
+        /// <summary>
+        /// A event handler for handling property changed event
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occurred when property is changed</param>
         private void OnItemsSourcePropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             if (e.PropertyName != "ItemsSource")
@@ -72,28 +76,43 @@ namespace TVHome.Views
             PanelButtonGrid.ForceLayout();
         }
 
+        /// <summary>
+        /// A method for initializing focus of MainPanel item
+        /// </summary>
         public void InitialFocusing()
         {
             var button = PanelButtonGrid.Children[1];
             button.FindByName<Button>("ButtonFocusArea").Focus();
         }
 
+        /// <summary>
+        /// A method for translating when panel is focused
+        /// </summary>
         public override async void FocusPanel()
         {
             await this.TranslateTo(0, 0, 300);
         }
 
+        /// <summary>
+        /// A method for scaling panel when panel is hided
+        /// </summary>
         public override async void HidePanel()
         {
             await this.ScaleTo(0, 0);
         }
 
+        /// <summary>
+        /// A method for translating when panel is selected
+        /// </summary>
         public async void SelectPanel()
         {
             await Task.Delay(300);
             await this.TranslateTo(0, -78, 300);
         }
 
+        /// <summary>
+        /// A method for scaling the panel when the panel is showed
+        /// </summary>
         public override async void ShowPanel()
         {
             await this.ScaleTo(1, 0);

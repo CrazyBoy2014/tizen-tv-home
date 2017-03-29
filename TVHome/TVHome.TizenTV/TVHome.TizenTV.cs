@@ -14,33 +14,48 @@
  * limitations under the License.
  */
 
-using System;
-using System.Threading;
+using Tizen.Applications;
 using LibTVRefCommonPortable.Utils;
 using LibTVRefCommonTizen.Ports;
-using Tizen.Applications;
-using ElmSharp;
 
 
 namespace TVHome.TizenTV
 {
+    /// <summary>
+    /// TV Home application main entry point
+    /// </summary>
     class Program : global::Xamarin.Forms.Platform.Tizen.FormsApplication
     {
+        /// <summary>
+        /// A interface for the  platform notification
+        /// </summary>
         IPlatformNotification notification;
+        /// <summary>
+        /// A port for handling Window APIs
+        /// </summary>
         WindowPort windowPort;
 
+        /// <summary>
+        /// Gets or set the application resource path
+        /// </summary>
         public static string AppResourcePath
         {
             get;
             private set;
         }
 
+        /// <summary>
+        /// Gets or set the application data path
+        /// </summary>
         public static string AppDataPath
         {
             get;
             private set;
         }
 
+        /// <summary>
+        /// A method will be called when application is created
+        /// </summary>
         protected override void OnCreate()
         {
             base.OnCreate();
@@ -69,6 +84,11 @@ namespace TVHome.TizenTV
             windowPort.SetKeyGrabExclusively(ElmSharp.EvasKeyEventArgs.PlatformHomeButtonName);
         }
 
+        /// <summary>
+        /// A method will be called when application receives KeyUp event
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">A EvasKey event's argument</param>
         private void KeyUpListener(object sender, ElmSharp.EvasKeyEventArgs e)
         {
             DbgPort.D("Key Pressed :" + e.KeyName);
@@ -88,6 +108,9 @@ namespace TVHome.TizenTV
             }
         }
 
+        /// <summary>
+        /// A method will be called when application is terminated
+        /// </summary>
         protected override void OnTerminate()
         {
             base.OnTerminate();
@@ -98,6 +121,10 @@ namespace TVHome.TizenTV
             MainWindow.KeyUngrab(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName);
         }
 
+        /// <summary>
+        /// A method will be called when application receives app control
+        /// </summary>
+        /// <param name="e">AppControl event argument</param>
         protected override void OnAppControlReceived(AppControlReceivedEventArgs e)
         {
             if (AppControlPort.AppAddedNotifyOperation.CompareTo(e.ReceivedAppControl.Operation) == 0)
@@ -115,6 +142,10 @@ namespace TVHome.TizenTV
             }
         }
 
+        /// <summary>
+        /// The entry point for the application
+        /// </summary>
+        /// <param name="args">A list of command line arguments</param>
         static void Main(string[] args)
         {
             var app = new Program();

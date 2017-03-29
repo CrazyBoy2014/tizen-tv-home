@@ -14,40 +14,55 @@
  * limitations under the License.
  */
 
-using System;
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.Windows.Input;
 using LibTVRefCommonPortable.DataModels;
-using LibTVRefCommonPortable.Models;
 using LibTVRefCommonPortable.Utils;
 using Xamarin.Forms;
 using TVHome.ViewModels;
-using System.Linq;
 
 namespace TVHome.Views
 {
     /// <summary>
-    /// Root Page of TV Home Application
+    /// A custom view for displaying main page of TV Home
     /// </summary>
     public partial class MainPage : ContentPage
     {
+        /// <summary>
+        /// Identifies the CurrentStatus bindable property
+        /// </summary>
         public static readonly BindableProperty CurrentStatusProperty = BindableProperty.Create("CurrentStatus", typeof(HomeStatus), typeof(MainPage), default(HomeStatus));
+
+        /// <summary>
+        /// Gets or sets current status of MainPage
+        /// </summary>
         public HomeStatus CurrentStatus
         {
             get { return (HomeStatus)GetValue(CurrentStatusProperty); }
             set { SetValue(CurrentStatusProperty, value); }
         }
 
+        /// <summary>
+        /// Identifies the SelectedMenuName bindable property
+        /// </summary>
         public static readonly BindableProperty SelectedMenuNameProperty = BindableProperty.Create("SelectedMenuName", typeof(HomeMenuItem), typeof(MainPage), default(HomeMenuItem));
+
+        /// <summary>
+        /// Gets or sets selected HomeMenuItem
+        /// </summary>
         public HomeMenuItem SelectedMenuName
         {
             get { return (HomeMenuItem)GetValue(SelectedMenuNameProperty); }
             set { SetValue(SelectedMenuNameProperty, value); }
         }
 
+        /// <summary>
+        /// A list of SubPanels
+        /// </summary>
         private Dictionary<HomeMenuItem, Panel> SubPanelDictionary;
 
+        /// <summary>
+        /// Iconifies the Home screen(Minimizes the Home screen)
+        /// </summary>
         private async void Iconified()
         {
 #pragma warning disable CS4014
@@ -58,6 +73,9 @@ namespace TVHome.Views
             DependencyService.Get<IWindowAPIs>().SetIconified(true);
         }
 
+        /// <summary>
+        /// Uniconifies the Home screen(Maximize the Home screen)
+        /// </summary>
         private async void Uniconified()
         {
 #pragma warning disable CS4014
@@ -68,6 +86,9 @@ namespace TVHome.Views
             DependencyService.Get<IWindowAPIs>().SetIconified(false);
         }
 
+        /// <summary>
+        /// Iconify/uniconify Home screen following current status
+        /// </summary>
         private void ToggleIconified()
         {
             if (DependencyService.Get<IWindowAPIs>().GetIconified() == true)
@@ -81,6 +102,12 @@ namespace TVHome.Views
             }
         }
 
+        /// <summary>
+        /// A constructor
+        /// Makes SubPanel list
+        /// Adds PropertyChanged event handler
+        /// Adds HomeKey and MenuKey event listener
+        /// </summary>
         public MainPage()
         {
             InitializeComponent();
@@ -127,6 +154,11 @@ namespace TVHome.Views
             });
         }
 
+        /// <summary>
+        /// This method is called when the properties of MainPage is changed
+        /// </summary>
+        /// <param name="sender">The source of event</param>
+        /// <param name="e">The event that is occurred when property is changed</param>
         private void MainPage_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
             if (e.PropertyName.CompareTo("CurrentStatus") == 0)
@@ -139,6 +171,10 @@ namespace TVHome.Views
             }
         }
 
+        /// <summary>
+        /// A method sets current status according to parameter
+        /// </summary>
+        /// <param name="status">The next status name</param>
         private void SetCurrentStatus(HomeStatus status)
         {
             switch (status)
@@ -153,6 +189,10 @@ namespace TVHome.Views
             }
         }
 
+        /// <summary>
+        /// A method sets selected HomeMenuItem according to parameter
+        /// </summary>
+        /// <param name="panelName">Selected HomeMenuItem</param>
         private void SelectMenu(HomeMenuItem panelName)
         {
             foreach (var panelItem in SubPanelDictionary)
@@ -168,11 +208,19 @@ namespace TVHome.Views
             SubPanelDictionary[panelName].ShowPanel();
         }
 
+        /// <summary>
+        /// A method unpins selected item according to parameter
+        /// </summary>
+        /// <param name="appId">Selected item's app ID</param>
         private void UnpinAppShortcutInfo(string appId)
         {
             RemovePinnedApp(appId);
         }
 
+        /// <summary>
+        /// A method updates the pinned app list according to parameter
+        /// </summary>
+        /// <param name="PinnedApps">A new pinned apps list</param>
         private void UpdatePinnedApps(Dictionary<string, string> PinnedApps)
         {
             List<AppShortcutInfo> pinnedAppList = new List<AppShortcutInfo>();
@@ -187,6 +235,10 @@ namespace TVHome.Views
             TVHomeImpl.GetInstance.AppShortcutControllerInstance.UpdatePinnedApps(pinnedAppList);
         }
 
+        /// <summary>
+        /// A method removes specific pinned app according to parameter
+        /// </summary>
+        /// <param name="AppID">To be removed app's app ID</param>
         private async void RemovePinnedApp(string AppID)
         {
             Dictionary<string, string> PinnedApps = await TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPinnedAppsAppIDs();
@@ -197,6 +249,10 @@ namespace TVHome.Views
             }
         }
 
+        /// <summary>
+        /// A task for handling BackKey event
+        /// </summary>
+        /// <returns>Always returns true</returns>
         protected override bool OnBackButtonPressed()
         {
             ToggleIconified();

@@ -21,11 +21,17 @@ using Xamarin.Forms;
 
 namespace TVHome
 {
+    /// <summary>
+    /// A custom EventArgs with string field
+    /// </summary>
     public class TVHomeEventArgs : EventArgs
     {
         public string arg;
     }
 
+    /// <summary>
+    /// A TVHomeStatus type enumeration
+    /// </summary>
     public enum TVHomeStatus
     {
         OnStart,
@@ -33,61 +39,122 @@ namespace TVHome
         OnResume,
     }
 
+    /// <summary>
+    /// A class that represents TV Home application
+    /// </summary>
     public class App : Application, IPlatformNotification
     {
+        /// <summary>
+        /// A keyword for checking app status
+        /// </summary>
         public static readonly string AppStatus = "appstatus";
 
+        /// <summary>
+        /// A event handler for handling Home key pressed event
+        /// </summary>
         private static EventHandler<TVHomeEventArgs> HomeKeyListener;
+
+        /// <summary>
+        /// A event handler for handling Menu key pressed event
+        /// </summary>
         private static EventHandler<TVHomeEventArgs> MenuKeyListener;
+
+        /// <summary>
+        /// A event handler for handling application installed event
+        /// </summary>
         private static EventHandler<TVHomeEventArgs> AppInstalledListener;
+
+        /// <summary>
+        /// A event handler for handling application uninstalled event
+        /// </summary>
         private static EventHandler<TVHomeEventArgs> AppUninstalledListener;
+
+        /// <summary>
+        /// A event handler for handling application pinned event
+        /// </summary>
         private static EventHandler<TVHomeEventArgs> AppPinnedNotificationListener;
 
+        /// <summary>
+        /// A Constructor
+        /// Sets main page to MainPage instance
+        /// </summary>
         public App()
         {
             MainPage = new MainPage();
         }
 
+        /// <summary>
+        /// A method is called when the application starts
+        /// </summary>
         protected override void OnStart()
         {
             MessagingCenter.Send<App, TVHomeStatus>(this, "appstatus", TVHomeStatus.OnStart);
         }
 
+        /// <summary>
+        /// A method is called when the application enters the sleeping state
+        /// </summary>
         protected override void OnSleep()
         {
             MessagingCenter.Send<App, TVHomeStatus>(this, "appstatus", TVHomeStatus.OnSleep);
         }
 
+        /// <summary>
+        /// A method is called when the application resumes from a sleeping state
+        /// </summary>
         protected override void OnResume()
         {
             MessagingCenter.Send<App, TVHomeStatus>(this, "appstatus", TVHomeStatus.OnResume);
         }
 
+        /// <summary>
+        /// A method adds EventHandler to HomeKeyListener
+        /// </summary>
+        /// <param name="listener">The EventHandler for adding</param>
         public static void SetHomeKeyListener(EventHandler<TVHomeEventArgs> listener)
         {
             HomeKeyListener += listener;
         }
 
+        /// <summary>
+        /// A method adds EventHandler to MenuKeyListener
+        /// </summary>
+        /// <param name="listener">The EventHandler for adding</param>
         public static void SetMenuKeyListener(EventHandler<TVHomeEventArgs> listener)
         {
             MenuKeyListener += listener;
         }
 
+        /// <summary>
+        /// A method adds EventHandler to AppInstalledListener
+        /// </summary>
+        /// <param name="listener">The EventHandler for adding</param>
         public static void SetAppInstalledListener(EventHandler<TVHomeEventArgs> listener)
         {
             AppInstalledListener += listener;
         }
 
+        /// <summary>
+        /// A method adds EventHandler to AppUninstalledListener
+        /// </summary>
+        /// <param name="listener">The EventHandler for adding</param>
         public static void SetAppUninstalledListener(EventHandler<TVHomeEventArgs> listener)
         {
             AppUninstalledListener += listener;
         }
-        
+
+        /// <summary>
+        /// A method adds EventHandler to AppPinnedNotificationListener
+        /// </summary>
+        /// <param name="listener">The EventHandler for adding</param>
         public static void SetAppPinnedNotificationListener(EventHandler<TVHomeEventArgs> listener)
         {
             AppPinnedNotificationListener += listener;
         }
 
+        /// <summary>
+        /// A method for handling home key pressed event
+        /// </summary>
         public void OnHomeKeyPressed()
         {
             DebuggingUtils.Dbg("[[[ Home Key ]]] ");
@@ -97,6 +164,9 @@ namespace TVHome
             });
         }
 
+        /// <summary>
+        /// A method for handling menu key pressed event
+        /// </summary>
         public void OnMenuKeyPressed()
         {
             DebuggingUtils.Dbg("\" Menu Key \" ");
@@ -106,6 +176,10 @@ namespace TVHome
             });
         }
 
+        /// <summary>
+        /// A method for handling application installed event
+        /// </summary>
+        /// <param name="pkgID">A installed package ID</param>
         public void OnAppInstalled(string pkgID)
         {
             DebuggingUtils.Dbg("[[[ App Installed ]]] " + pkgID);
@@ -115,6 +189,10 @@ namespace TVHome
             });
         }
 
+        /// <summary>
+        /// A method for handling application uninstalled event
+        /// </summary>
+        /// <param name="pkgID">A uninstalled package ID</param>
         public void OnAppUninstalled(string pkgID)
         {
             DebuggingUtils.Dbg("[[[ App Uninstalled ]]] " + pkgID);
@@ -124,17 +202,24 @@ namespace TVHome
             });
         }
 
+        /// <summary>
+        /// A method for receiving a pin app App Control request
+        /// </summary>
         public void OnPinAppRequestReceived()
         {
 
         }
 
-        public void OnAppPinnedNotificationReceived(String AppID)
+        /// <summary>
+        /// A method for receiving application pinned noficiation and invoke pinned event
+        /// </summary>
+        /// <param name="appID">A pinned app ID</param>
+        public void OnAppPinnedNotificationReceived(String appID)
         {
-            DebuggingUtils.Dbg("[[[ App Pinned ]]] " + AppID);
+            DebuggingUtils.Dbg("[[[ App Pinned ]]] " + appID);
             AppPinnedNotificationListener.Invoke(this, new TVHomeEventArgs()
             {
-                arg = AppID,
+                arg = appID,
             });
         }
     }

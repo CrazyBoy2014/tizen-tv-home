@@ -14,53 +14,92 @@
  * limitations under the License.
  */
 
-using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Windows.Input;
 using LibTVRefCommonPortable.DataModels;
 using Xamarin.Forms;
 
 namespace TVHome.Views
 {
+    /// <summary>
+    /// The Panel is a view for MainPanel and SubPanel of TV Home
+    /// </summary>
     public abstract class Panel : ContentView
     {
+        /// <summary>
+        /// Identifies the OnFocusedCommand bindable property
+        /// </summary>
         public static readonly BindableProperty OnFocusedCommandProperty = BindableProperty.Create("OnFocusedCommand", typeof(ICommand), typeof(MainPanel));
 
+        /// <summary>
+        /// A command is executed when panel is focused
+        /// </summary>
         public ICommand OnFocusedCommand
         {
             get { return (ICommand)GetValue(OnFocusedCommandProperty); }
             set { SetValue(OnFocusedCommandProperty, value); }
         }
 
+        /// <summary>
+        /// Identifies the OnUnpinCommand bindable property
+        /// </summary>
         public static readonly BindableProperty OnUnpinCommandProperty = BindableProperty.Create("OnUnpinCommand", typeof(ICommand), typeof(SubPanel));
 
+        /// <summary>
+        /// A command is executed when item is unpinned
+        /// </summary>
         public ICommand OnUnpinCommand
         {
             get { return (ICommand)GetValue(OnUnpinCommandProperty); }
             set { SetValue(OnUnpinCommandProperty, value); }
         }
 
+        /// <summary>
+        /// Identifies the ItemsSource bindable property
+        /// </summary>
         public static readonly BindableProperty ItemsSourceProperty = BindableProperty.Create("ItemsSource", typeof(IEnumerable<ShortcutInfo>), typeof(MainPanel));
 
+        /// <summary>
+        /// Gets or set ItemSource to display item
+        /// </summary>
         public IEnumerable<ShortcutInfo> ItemsSource
         {
             get { return (IEnumerable<ShortcutInfo>)GetValue(ItemsSourceProperty); }
             set { SetValue(ItemsSourceProperty, value); }
         }
 
+        /// <summary>
+        /// Identifies the ItemTemplate bindable property
+        /// </summary>
         public static readonly BindableProperty ItemTemplateProperty = BindableProperty.Create("ItemTemplate", typeof(DataTemplate), typeof(SubPanel));
 
+        /// <summary>
+        /// Gets or set DataTemplate to display item
+        /// </summary>
         public DataTemplate ItemTemplate
         {
             get { return (DataTemplate)GetValue(ItemTemplateProperty); }
             set { SetValue(ItemTemplateProperty, value); }
         }
 
+        /// <summary>
+        /// A flag indicates whether the panel is focused or not
+        /// </summary>
         public bool isFocused;
 
+        /// <summary>
+        /// A method for handling panel focused event
+        /// </summary>
         public abstract void FocusPanel();
+
+        /// <summary>
+        /// A method for handling to hide panel
+        /// </summary>
         public abstract void HidePanel();
+
+        /// <summary>
+        /// A method for handling to show panel
+        /// </summary>
         public abstract void ShowPanel();
     }
 }

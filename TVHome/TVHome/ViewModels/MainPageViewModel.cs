@@ -24,6 +24,9 @@ using Xamarin.Forms;
 
 namespace TVHome.ViewModels
 {
+    /// <summary>
+    /// A HomeStatus type enumeration
+    /// </summary>
     public enum HomeStatus
     {
         Default = 0,
@@ -32,6 +35,10 @@ namespace TVHome.ViewModels
         UnPin,
         Move,
     };
+
+    /// <summary>
+    /// A HomeMenuItem type enumeration
+    /// </summary>
     public enum HomeMenuItem
     {
         Recent = 0,
@@ -40,25 +47,68 @@ namespace TVHome.ViewModels
         NotSelected,
     };
 
+    /// <summary>
+    /// A class for ViewModel of TV Home
+    /// </summary>
     public class MainPageViewModel : INotifyPropertyChanged, IHomeViewModel
     {
+        /// <summary>
+        /// Gets or set MainList for MainPanel
+        /// </summary>
         public IEnumerable<ShortcutInfo> MainList { get; set; }
+        /// <summary>
+        /// Gets or set RecentList for Recent SubPanel
+        /// </summary>
         public IEnumerable<ShortcutInfo> RecentList { get; set; }
+        /// <summary>
+        /// Gets or set AppList for Apps SubPanel
+        /// </summary>
         public IEnumerable<ShortcutInfo> AppList { get; set; }
+        /// <summary>
+        /// Gets or set SettingsList for Settings SubPanel
+        /// </summary>
         public IEnumerable<ShortcutInfo> SettingsList { get; set; }
 
+        /// <summary>
+        /// A command for executing when MainPanel is focused.
+        /// </summary>
         public Command MainPanelFocusedCommand { get; set; }
+        /// <summary>
+        /// A command for executing when SubPanel is focused.
+        /// </summary>
         public Command SubPanelFocusedCommand { get; set; }
+        /// <summary>
+        /// A command for changing the status to Move status
+        /// </summary>
         public Command SetMoveStatusCommand { get; set; }
+        /// <summary>
+        /// A command for changing the status to Unpin status
+        /// </summary>
         public Command SetUnpinStatusCommand { get; set; }
 
+        /// <summary>
+        /// Gets or set CurrentStatus of HomeStatus
+        /// </summary>
         public HomeStatus CurrentStatus { get; private set; }
+        /// <summary>
+        /// Gets or set SelectedMenuName of HomeMenuItem
+        /// </summary>
         public HomeMenuItem SelectedMenuName { get; private set; }
 
+        /// <summary>
+        /// A flag indicates whether "No recent info" in Recent SubPanel to be displayed or not
+        /// </summary>
         public bool IsShowNoRecentContents { get; set; }
 
+        /// <summary>
+        /// A event that is occurred when property of MainPageViewModel is changed
+        /// </summary>
         public event PropertyChangedEventHandler PropertyChanged;
 
+        /// <summary>
+        /// Constructor
+        /// Initialize MainPanel, SubPanel, Command and EventListeners
+        /// </summary>
         public MainPageViewModel()
         {
             // Init sequence
@@ -102,11 +152,17 @@ namespace TVHome.ViewModels
             });
         }
 
+        /// <summary>
+        /// A method for initializing HomeStatus to Default
+        /// </summary>
         private void InitStatus()
         {
             ChangeCurrentStatus(HomeStatus.Default, true);
         }
 
+        /// <summary>
+        /// A method for initializing commands
+        /// </summary>
         private void InitCommands()
         {
             MainPanelFocusedCommand = new Command<HomeMenuItem>((key) =>
@@ -132,6 +188,9 @@ namespace TVHome.ViewModels
             });
         }
 
+        /// <summary>
+        /// A method for makeing MainMenu items and display in MainPanel
+        /// </summary>
         private void MakeMainMenuItems()
         {
             string[] AppName = { "Recent", "Apps", "Settings" };
@@ -208,24 +267,38 @@ namespace TVHome.ViewModels
             OnPropertyChanged("MainList");
         }
 
+        /// <summary>
+        /// Gets default AppList for displaying items and updates the list to Apps SubPanel
+        /// </summary>
         private void SetDefaultAppList()
         {
             AppList = TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetDefaultShortcuts();
             OnPropertyChanged("AppList");
         }
 
+        /// <summary>
+        /// Gets the AppList for displaying items and updates the list to Apps SubPanel
+        /// </summary>
+        /// <param name="sender">The source of event</param>
+        /// <param name="e">The event that is occurred pinned app file is changed</param>
         private async void UpdateAppList(object sender, EventArgs e)
         {
             AppList = await TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPinnedAppsWithDefaultShortcuts();
             OnPropertyChanged("AppList");
         }
 
+        /// <summary>
+        /// Gets the SettingsList for displaying items and updates the list to Settings SubPanel
+        /// </summary>
         private void MakeSettingsButtons()
         {
             SettingsList = TVHomeImpl.GetInstance.SettingShortcutControllerInstance.GetList();
             OnPropertyChanged("SettingsList");
         }
 
+        /// <summary>
+        /// Gets the RecentList for displaying items and updates the list to Recent SubPanel
+        /// </summary>
         private void MakeRecentButtons()
         {
             RecentList = TVHomeImpl.GetInstance.RecentShortcutControllerInstance.GetList();
@@ -242,6 +315,10 @@ namespace TVHome.ViewModels
             OnPropertyChanged("IsShowNoRecentContents");
         }
 
+        /// <summary>
+        /// A method for invoking PropertyChanged event
+        /// </summary>
+        /// <param name="name">The name of property</param>
         public void OnPropertyChanged(string name)
         {
             PropertyChangedEventHandler handler = PropertyChanged;
@@ -251,6 +328,11 @@ namespace TVHome.ViewModels
             }
         }
 
+        /// <summary>
+        /// A method for changing CurrentStatus according to parameter
+        /// </summary>
+        /// <param name="newStatus">The next status name</param>
+        /// <param name="isForceUpdate">A flag indicates whether CurrentStatus to be changed or not</param>
         public void ChangeCurrentStatus(HomeStatus newStatus, bool isForceUpdate = false)
         {
             if (isForceUpdate ||
@@ -318,6 +400,11 @@ namespace TVHome.ViewModels
             }
         }
 
+        /// <summary>
+        /// A method for changing selected HomeMenuItem according to parameter
+        /// </summary>
+        /// <param name="panelName">Selected menu name in MainPanel</param>
+        /// <param name="isForceUpdate">A flag indicates whether selected menu name to be changed or not</param>
         public void ChangeSelectedPanelName(HomeMenuItem panelName, bool isForceUpdate = false)
         {
             if (isForceUpdate ||

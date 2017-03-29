@@ -23,17 +23,26 @@ using System.Threading.Tasks;
 namespace TVHome.Views
 {
     /// <summary>
-    /// Sub Panel in Main Page
+    /// SubThumnailPanel in Main Page for Recent
     /// </summary>
     public partial class SubThumbnailPanel : Panel
     {
+        /// <summary>
+        /// Identifies the ShowNoContentsInfo bindable property
+        /// </summary>
         public static readonly BindableProperty ShowNoContentsInfoProperty = BindableProperty.Create("ShowNoContentsInfo", typeof(bool), typeof(SubThumbnailPanel), default(bool));
+        /// <summary>
+        /// A flag indicates whether displaying "no content info" is needed or not
+        /// </summary>
         public bool ShowNoContentsInfo
         {
             get { return (bool)GetValue(ShowNoContentsInfoProperty); }
             set { SetValue(ShowNoContentsInfoProperty, value); }
         }
 
+        /// <summary>
+        /// Constructor
+        /// </summary>
         public SubThumbnailPanel()
         {
             InitializeComponent();
@@ -41,6 +50,11 @@ namespace TVHome.Views
             PropertyChanged += OnItemsSourcePropertyChanged;
         }
 
+        /// <summary>
+        /// A event handler for handling property changed event
+        /// </summary>
+        /// <param name="sender">A source of event</param>
+        /// <param name="e">The event that is occurred when property is changed</param>
         private void OnItemsSourcePropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             if (e.PropertyName == "ShowNoContentsInfo")
@@ -82,6 +96,9 @@ namespace TVHome.Views
             HidePanel();
         }
 
+        /// <summary>
+        /// A method for hiding the panel
+        /// </summary>
         public override async void HidePanel()
         {
             if (NoContentInfo.IsVisible)
@@ -107,6 +124,9 @@ namespace TVHome.Views
             }
         }
 
+        /// <summary>
+        /// A method for showing the panel
+        /// </summary>
         public override async void ShowPanel()
         {
             if (NoContentInfo.IsVisible)
@@ -129,6 +149,9 @@ namespace TVHome.Views
             }
         }
 
+        /// <summary>
+        /// A method for handling panel focused event
+        /// </summary>
         public override async void FocusPanel()
         {
             if (isFocused)
