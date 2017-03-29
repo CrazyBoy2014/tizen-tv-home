@@ -24,14 +24,19 @@ using System.Threading.Tasks;
 namespace TVApps.Controls
 {
     /// <summary>
-    /// TV Apps Custom ListView
+    /// A custom control for list in TV Apps
     /// </summary>
     public partial class AppListView : ScrollView
     {
+
         /// <summary>
-        /// The property for source of list items
+        /// Identifies the ItemsSource bindable property
         /// </summary>
         public static readonly BindableProperty ItemsSourceProperty = BindableProperty.Create("ItemsSource", typeof(IEnumerable<ShortcutInfo>), typeof(AppListView), default(IEnumerable<ShortcutInfo>));
+
+        /// <summary>
+        /// Gets or sets source of list items
+        /// </summary>
         public IEnumerable<ShortcutInfo> ItemsSource
         {
             get { return (IEnumerable<ShortcutInfo>)GetValue(ItemsSourceProperty); }
@@ -39,9 +44,13 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// The property for template of list items
+        /// Identifies the ItemTemplate bindable property
         /// </summary>
         public static readonly BindableProperty ItemTemplateProperty = BindableProperty.Create("ItemTemplate", typeof(DataTemplate), typeof(AppListView), default(DataTemplate));
+
+        /// <summary>
+        /// Gets or sets template of list items
+        /// </summary>
         public DataTemplate ItemTemplate
         {
             get { return (DataTemplate)GetValue(ItemTemplateProperty); }
@@ -49,12 +58,12 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// The total count of items in list
+        /// A count of items in list
         /// </summary>
         private int AppCount;
 
         /// <summary>
-        /// Checks first item in list is focused
+        /// A flag indicates whether first item in list is focused or not
         /// </summary>
         public bool IsFirstItemFocused
         {
@@ -70,21 +79,22 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// Constructor
+        /// A constructor
+        /// Adds PropertyChanged event handler
         /// </summary>
         public AppListView()
         {
             InitializeComponent();
             AppCount = 0;
-            PropertyChanged += OnPropertyChanged;
+            PropertyChanged += AppListViewPropertyChanged;
         }
 
         /// <summary>
-        /// Handles AppListView Property Changed event
+        /// This method is called when the properties of AppListView is changed
         /// </summary>
         /// <param name="sender">The source of the event</param>
-        /// <param name="e">The event that is occured when property of AppListView is changed</param>
-        void OnPropertyChanged(object sender, PropertyChangedEventArgs e)
+        /// <param name="e">The event that is occurred when property of AppListView is changed</param>
+        void AppListViewPropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             if (e.PropertyName == "ItemsSource" || e.PropertyName == "ItemTemplate")
             {
@@ -93,7 +103,7 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// Creates and Adds AppItemCells binded with ItemsSource
+        /// A method creates and adds AppItemCells binded with ItemsSource
         /// </summary>
         void CreateAppItemCells()
         {
@@ -142,9 +152,9 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// Scrolls the list with spacing
+        /// A method scrolls the list with spacing
         /// </summary>
-        /// <param name="index">The index of focused item cell</param>
+        /// <param name="index">A index of focused item cell</param>
         private async void ScrollToIndex(int index)
         {
             if (AppUpperList.Children.Count > index)
@@ -178,8 +188,7 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// Focusing Initialize
-        /// Focus first item in apps list
+        /// A method moves focus to first item in list
         /// </summary>
         public void InitializeFocus()
         {

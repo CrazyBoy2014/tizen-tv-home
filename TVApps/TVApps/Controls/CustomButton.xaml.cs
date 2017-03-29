@@ -21,22 +21,22 @@ using Xamarin.Forms;
 namespace TVApps.Controls
 {
     /// <summary>
-    /// Custom Button for TVButton to get pressed/release status
+    /// A custom control for TVButton to get pressed/release status
     /// </summary>
     public partial class CustomButton : Button
     {
         /// <summary>
-        /// The event handler for button released event
+        /// A event handler for button released event
         /// </summary>
         public EventHandler OnButtonUp;
 
         /// <summary>
-        /// The event handler for button pressed event
+        /// A event handler for button pressed event
         /// </summary>
         public EventHandler OnButtonDown;
 
         /// <summary>
-        /// Constructor
+        /// A constructor
         /// </summary>
         public CustomButton()
         {

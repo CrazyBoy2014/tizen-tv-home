@@ -21,15 +21,19 @@ namespace TVApps.Controls
 {
 
     /// <summary>
-    /// Custom Control for Nine Patch Image
+    /// A custom control for displaying nine patch image
     /// </summary>
     [XamlCompilation(XamlCompilationOptions.Compile)]
     public partial class NinePatchImage : Image
     {
         /// <summary>
-        /// The property for left border of image
+        /// Identifies the BorderLeft bindable property
         /// </summary>
         public static readonly BindableProperty BorderLeftProperty = BindableProperty.Create("BorderLeft", typeof(int), typeof(NinePatchImage), default(int));
+
+        /// <summary>
+        /// Gets or sets left border of NinePatchImage
+        /// </summary>
         public int BorderLeft
         {
             get { return (int)GetValue(BorderLeftProperty); }
@@ -37,9 +41,13 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// The property for right border of image
+        /// Identifies the BorderRight bindable property
         /// </summary>
         public static readonly BindableProperty BorderRightProperty = BindableProperty.Create("BorderRight", typeof(int), typeof(NinePatchImage), default(int));
+
+        /// <summary>
+        /// Gets or sets right border of NinePatchImage
+        /// </summary>
         public int BorderRight
         {
             get { return (int)GetValue(BorderRightProperty); }
@@ -47,9 +55,13 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// The property for top border of image
+        /// Identifies the BorderTop bindable property
         /// </summary>
         public static readonly BindableProperty BorderTopProperty = BindableProperty.Create("BorderTop", typeof(int), typeof(NinePatchImage), default(int));
+
+        /// <summary>
+        /// Gets or sets top border of NinePatchImage
+        /// </summary>
         public int BorderTop
         {
             get { return (int)GetValue(BorderTopProperty); }
@@ -57,9 +69,13 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// The property for bottom border of image
+        /// Identifies the BorderBottom bindable property
         /// </summary>
         public static readonly BindableProperty BorderBottomProperty = BindableProperty.Create("BorderBottom", typeof(int), typeof(NinePatchImage), default(int));
+
+        /// <summary>
+        /// Gets or sets bottom border of NinePatchImage
+        /// </summary>
         public int BorderBottom
         {
             get { return (int)GetValue(BorderBottomProperty); }
@@ -67,7 +83,7 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// Constructor
+        /// A constructor
         /// </summary>
         public NinePatchImage()
         {

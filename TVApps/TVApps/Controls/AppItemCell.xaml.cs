@@ -21,6 +21,9 @@ using Xamarin.Forms;
 
 namespace TVApps.Controls
 {
+    /// <summary>
+    /// A enumeration for AppItemCell icon size
+    /// </summary>
     public enum IconSize
     {
         Normal = 0,
@@ -28,24 +31,28 @@ namespace TVApps.Controls
     };
 
     /// <summary>
-    /// Custom Control for Apps List Item Template
+    /// A custom control for AppListView item template
     /// </summary>
     public partial class AppItemCell : ViewCell
     {
         /// <summary>
-        /// The command will be excuted if the button is clicked
+        /// A command will be executed if the button is clicked
         /// </summary>
         public ICommand OnClickedCommand { get; set; }
 
         /// <summary>
-        /// The command will be excuted if the button is focused
+        /// A command will be executed if the button is focused
         /// </summary>
         public ICommand OnFocusedCommand { get; set; }
 
         /// <summary>
-        /// The property for pinned state
+        /// Identifies the IsPinned bindable property
         /// </summary>
         public static readonly BindableProperty IsPinnedProperty = BindableProperty.Create("IsPinned", typeof(bool), typeof(AppItemCell), default(bool));
+
+        /// <summary>
+        /// Gets or sets pin state of AppItemCell
+        /// </summary>
         public bool IsPinned
         {
             get { return (bool)GetValue(IsPinnedProperty); }
@@ -53,9 +60,13 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// The property for checked state
+        /// Identifies the IsChecked bindable property
         /// </summary>
         public static readonly BindableProperty IsCheckedProperty = BindableProperty.Create("IsChecked", typeof(bool), typeof(AppItemCell), default(bool));
+
+        /// <summary>
+        /// Gets or sets check state of AppItemCell
+        /// </summary>
         public bool IsChecked
         {
             get { return (bool)GetValue(IsCheckedProperty); }
@@ -63,9 +74,13 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// The property for show state of option menu
+        /// Identifies the IsShowOptions bindable property
         /// </summary>
         public static readonly BindableProperty IsShowOptionsProperty = BindableProperty.Create("IsShowOptions", typeof(bool), typeof(AppItemCell), default(bool));
+
+        /// <summary>
+        /// Gets or sets visible state of Option Menu
+        /// </summary>
         public bool IsShowOptions
         {
             get { return (bool)GetValue(IsShowOptionsProperty); }
@@ -73,9 +88,13 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// The property for dim state
+        /// Identifies the IsDim bindable property
         /// </summary>
         public static readonly BindableProperty IsDimProperty = BindableProperty.Create("IsDim", typeof(bool), typeof(AppItemCell), default(bool));
+
+        /// <summary>
+        /// Gets or sets dim state of AppItemCell
+        /// </summary>
         public bool IsDim
         {
             get { return (bool)GetValue(IsDimProperty); }
@@ -83,9 +102,13 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// The property for focused state
+        /// Identifies the IsFocused bindable property
         /// </summary>
         public static readonly BindableProperty IsFocusedProperty = BindableProperty.Create("IsFocused", typeof(bool), typeof(AppItemCell), default(bool), BindingMode.TwoWay);
+
+        /// <summary>
+        /// Gets or sets focus state of AppItemCell
+        /// </summary>
         public bool IsFocused
         {
             get { return (bool)GetValue(IsFocusedProperty); }
@@ -93,7 +116,8 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// Constructor
+        /// A constructor
+        /// Adds PropertyChanged event handler
         /// </summary>
         public AppItemCell()
         {
@@ -104,7 +128,7 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// Handles AppItemCell Property Changed event
+        /// This method is called when the properties of AppItemCell is changed
         /// Runs animation according to property change of AppItemCell
         /// </summary>
         /// <param name="sender">The source of the event</param>
@@ -164,9 +188,9 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// Changes positon and scale of ButtomImage and TextArea
+        /// A method changes position and scale of ButtomImage and TextArea
         /// </summary>
-        /// <param name="size">Icon Size for changing</param>
+        /// <param name="size">IconSize for change scale and position</param>
         public void ChangeIconSize(IconSize size)
         {
             ButtonImage.ScaleTo((size == IconSize.Normal) ? 1.0 : 1.32, 50);
@@ -175,7 +199,7 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// Shows option menu
+        /// A method shows or hides option menu according to parameter
         /// </summary>
         /// <param name="isShow">A flag indicates whether the option menu should be showed or not</param>
         public void ShowOptionMenu(bool isShow)
@@ -187,7 +211,7 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// Handles button title Property Changed event
+        /// This method is called when the properties of TextArea is changed
         /// </summary>
         /// <param name="sender">The source of the event</param>
         /// <param name="e">The event that is occurred when property of ButtonTitle is changed</param>
@@ -200,7 +224,7 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// Handles Button Clicked event
+        /// This method is called when the AppItemCell is clicked
         /// </summary>
         /// <param name="sender">The source of the event</param>
         /// <param name="e">The event that is occurred when button is clicked</param>
@@ -210,7 +234,7 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// Handles Button Focused event
+        /// This method is called when the AppItemCell receives focus
         /// </summary>
         /// <param name="sender">The source of the event</param>
         /// <param name="e">The event that is occurred when button is focused</param>
@@ -235,10 +259,10 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// Handles Button Unfocused event
+        /// This method is called when the AppItemCell loses focus
         /// </summary>
         /// <param name="sender">The source of the event</param>
-        /// <param name="e">The event that is occured when button is unfocused</param>
+        /// <param name="e">The event that is occurred when button is unfocused</param>
         private void OnUnFocused(object sender, EventArgs e)
         {
             IsFocused = false;

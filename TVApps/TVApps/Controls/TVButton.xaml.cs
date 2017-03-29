@@ -21,12 +21,12 @@ using Xamarin.Forms;
 namespace TVApps.Controls
 {
     /// <summary>
-    /// TV Button Control
+    /// A custom control for buttons in footer of TV Apps
     /// </summary>
     public partial class TVButton : StackLayout
     {
         /// <summary>
-        /// The title of TVButton
+        /// Gets or sets text of TVButton
         /// </summary>
         public string Text
         {
@@ -35,14 +35,13 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// The bindable property for command
+        /// Identifies the Command bindable property
         /// </summary>
-        /// <see cref="Command"/>
-        public static readonly BindableProperty CommandProperty =
-           BindableProperty.Create(nameof(Command), typeof(ICommand), typeof(TVButton), null, BindingMode.TwoWay);
+        public static readonly BindableProperty CommandProperty = BindableProperty.Create(nameof(Command), typeof(ICommand), typeof(TVButton), null, BindingMode.TwoWay);
 
         /// <summary>
-        /// A command will be executed if the button is touched.
+        /// Gets or sets command of TV Button
+        /// The command will be executed if the button is touched
         /// </summary>
         public ICommand Command
         {
@@ -51,7 +50,7 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// A command parameter will be passed when the Command is executed.
+        /// A command parameter will be passed when the Command is executed
         /// </summary>
         /// <see cref="CommandButton.Command"/>
         public string CommandParameter
@@ -85,10 +84,10 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// Handles Button Clicked event
+        /// This method is called when the TVButton is clicked
         /// </summary>
         /// <param name="sender">The source of the event</param>
-        /// <param name="e">The event that is occured when button is clicked</param>
+        /// <param name="e">The event that is occurred when button is clicked</param>
         private void ButtonClickListener(object sender, EventArgs e)
         {
             // Stops playing animation
@@ -123,10 +122,10 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// Handles Button Focused event
+        /// This method is called when the TVButton receives focus
         /// </summary>
-        /// <param name="sender">The source of the event.</param>
-        /// <param name="e">The event that is occured when button is focused</param>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occurred when button is focused</param>
         private void ButtonFocusedListener(object sender, FocusEventArgs e)
         {
             // Stops playing animation
@@ -144,10 +143,10 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// Handles Button Unfocused event
+        /// This method is called when the TVButton loses focus
         /// </summary>
         /// <param name="sender">The source of the event</param>
-        /// <param name="e">The event that is occured when button is unfocused</param>
+        /// <param name="e">The event that is occurred when button is unfocused</param>
         private void ButtonUnfocusedListener(object sender, FocusEventArgs e)
         {
             // Stops playing animation
@@ -165,10 +164,10 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// Handles Button Up event
+        /// This method is called when the TVButton is released
         /// </summary>
         /// <param name="sender">The event sender</param>
-        /// <param name="e">The event that is occured when button is released</param>
+        /// <param name="e">The event that is occurred when button is released</param>
         public void ButtonUpListener(object sender, EventArgs e)
         {
             BackgroundImage.Source = ButtonImageReleased;
@@ -176,17 +175,17 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// Handles Button Down event
+        /// This method is called when the TVButton is pressed
         /// </summary>
         /// <param name="sender">The source of the event</param>
-        /// <param name="e">The event that is occured when button is pressed</param>
+        /// <param name="e">The event that is occurred when button is pressed</param>
         public void ButtonDownListener(object sender, EventArgs e)
         {
             BackgroundImage.Source = ButtonImagePressed;
         }
 
         /// <summary>
-        /// Positions and Sizes the children
+        /// A method positions and sizes the children
         /// </summary>
         /// <param name="x">The x position for the children</param>
         /// <param name="y">The y position for the children</param>
