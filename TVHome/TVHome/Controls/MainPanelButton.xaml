@@ -4,8 +4,8 @@
                       xmlns:Controls="clr-namespace:TVHome.Controls"
                       x:Class="TVHome.Controls.MainPanelButton">
     <RelativeLayout Opacity="0.01"
-                    HeightRequest="557"
-                    WidthRequest="547"
+                    HeightRequest="240"
+                    WidthRequest="236"
                     HorizontalOptions="Center"
                     VerticalOptions="Center">
         <Image x:Name="ButtonBgImage"
@@ -32,7 +32,7 @@
                RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
                RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0.875}"
                Opacity="0"
-               FontSize="40"
+               FontSize="58"
                TextColor="White"
                LineBreakMode="TailTruncation"
                HorizontalTextAlignment="Center"

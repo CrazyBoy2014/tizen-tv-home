@@ -77,7 +77,7 @@ namespace LibTVRefCommonPortable.Models
             {
                 var defaultStateDescription = new StateDescription()
                 {
-                    Label = item.instanceLabel,
+                    Label = item.applabel,
                     IconPath = item.iconPath,
                     Action = new AppControlAction()
                     {

@@ -5,8 +5,8 @@
                       x:Class="TVHome.Controls.SubPanelThumbnailButton">
     <RelativeLayout Opacity="0.99">
         <BoxView x:Name="ButtonBox"
-                WidthRequest="742"
-                HeightRequest="417"
+                WidthRequest="320"
+                HeightRequest="180"
                 Opacity="0"/>
         <Image x:Name="ThumbnailImage"
                 RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToView, ElementName=ButtonBox, Property=Width, Factor=1}"
@@ -32,7 +32,7 @@
                 HorizontalTextAlignment="Start"
                 VerticalTextAlignment="Center"
                 Text="{Binding CurrentStateDescription.Label}"
-                TextColor="#FFFFFFFF"
+                TextColor="#FFFFFF"
                 FontSize="70"/>
         <Image x:Name="ThumnailDimLayer"
                 RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToView, ElementName=ButtonBox, Property=Width, Factor=1}"

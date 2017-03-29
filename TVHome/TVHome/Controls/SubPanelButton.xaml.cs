@@ -63,7 +63,7 @@ namespace TVHome.Controls
 
 #pragma warning disable CS4014
             ButtonTitle.FadeTo(0.99, 300);
-            ButtonTitle.TranslateTo(0, 51.0145, 300);
+            ButtonTitle.TranslateTo(0, 22, 300);
 #pragma warning restore CS4014
             await ButtonImage.ScaleTo(1.3, 300);
         }

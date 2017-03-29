@@ -2,8 +2,8 @@
 <StackLayout  xmlns="http://xamarin.com/schemas/2014/forms"
               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
               xmlns:Controls="clr-namespace:TVApps.Controls"
-              HeightRequest="186"
-              WidthRequest="696"
+              HeightRequest="80"
+              WidthRequest="300"
               Margin="1, 0, 0, 0"
               x:Class="TVApps.Controls.TVButton">
 

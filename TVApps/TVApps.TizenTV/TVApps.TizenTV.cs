@@ -142,7 +142,7 @@ namespace TVApps.TizenTV
             Xamarin.Forms.DependencyService.Register<ApplicationManagerPort>();
             Xamarin.Forms.DependencyService.Register<FileSystemPort>();
 
-            Xamarin.Forms.Platform.Tizen.Forms.Init(instance, true);
+            Xamarin.Forms.Platform.Tizen.Forms.Init(instance);
 
             instance.Run(args);
         }

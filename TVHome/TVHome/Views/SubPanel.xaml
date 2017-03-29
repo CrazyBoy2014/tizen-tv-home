@@ -8,8 +8,8 @@
               HorizontalOptions="Center">
     <StackLayout x:Name="PanelButtonStack"
                  Orientation="Horizontal"
-                 Padding="172,0,172,60"
-                 Spacing="79">
+                 Padding="74,0,74,26"
+                 Spacing="34">
     </StackLayout>
   </ScrollView>
 </Views:Panel>
