@@ -16,11 +16,26 @@
 
 namespace TVApps.ViewModels
 {
+    /// <summary>
+    /// A interface for TV Apps MainPageViewModel feature
+    /// </summary>
     interface IAppsViewModel
     {
+        /// <summary>
+        /// Gets current status of MainPageViewModel
+        /// </summary>
         AppsStatus CurrentStatus { get; }
 
+        /// <summary>
+        /// A method for invoking PropertyChanged event
+        /// </summary>
+        /// <param name="name">The name of property</param>
         void OnPropertyChanged(string name);
+
+        /// <summary>
+        /// A method changes CurrentStatus to parameter
+        /// </summary>
+        /// <param name="newStatus">The next status name</param>
         void ChangeCurrentStatus(AppsStatus newStatus);
     }
 }

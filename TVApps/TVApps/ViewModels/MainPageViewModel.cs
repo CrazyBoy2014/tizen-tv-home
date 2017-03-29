@@ -24,6 +24,9 @@ using TVApps.Views;
 
 namespace TVApps.ViewModels
 {
+    /// <summary>
+    /// A enumeration for status of TV Apps
+    /// </summary>
     public enum AppsStatus
     {
         Default = 0,
@@ -32,6 +35,9 @@ namespace TVApps.ViewModels
         LongPress,
     };
 
+    /// <summary>
+    /// A enumeration for flag how to sort
+    /// </summary>
     public enum SortingOptions
     {
         RecentlyInstalled = 0,
@@ -40,10 +46,19 @@ namespace TVApps.ViewModels
         Descending,
     };
 
+    /// <summary>
+    /// A class for ViewModel of TV Apps
+    /// </summary>
     class MainPageViewModel : INotifyPropertyChanged, IAppsViewModel
     {
+        /// <summary>
+        /// A instance of AppsHolder for getting application list
+        /// </summary>
         AppsHolder appsHolder;
 
+        /// <summary>
+        /// Gets AppShortcutInfo list of installed applications from AppsHolder
+        /// </summary>
         public List<AppShortcutInfo> InstalledAppList
         {
             get
@@ -52,6 +67,9 @@ namespace TVApps.ViewModels
             }
         }
 
+        /// <summary>
+        /// Gets count of checked applications from AppsHolder
+        /// </summary>
         public int SumOfCheckedApp
         {
             get
@@ -60,14 +78,46 @@ namespace TVApps.ViewModels
             }
         }
 
+        /// <summary>
+        /// A command will be executed if the cancel button in FooterDeleteStatus is clicked
+        /// </summary>
+        /// <see cref="FooterDeleteStatus"/>
         public Command ButtonDeleteCancelCommand { get; set; }
+
+        /// <summary>
+        /// A command will be executed if the pin button in FooterNormalStatus is clicked
+        /// </summary>
+        /// <see cref="FooterNormalStatus"/>
         public Command ButtonPinAppCommand { get; set; }
+
+        /// <summary>
+        /// A command will be executed if the delete button in FooterNormalStatus is clicked
+        /// </summary>
+        /// <see cref="FooterNormalStatus"/>
         public Command ButtonDeleteAppCommand { get; set; }
+
+        /// <summary>
+        /// A command will be executed if the ok button in FooterPinStatus is clicked
+        /// </summary>
+        /// <see cref="FooterPinStatus"/>
         public Command ButtonPinOkCommand { get; set; }
+
+        /// <summary>
+        /// A command will be executed if the cancel button in FooterPinStatus is clicked
+        /// </summary>
+        /// <see cref="FooterPinStatus"/>
         public Command ButtonPinCancelCommand { get; set; }
 
+        /// <summary>
+        /// Gets and Sets current status of MainPageViewModel
+        /// </summary>
+        /// <see cref="AppsStatus"/>
         public AppsStatus CurrentStatus { get; private set; }
 
+        /// <summary>
+        /// Gets and Sets current sorting option of AppsHolder
+        /// </summary>
+        /// <see cref="AppsHolder"/>
         private SortingOptions SortingOption
         {
             get
@@ -81,6 +131,10 @@ namespace TVApps.ViewModels
             }
         }
 
+        /// <summary>
+        /// Gets and Sets current sorting option index
+        /// If change SortingOption index, AppsHolder sorts list
+        /// </summary>
         public int SortOptionIndex
         {
             get
@@ -102,12 +156,26 @@ namespace TVApps.ViewModels
             }
         }
 
+        /// <summary>
+        /// Gets or Sets ShortcutInfo of Focused AppItemCell
+        /// </summary>
         public ShortcutInfo FocusedItem { get; set; }
 
+        /// <summary>
+        /// A event that is occurred when property of MainPageViewModel is changed
+        /// </summary>
         public event PropertyChangedEventHandler PropertyChanged;
 
+        /// <summary>
+        /// A flag indicates whether pin app is requested or not
+        /// If TV Home requests pin app to TV Apps, IsPinAppRequested will be true
+        /// </summary>
         private bool IsPinAppRequested;
 
+        /// <summary>
+        /// Constructor
+        /// Initialize Commands and EventListeners
+        /// </summary>
         public MainPageViewModel()
         {
             DebuggingUtils.Dbg(">MainPageViewModel - Start");
@@ -136,7 +204,7 @@ namespace TVApps.ViewModels
 
                 if (IsPinAppRequested)
                 {
-                    // TODO : check pinneed apps and a number of pinned apps
+                    // TODO : check pinned apps and a number of pinned apps
                     AppControlUtils.SendAppAddedNotificationToHome("org.tizen.settings");
                     AppControlUtils.SelfTerminate();
                 }
@@ -195,6 +263,9 @@ namespace TVApps.ViewModels
             DebuggingUtils.Dbg("<MainPageViewModel - End");
         }
 
+        /// <summary>
+        /// A method creates AppsHolder instance and initializes Sorting Option, Current Status to default
+        /// </summary>
         private void Init()
         {
             appsHolder = new AppsHolder(this);
@@ -204,12 +275,19 @@ namespace TVApps.ViewModels
             ChangeCurrentStatus(AppsStatus.Default);
         }
 
+        /// <summary>
+        /// A method for refresh the MainPageViewModel
+        /// </summary>
         private void RefreshView()
         {
             appsHolder.ResetPinnedApps();
             ChangeCurrentStatus(CurrentStatus);
         }
 
+        /// <summary>
+        /// A method changes CurrentStatus to parameter
+        /// </summary>
+        /// <param name="newStatus">The next status name</param>
         public void ChangeCurrentStatus(AppsStatus newStatus)
         {
             CurrentStatus = newStatus;
@@ -217,6 +295,10 @@ namespace TVApps.ViewModels
             OnPropertyChanged("CurrentStatus");
         }
 
+        /// <summary>
+        /// A method for invoking PropertyChanged event
+        /// </summary>
+        /// <param name="name">The name of property</param>
         public void OnPropertyChanged(string name)
         {
             PropertyChangedEventHandler handler = PropertyChanged;
@@ -225,7 +307,5 @@ namespace TVApps.ViewModels
                 handler(this, new PropertyChangedEventArgs(name));
             }
         }
-
-
     }
 }

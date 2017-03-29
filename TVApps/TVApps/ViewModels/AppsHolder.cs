@@ -23,16 +23,39 @@ using Xamarin.Forms;
 
 namespace TVApps.ViewModels
 {
+    /// <summary>
+    /// A class contains installed, pinned application list.
+    /// The MainPageViewModel changes state of application item by AppsHolder's API
+    /// </summary>
     internal class AppsHolder
     {
+        /// <summary>
+        /// The interface for interaction with view model
+        /// </summary>
         IAppsViewModel ViewModel;
 
+        /// <summary>
+        /// A flag indicates how to sort InstalledApps
+        /// </summary>
+        /// <see cref="SortingOptions"/>
         public SortingOptions SortingOption;
 
+        /// <summary>
+        /// A list contains AppShortcutInfo about installed applications
+        /// </summary>
+        /// <see cref="AppShortcutInfo"/>
         public List<AppShortcutInfo> InstalledApps;
 
+        /// <summary>
+        /// A dictionary contains ID of pinned applications
+        /// </summary>
         public Dictionary<string, string> PinnedApps;
 
+        /// <summary>
+        /// A constructor
+        /// Initializes installed and pinned app list
+        /// </summary>
+        /// <param name="ViewModel">The instance of MainPageViewModel</param>
         public AppsHolder(IAppsViewModel ViewModel)
         {
             this.ViewModel = ViewModel;
@@ -56,6 +79,10 @@ namespace TVApps.ViewModels
             SetApps();
         }
 
+        /// <summary>
+        /// A method gets installed, pinned application information from AppShortcutController.
+        /// And adds state descriptions about pin, delete, long press state
+        /// </summary>
         private async void SetApps()
         {
             var pinnedAppsGettingTask = TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPinnedAppsAppIDs();
@@ -134,53 +161,63 @@ namespace TVApps.ViewModels
             UpdateStateDescription(ViewModel.CurrentStatus);
         }
 
-        private void PinToggle(string key)
+        /// <summary>
+        /// A method changes pin state of AppShortcutInfo
+        /// And adds or removes application ID in PinnedApps
+        /// </summary>
+        /// <param name="appID">The ID of application for changing pin state</param>
+        private void PinToggle(string appID)
         {
-            AppShortcutInfo selectedApp = InstalledApps.FirstOrDefault(a => a.AppID == key);
+            AppShortcutInfo selectedApp = InstalledApps.FirstOrDefault(a => a.AppID == appID);
             if (selectedApp == null)
             {
-                DebuggingUtils.Err("Failed to Pin!!!, Nothing selected, AppID = " + key);
+                DebuggingUtils.Err("Failed to Pin!!!, Nothing selected, AppID = " + appID);
                 return;
             }
 
-            if (PinnedApps.ContainsKey(key))
+            if (PinnedApps.ContainsKey(appID))
             {
                 DebuggingUtils.Dbg("UnPin! : " + selectedApp);
                 selectedApp.IsChecked = false;
                 selectedApp.IsPinned = false;
-                PinnedApps.Remove(key);
+                PinnedApps.Remove(appID);
             }
             else
             {
                 DebuggingUtils.Dbg("Pin! : " + selectedApp);
                 selectedApp.IsChecked = true;
                 selectedApp.IsPinned = true;
-                PinnedApps.Add(key, key);
+                PinnedApps.Add(appID, appID);
             }
 
             ViewModel.OnPropertyChanged("SumOfCheckedApp");
         }
 
-        public void OptionMenuPinToggle(string key)
+        /// <summary>
+        /// A method changes pin state of AppShortcutInfo by the Option Menu Pin/Unpin button
+        /// And adds or removes application ID in PinnedApps
+        /// </summary>
+        /// <param name="appID">The ID of application for changing pin state</param>
+        public void OptionMenuPinToggle(string appID)
         {
-            AppShortcutInfo SelectedApp = InstalledApps.FirstOrDefault(a => a.AppID.Equals(key));
+            AppShortcutInfo SelectedApp = InstalledApps.FirstOrDefault(a => a.AppID.Equals(appID));
             if (SelectedApp == null)
             {
-                DebuggingUtils.Err("Failed to get selected app : " + key);
+                DebuggingUtils.Err("Failed to get selected app : " + appID);
                 return;
             }
 
-            if (PinnedApps.ContainsKey(key))
+            if (PinnedApps.ContainsKey(appID))
             {
-                DebuggingUtils.Dbg("Unpin : " + key);
+                DebuggingUtils.Dbg("Unpin : " + appID);
                 SelectedApp.IsPinned = false;
-                PinnedApps.Remove(key);
+                PinnedApps.Remove(appID);
             }
             else
             {
-                DebuggingUtils.Dbg("Pin : " + key);
+                DebuggingUtils.Dbg("Pin : " + appID);
                 SelectedApp.IsPinned = true;
-                PinnedApps.Add(key, key);
+                PinnedApps.Add(appID, appID);
             }
 
             ViewModel.OnPropertyChanged("SumOfCheckedApp");
@@ -189,6 +226,11 @@ namespace TVApps.ViewModels
             ViewModel.ChangeCurrentStatus(AppsStatus.Default);
         }
 
+        /// <summary>
+        /// A method sends application delete request
+        /// If application is pinned, removes in PinnedApps
+        /// </summary>
+        /// <param name="AppID">The ID of application for deleting</param>
         public void DeleteApp(string AppID)
         {
             DebuggingUtils.Dbg("Delete, " + AppID);
@@ -219,12 +261,20 @@ namespace TVApps.ViewModels
             }
         }
 
+        /// <summary>
+        /// A method changes long press state of AppShortcutInfo
+        /// </summary>
+        /// <param name="AppID">The ID of application for showing option menu</param>
         private void LongPressApp(string AppID)
         {
             // TODO:
             DebuggingUtils.Dbg(" +++++ long press app : " + AppID);
         }
 
+        /// <summary>
+        /// A method updates state description of applications
+        /// </summary>
+        /// <param name="status">The state name for updating state description</param>
         public void UpdateStateDescription(AppsStatus status)
         {
             string tag = status.ToString().ToLower();
@@ -277,6 +327,9 @@ namespace TVApps.ViewModels
             ViewModel.OnPropertyChanged("InstalledAppList");
         }
 
+        /// <summary>
+        /// A method refresh InstalledApps
+        /// </summary>
         private void RefreshApps()
         {
             // Only updating elements of InstalledApps is not update the GUI.
@@ -284,17 +337,28 @@ namespace TVApps.ViewModels
             ViewModel.OnPropertyChanged("InstalledAppList");
         }
 
+        /// <summary>
+        /// A method sorts InstalledApps according to parameter
+        /// </summary>
+        /// <param name="sortOption">The option for sorting InstalledApps</param>
+        /// <see cref="SortingOptions"></see>
         public void SortApps(SortingOptions sortOption)
         {
             AppsListSorter.GetSortedAppsList(sortOption, ref InstalledApps);
             RefreshApps();
         }
 
+        /// <summary>
+        /// A method reloads PinnedApps from AppShortcutController
+        /// </summary>
         public async void ResetPinnedApps()
         {
             PinnedApps = await TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPinnedAppsAppIDs();
         }
 
+        /// <summary>
+        /// A method updates list about pinned application to AppShortcutController
+        /// </summary>
         public void UpdatePinnedApps()
         {
             List<AppShortcutInfo> pinnedAppList = new List<AppShortcutInfo>();
@@ -310,6 +374,10 @@ namespace TVApps.ViewModels
             TVHomeImpl.GetInstance.AppShortcutControllerInstance.UpdatePinnedApps(pinnedAppList);
         }
 
+        /// <summary>
+        /// A method removes a application in pinned list
+        /// </summary>
+        /// <param name="AppID">The ID of application for changing pin state to false</param>
         public void RemovePinnedApp(string AppID)
         {
             if (PinnedApps.ContainsKey(AppID))
@@ -319,6 +387,10 @@ namespace TVApps.ViewModels
             }
         }
 
+        /// <summary>
+        /// A method changes visible state of option menu to true
+        /// </summary>
+        /// <param name="appId">The ID of application for showing option menu</param>
         public void ShowLongPressOption(string appId)
         {
             AppShortcutInfo longPressedApp = InstalledApps.Find(app => app.AppID.Equals(appId));
@@ -329,6 +401,10 @@ namespace TVApps.ViewModels
             }
         }
 
+        /// <summary>
+        /// A method changes visible state of option menu to false
+        /// </summary>
+        /// <param name="appId">The ID of application for hiding option menu</param>
         public void HideLongPressOption(string appId)
         {
             AppShortcutInfo longPressedApp = InstalledApps.Find(app => app.AppID.Equals(appId));
