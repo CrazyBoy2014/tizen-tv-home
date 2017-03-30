@@ -127,22 +127,25 @@ namespace TVHome.Views
                 ToggleIconified();
             });
 
-            // TODO : this is for the unpin test.
-            App.SetMenuKeyListener((e, arg) =>
+            AppsSubPanel.OnMoveCommand = new Command<bool>((isMoveMode) =>
             {
-                AppShortcutInfo item = null;
-                item = AppsSubPanel.GetFocusedItem() as AppShortcutInfo;
-
-                DebuggingUtils.Dbg("Menu key is pressed : " + item.AppID);
-                if (item != null && item.AppID != null)
+                var bounds = AppsSubPanel.Bounds;
+                if (isMoveMode)
                 {
-                    UnpinAppShortcutInfo(item.AppID);
+                    PageMainPanel.FadeTo(0, 300);
+                    PageMainPanel.IsVisible = false;
+                    bounds.Height += 300;
+                    bounds.Y -= 300;
                 }
-            });
+                else
+                {
+                    PageMainPanel.FadeTo(1, 300);
+                    PageMainPanel.IsVisible = true;
+                    bounds.Height -= 300;
+                    bounds.Y += 300;
+                }
 
-            AppsSubPanel.OnUnpinCommand = new Command<string>((appId) =>
-            {
-                //UnpinAppShortcutInfo(appId);
+                AppsSubPanel.LayoutTo(bounds, 0);
             });
 
             MessagingCenter.Subscribe<App, TVHomeStatus>(this, App.AppStatus, (sender, arg) =>
@@ -207,48 +210,6 @@ namespace TVHome.Views
 
             SubPanelDictionary[panelName].ShowPanel();
         }
-
-        /// <summary>
-        /// A method unpins selected item according to parameter
-        /// </summary>
-        /// <param name="appId">Selected item's app ID</param>
-        private void UnpinAppShortcutInfo(string appId)
-        {
-            RemovePinnedApp(appId);
-        }
-
-        /// <summary>
-        /// A method updates the pinned app list according to parameter
-        /// </summary>
-        /// <param name="PinnedApps">A new pinned apps list</param>
-        private void UpdatePinnedApps(Dictionary<string, string> PinnedApps)
-        {
-            List<AppShortcutInfo> pinnedAppList = new List<AppShortcutInfo>();
-            foreach (var item in PinnedApps)
-            {
-                pinnedAppList.Add(new AppShortcutInfo()
-                {
-                    AppID = item.Key,
-                });
-            }
-
-            TVHomeImpl.GetInstance.AppShortcutControllerInstance.UpdatePinnedApps(pinnedAppList);
-        }
-
-        /// <summary>
-        /// A method removes specific pinned app according to parameter
-        /// </summary>
-        /// <param name="AppID">To be removed app's app ID</param>
-        private async void RemovePinnedApp(string AppID)
-        {
-            Dictionary<string, string> PinnedApps = await TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPinnedAppsAppIDs();
-            if (PinnedApps.ContainsKey(AppID))
-            {
-                PinnedApps.Remove(AppID);
-                UpdatePinnedApps(PinnedApps);
-            }
-        }
-
         /// <summary>
         /// A task for handling BackKey event
         /// </summary>

@@ -109,5 +109,22 @@ namespace TVHome.Controls
 #pragma warning restore CS4014
             await View.ScaleTo(1.0, 300);
         }
+
+        /// <summary>
+        /// A method for handling the button when button is changed to move mode
+        /// </summary>
+        /// <param name="isMoveMode">A flag indicates whether the button is move mode or not</param>
+        public override void ChangeMoveMode(bool isMoveMode)
+        {
+
+        }
+
+        /// <summary>
+        /// A method for changing the button's LayoutOptions according to parameter
+        /// </summary>
+        /// <param name="isMoveMode">A flag indicates whether the SubPanel is MoveMode or not</param>
+        public override void ChangeLayoutOptions(bool isMoveMode)
+        {
+        }
     }
 }

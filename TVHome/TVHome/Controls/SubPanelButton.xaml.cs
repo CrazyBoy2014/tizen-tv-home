@@ -50,6 +50,58 @@ namespace TVHome.Controls
         }
 
         /// <summary>
+        /// A method for handling the button when button is changed to move mode
+        /// </summary>
+        /// <param name="moveMode">A flag indicates whether the button is move mode or not</param>
+        public override async void ChangeMoveMode(bool moveMode)
+        {
+#pragma warning disable CS4014
+            if (moveMode)
+            {
+                ButtonTitle.FadeTo(0, 300);
+                View.TranslateTo(0, -130, 300);
+                ButtonImage.ScaleTo(1, 300);
+                isMoveMode = true;
+
+                for (int i = 0; i < 2; i++)
+                {
+                    LeftBtnImg.FadeTo(1, 300);
+                    await RightBtnImg.FadeTo(1, 300);
+                    LeftBtnImg.FadeTo(0, 300);
+                    await RightBtnImg.FadeTo(0, 300);
+                }
+                LeftBtnImg.FadeTo(1, 300);
+                await RightBtnImg.FadeTo(1, 300);
+            }
+            else
+            {
+                isMoveMode = false;
+
+                LeftBtnImg.FadeTo(0, 300);
+                RightBtnImg.FadeTo(0, 300);
+            }
+#pragma warning restore CS4014
+        }
+
+        /// <summary>
+        /// A method for changing the button's LayoutOptions according to parameter
+        /// </summary>
+        /// <param name="isMoveMode">A flag indicates whether the SubPanel is MoveMode or not</param>
+        public override void ChangeLayoutOptions(bool isMoveMode)
+        {
+            if (isMoveMode)
+            {
+                View.VerticalOptions = LayoutOptions.End;
+            }
+            else
+            {
+                View.VerticalOptions = LayoutOptions.Start;
+            }
+
+            View.TranslateTo(0, 0, 0);
+        }
+
+        /// <summary>
         /// Handles Button Focused event
         /// </summary>
         /// <param name="sender">The source of the event</param>
@@ -75,11 +127,34 @@ namespace TVHome.Controls
         /// <param name="e">The event that is occurred when button is unfocused</param>
         public override async void OnUnfocused(object sender, FocusEventArgs e)
         {
+            if (!isMoveMode)
+            {
 #pragma warning disable CS4014
-            ButtonTitle.FadeTo(0.5, 300);
-            ButtonTitle.TranslateTo(0, 0, 300);
+                ButtonTitle.FadeTo(0.5, 300);
+                ButtonTitle.TranslateTo(0, 0, 300);
 #pragma warning restore CS4014
-            await ButtonImage.ScaleTo(1, 300);
+                await ButtonImage.ScaleTo(1, 300);
+            }
+        }
+
+        /// <summary>
+        /// A method is called when right navigation button is clicked
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occurred when right navigation button is clicked</param>
+        private void OnMoveToRightClicked(object sender, EventArgs e)
+        {
+            OnMoveCommand.Execute("right");
+        }
+
+        /// <summary>
+        /// A method is called when left navigation button is clicked
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occurred when left navigation button is clicked</param>
+        private void OnMoveToLeftClicked(object sender, EventArgs e)
+        {
+            OnMoveCommand.Execute("left");
         }
     }
 }

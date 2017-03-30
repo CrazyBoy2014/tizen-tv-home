@@ -41,7 +41,9 @@
                             RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
                             RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.8981}"
                             OnFocusedCommand="{Binding SubPanelFocusedCommand}"
-                            ItemsSource="{Binding AppList}">
+                            OnMoveVMCommand="{Binding OnMoveCommand}"
+                            OnUnpinVMCommand="{Binding OnUnpinCommand}"
+                            ItemsSource="{Binding AppList}" >
             </Views:SubPanel>
 
             <Views:SubPanel x:Name="SettingsSubPanel"

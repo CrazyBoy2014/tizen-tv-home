@@ -19,6 +19,8 @@ using TVHome.Controls;
 using LibTVRefCommonPortable.DataModels;
 using Xamarin.Forms;
 using System.Threading.Tasks;
+using System.Windows.Input;
+using System.Collections.Generic;
 
 namespace TVHome.Views
 {
@@ -28,9 +30,19 @@ namespace TVHome.Views
     public partial class SubPanel : Panel
     {
         /// <summary>
-        /// A focused item in panel
+        /// A list of PanelButtons.
         /// </summary>
-        private ShortcutInfo focusedItem;
+        private List<PanelButton> ButtonList;
+
+        /// <summary>
+        /// A list of Button's Views.
+        /// </summary>
+        private List<View> ButtonViewList;
+
+        /// <summary>
+        /// A Command will be executed the button is moved.
+        /// </summary>
+        public ICommand OnMoveCommand { get; set; }
 
         /// <summary>
         /// Constructor
@@ -39,18 +51,12 @@ namespace TVHome.Views
         {
             InitializeComponent();
             isFocused = false;
+            isMoveMode = false;
+
+            ButtonList = new List<PanelButton>();
+            ButtonViewList = new List<View>();
             PropertyChanged += OnItemsSourcePropertyChanged;
         }
-
-        /// <summary>
-        /// A method provides focused item in panel
-        /// </summary>
-        /// <returns>A focused item</returns>
-        public ShortcutInfo GetFocusedItem()
-        {
-            return focusedItem;
-        }
-
         /// <summary>
         /// A event handler for handling property changed event
         /// </summary>
@@ -64,36 +70,82 @@ namespace TVHome.Views
             }
 
             PanelButtonStack.Children.Clear();
+            ButtonViewList.Clear();
+            ButtonList.Clear();
             foreach (ShortcutInfo item in ItemsSource)
             {
                 PanelButton button;
 
-                if (item.StateDescriptions["default"].Label.Equals("All apps")
-                    || item.StateDescriptions["default"].Label.Equals("Add pin")
-                    || item.StateDescriptions["default"].Label.Equals("Settings"))
+                if (item is AppShortcutInfo)
                 {
-                    button = new SubPanelAllAppsButton();
-                }
-                else if (item.StateDescriptions["default"].Label.Equals("Media Hub"))
-                {
-                    button = new SubPanelReservedButton();
+                    if (item.StateDescriptions["default"].Label.Equals("All apps")
+                        || item.StateDescriptions["default"].Label.Equals("Add pin"))
+                    {
+                        button = new SubPanelAllAppsButton();
+                        ButtonList.Add(button);
+                    }
+                    else if (item.StateDescriptions["default"].Label.Equals("Media Hub"))
+                    {
+                        button = new SubPanelReservedButton();
+                        ButtonList.Add(button);
+                    }
+                    else
+                    {
+                        button = new SubPanelButton();
+                        button.OnMoveCommand = new Command<string>((direction) =>
+                        {
+                            int index = ButtonViewList.IndexOf(button.View);
+                            if (direction.Equals("right"))
+                            {
+                                MoveItemToRight(index);
+                            }
+                            else if (direction.Equals("left"))
+                            {
+                                MoveItemToLeft(index);
+                            }
+                        });
+                    }
+                    ButtonList.Add(button);
                 }
                 else
                 {
-                    button = new SubPanelButton();
+                    button = new SubPanelSettingButton();
                 }
 
                 button.View.BindingContext = item;
                 button.OnFocusedCommand = new Command(() =>
                 {
-                    focusedItem = item;
                     FocusPanel();
                 });
                 button.OnClickedCommand = new Command(() =>
                 {
-                    item.DoAction();
+                    if (!(item is AppShortcutInfo))
+                    {
+                        item.DoAction();
+                        return;
+                    }
+
+                    // TODO : This is triggered by LongTap event.
+                    isMoveMode = !isMoveMode;
+
+                    OnMoveCommand.Execute(isMoveMode);
+
+                    ChangeLayoutButtons(isMoveMode);
+                    button.ChangeMoveMode(isMoveMode);
+
+                    if (!isMoveMode)
+                    {
+                        OnMoveVMCommand.Execute(ButtonViewList);
+                    }
                 });
+                button.OnUnpinCommand = new Command(() =>
+                {
+                    AppShortcutInfo shortcut = (AppShortcutInfo)button.View.BindingContext;
+                    OnUnpinVMCommand.Execute(shortcut.AppID);
+                });
+
                 PanelButtonStack.Children.Add(button.View);
+                ButtonViewList.Add(button.View);
             }
 
             if (!isFocused)
@@ -105,7 +157,18 @@ namespace TVHome.Views
                 isFocused = false;
                 FocusPanel();
             }
+        }
 
+        /// <summary>
+        /// A method for changing button's LayoutOptions in SubPanel according to parameter
+        /// </summary>
+        /// <param name="isMoveMode">A flag indicates whether the SubPanel is MoveMode or not</param>
+        private void ChangeLayoutButtons(bool isMoveMode)
+        {
+            foreach (var item in ButtonList)
+            {
+                item.ChangeLayoutOptions(isMoveMode);
+            }
         }
 
         /// <summary>
@@ -121,9 +184,9 @@ namespace TVHome.Views
 
 #pragma warning disable CS4014
             PanelScrollView.ScrollToAsync(0, 0, true);
-            this.TranslateTo(0, 1, 0);
+            this.TranslateTo(0, 146, 300);
 #pragma warning restore CS4014
-            await this.FadeTo(0, 0);
+            await this.FadeTo(0, 300);
         }
 
         /// <summary>
@@ -170,6 +233,51 @@ namespace TVHome.Views
             this.TranslateTo(0, -146, 300);
 #pragma warning restore CS4014
             await this.FadeTo(0.99, 300);
+        }
+
+        /// <summary>
+        /// A method for moving the selected item to right
+        /// </summary>
+        /// <param name="index">A index of item to be moved</param>
+        private void MoveItemToRight(int index)
+        {
+            View originItemView = ButtonViewList[index];
+            int nextIndex = index + 1;
+            if (nextIndex >= PanelButtonStack.Children.Count - 1)
+            {
+                return;
+            }
+
+            View nextItemView = ButtonViewList[nextIndex];
+
+            originItemView.TranslateTo(originItemView.TranslationX + 216, originItemView.TranslationY, 300);
+            nextItemView.TranslateTo(nextItemView .TranslationX- 216, 0, 300);
+
+            ButtonViewList[index] = nextItemView;
+            ButtonViewList[nextIndex] = originItemView;
+        }
+
+        /// <summary>
+        /// A method for moving the selected item to left
+        /// </summary>
+        /// <param name="index">A index of item to be moved</param>
+        private void MoveItemToLeft(int index)
+        {
+            View originItemView = ButtonViewList[index];
+            int prevIndex = index - 1;
+
+            if (prevIndex < 2)
+            {
+                return;
+            }
+
+            View prevItemView = ButtonViewList[prevIndex];
+
+            originItemView.TranslateTo(originItemView.TranslationX - 216, originItemView.TranslationY, 300);
+            prevItemView.TranslateTo(prevItemView.TranslationX + 216, 0, 300);
+
+            ButtonViewList[index] = prevItemView;
+            ButtonViewList[prevIndex] = originItemView;
         }
     }
 }

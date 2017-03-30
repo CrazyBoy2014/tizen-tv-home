@@ -29,6 +29,9 @@ namespace TVHome.Controls
         /// </summary>
         public static readonly BindableProperty StatusProperty = BindableProperty.Create("Status", typeof(string), typeof(PanelButton), default(string));
 
+        /// <summary>
+        /// Gets or sets status of Main Panel
+        /// </summary>
         public string Status
         {
             get { return (string)GetValue(StatusProperty); }
@@ -124,6 +127,23 @@ namespace TVHome.Controls
             {
                 OnClickedCommand.Execute("");
             }
+        }
+
+        /// <summary>
+        /// A method for handling the button when button is changed to move mode
+        /// </summary>
+        /// <param name="isMoveMode">A flag indicates whether the button is move mode or not</param>
+        public override void ChangeMoveMode(bool isMoveMode)
+        {
+
+        }
+
+        /// <summary>
+        /// A method for changing the button's LayoutOptions according to parameter
+        /// </summary>
+        /// <param name="isMoveMode">A flag indicates whether the SubPanel is MoveMode or not</param>
+        public override void ChangeLayoutOptions(bool isMoveMode)
+        {
         }
     }
 }

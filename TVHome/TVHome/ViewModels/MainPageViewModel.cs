@@ -86,6 +86,9 @@ namespace TVHome.ViewModels
         /// </summary>
         public Command SetUnpinStatusCommand { get; set; }
 
+        public Command OnMoveCommand { get; set; }
+        public Command OnUnpinCommand { get; set; }
+
         /// <summary>
         /// Gets or set CurrentStatus of HomeStatus
         /// </summary>
@@ -185,6 +188,16 @@ namespace TVHome.ViewModels
             SetUnpinStatusCommand = new Command(() =>
             {
                 ChangeCurrentStatus(HomeStatus.UnPin);
+            });
+
+            OnMoveCommand = new Command<List<View>>((moveList) =>
+            {
+                MoveAppShortcutInfo(moveList);
+            });
+
+            OnUnpinCommand = new Command<string>((appId) =>
+            {
+                UnpinAppShortcutInfo(appId);
             });
         }
 
@@ -430,6 +443,56 @@ namespace TVHome.ViewModels
 
                 OnPropertyChanged("SelectedMenuName");
             }
+        }
+
+        private void UnpinAppShortcutInfo(string appId)
+        {
+            RemovePinnedApp(appId);
+        }
+
+        private void UpdatePinnedApps(Dictionary<string, string> pinnedApps)
+        {
+            List<AppShortcutInfo> pinnedAppList = new List<AppShortcutInfo>();
+            foreach (var item in pinnedApps)
+            {
+                pinnedAppList.Add(new AppShortcutInfo()
+                {
+                    AppID = item.Key,
+                });
+            }
+
+            TVHomeImpl.GetInstance.AppShortcutControllerInstance.UpdatePinnedApps(pinnedAppList);
+        }
+
+        private async void RemovePinnedApp(string appID)
+        {
+            Dictionary<string, string> PinnedApps = await TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPinnedAppsAppIDs();
+            if (PinnedApps.ContainsKey(appID))
+            {
+                PinnedApps.Remove(appID);
+                UpdatePinnedApps(PinnedApps);
+                return;
+            }
+        }
+
+        private void MoveAppShortcutInfo(List<View> moveList)
+        {
+            List<AppShortcutInfo> pinnedAppList = new List<AppShortcutInfo>();
+            AppShortcutInfo appShortcut;
+
+            foreach (var item in moveList)
+            {
+                appShortcut = (AppShortcutInfo)item.BindingContext;
+                if (appShortcut.AppID != null && appShortcut.AppID.Length > 0)
+                {
+                    pinnedAppList.Add(new AppShortcutInfo()
+                    {
+                        AppID = appShortcut.AppID,
+                    });
+                }
+            }
+
+            TVHomeImpl.GetInstance.AppShortcutControllerInstance.UpdatePinnedApps(pinnedAppList);
         }
     }
 }

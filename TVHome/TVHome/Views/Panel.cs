@@ -41,17 +41,31 @@ namespace TVHome.Views
         }
 
         /// <summary>
-        /// Identifies the OnUnpinCommand bindable property
+        /// Identifies the OnUnpinVMCommand bindable property
         /// </summary>
-        public static readonly BindableProperty OnUnpinCommandProperty = BindableProperty.Create("OnUnpinCommand", typeof(ICommand), typeof(SubPanel));
+        public static readonly BindableProperty OnUnpinVMCommandProperty = BindableProperty.Create("OnUnpinVMCommand", typeof(ICommand), typeof(SubPanel));
 
         /// <summary>
         /// A command is executed when item is unpinned
         /// </summary>
-        public ICommand OnUnpinCommand
+        public ICommand OnUnpinVMCommand
         {
-            get { return (ICommand)GetValue(OnUnpinCommandProperty); }
-            set { SetValue(OnUnpinCommandProperty, value); }
+            get { return (ICommand)GetValue(OnUnpinVMCommandProperty); }
+            set { SetValue(OnUnpinVMCommandProperty, value); }
+        }
+
+        /// <summary>
+        /// Identifies the OnMoveVMCommand bindable property
+        /// </summary>
+        public static readonly BindableProperty OnMoveVMCommandProperty = BindableProperty.Create("OnMoveVMCommand", typeof(ICommand), typeof(SubPanel));
+
+        /// <summary>
+        /// A command is executed when item is moved
+        /// </summary>
+        public ICommand OnMoveVMCommand
+        {
+            get { return (ICommand)GetValue(OnMoveVMCommandProperty); }
+            set { SetValue(OnMoveVMCommandProperty, value); }
         }
 
         /// <summary>
@@ -86,6 +100,10 @@ namespace TVHome.Views
         /// A flag indicates whether the panel is focused or not
         /// </summary>
         public bool isFocused;
+        /// <summary>
+        /// A flag indicates whether the panel is move mode or not
+        /// </summary>
+        public bool isMoveMode;
 
         /// <summary>
         /// A method for handling panel focused event
