@@ -27,6 +27,9 @@ namespace LibTVRefCommonTizen.Ports
     /// </summary>
     public class PackageManagerPort : IPackageManager
     {
+        /// <summary>
+        /// A interface for platform notification
+        /// </summary>
         private static IPlatformNotification Notification
         {
             get;
@@ -99,7 +102,7 @@ namespace LibTVRefCommonTizen.Ports
         /// <summary>
         /// Retrieves package information of all installed packages
         /// </summary>
-        /// <returns>The list of packages.</returns>
+        /// <returns>The list of packages</returns>
         public Dictionary<string, string[]> GetPackageList()
         {
             Dictionary<string, string[]> pkgList = new Dictionary<string, string[]>();
@@ -130,7 +133,7 @@ namespace LibTVRefCommonTizen.Ports
         /// </summary>
         /// <param name="pkgID">The ID of the package</param>
         /// <returns>The package name for the given package ID</returns>
-        public string GetPackage(string pkgID)
+        public string GetPackageID(string pkgID)
         {
             try
             {
@@ -141,6 +144,25 @@ namespace LibTVRefCommonTizen.Ports
             catch (Exception e)
             {
                 DebuggingUtils.Err("Failed to get package information(" + pkgID + ") : " + e.Message);
+
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Gets the pacakge ID by the app ID
+        /// </summary>
+        /// <param name="appID">The app ID to get</param>
+        /// <returns>The pacakge ID that contains given app ID</returns>
+        public string GetPackageIDByAppID(string appID)
+        {
+            try
+            {
+                return PackageManager.GetPackageIdByApplicationId(appID);
+            }
+            catch (Exception e)
+            {
+                DebuggingUtils.Err("Failed to get the package ID by app ID(" + appID + ") : " + e.Message);
 
                 return null;
             }
@@ -187,6 +209,44 @@ namespace LibTVRefCommonTizen.Ports
 
                 return false;
             }
+        }
+
+        /// <summary>
+        /// Gets applications list by the package ID
+        /// </summary>
+        /// <param name="pkgID">The package ID to get applications</param>
+        /// <returns>The list of applications</returns>
+        public List<string> GetApplicationsByPkgID(string pkgID)
+        {
+            try
+            {
+                int index = 0;
+                List<string> apps = new List<string>();
+                Package pkg = PackageManager.GetPackage(pkgID);
+                IEnumerable<ApplicationInfo> appsList = pkg.GetApplications();
+                if (appsList == null)
+                {
+                    DebuggingUtils.Err("Failed to get apps list(" + pkgID + ")");
+
+                    return null;
+                }
+
+                foreach (var app in appsList)
+                {
+                    apps.Add(app.ApplicationId);
+                    DebuggingUtils.Dbg("[" + index + "] " + app.ApplicationId);
+                    index++;
+                }
+
+                return apps;
+            }
+            catch (Exception e)
+            {
+                DebuggingUtils.Err("Failed to get the package information(" + pkgID + ") : " + e.Message);
+
+                return new List<string>();
+            }
+
         }
     }
 }

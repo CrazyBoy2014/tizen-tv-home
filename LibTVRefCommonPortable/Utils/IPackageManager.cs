@@ -32,9 +32,16 @@ namespace LibTVRefCommonPortable.Utils
         /// <summary>
         /// A method provides a detail information (TBD)
         /// </summary>
-        /// <param name="PkgID">A package ID</param>
+        /// <param name="pkgID">A package ID</param>
         /// <returns>A package label</returns>
-        string GetPackage(string PkgID);
+        string GetPackageID(string pkgID);
+
+        /// <summary>
+        /// Gets the pacakge ID by the app ID
+        /// </summary>
+        /// <param name="appID">The app ID to get</param>
+        /// <returns>The pacakge ID that contains given app ID</returns>
+        string GetPackageIDByAppID(string appID);
 
         /// <summary>
         /// A method removes the package.
@@ -49,5 +56,12 @@ namespace LibTVRefCommonPortable.Utils
         /// <param name="appID">A app ID</param>
         /// <returns>A status of uninstall</returns>
         bool UninstallPackageByAppID(string appID);
+
+        /// <summary>
+        /// Gets applications list by the package ID
+        /// </summary>
+        /// <param name="pkgID">The package ID to get applications</param>
+        /// <returns>The list of applications</returns>
+        List<string> GetApplicationsByPkgID(string pkgID);
     }
 }

@@ -41,16 +41,31 @@ namespace LibTVRefCommonPortable.Utils
         /// <summary>
         /// A method provides a detail information (TBD)
         /// </summary>
-        /// <param name="PkgID">A package ID</param>
+        /// <param name="pkgID">A package ID</param>
         /// <returns>A package label</returns>
-        public static string GetPackage(string PkgID)
+        public static string GetPackageID(string pkgID)
         {
             if (DependencyService.Get<IPackageManager>() == null)
             {
                 return "";
             }
 
-            return DependencyService.Get<IPackageManager>().GetPackage(PkgID);
+            return DependencyService.Get<IPackageManager>().GetPackageID(pkgID);
+        }
+
+        /// <summary>
+        /// Gets the pacakge ID by the app ID
+        /// </summary>
+        /// <param name="appID">The app ID to get</param>
+        /// <returns>The pacakge ID that contains given app ID</returns>
+        public static string GetPackageIDByAppID(string appID)
+        {
+            if (DependencyService.Get<IPackageManager>() == null)
+            {
+                return null;
+            }
+
+            return DependencyService.Get<IPackageManager>().GetPackageIDByAppID(appID);
         }
 
         /// <summary>
@@ -81,6 +96,21 @@ namespace LibTVRefCommonPortable.Utils
             }
 
             return DependencyService.Get<IPackageManager>().UninstallPackageByAppID(appID);
+        }
+
+        /// <summary>
+        /// Gets applications list by the package ID
+        /// </summary>
+        /// <param name="pkgID">The package ID to get applications</param>
+        /// <returns>The list of applications</returns>
+        public static List<string> GetApplicationsByPkgID(string pkgID)
+        {
+            if (DependencyService.Get<IPackageManager>() == null)
+            {
+                return null;
+            }
+
+            return DependencyService.Get<IPackageManager>().GetApplicationsByPkgID(pkgID);
         }
     }
 }

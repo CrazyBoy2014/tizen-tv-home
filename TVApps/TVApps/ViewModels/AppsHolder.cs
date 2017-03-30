@@ -70,9 +70,6 @@ namespace TVApps.ViewModels
 
             App.SetAppUninstalledListener((s, e) =>
             {
-                // TODO : find apps by package id
-                // TODO : remove all apps from pinned app list
-
                 SetApps();
             });
 
@@ -227,29 +224,62 @@ namespace TVApps.ViewModels
         }
 
         /// <summary>
+        /// Removes the pinned app by app ID
+        /// </summary>
+        /// <param name="removableAppsList">The apps list to remove at the pinned app list</param>
+        public void RemovePinnedApp(List<string> removableAppsList)
+        {
+            foreach (string app in removableAppsList)
+            {
+                if (PinnedApps.ContainsKey(app))
+                {
+                    DebuggingUtils.Dbg("UnPin! : " + app);
+
+                    PinnedApps.Remove(app);
+                }
+            }
+
+            UpdatePinnedApps();
+        }
+
+        /// <summary>
         /// A method sends application delete request
         /// If application is pinned, removes in PinnedApps
         /// </summary>
-        /// <param name="AppID">The ID of application for deleting</param>
-        public void DeleteApp(string AppID)
+        /// <param name="appID">The ID of application for deleting</param>
+        public void DeleteApp(string appID)
         {
-            DebuggingUtils.Dbg("Delete, " + AppID);
+            DebuggingUtils.Dbg("Delete, " + appID);
 
             // TODO : popup
 
-            // TODO : remove all app of removed package!!!
-            RemovePinnedApp(AppID);
+            // if the app to be deleted is pinned, remove the app in the pinned apps list
+            string pkgID = PackageManagerUtils.GetPackageIDByAppID(appID);
+            if (pkgID == null)
+            {
+                DebuggingUtils.Err("Failed to get the package ID by app ID(" + appID + ")");
+
+                return;
+            }
+
+            List<string> removableAppsList = PackageManagerUtils.GetApplicationsByPkgID(pkgID);
+            if (removableAppsList == null || removableAppsList.Count == 0)
+            {
+                DebuggingUtils.Err("Failed to get the apps list by package ID(" + pkgID + ")");
+
+                return;
+            }
 
             ViewModel.ChangeCurrentStatus(AppsStatus.Default);
 
-            if (PackageManagerUtils.UninstallPackageByAppID(AppID) == false)
+            if (PackageManagerUtils.UninstallPackageByAppID(appID) == false)
             {
-                DebuggingUtils.Err("App uninstall is failed!!!, " + AppID);
+                DebuggingUtils.Err("App uninstall is failed!!!, " + appID);
             }
             else
             {
                 var removed = from app in InstalledApps
-                              where app.AppID == AppID
+                              where app.AppID == appID
                               select app;
                 InstalledApps.Remove(removed.First());
                 foreach (var item in InstalledApps)
@@ -257,6 +287,7 @@ namespace TVApps.ViewModels
                     DebuggingUtils.Dbg("- " + item.AppID);
                 }
 
+                RemovePinnedApp(removableAppsList);
                 RefreshApps();
             }
         }
@@ -372,19 +403,6 @@ namespace TVApps.ViewModels
             }
 
             TVHomeImpl.GetInstance.AppShortcutControllerInstance.UpdatePinnedApps(pinnedAppList);
-        }
-
-        /// <summary>
-        /// A method removes a application in pinned list
-        /// </summary>
-        /// <param name="AppID">The ID of application for changing pin state to false</param>
-        public void RemovePinnedApp(string AppID)
-        {
-            if (PinnedApps.ContainsKey(AppID))
-            {
-                PinnedApps.Remove(AppID);
-                UpdatePinnedApps();
-            }
         }
 
         /// <summary>
