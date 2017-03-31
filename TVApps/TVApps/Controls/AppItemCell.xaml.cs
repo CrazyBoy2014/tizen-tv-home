@@ -151,7 +151,7 @@ namespace TVApps.Controls
                     View.Animate("CheckedAnimation", (v) =>
                     {
                         var scale = 1.32 - (0.22) * v;
-                        var translationY = 64.93 - (25.51) * v;
+                        var translationY = 28 - (11) * v;
                         ButtonImage.Scale = scale;
                         TextArea.TranslationY = translationY;
                     },
@@ -159,10 +159,10 @@ namespace TVApps.Controls
                     finished: (a, b) =>
                     {
                         ButtonImage.ScaleTo(1.32, 150);
-                        TextArea.TranslateTo(0.0, 64.93, 150);
+                        TextArea.TranslateTo(0.0, 28.0, 150);
                         CheckImage.FadeTo((IsChecked) ? 0.99 : 0.0, 150);
                         DimImage.FadeTo((IsChecked) ? 0.99 : 0.0, 150);
-                        DimImage.TranslateTo(0.0, (IsChecked) ? 4.64 : 0.0, 150);
+                        DimImage.TranslateTo(0.0, (IsChecked) ? 2.0 : 0.0, 150);
                         DimImage.ScaleTo((IsChecked) ? 1.32 : 0.0, 300);
                     });
                 }
@@ -170,7 +170,7 @@ namespace TVApps.Controls
                 {
                     CheckImage.FadeTo((IsChecked) ? 0.99 : 0.0, 300);
                     DimImage.FadeTo((IsChecked) ? 0.99 : 0.0, 300);
-                    DimImage.TranslateTo(0.0, (IsChecked) ? 4.64 : 0.0, 300);
+                    DimImage.TranslateTo(0.0, (IsChecked) ? 2.0 : 0.0, 300);
                     DimImage.ScaleTo((IsChecked) ? 1.32 : 0.0, 300);
                 }
 
@@ -194,8 +194,8 @@ namespace TVApps.Controls
         public void ChangeIconSize(IconSize size)
         {
             ButtonImage.ScaleTo((size == IconSize.Normal) ? 1.0 : 1.32, 50);
-            ButtonImage.TranslateTo(0.0, (size == IconSize.Normal) ? 0.0 : 4.64, 100);
-            TextArea.TranslateTo(0.0, (size == IconSize.Normal) ? 0.0 : 64.93, 50);
+            ButtonImage.TranslateTo(0.0, (size == IconSize.Normal) ? 0.0 : 2, 100);
+            TextArea.TranslateTo(0.0, (size == IconSize.Normal) ? 0.0 : 28, 50);
         }
 
         /// <summary>
@@ -204,10 +204,10 @@ namespace TVApps.Controls
         /// <param name="isShow">A flag indicates whether the option menu should be showed or not</param>
         public void ShowOptionMenu(bool isShow)
         {
-            ButtonImage.TranslateTo(0, (isShow) ? -208.7 : 0, 100);
-            TextArea.TranslateTo(0, (isShow) ? -208.7 : 0, 100);
+            ButtonImage.TranslateTo(0, (isShow) ? -90 : 0, 100);
+            TextArea.TranslateTo(0, (isShow) ? -90 : 0, 100);
             TextArea.FadeTo((isShow) ? 0.0 : 0.99, 100);
-            OptionMenuArea.TranslateTo(0, (isShow) ? -333.91 : 0, 100);
+            OptionMenuArea.TranslateTo(0, (isShow) ? -144 : 0, 100);
         }
 
         /// <summary>
@@ -253,8 +253,8 @@ namespace TVApps.Controls
             if (IsChecked)
             {
                 DimImage.ScaleTo(1.32, 300);
-                DimImage.TranslateTo(0.0, 4.64, 300);
-                CheckImage.TranslateTo(0.0, 4.64, 300);
+                DimImage.TranslateTo(0.0, 2, 300);
+                CheckImage.TranslateTo(0.0, 2, 300);
             }
         }
 
