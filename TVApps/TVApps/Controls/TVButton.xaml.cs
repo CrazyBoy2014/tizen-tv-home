@@ -34,6 +34,8 @@ namespace TVApps.Controls
             set { TitleText.Text = value; }
         }
 
+        public event EventHandler Clicked;
+
         /// <summary>
         /// Identifies the Command bindable property
         /// </summary>
@@ -117,6 +119,7 @@ namespace TVApps.Controls
                 {
                     ButtonGrid.BackgroundColor = Color.FromRgb(255, 255, 255);
                     Command?.Execute(CommandParameter);
+                    Clicked?.Invoke(sender, e);
                 });
             });
         }

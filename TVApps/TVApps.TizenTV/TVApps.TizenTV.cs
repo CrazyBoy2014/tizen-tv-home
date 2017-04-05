@@ -14,11 +14,10 @@
  * limitations under the License.
  */
 
-using System;
 using LibTVRefCommonPortable.Utils;
 using LibTVRefCommonTizen.Ports;
 using Tizen.Applications;
-using System.Threading;
+using Tizen.Xamarin.Forms.Extension.Renderer;
 
 namespace TVApps.TizenTV
 {
@@ -143,6 +142,7 @@ namespace TVApps.TizenTV
             Xamarin.Forms.DependencyService.Register<FileSystemPort>();
 
             Xamarin.Forms.Platform.Tizen.Forms.Init(instance);
+            TizenFormsExtension.Init();
 
             instance.Run(args);
         }

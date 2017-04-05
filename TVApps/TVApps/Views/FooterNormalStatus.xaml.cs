@@ -15,6 +15,10 @@
  */
 
 using Xamarin.Forms;
+using Tizen.Xamarin.Forms.Extension;
+using LibTVRefCommonPortable.Utils;
+using System.Windows.Input;
+using System;
 
 namespace TVApps.Views
 {
@@ -23,12 +27,77 @@ namespace TVApps.Views
     /// </summary>
     public partial class FooterNormalStatus : Grid
     {
+        static ContextPopup popup;
+        private bool isPopupShowing = false;
+
+        public static readonly BindableProperty PinAppCommandProperty = BindableProperty.Create("PinAppCommand", typeof(Command), typeof(FooterNormalStatus), null);
+        public ICommand PinAppCommand
+        {
+            get { return (ICommand)GetValue(PinAppCommandProperty); }
+            set { SetValue(PinAppCommandProperty, value); }
+        }
+
+        public static readonly BindableProperty DeleteAppCommandProperty = BindableProperty.Create("DeleteAppCommand", typeof(Command), typeof(FooterNormalStatus), null);
+        public ICommand DeleteAppCommand
+        {
+            get { return (ICommand)GetValue(DeleteAppCommandProperty); }
+            set { SetValue(DeleteAppCommandProperty, value); }
+        }
+
+
         /// <summary>
         /// A constructor
         /// </summary>
         public FooterNormalStatus()
         {
             InitializeComponent();
+
+            popup = new ContextPopup
+            {
+                IsAutoHidingEnabled = true,
+                Orientation = ContextPopupOrientation.Vertical,
+                DirectionPriorities = new ContextPopupDirectionPriorities(ContextPopupDirection.Up, ContextPopupDirection.Right, ContextPopupDirection.Left, ContextPopupDirection.Down),
+            };
+
+            popup.Items.Add(new ContextPopupItem("PIN"));
+            popup.Items.Add(new ContextPopupItem("DELETE"));
+
+            //TODO: need to change the event callback
+            popup.SelectedIndexChanged += (s, e) =>
+            {
+                var ctxPopup = s as ContextPopup;
+
+                DebuggingUtils.Dbg("selected item : " + (ctxPopup.SelectedItem as ContextPopupItem).Label + " (" + ctxPopup.SelectedIndex + ")");
+                switch (ctxPopup.SelectedIndex)
+                {
+                    case 0: //PIN
+                        PinAppCommand?.Execute("");
+                        break;
+                    case 1: //DELETE
+                        DeleteAppCommand?.Execute("");
+                        break;
+                    default:
+                        break;
+                }
+
+                popup.Dismiss();
+            };
+
+            popup.Dismissed += (s, e) =>
+            {
+                isPopupShowing = false;
+            };
+        }
+
+        void OnOptionsClicked(object sender, EventArgs e)
+        {
+            if (isPopupShowing)
+            {
+                return;
+            }
+
+            popup.Show(sender as View);
+            isPopupShowing = true;
         }
     }
 }

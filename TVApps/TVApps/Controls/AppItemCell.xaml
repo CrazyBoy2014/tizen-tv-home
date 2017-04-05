@@ -1,6 +1,7 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <ViewCell xmlns="http://xamarin.com/schemas/2014/forms"
           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+          xmlns:Control="clr-namespace:TVApps.Controls"
           x:Class="TVApps.Controls.AppItemCell">
 
     <RelativeLayout HeightRequest="342"
@@ -91,14 +92,14 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
             <Grid.RowSpacing>0</Grid.RowSpacing>
-            <Button x:Name="OptionMenuPinToggleButton"
-                    Grid.Row="0"
-                    Command="{Binding OptionMenuPinToggleCommand}"
-                    Text="UNPIN" />
-            <Button x:Name="OptionMenuDeleteButton"
-                    Grid.Row="1"
-                    Command="{Binding OptionMenuDeleteCommand}"
-                    Text="DELETE" />
+          <Control:TVButton x:Name="OptionMenuPinToggleButton"
+                            Grid.Row="0"
+                            Command="{Binding OptionMenuPinToggleCommand}"
+                            Text="UNPIN" />
+          <Control:TVButton x:Name="OptionMenuDeleteButton"
+                            Grid.Row="1"
+                            Command="{Binding OptionMenuDeleteCommand}"
+                            Text="DELETE" />
         </Grid>
 
     </RelativeLayout>
