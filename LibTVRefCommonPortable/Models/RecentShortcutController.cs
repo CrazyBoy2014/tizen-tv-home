@@ -39,10 +39,11 @@ namespace LibTVRefCommonPortable.Models
         /// <summary>
         /// A method removes a Recent Shortcut.
         /// </summary>
-        /// <param name="history">a Recent Shortcut to be removed.</param>
-        public void Remove(RecentShortcutInfo history)
+        /// <param name="appId">a Recent Shortcut's appId to be removed.</param>
+        public void Remove(string appId)
         {
-            RecentShortcutStorage.Delete(history);
+            //RecentShortcutStorage.Delete(history);
+            RecentShortcutStorage.Delete(appId);
         }
 
         /// <summary>
@@ -90,6 +91,7 @@ namespace LibTVRefCommonPortable.Models
                 recentShortcutInfo.ScreenshotPath = "screenshot.png";
                 recentShortcutInfo.StateDescriptions.Add("default", defaultStateDescription);
                 recentShortcutInfo.CurrentStateDescription = defaultStateDescription;
+                recentShortcutInfo.AppID = item.appID;
                 recentShortcutInfoList.Add(recentShortcutInfo);
             }
 

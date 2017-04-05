@@ -8,6 +8,11 @@
                 WidthRequest="320"
                 HeightRequest="180"
                 Opacity="0"/>
+        <Image x:Name="ThumnailDimLayer"
+                RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToView, ElementName=ButtonBox, Property=Width, Factor=1}"
+                RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToView, ElementName=ButtonBox, Property=Height, Factor=1}"
+                Opacity="0.99"
+                Source="img_tizen_home_list_dim_recent.png"/>
         <Image x:Name="ThumbnailImage"
                 RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToView, ElementName=ButtonBox, Property=Width, Factor=1}"
                 RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToView, ElementName=ButtonBox, Property=Height, Factor=1}"
@@ -33,11 +38,6 @@
                 Text="{Binding CurrentStateDescription.Label}"
                 TextColor="#FFFFFF"
                 FontSize="70"/>
-        <Image x:Name="ThumnailDimLayer"
-                RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToView, ElementName=ButtonBox, Property=Width, Factor=1}"
-                RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToView, ElementName=ButtonBox, Property=Height, Factor=1}"
-                Opacity="0.99"
-                Source="img_tizen_home_list_dim_recent.png"/>
         <Button x:Name="ButtonFocusArea"
                 RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToView, ElementName=ButtonBox, Property=Width, Factor=1}"
                 RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToView, ElementName=ButtonBox, Property=Height, Factor=1}"

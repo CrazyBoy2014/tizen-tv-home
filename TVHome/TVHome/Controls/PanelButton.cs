@@ -54,6 +54,16 @@ namespace TVHome.Controls
         public ICommand OnUnpinCommand { get; set; }
 
         /// <summary>
+        /// A Command will be executed the recent is removed.
+        /// </summary>
+        public ICommand OnClearCommand { get; set; }
+
+        /// <summary>
+        /// A Command will be executed the all recent are cleared.
+        /// </summary>
+        public ICommand OnClearAllCommand { get; set; }
+
+        /// <summary>
         /// Handles Button Focused event
         /// </summary>
         /// <param name="sender">The source of the event</param>

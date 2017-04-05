@@ -44,14 +44,5 @@ namespace LibTVRefCommonPortable.Utils
         {
             get;
         }
-
-        /// <summary>
-        /// A instance of the SettingShortcutController
-        /// </summary>
-        /// <see cref="SettingShortcutController"/>
-        SettingShortcutController SettingShortcutControllerInstance
-        {
-            get;
-        }
     }
 }

@@ -88,6 +88,8 @@ namespace TVHome.ViewModels
 
         public Command OnMoveCommand { get; set; }
         public Command OnUnpinCommand { get; set; }
+        public Command OnClearCommand { get; set; }
+        public Command OnClearAllCommand { get; set; }
 
         /// <summary>
         /// Gets or set CurrentStatus of HomeStatus
@@ -199,6 +201,16 @@ namespace TVHome.ViewModels
             {
                 UnpinAppShortcutInfo(appId);
             });
+
+            OnClearCommand = new Command<string>((appId) =>
+            {
+                RemoveRecentApplication(appId);
+            });
+
+            OnClearAllCommand = new Command(() =>
+            {
+                ClearAllRecentApplications();
+            });
         }
 
         /// <summary>
@@ -305,7 +317,34 @@ namespace TVHome.ViewModels
         /// </summary>
         private void MakeSettingsButtons()
         {
-            SettingsList = TVHomeImpl.GetInstance.SettingShortcutControllerInstance.GetList();
+            string[] ShortCutLabel = { "Settings", "Brightness", "Contrast", "Color", "Tint" };
+
+            List<ShortcutInfo> TempList = new List<ShortcutInfo>();
+            for (int i = 0; i < ShortCutLabel.Length; i++)
+            {
+                ShortcutInfo shortcutInfo = new SettingShortcutInfo()
+                {
+                    StateDescriptions =
+                    {
+                        {
+                            "default",
+                            new StateDescription
+                            {
+                                Label = ShortCutLabel[i],
+                                IconPath = "ic_tizen_home_menu_settings_normal.png",
+                                Action = new AppControlAction()
+                                {
+                                    AppID = "org.tizen.settings"
+                                }
+                            }
+                        },
+                    },
+                };
+                shortcutInfo.UpdateState();
+                TempList.Add(shortcutInfo);
+            }
+
+            SettingsList = TempList;
             OnPropertyChanged("SettingsList");
         }
 
@@ -326,6 +365,24 @@ namespace TVHome.ViewModels
             }
 
             OnPropertyChanged("IsShowNoRecentContents");
+        }
+
+        /// <summary>
+        /// Clears all recent applications and updates the list to Recent SubPanel
+        /// </summary>
+        private void ClearAllRecentApplications()
+        {
+            TVHomeImpl.GetInstance.RecentShortcutControllerInstance.RemoveAll();
+            MakeRecentButtons();
+        }
+
+        /// <summary>
+        /// Removes specified recent application and updates the list to Recent SubPanel
+        /// </summary>
+        private void RemoveRecentApplication(string appId)
+        {
+            TVHomeImpl.GetInstance.RecentShortcutControllerInstance.Remove(appId);
+            MakeRecentButtons();
         }
 
         /// <summary>

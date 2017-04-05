@@ -47,13 +47,11 @@
   <ItemGroup>
     <Compile Include="Ports\AppControlPort.cs" />
     <Compile Include="Ports\ApplicationManagerPort.cs" />
-    <Compile Include="Ports\BTModulePort.cs" />
     <Compile Include="Ports\DbgPort.cs" />
     <Compile Include="Ports\WindowPort.cs" />
     <Compile Include="Ports\FileSystemPort.cs" />
     <Compile Include="Ports\FileSystemWatcherPort.cs" />
     <Compile Include="Ports\PackageManagerPort.cs" />
-    <Compile Include="Ports\WifiModulePort.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

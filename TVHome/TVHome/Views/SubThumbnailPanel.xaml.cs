@@ -19,6 +19,9 @@ using TVHome.Controls;
 using LibTVRefCommonPortable.DataModels;
 using Xamarin.Forms;
 using System.Threading.Tasks;
+using Tizen.Xamarin.Forms.Extension;
+using LibTVRefCommonPortable.Utils;
+using System.Collections.Generic;
 
 namespace TVHome.Views
 {
@@ -27,6 +30,7 @@ namespace TVHome.Views
     /// </summary>
     public partial class SubThumbnailPanel : Panel
     {
+        private List<PanelButton> ButtonList;
         /// <summary>
         /// Identifies the ShowNoContentsInfo bindable property
         /// </summary>
@@ -48,6 +52,22 @@ namespace TVHome.Views
             InitializeComponent();
             isFocused = false;
             PropertyChanged += OnItemsSourcePropertyChanged;
+
+            ButtonList = new List<PanelButton>();
+
+            MessagingCenter.Subscribe<App>(this, "MenuKeyPressed", (sender) =>
+            {
+                if (isFocused)
+                {
+                    foreach (var item in ButtonList)
+                    {
+                        if (item.isFocused)
+                        {
+                            item.ShowContextPopup();
+                        }
+                    }
+                }
+            });
         }
 
         /// <summary>
@@ -78,7 +98,8 @@ namespace TVHome.Views
             }
 
             PanelButtonStack.Children.Clear();
-            foreach (ShortcutInfo item in ItemsSource)
+            ButtonList.Clear();
+            foreach (RecentShortcutInfo item in ItemsSource)
             {
                 PanelButton button = new SubPanelThumbnailButton();
                 button.View.BindingContext = item;
@@ -90,10 +111,27 @@ namespace TVHome.Views
                 {
                     item.DoAction();
                 });
+                button.OnClearCommand = new Command(() =>
+                {
+                    OnClearVMCommand.Execute(item.AppID);
+                });
+                button.OnClearAllCommand = new Command(() =>
+                {
+                    OnClearAllVMCommand.Execute("");
+                });
                 PanelButtonStack.Children.Add(button.View);
+                ButtonList.Add(button);
             }
 
-            HidePanel();
+            if (!isFocused)
+            {
+                HidePanel();
+            }
+            else
+            {
+                isFocused = false;
+                FocusPanel();
+            }
         }
 
         /// <summary>

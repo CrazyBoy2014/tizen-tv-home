@@ -16,6 +16,7 @@
 
 using System.Collections.Generic;
 using LibTVRefCommonPortable.DataModels;
+using Xamarin.Forms;
 
 namespace LibTVRefCommonPortable.Utils
 {
@@ -70,8 +71,10 @@ namespace LibTVRefCommonPortable.Utils
         /// A method deletes a Recent Shortcut.
         /// </summary>
         /// <param name="shortcut">A recent Shortcut</param>
-        public static void Delete(ShortcutInfo shortcut)
+        public static void Delete(string appId)
         {
+            IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
+            applicationManagerPort.DeleteRecentApplication(appId);
         }
 
         /// <summary>
@@ -79,6 +82,8 @@ namespace LibTVRefCommonPortable.Utils
         /// </summary>
         public static void DeleteAll()
         {
+            IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
+            applicationManagerPort.DeleteAllRecentApplication();
         }
     }
 }

@@ -57,6 +57,33 @@ namespace LibTVRefCommonTizen.Ports
         }
 
         /// <summary>
+        /// Clear all recent applications
+        /// </summary>
+        public void DeleteAllRecentApplication()
+        {
+            RecentApplicationControl.DeleteAll();
+        }
+
+        /// <summary>
+        /// Removes the specified application with the app ID
+        /// </summary>
+        /// <param name="appId">A application ID that is removed</param>
+        public void DeleteRecentApplication(string appId)
+        {
+            IEnumerable<RecentApplicationInfo> recentApps = ApplicationManager.GetRecentApplications();
+            string pkgId = PackageManager.GetPackageIdByApplicationId(appId);
+
+            foreach (var item in recentApps)
+            {
+                if (item.PackageId.Equals(pkgId))
+                {
+                    RecentApplicationControl controller = item.Controller;
+                    controller.Delete();
+                }
+            }
+        }
+
+        /// <summary>
         /// Gets the information of the recent applications
         /// </summary>
         /// <returns>The list of the recent applications</returns>

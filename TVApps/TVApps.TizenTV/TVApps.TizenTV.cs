@@ -135,8 +135,6 @@ namespace TVApps.TizenTV
             Xamarin.Forms.DependencyService.Register<Program>();
             Xamarin.Forms.DependencyService.Register<AppControlPort>();
             Xamarin.Forms.DependencyService.Register<PackageManagerPort>();
-            Xamarin.Forms.DependencyService.Register<WifiModulePort>();
-            Xamarin.Forms.DependencyService.Register<BTModulePort>();
             Xamarin.Forms.DependencyService.Register<FileSystemWatcherPort>();
             Xamarin.Forms.DependencyService.Register<ApplicationManagerPort>();
             Xamarin.Forms.DependencyService.Register<FileSystemPort>();

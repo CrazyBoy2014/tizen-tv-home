@@ -24,13 +24,56 @@ namespace TVHome.Controls
     /// </summary>
     public partial class SubPanelThumbnailButton : PanelButton
     {
+        private bool isPopupShowing = false;
         /// <summary>
         /// Constructor
         /// </summary>
         public SubPanelThumbnailButton()
         {
             InitializeComponent();
+            //InitializeLongTapGesture();
         }
+        /*
+        private void InitializeLongTapGesture()
+        {
+            var longTapGesture = new LongTapGestureRecognizer
+            {
+                Timeout = 0.5
+            };
+
+            var tapGesture = new TapGestureRecognizer
+            {
+                NumberOfTapsRequired = 1
+            };
+
+            tapGesture.Tapped += (sender, args) =>
+            {
+                if (!isMoveMode)
+                {
+                    if (OnClickedCommand != null)
+                    {
+                        OnClickedCommand.Execute("");
+                    }
+
+                    View.FadeTo(0.99, 300);
+                }
+                else
+                {
+                    OnMoveFinishedCommand.Execute("");
+                }
+            };
+
+            longTapGesture.TapCompleted += (sender, args) =>
+            {
+                ShowContextPopup();
+                //OnMoveFinishedCommand.Execute("");
+            };
+
+            View.GestureRecognizers.Add(longTapGesture);
+            //View.GestureRecognizers.Add(tapGesture);
+        }
+        */
+
 
         private void AnimationInitialize(object sender, EventArgs e)
         {
@@ -58,6 +101,8 @@ namespace TVHome.Controls
         /// <param name="e">The event that is occurred when button is focused</param>
         public override async void OnFocused(object sender, FocusEventArgs e)
         {
+            isFocused = true;
+
             if (OnFocusedCommand != null)
             {
                 OnFocusedCommand.Execute("");
@@ -90,6 +135,7 @@ namespace TVHome.Controls
         /// <param name="e">The event that is occurred when button is unfocused</param>
         public override async void OnUnfocused(object sender, FocusEventArgs e)
         {
+            isFocused = false;
             // Height, Width 확장 Animiation
             //var Animation = new Animation();
             //var viewHeightAnimation = new Animation(v => View.HeightRequest = v, 216, 180);
@@ -133,6 +179,11 @@ namespace TVHome.Controls
         /// </summary>
         public override void ShowContextPopup()
         {
+            if (isPopupShowing)
+            {
+                return;
+            }
+
             ContextPopup popup = new ContextPopup
             {
                 IsAutoHidingEnabled = true,
@@ -148,17 +199,23 @@ namespace TVHome.Controls
                 var ctxPopup = sender as ContextPopup;
                 if (ctxPopup.SelectedIndex == 0)
                 {
-                    OnMoveFinishedCommand.Execute("");
+                    OnClearCommand.Execute("");
                     ctxPopup.Dismiss();
                 }
                 else if (ctxPopup.SelectedIndex == 1)
                 {
-                    OnUnpinCommand.Execute("");
+                    OnClearAllCommand.Execute("");
                     ctxPopup.Dismiss();
                 }
             };
 
+            popup.Dismissed += (sender, args) =>
+            {
+                isPopupShowing = false;
+            };
+
             popup.Show(View);
+            isPopupShowing = true;
         }
     }
 }

@@ -68,6 +68,22 @@ namespace TVHome.Views
             set { SetValue(OnMoveVMCommandProperty, value); }
         }
 
+        public static readonly BindableProperty OnClearVMCommandProperty = BindableProperty.Create("OnClearVMCommand", typeof(ICommand), typeof(SubThumbnailPanel));
+
+        public ICommand OnClearVMCommand
+        {
+            get { return (ICommand)GetValue(OnClearVMCommandProperty); }
+            set { SetValue(OnClearVMCommandProperty, value); }
+        }
+
+        public static readonly BindableProperty OnClearAllVMCommandProperty = BindableProperty.Create("OnClearAllVMCommand", typeof(ICommand), typeof(SubThumbnailPanel));
+
+        public ICommand OnClearAllVMCommand
+        {
+            get { return (ICommand)GetValue(OnClearAllVMCommandProperty); }
+            set { SetValue(OnClearAllVMCommandProperty, value); }
+        }
+
         /// <summary>
         /// Identifies the ItemsSource bindable property
         /// </summary>

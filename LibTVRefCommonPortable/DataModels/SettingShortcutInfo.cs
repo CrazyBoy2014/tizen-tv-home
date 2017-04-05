@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2017 Samsung Electronics Co., Ltd
  *
  * Licensed under the Flora License, Version 1.1 (the "License");
@@ -18,20 +18,11 @@ using System;
 
 namespace LibTVRefCommonPortable.DataModels
 {
-    /// <summary>
-    /// A class represents the WiFi setting Shortcut.
-    /// </summary>
-    public class WiFiSettingShortcutInfo : ShortcutInfo
+    public class SettingShortcutInfo : ShortcutInfo
     {
-        /// <summary>
-        /// A method initializes the status of a Shortcut.
-        /// </summary>
         public override void UpdateState()
         {
-            // 1. Check Current WiFi Status.
-
-            // 2. Set Description
-            SetCurrentState("off");
+            SetCurrentState("default");
         }
     }
 }

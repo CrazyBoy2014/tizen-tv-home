@@ -32,6 +32,8 @@
                             RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
                             RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.89}"
                             OnFocusedCommand="{Binding SubPanelFocusedCommand}"
+                            OnClearVMCommand="{Binding OnClearCommand}"
+                            OnClearAllVMCommand="{Binding OnClearAllCommand}"
                             ItemsSource="{Binding RecentList}"
                             ShowNoContentsInfo="{Binding IsShowNoRecentContents}">
             </Views:SubThumbnailPanel>

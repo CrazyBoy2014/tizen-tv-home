@@ -37,27 +37,18 @@
   <ItemGroup>
     <Compile Include="DataModels\AppControlAction.cs" />
     <Compile Include="DataModels\AppShortcutInfo.cs" />
-    <Compile Include="DataModels\BTLaunchAction.cs" />
-    <Compile Include="DataModels\BTOffAction.cs" />
-    <Compile Include="DataModels\BTOnAction.cs" />
-    <Compile Include="DataModels\BTSettingShortcutInfo.cs" />
     <Compile Include="DataModels\CommandAction.cs" />
     <Compile Include="DataModels\FileSystemEventCustomArgs.cs" />
     <Compile Include="DataModels\HomeMenuAppShortcutInfo.cs" />
     <Compile Include="DataModels\IAction.cs" />
     <Compile Include="DataModels\MediaControlAction.cs" />
     <Compile Include="DataModels\RecentShortcutInfo.cs" />
+    <Compile Include="DataModels\SettingShortcutInfo.cs" />
     <Compile Include="DataModels\ShortcutInfo.cs" />
     <Compile Include="DataModels\StateDescription.cs" />
     <Compile Include="DataModels\WatcherType.cs" />
-    <Compile Include="DataModels\WiFiLaunchAction.cs" />
-    <Compile Include="DataModels\WiFiOffAction.cs" />
-    <Compile Include="DataModels\WiFiOnAction.cs" />
-    <Compile Include="DataModels\WiFiSettingShortcutInfo.cs" />
     <Compile Include="Models\AppShortcutController.cs" />
     <Compile Include="Models\RecentShortcutController.cs" />
-    <Compile Include="Models\SettingShortcutController.cs" />
-    <Compile Include="Models\SettingShortcutFactory.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Utils\AppControlUtils.cs" />
     <Compile Include="Utils\AppShortcutStorage.cs" />
@@ -68,18 +59,20 @@
     <Compile Include="Utils\IAppLifeControl.cs" />
     <Compile Include="Utils\IWindowAPIs.cs" />
     <Compile Include="Utils\IPlatformNotification.cs" />
-    <Compile Include="Utils\IBTAPIs.cs" />
     <Compile Include="Utils\IDebuggingAPIs.cs" />
     <Compile Include="Utils\IFileSystemAPIs.cs" />
     <Compile Include="Utils\IFileSystemWatcherAPIs.cs" />
     <Compile Include="Utils\IPackageManager.cs" />
     <Compile Include="Utils\ITVHome.cs" />
-    <Compile Include="Utils\IWifiAPIs.cs" />
     <Compile Include="Utils\PackageManagerUtils.cs" />
     <Compile Include="Utils\RecentShortcutStorage.cs" />
     <Compile Include="Utils\TVHomeImpl.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Reference Include="Tizen.Xamarin.Forms.Extension, Version=0.0.1.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Tizen.Xamarin.Forms.Extension.2.3.4-r214-001\lib\portable-win+net45+wp80+win81+wpa81\Tizen.Xamarin.Forms.Extension.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="Xamarin.Forms.Core, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\Xamarin.Forms.2.3.4.214-pre5\lib\portable-win+net45+wp80+win81+wpa81+MonoAndroid10+Xamarin.iOS10+xamarinmac20\Xamarin.Forms.Core.dll</HintPath>
       <Private>True</Private>

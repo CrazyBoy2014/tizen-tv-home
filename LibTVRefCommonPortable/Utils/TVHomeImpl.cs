@@ -77,17 +77,5 @@ namespace LibTVRefCommonPortable.Utils
                 return recentShortcutController;
             }
         }
-
-        /// <summary>
-        /// A instance of the SettingShortcutController
-        /// </summary>
-        private static readonly SettingShortcutController settingShortcutController = new SettingShortcutController();
-        public SettingShortcutController SettingShortcutControllerInstance
-        {
-            get
-            {
-                return settingShortcutController;
-            }
-        }
     }
 }
