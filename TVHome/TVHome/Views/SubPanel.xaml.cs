@@ -56,6 +56,20 @@ namespace TVHome.Views
             ButtonList = new List<PanelButton>();
             ButtonViewList = new List<View>();
             PropertyChanged += OnItemsSourcePropertyChanged;
+
+            MessagingCenter.Subscribe<App>(this, "MenuKeyPressed", (sender) =>
+            {
+                if (isFocused)
+                {
+                    foreach (var item in ButtonList)
+                    {
+                        if (item.isFocused)
+                        {
+                            item.ShowContextPopup();
+                        }
+                    }
+                }
+            });
         }
         /// <summary>
         /// A event handler for handling property changed event
@@ -104,6 +118,22 @@ namespace TVHome.Views
                                 MoveItemToLeft(index);
                             }
                         });
+
+                        button.OnMoveFinishedCommand = new Command(() =>
+                        {
+                            // TODO : This is triggered by LongTap event.
+                            isMoveMode = !isMoveMode;
+
+                            OnMoveCommand.Execute(isMoveMode);
+
+                            ChangeLayoutButtons(isMoveMode);
+                            button.ChangeMoveMode(isMoveMode);
+
+                            if (!isMoveMode)
+                            {
+                                OnMoveVMCommand.Execute(ButtonViewList);
+                            }
+                        });
                     }
                     ButtonList.Add(button);
                 }
@@ -119,24 +149,7 @@ namespace TVHome.Views
                 });
                 button.OnClickedCommand = new Command(() =>
                 {
-                    if (!(item is AppShortcutInfo))
-                    {
-                        item.DoAction();
-                        return;
-                    }
-
-                    // TODO : This is triggered by LongTap event.
-                    isMoveMode = !isMoveMode;
-
-                    OnMoveCommand.Execute(isMoveMode);
-
-                    ChangeLayoutButtons(isMoveMode);
-                    button.ChangeMoveMode(isMoveMode);
-
-                    if (!isMoveMode)
-                    {
-                        OnMoveVMCommand.Execute(ButtonViewList);
-                    }
+                    item.DoAction();
                 });
                 button.OnUnpinCommand = new Command(() =>
                 {
@@ -233,6 +246,25 @@ namespace TVHome.Views
             this.TranslateTo(0, -146, 300);
 #pragma warning restore CS4014
             await this.FadeTo(0.99, 300);
+        }
+
+        public void ChangeToDefaultMode()
+        {
+            if (isMoveMode)
+            {
+                isMoveMode = !isMoveMode;
+                OnMoveCommand.Execute(isMoveMode);
+                ChangeLayoutButtons(isMoveMode);
+
+                foreach (var item in ButtonList)
+                {
+                    if (item.isMoveMode)
+                    {
+                        item.ChangeMoveMode(isMoveMode);
+                        break;
+                    }
+                }
+            }
         }
 
         /// <summary>

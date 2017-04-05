@@ -18,6 +18,7 @@ using System;
 using System.Windows.Input;
 using LibTVRefCommonPortable.Utils;
 using Xamarin.Forms;
+using Tizen.Xamarin.Forms.Extension;
 
 namespace TVHome.Controls
 {
@@ -32,7 +33,67 @@ namespace TVHome.Controls
         public SubPanelButton()
         {
             InitializeComponent();
+            //InitializeLongTapGesture();
         }
+        /*
+        private void InitializeLongTapGesture()
+        {
+            var longTapGesture = new LongTapGestureRecognizer
+            {
+                Timeout = 0.5
+            };
+            longTapGesture.TapCompleted += (sender, args) =>
+            {
+                ShowContextPopup();
+            };
+
+            View.GestureRecognizers.Add(longTapGesture);
+        }
+        */
+        /// <summary>
+        /// A method for showing Context popup
+        /// </summary>
+        public override void ShowContextPopup()
+        {
+            if (isPopupShowing)
+            {
+                return;
+            }
+
+            ContextPopup popup = new ContextPopup
+            {
+                IsAutoHidingEnabled = true,
+                Orientation = ContextPopupOrientation.Vertical,
+                DirectionPriorities = new ContextPopupDirectionPriorities(ContextPopupDirection.Down, ContextPopupDirection.Up, ContextPopupDirection.Right, ContextPopupDirection.Left)
+            };
+
+            popup.Items.Add(new ContextPopupItem("UNPIN"));
+            popup.Items.Add(new ContextPopupItem("MOVE"));
+
+            popup.SelectedIndexChanged += (sender, args) =>
+            {
+                var ctxPopup = sender as ContextPopup;
+                if (ctxPopup.SelectedIndex == 0)
+                {
+                    OnUnpinCommand.Execute("");
+                    ctxPopup.Dismiss();
+                }
+                else if (ctxPopup.SelectedIndex == 1)
+                {
+                    OnMoveFinishedCommand.Execute("");
+                    ctxPopup.Dismiss();
+                }
+            };
+
+            popup.Dismissed += (sender, args) =>
+            {
+                isPopupShowing = false;
+            };
+
+            popup.Show(View);
+            isPopupShowing = true;
+        }
+
 
         /// <summary>
         /// Handles Button Clicked event
@@ -41,12 +102,19 @@ namespace TVHome.Controls
         /// <param name="e">The event that is occurred when button is clicked</param>
         public override async void OnClicked(object sender, EventArgs e)
         {
-            if (OnClickedCommand != null)
+            if (!isMoveMode)
             {
-                OnClickedCommand.Execute("");
-            }
+                if (OnClickedCommand != null)
+                {
+                    OnClickedCommand.Execute("");
+                }
 
-            await View.FadeTo(0.99, 300);
+                await View.FadeTo(0.99, 300);
+            }
+            else
+            {
+                OnMoveFinishedCommand.Execute("");
+            }
         }
 
         /// <summary>
@@ -108,6 +176,12 @@ namespace TVHome.Controls
         /// <param name="e">The event that is occurred when button is focused</param>
         public override async void OnFocused(object sender, FocusEventArgs e)
         {
+            isFocused = true;
+            if (isMoveMode)
+            {
+                return;
+            }
+
             if (OnFocusedCommand != null)
             {
                 OnFocusedCommand.Execute("");
@@ -127,6 +201,8 @@ namespace TVHome.Controls
         /// <param name="e">The event that is occurred when button is unfocused</param>
         public override async void OnUnfocused(object sender, FocusEventArgs e)
         {
+            isFocused = false;
+
             if (!isMoveMode)
             {
 #pragma warning disable CS4014

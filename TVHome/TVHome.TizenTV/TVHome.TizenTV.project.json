@@ -9,6 +9,7 @@
     "ElmSharp": "1.1.0-beta-018",
     "Microsoft.NETCore.App": "1.1.0",
     "Tizen.Library": "1.0.0-pre3",
+    "Tizen.Xamarin.Forms.Extension": "2.3.4-r214-001",
     "Xamarin.Forms": "2.3.4.214-pre5",
     "Xamarin.Forms.Platform.Tizen": "2.3.4-r214-002"
   },

@@ -170,10 +170,11 @@ namespace TVHome
         public void OnMenuKeyPressed()
         {
             DebuggingUtils.Dbg("\" Menu Key \" ");
-            MenuKeyListener.Invoke(this, new TVHomeEventArgs()
-            {
-                arg = "",
-            });
+            /* MenuKeyListener.Invoke(this, new TVHomeEventArgs()
+             {
+                 arg = "",
+             });*/
+            MessagingCenter.Send<App>(this, "MenuKeyPressed");
         }
 
         /// <summary>

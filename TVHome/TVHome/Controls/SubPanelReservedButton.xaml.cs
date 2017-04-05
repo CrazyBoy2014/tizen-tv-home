@@ -110,5 +110,12 @@ namespace TVHome.Controls
 
             View.TranslateTo(0, 0, 0);
         }
+
+        /// <summary>
+        /// A method for showing Context popup
+        /// </summary>
+        public override void ShowContextPopup()
+        {
+        }
     }
 }

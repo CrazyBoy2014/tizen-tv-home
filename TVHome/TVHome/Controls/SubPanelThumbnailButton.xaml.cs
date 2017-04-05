@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 using System;
+using Tizen.Xamarin.Forms.Extension;
 using Xamarin.Forms;
 
 namespace TVHome.Controls
@@ -125,6 +126,39 @@ namespace TVHome.Controls
         /// <param name="isMoveMode">A flag indicates whether the SubPanel is MoveMode or not</param>
         public override void ChangeLayoutOptions(bool isMoveMode)
         {
+        }
+
+        /// <summary>
+        /// A method for showing Context popup
+        /// </summary>
+        public override void ShowContextPopup()
+        {
+            ContextPopup popup = new ContextPopup
+            {
+                IsAutoHidingEnabled = true,
+                Orientation = ContextPopupOrientation.Vertical,
+                DirectionPriorities = new ContextPopupDirectionPriorities(ContextPopupDirection.Down, ContextPopupDirection.Up, ContextPopupDirection.Right, ContextPopupDirection.Left)
+            };
+
+            popup.Items.Add(new ContextPopupItem("REMOVE"));
+            popup.Items.Add(new ContextPopupItem("CLEAR ALL"));
+
+            popup.SelectedIndexChanged += (sender, args) =>
+            {
+                var ctxPopup = sender as ContextPopup;
+                if (ctxPopup.SelectedIndex == 0)
+                {
+                    OnMoveFinishedCommand.Execute("");
+                    ctxPopup.Dismiss();
+                }
+                else if (ctxPopup.SelectedIndex == 1)
+                {
+                    OnUnpinCommand.Execute("");
+                    ctxPopup.Dismiss();
+                }
+            };
+
+            popup.Show(View);
         }
     }
 }

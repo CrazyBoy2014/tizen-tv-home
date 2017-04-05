@@ -27,6 +27,7 @@ namespace TVHome.Controls
     public abstract class PanelButton : ViewCell
     {
         public bool isMoveMode;
+        public bool isFocused;
         /// <summary>
         /// A Command will be executed the button is focused.
         /// </summary>
@@ -41,6 +42,11 @@ namespace TVHome.Controls
         /// A Command will be executed the button is moved.
         /// </summary>
         public ICommand OnMoveCommand { get; set; }
+
+        /// <summary>
+        /// A Command will be executed when the button moving is finished
+        /// </summary>
+        public ICommand OnMoveFinishedCommand { get; set; }
 
         /// <summary>
         /// A Command will be executed the button is unpinned.
@@ -79,5 +85,10 @@ namespace TVHome.Controls
         /// </summary>
         /// <param name="isMoveMode">A flag indicates whether the SubPanel is MoveMode or not</param>
         public abstract void ChangeLayoutOptions(bool isMoveMode);
+
+        /// <summary>
+        /// A method for showing context popup
+        /// </summary>
+        public abstract void ShowContextPopup();
     }
 }

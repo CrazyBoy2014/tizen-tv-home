@@ -217,6 +217,11 @@ namespace TVHome.Views
         protected override bool OnBackButtonPressed()
         {
             ToggleIconified();
+
+            if (AppsSubPanel.isMoveMode)
+            {
+                AppsSubPanel.ChangeToDefaultMode();
+            }
             return true;
         }
     }

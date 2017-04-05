@@ -145,5 +145,12 @@ namespace TVHome.Controls
         public override void ChangeLayoutOptions(bool isMoveMode)
         {
         }
+
+        /// <summary>
+        /// A method for showing context popup
+        /// </summary>
+        public override void ShowContextPopup()
+        {
+        }
     }
 }
