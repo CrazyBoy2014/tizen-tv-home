@@ -27,6 +27,7 @@ namespace TVHome.Controls
     /// </summary>
     public partial class SubPanelButton : PanelButton
     {
+        private bool isPopupShowing = false;
         /// <summary>
         /// Constructor
         /// </summary>
