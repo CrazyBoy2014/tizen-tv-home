@@ -93,7 +93,7 @@ namespace LibTVRefCommonPortable.Models
                 IconPath = "ic_tizen_home_list_allapps_normal.png",
                 Action = new AppControlAction
                 {
-                    AppID = "org.tizen.example.TVApps.TizenTV",
+                    AppID = "org.tizen.xaapps",
                 }
             };
 

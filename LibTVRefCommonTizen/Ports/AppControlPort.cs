@@ -30,12 +30,12 @@ namespace LibTVRefCommonTizen.Ports
         /// The app ID of TV reference home application
         /// </summary>
         // TODO : change application later
-        public static string TVHomeAppID = "org.tizen.example.TVHome.TizenTV";
+        public static string TVHomeAppID = "org.tizen.xahome";
 
         /// <summary>
         /// The app ID of TV reference apps-tray application
         /// </summary>
-        public static string TVAppsAppID = "org.tizen.example.TVApps.TizenTV";
+        public static string TVAppsAppID = "org.tizen.xaapps";
 
         /// <summary>
         /// Represents the operation to be performed between TVHome and TVApps

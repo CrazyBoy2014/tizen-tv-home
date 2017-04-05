@@ -35,7 +35,7 @@ namespace LibTVRefCommonPortable.Utils
         /// A storage path.
         /// </summary>
         // TODO : Make this working properly, a accessing below directory is not permitted.
-        // private String storagePath = "/home/owner/apps_rw/TVHome.TizenTV/res/pinned_apps_info.xml";
+        // private String storagePath = "/home/owner/apps_rw/xahome/res/pinned_apps_info.xml";
         private static String storagePath = "/opt/usr/home/owner/share/pinned_apps_info.xml";
 
         /// <summary>

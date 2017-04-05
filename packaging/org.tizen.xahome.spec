@@ -41,7 +41,7 @@ This is a container package which have preload TPK files
 
 %install
 mkdir -p %{buildroot}/%{preload_tpk_path}
-install TVHome/TVHome.TizenTV/bin/Debug/TVHome.TizenTV.tpk %{buildroot}/%{preload_tpk_path}/
+install xahome/xahome/bin/Debug/xahome.tpk %{buildroot}/%{preload_tpk_path}/
 #install --directory %{buildroot}%{_prefix}/lib/%{_servicedir}
 #install -m 0644 %{SOURCE1} %{buildroot}%{_prefix}/lib/%{_sysuserdir}
 #install -m 0644 %{SOURCE2} %{buildroot}%{_prefix}/lib/%{_sysuserdir}
