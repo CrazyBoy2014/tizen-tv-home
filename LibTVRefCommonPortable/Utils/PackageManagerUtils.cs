@@ -43,14 +43,14 @@ namespace LibTVRefCommonPortable.Utils
         /// </summary>
         /// <param name="pkgID">A package ID</param>
         /// <returns>A package label</returns>
-        public static string GetPackageID(string pkgID)
+        public static string GetPackageLabel(string pkgID)
         {
             if (DependencyService.Get<IPackageManager>() == null)
             {
-                return "";
+                return null;
             }
 
-            return DependencyService.Get<IPackageManager>().GetPackageID(pkgID);
+            return DependencyService.Get<IPackageManager>().GetPackageLabel(pkgID);
         }
 
         /// <summary>

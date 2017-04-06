@@ -79,6 +79,24 @@ namespace TVApps.ViewModels
         }
 
         /// <summary>
+        /// Gets or sets the app label to display at the delete popup
+        /// </summary>
+        public string DeletePopupAppLabel
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// Gets or sets whether delete popup is displayed
+        /// </summary>
+        public bool IsEnabledDeletePopup
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
         /// A command will be executed if the cancel button in FooterDeleteStatus is clicked
         /// </summary>
         /// <see cref="FooterDeleteStatus"/>
@@ -113,6 +131,11 @@ namespace TVApps.ViewModels
         /// </summary>
         /// <see cref="AppsStatus"/>
         public AppsStatus CurrentStatus { get; private set; }
+
+        /// <summary>
+        /// A command will be executed if the button of the delete popup is clicked
+        /// </summary>
+        public Command DeletePopupCommand { get; set; }
 
         /// <summary>
         /// Gets and Sets current sorting option of AppsHolder
@@ -223,6 +246,56 @@ namespace TVApps.ViewModels
                 }
             });
 
+            DeletePopupCommand = new Command<Dictionary<string, string>>(async (arg) =>
+            {
+                string answer;
+                if (!arg.TryGetValue("answer", out answer))
+                {
+                    DebuggingUtils.Err("Failed to get delete popup answer");
+
+                    IsEnabledDeletePopup = false;
+                    OnPropertyChanged("IsEnabledDeletePopup");
+
+                    return;
+                }
+
+                DebuggingUtils.Dbg("DeletePopup answer : " + answer);
+                if (answer.Equals("no"))
+                {
+                    IsEnabledDeletePopup = false;
+                    OnPropertyChanged("IsEnabledDeletePopup");
+
+                    return;
+                }
+
+                string appLabel;
+                if (!arg.TryGetValue("AppLabel", out appLabel))
+                {
+                    DebuggingUtils.Err("Failed to get the app label to delete");
+
+                    IsEnabledDeletePopup = false;
+                    OnPropertyChanged("IsEnabledDeletePopup");
+
+                    return;
+                }
+
+                string appId = await ApplicationManagerUtils.GetAppIDbyAppLabel(appLabel);
+                if (appId == null)
+                {
+                    DebuggingUtils.Err("Failed to get the app ID by app label : " + appLabel);
+
+                    IsEnabledDeletePopup = false;
+                    OnPropertyChanged("IsEnabledDeletePopup");
+
+                    return;
+                }
+
+                appsHolder.DeleteApp(appId);
+
+                IsEnabledDeletePopup = false;
+                OnPropertyChanged("IsEnabledDeletePopup");
+            });
+
             App.SetPinAppRequestListener((s, e) =>
             {
                 // TODO : check concurrency
@@ -252,7 +325,7 @@ namespace TVApps.ViewModels
 
             MessagingCenter.Subscribe<AppShortcutInfo, string>(this, "OptionMenuDelete", (sender, arg) =>
             {
-                appsHolder.DeleteApp(arg);
+                appsHolder.CheckDeleteApp(arg);
             });
 
             TVHomeImpl.GetInstance.AppShortcutControllerInstance.AddFileSystemChangedListener((sender, arg) =>
@@ -293,6 +366,19 @@ namespace TVApps.ViewModels
             CurrentStatus = newStatus;
             appsHolder.UpdateStateDescription(CurrentStatus);
             OnPropertyChanged("CurrentStatus");
+        }
+
+        /// <summary>
+        /// Show the delete popup
+        /// </summary>
+        /// <param name="appLabel">The app label to display at the delete popup</param>
+        public void ShowDeletePopup(string appLabel)
+        {
+            DeletePopupAppLabel = appLabel;
+            OnPropertyChanged("DeletePopupAppLabel");
+
+            IsEnabledDeletePopup = true;
+            OnPropertyChanged("IsEnabledDeletePopup");
         }
 
         /// <summary>

@@ -234,5 +234,25 @@ namespace LibTVRefCommonTizen.Ports
                 return false;
             }
         }
+
+        /// <summary>
+        /// Gets the app ID by the app label
+        /// </summary>
+        /// <param name="appLabel">the app label to get</param>
+        /// <returns>the app ID of the app label</returns>
+        public async Task<string> GetAppIDbyAppLabel(string appLabel)
+        {
+            IEnumerable<ApplicationInfo> installedList = await ApplicationManager.GetInstalledApplicationsAsync();
+
+            foreach(var app in installedList)
+            {
+                if (app.Label.Equals(appLabel))
+                {
+                    return app.ApplicationId;
+                }
+            }
+
+            return null;
+        }
     }
 }

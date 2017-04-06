@@ -128,7 +128,7 @@ namespace TVApps.ViewModels
                         NextStateDescription = AppsStatus.Delete.ToString().ToLower(),
                         Command = new Command<string>((key) =>
                         {
-                            DeleteApp(key);
+                            CheckDeleteApp(key);
                         }),
                         CommandParameter = item.AppID
                     }
@@ -247,9 +247,9 @@ namespace TVApps.ViewModels
         /// If application is pinned, removes in PinnedApps
         /// </summary>
         /// <param name="appID">The ID of application for deleting</param>
-        public void DeleteApp(string appID)
+        public void CheckDeleteApp(string appID)
         {
-            DebuggingUtils.Dbg("Delete, " + appID);
+            DebuggingUtils.Dbg("check that the app( " + appID + ") can be deleted");
 
             if (!ApplicationManagerUtils.GetAppInfoRemovable(appID))
             {
@@ -257,8 +257,15 @@ namespace TVApps.ViewModels
                 return;
             }
 
-            // TODO : popup
+            string appLabel = null;
+            if (ApplicationManagerUtils.GetInstalledApplication(appID).TryGetValue("Label", out appLabel))
+            {
+                ViewModel.ShowDeletePopup(appLabel);
+            }
+        }
 
+        public void DeleteApp(string appID)
+        {
             // if the app to be deleted is pinned, remove the app in the pinned apps list
             string pkgID = PackageManagerUtils.GetPackageIDByAppID(appID);
             if (pkgID == null)

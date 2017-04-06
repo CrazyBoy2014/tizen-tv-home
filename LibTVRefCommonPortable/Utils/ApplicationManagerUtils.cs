@@ -71,5 +71,20 @@ namespace LibTVRefCommonPortable.Utils
 
             return DependencyService.Get<IApplicationManagerAPIs>().GetAppInfoRemovable(appID);
         }
+
+        /// <summary>
+        /// Gets the app ID by the app label
+        /// </summary>
+        /// <param name="appLabel">the app label to get</param>
+        /// <returns>the app ID of the app label</returns>
+        public static Task<string> GetAppIDbyAppLabel(string appLabel)
+        {
+            if (DependencyService.Get<IApplicationManagerAPIs>() == null)
+            {
+                return null;
+            }
+
+            return DependencyService.Get<IApplicationManagerAPIs>().GetAppIDbyAppLabel(appLabel);
+        }
     }
 }

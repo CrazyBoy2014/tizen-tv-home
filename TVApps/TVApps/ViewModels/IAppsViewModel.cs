@@ -37,5 +37,11 @@ namespace TVApps.ViewModels
         /// </summary>
         /// <param name="newStatus">The next status name</param>
         void ChangeCurrentStatus(AppsStatus newStatus);
+
+        /// <summary>
+        /// Show delete popup
+        /// </summary>
+        /// <param name="appLabel">The app label to display</param>
+        void ShowDeletePopup(string appLabel);
     }
 }

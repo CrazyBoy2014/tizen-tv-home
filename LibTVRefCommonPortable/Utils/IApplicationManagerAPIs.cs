@@ -101,5 +101,12 @@ namespace LibTVRefCommonPortable.Utils
         /// <param name="appID">The app ID to get</param>
         /// <returns>If the application is removable, true; otherwise, false</returns>
         bool GetAppInfoRemovable(string appID);
+
+        /// <summary>
+        /// Gets the app ID by the app label
+        /// </summary>
+        /// <param name="appLabel">the app label to get</param>
+        /// <returns>the app ID of the app label</returns>
+        Task<string> GetAppIDbyAppLabel(string appLabel);
     }
 }

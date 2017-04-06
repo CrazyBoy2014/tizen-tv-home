@@ -21,6 +21,8 @@ using System.ComponentModel;
 using LibTVRefCommonPortable.Utils;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Windows.Input;
+using System.Collections.Generic;
 
 namespace TVApps.Views
 {
@@ -41,6 +43,48 @@ namespace TVApps.Views
         {
             get { return (AppsStatus)GetValue(CurrentStatusProperty); }
             set { SetValue(CurrentStatusProperty, value); }
+        }
+
+        /// <summary>
+        /// Identifies the app label bindable property
+        /// </summary>
+        public static readonly BindableProperty DeletePopupAppLabelProperty = BindableProperty.Create("DeletePopupAppLabel", typeof(string), typeof(MainPage), default(string));
+
+        /// <summary>
+        /// Gets or sets the app label to display at the delete popup
+        /// </summary>
+        public string DeletePopupAppLabel
+        {
+            get { return (string)GetValue(DeletePopupAppLabelProperty); }
+            set { SetValue(DeletePopupAppLabelProperty, value); }
+        }
+
+        /// <summary>
+        /// Identifies the delete popup visibility bindable property
+        /// </summary>
+        public static readonly BindableProperty IsEnabledDeletePopupProperty = BindableProperty.Create("IsEnabledDeletePopup", typeof(bool), typeof(MainPage), default(bool));
+
+        /// <summary>
+        /// Gets or sets whether delete popup is displayed
+        /// </summary>
+        public bool IsEnabledDeletePopup
+        {
+            get { return (bool)GetValue(IsEnabledDeletePopupProperty); }
+            set { SetValue(IsEnabledDeletePopupProperty, value); }
+        }
+
+        /// <summary>
+        /// Identifies the delete popup command bindable property
+        /// </summary>
+        public static readonly BindableProperty DeletePopupCommandProperty = BindableProperty.Create("DeletePopupCommand", typeof(Command), typeof(MainPage), default(Command));
+
+        /// <summary>
+        /// A command will be executed if the button of the delete popup is clicked
+        /// </summary>
+        public ICommand DeletePopupCommand
+        {
+            get { return (ICommand)GetValue(DeletePopupCommandProperty); }
+            set { SetValue(DeletePopupCommandProperty, value); }
         }
 
         /*
@@ -131,11 +175,22 @@ namespace TVApps.Views
         /// </summary>
         /// <param name="sender">The source of the event</param>
         /// <param name="e">The event that is occurred when property of MainPage is changed</param>
-        private void MainPagePropertyChanged(object sender, PropertyChangedEventArgs e)
+        private async void MainPagePropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName.CompareTo("CurrentStatus") == 0)
+            if (e.PropertyName.Equals("CurrentStatus"))
             {
                 SetCurrentStatus(CurrentStatus);
+            }
+            else if (e.PropertyName.Equals("IsEnabledDeletePopup"))
+            {
+                if (IsEnabledDeletePopup)
+                {
+                    bool answer = await DisplayAlert(DeletePopupAppLabel, "Do you want to delete?", "YES", "NO");
+                    Dictionary<string, string> ret = new Dictionary<string, string>();
+                    ret.Add("AppLabel", DeletePopupAppLabel);
+                    ret.Add("answer", answer ? "yes" : "no");
+                    DeletePopupCommand?.Execute(ret);
+                }
             }
         }
 

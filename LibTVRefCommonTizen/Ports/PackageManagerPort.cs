@@ -129,11 +129,11 @@ namespace LibTVRefCommonTizen.Ports
         }
 
         /// <summary>
-        /// Gets the package information for the given package
+        /// Gets the package label for the given package
         /// </summary>
         /// <param name="pkgID">The ID of the package</param>
-        /// <returns>The package name for the given package ID</returns>
-        public string GetPackageID(string pkgID)
+        /// <returns>The package label for the given package ID</returns>
+        public string GetPackageLabel(string pkgID)
         {
             try
             {

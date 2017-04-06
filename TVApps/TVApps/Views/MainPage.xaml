@@ -6,7 +6,10 @@
              xmlns:Views="clr-namespace:TVApps.Views"
              x:Class="TVApps.Views.MainPage"
              BackgroundColor="#000000"
-             CurrentStatus="{Binding CurrentStatus}">
+             CurrentStatus="{Binding CurrentStatus}"
+             IsEnabledDeletePopup="{Binding IsEnabledDeletePopup}"
+             DeletePopupAppLabel="{Binding DeletePopupAppLabel}"
+             DeletePopupCommand="{Binding DeletePopupCommand}">
   <ContentPage.BindingContext>
     <ViewModels:MainPageViewModel />
   </ContentPage.BindingContext>
