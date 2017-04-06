@@ -150,7 +150,7 @@ namespace LibTVRefCommonTizen.Ports
             }
             catch (Exception exception)
             {
-                DbgPort.E("Exception " + appID + " :" + exception.Message);
+                DbgPort.E("Failed to get the installed application(" + appID + ") :" + exception.Message);
                 return null;
             }
 
@@ -203,8 +203,35 @@ namespace LibTVRefCommonTizen.Ports
             }
             catch (Exception exception)
             {
-                DbgPort.E(exception.Message);
+                DbgPort.E("Failed to get the all installed applications : " + exception.Message);
                 return null;
+            }
+        }
+
+        /// <summary>
+        /// Checks whether application is removable
+        /// </summary>
+        /// <param name="appID">The app ID to get</param>
+        /// <returns>If the application is removable, true; otherwise, false</returns>
+        public bool GetAppInfoRemovable(string appID)
+        {
+            ApplicationInfo appInfo = null;
+
+            try
+            {
+                appInfo = ApplicationManager.GetInstalledApplication(appID);
+                if (appInfo == null)
+                {
+                    DbgPort.D("Failed to get the installed application(" + appID +")");
+                    return false;
+                }
+
+                return !appInfo.IsPreload;
+            }
+            catch (Exception exception)
+            {
+                DbgPort.E("Failed to get the installed application(" + appID + ") :" + exception.Message);
+                return false;
             }
         }
     }

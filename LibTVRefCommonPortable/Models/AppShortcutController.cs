@@ -45,10 +45,9 @@ namespace LibTVRefCommonPortable.Models
         /// <returns>A installed app list.</returns>
         public async Task<IEnumerable<AppShortcutInfo>> GetInstalledApps()
         {
-            IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
             List<AppShortcutInfo> appShortcutInfoList = new List<AppShortcutInfo>();
 
-            var installedAppList = await applicationManagerPort.GetAllInstalledApplication();
+            var installedAppList = await ApplicationManagerUtils.GetAllInstalledApplication();
 
             foreach (KeyValuePair<string, string[]> item in installedAppList)
             {
@@ -64,6 +63,7 @@ namespace LibTVRefCommonPortable.Models
 
                 var appShortcutInfo = new AppShortcutInfo()
                 {
+                    IsRemovable = ApplicationManagerUtils.GetAppInfoRemovable(item.Key),
                     // TODO : Fill these correctly by using Tizen Device APIs
                     Installed = DateUtils.GetRandomDate(),
                     LastUsed = DateUtils.GetRandomDate(),
@@ -160,14 +160,13 @@ namespace LibTVRefCommonPortable.Models
         /// <returns>A Pinned App Shortcut list.</returns>
         private async Task<List<ShortcutInfo>> GetPinnedApps()
         {
-            IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
             IEnumerable<AppShortcutInfo> pinned_apps_info = await AppShortcutStorage.Read();
 
             List<ShortcutInfo> returnPinnedAppsInfo = new List<ShortcutInfo>();
 
             foreach (AppShortcutInfo appShortcutInfo in pinned_apps_info)
             {
-                Dictionary<string, string> appInfo = applicationManagerPort.GetInstalledApplication(appShortcutInfo.AppID);
+                Dictionary<string, string> appInfo = ApplicationManagerUtils.GetInstalledApplication(appShortcutInfo.AppID);
 
                 if (appInfo == null)
                 {

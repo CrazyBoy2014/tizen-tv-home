@@ -24,7 +24,7 @@ namespace LibTVRefCommonPortable.DataModels
     public class RecentShortcutInfo : ShortcutInfo
     {
         /// <summary>
-        /// A application ID
+        /// An application ID
         /// </summary>
         public string AppID { get; set; }
         /// <summary>

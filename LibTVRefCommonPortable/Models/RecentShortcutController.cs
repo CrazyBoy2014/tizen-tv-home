@@ -70,10 +70,9 @@ namespace LibTVRefCommonPortable.Models
         /// <returns>A Recent Shortcut list.</returns>
         public IEnumerable<RecentShortcutInfo> GetList()
         {
-            IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
             List<RecentShortcutInfo> recentShortcutInfoList = new List<RecentShortcutInfo>();
 
-            var recentApps = applicationManagerPort.GetRecentApplications();
+            var recentApps = ApplicationManagerUtils.GetRecentApplications();
             foreach (var item in recentApps)
             {
                 var defaultStateDescription = new StateDescription()

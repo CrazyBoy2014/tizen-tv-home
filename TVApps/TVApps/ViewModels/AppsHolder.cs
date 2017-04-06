@@ -251,6 +251,12 @@ namespace TVApps.ViewModels
         {
             DebuggingUtils.Dbg("Delete, " + appID);
 
+            if (!ApplicationManagerUtils.GetAppInfoRemovable(appID))
+            {
+                DebuggingUtils.Dbg("This app is not removable : " + appID);
+                return;
+            }
+
             // TODO : popup
 
             // if the app to be deleted is pinned, remove the app in the pinned apps list
@@ -262,8 +268,8 @@ namespace TVApps.ViewModels
                 return;
             }
 
-            List<string> removableAppsList = PackageManagerUtils.GetApplicationsByPkgID(pkgID);
-            if (removableAppsList == null || removableAppsList.Count == 0)
+            List<string> appsList = PackageManagerUtils.GetApplicationsByPkgID(pkgID);
+            if (appsList == null || appsList.Count == 0)
             {
                 DebuggingUtils.Err("Failed to get the apps list by package ID(" + pkgID + ")");
 
@@ -287,7 +293,7 @@ namespace TVApps.ViewModels
                     DebuggingUtils.Dbg("- " + item.AppID);
                 }
 
-                RemovePinnedApp(removableAppsList);
+                RemovePinnedApp(appsList);
                 RefreshApps();
             }
         }
@@ -348,6 +354,11 @@ namespace TVApps.ViewModels
 
                         break;
                     case AppsStatus.Delete:
+                        if (!item.IsRemovable)
+                        {
+                            item.IsDim = true;
+                        }
+
                         item.IsChecked = false;
                         break;
                 }

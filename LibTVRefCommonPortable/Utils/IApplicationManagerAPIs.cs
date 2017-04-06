@@ -85,14 +85,21 @@ namespace LibTVRefCommonPortable.Utils
         /// <returns>A installed application information</returns>
         Dictionary<string, string> GetInstalledApplication(string applicationId);
 
-	/// <summary>
-	/// A method for removing all recent applications
-	/// </summary>
+        /// <summary>
+        /// A method for removing all recent applications
+        /// </summary>
         void DeleteAllRecentApplication();
 
-	/// <summary>
-	/// A method for removing the specified recent application
-	/// </summary>
+        /// <summary>
+        /// A method for removing the specified recent application
+        /// </summary>
         void DeleteRecentApplication(string appId);
+
+        /// <summary>
+        /// Checks whether application is removable
+        /// </summary>
+        /// <param name="appID">The app ID to get</param>
+        /// <returns>If the application is removable, true; otherwise, false</returns>
+        bool GetAppInfoRemovable(string appID);
     }
 }
