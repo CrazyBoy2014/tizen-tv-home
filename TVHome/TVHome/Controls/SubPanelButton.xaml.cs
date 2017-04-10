@@ -27,15 +27,35 @@ namespace TVHome.Controls
     /// </summary>
     public partial class SubPanelButton : PanelButton
     {
+        /// <summary>
+        /// A flag which enable showing a popup
+        /// </summary>
         private bool isPopupShowing = false;
+
+        /// <summary>
+        /// SubPanel icon's transition height value when it focused.
+        /// </summary>
+        private int selectTransitionHeight = SizeUtils.GetHeightSize(22);
+
+        /// <summary>
+        /// SubPanel icon's transition height value when it focused.
+        /// </summary>
+        private int moveTransitionHeight = SizeUtils.GetHeightSize(130);
+
         /// <summary>
         /// Constructor
         /// </summary>
         public SubPanelButton()
         {
             InitializeComponent();
+
+            ButtonBox.WidthRequest = SizeUtils.GetWidthSize(236);
+            ButtonBox.HeightRequest = SizeUtils.GetHeightSize(240);
+            ButtonTitle.FontSize = SizeUtils.GetFontSize(26);
+
             //InitializeLongTapGesture();
         }
+
         /*
         private void InitializeLongTapGesture()
         {
@@ -128,7 +148,7 @@ namespace TVHome.Controls
             if (moveMode)
             {
                 ButtonTitle.FadeTo(0, 300);
-                View.TranslateTo(0, -130, 300);
+                View.TranslateTo(0, -moveTransitionHeight, 300);
                 ButtonImage.ScaleTo(1, 300);
                 isMoveMode = true;
 
@@ -139,6 +159,7 @@ namespace TVHome.Controls
                     LeftBtnImg.FadeTo(0, 300);
                     await RightBtnImg.FadeTo(0, 300);
                 }
+
                 LeftBtnImg.FadeTo(1, 300);
                 await RightBtnImg.FadeTo(1, 300);
             }
@@ -190,7 +211,7 @@ namespace TVHome.Controls
 
 #pragma warning disable CS4014
             ButtonTitle.FadeTo(0.99, 300);
-            ButtonTitle.TranslateTo(0, 22, 300);
+            ButtonTitle.TranslateTo(0, selectTransitionHeight, 300);
 #pragma warning restore CS4014
             await ButtonImage.ScaleTo(1.3, 300);
         }

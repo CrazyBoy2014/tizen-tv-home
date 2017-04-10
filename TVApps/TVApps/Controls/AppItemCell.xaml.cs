@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+using LibTVRefCommonPortable.Utils;
 using System;
 using System.ComponentModel;
 using System.Windows.Input;
@@ -116,15 +117,42 @@ namespace TVApps.Controls
         }
 
         /// <summary>
+        /// 2 px height size
+        /// </summary>
+        private int height2 = SizeUtils.GetHeightSize(2);
+
+        /// <summary>
+        /// 28 px height size
+        /// </summary>
+        private int height28 = SizeUtils.GetHeightSize(28);
+
+        /// <summary>
+        /// 90 px height size
+        /// </summary>
+        private int height90 = SizeUtils.GetHeightSize(90);
+
+        /// <summary>
+        /// 144 px height size
+        /// </summary>
+        private int height144 = SizeUtils.GetHeightSize(144);
+
+        /// <summary>
         /// A constructor
         /// Adds PropertyChanged event handler
         /// </summary>
         public AppItemCell()
         {
             InitializeComponent();
+
+            // TODO : set proper size
+            IconLayout.WidthRequest = SizeUtils.GetWidthSize(240);
+            // TODO : set proper size
+            IconLayout.HeightRequest = SizeUtils.GetHeightSize(342);
+            ButtonTitle.FontSize = SizeUtils.GetFontSize(28);
+
+            ButtonTitle.PropertyChanged += ButtonTitlePropertyChanged;
             OptionMenuPinToggleButton.Text = IsPinned ? "UNPIN" : "PIN";
             PropertyChanged += AppItemCellPropertyChanged;
-            ButtonTitle.PropertyChanged += ButtonTitlePropertyChanged;
         }
 
         /// <summary>
@@ -159,10 +187,10 @@ namespace TVApps.Controls
                     finished: (a, b) =>
                     {
                         ButtonImage.ScaleTo(1.32, 150);
-                        TextArea.TranslateTo(0.0, 28.0, 150);
+                        TextArea.TranslateTo(0.0, height28, 150);
                         CheckImage.FadeTo((IsChecked) ? 0.99 : 0.0, 150);
                         DimImage.FadeTo((IsChecked) ? 0.99 : 0.0, 150);
-                        DimImage.TranslateTo(0.0, (IsChecked) ? 2.0 : 0.0, 150);
+                        DimImage.TranslateTo(0.0, (IsChecked) ? height2 : 0.0, 150);
                         DimImage.ScaleTo((IsChecked) ? 1.32 : 0.0, 300);
                     });
                 }
@@ -170,7 +198,7 @@ namespace TVApps.Controls
                 {
                     CheckImage.FadeTo((IsChecked) ? 0.99 : 0.0, 300);
                     DimImage.FadeTo((IsChecked) ? 0.99 : 0.0, 300);
-                    DimImage.TranslateTo(0.0, (IsChecked) ? 2.0 : 0.0, 300);
+                    DimImage.TranslateTo(0.0, (IsChecked) ? height2 : 0.0, 300);
                     DimImage.ScaleTo((IsChecked) ? 1.32 : 0.0, 300);
                 }
 
@@ -194,8 +222,8 @@ namespace TVApps.Controls
         public void ChangeIconSize(IconSize size)
         {
             ButtonImage.ScaleTo((size == IconSize.Normal) ? 1.0 : 1.32, 50);
-            ButtonImage.TranslateTo(0.0, (size == IconSize.Normal) ? 0.0 : 2, 100);
-            TextArea.TranslateTo(0.0, (size == IconSize.Normal) ? 0.0 : 28, 50);
+            ButtonImage.TranslateTo(0.0, (size == IconSize.Normal) ? 0.0 : height2, 100);
+            TextArea.TranslateTo(0.0, (size == IconSize.Normal) ? 0.0 : height28, 50);
         }
 
         /// <summary>
@@ -204,10 +232,10 @@ namespace TVApps.Controls
         /// <param name="isShow">A flag indicates whether the option menu should be showed or not</param>
         public void ShowOptionMenu(bool isShow)
         {
-            ButtonImage.TranslateTo(0, (isShow) ? -90 : 0, 100);
-            TextArea.TranslateTo(0, (isShow) ? -90 : 0, 100);
+            ButtonImage.TranslateTo(0, (isShow) ? -height90 : 0, 100);
+            TextArea.TranslateTo(0, (isShow) ? -height90 : 0, 100);
             TextArea.FadeTo((isShow) ? 0.0 : 0.99, 100);
-            OptionMenuArea.TranslateTo(0, (isShow) ? -144 : 0, 100);
+            OptionMenuArea.TranslateTo(0, (isShow) ? -height144 : 0, 100);
         }
 
         /// <summary>
@@ -253,8 +281,8 @@ namespace TVApps.Controls
             if (IsChecked)
             {
                 DimImage.ScaleTo(1.32, 300);
-                DimImage.TranslateTo(0.0, 2, 300);
-                CheckImage.TranslateTo(0.0, 2, 300);
+                DimImage.TranslateTo(0.0, height2, 300);
+                CheckImage.TranslateTo(0.0, height2, 300);
             }
         }
 

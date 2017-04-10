@@ -66,7 +66,7 @@ namespace TVHome.Views
         private async void Iconified()
         {
 #pragma warning disable CS4014
-            SubPanelDictionary[SelectedMenuName]?.TranslateTo(0.0, 100, 150);
+            SubPanelDictionary[SelectedMenuName]?.TranslateTo(0.0, SizeUtils.GetWidthSize(100), 150);
             DimmedBgImage.FadeTo(0.0, 150);
 #pragma warning restore CS4014
             await PageMainPanel.ScaleTo(0.0, 150);
@@ -222,6 +222,7 @@ namespace TVHome.Views
             {
                 AppsSubPanel.ChangeToDefaultMode();
             }
+
             return true;
         }
     }

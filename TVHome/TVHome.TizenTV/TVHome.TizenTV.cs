@@ -59,7 +59,7 @@ namespace TVHome.TizenTV
         protected override void OnCreate()
         {
             base.OnCreate();
-            var app = new App();
+            var app = new App(MainWindow.ScreenSize.Width, MainWindow.ScreenSize.Height, ElmSharp.Elementary.GetScale());
             notification = app;
 
             AppResourcePath = DirectoryInfo.Resource;

@@ -32,6 +32,11 @@ namespace TVApps.Views
     public partial class MainPage : ContentPage
     {
         /// <summary>
+        /// SubPanel icon's transition height value when it focused.
+        /// </summary>
+        private int showTransitionHeight = SizeUtils.GetHeightSize(12);
+
+        /// <summary>
         /// Identifies the CurrentStatus bindable property
         /// </summary>
         public static readonly BindableProperty CurrentStatusProperty = BindableProperty.Create("CurrentStatus", typeof(AppsStatus), typeof(MainPage), default(AppsStatus));
@@ -99,7 +104,7 @@ namespace TVApps.Views
         /// </summary>
         private async void PlayShowAnimation()
         {
-            await AppList.TranslateTo(0, 12, 0);
+            await AppList.TranslateTo(0, showTransitionHeight, 0);
 #pragma warning disable CS4014
             AppList.TranslateTo(0, 0, 667);
 #pragma warning restore CS4014
@@ -116,6 +121,14 @@ namespace TVApps.Views
         public MainPage()
         {
             InitializeComponent();
+
+            int backKeyImageSize = SizeUtils.GetHeightSize(40);
+            BackKeyInfoImage.WidthRequest = backKeyImageSize;
+            BackKeyInfoImage.HeightRequest = backKeyImageSize;
+            BackKeyInfo.FontSize = SizeUtils.GetFontSize(28);
+            BackKeyInfo.Margin = new Thickness(SizeUtils.GetWidthSize(6), 0, 0, 0);
+
+
             PropertyChanged += MainPagePropertyChanged;
             SetCurrentStatus(AppsStatus.Default);
             PlayShowAnimation();

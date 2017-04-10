@@ -21,6 +21,7 @@ using Xamarin.Forms;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using System.Collections.Generic;
+using LibTVRefCommonPortable.Utils;
 
 namespace TVHome.Views
 {
@@ -43,6 +44,11 @@ namespace TVHome.Views
         /// A Command will be executed the button is moved.
         /// </summary>
         public ICommand OnMoveCommand { get; set; }
+
+        /// <summary>
+        /// SubPanel icon's transition height value when it focused.
+        /// </summary>
+        private int selectTransitionHeight = SizeUtils.GetHeightSize(146);
 
         /// <summary>
         /// Constructor
@@ -135,6 +141,7 @@ namespace TVHome.Views
                             }
                         });
                     }
+
                     ButtonList.Add(button);
                 }
                 else
@@ -197,7 +204,7 @@ namespace TVHome.Views
 
 #pragma warning disable CS4014
             PanelScrollView.ScrollToAsync(0, 0, true);
-            this.TranslateTo(0, 146, 300);
+            this.TranslateTo(0, selectTransitionHeight, 300);
 #pragma warning restore CS4014
             await this.FadeTo(0, 300);
         }
@@ -243,7 +250,7 @@ namespace TVHome.Views
 
             await Task.Delay(300);
 #pragma warning disable CS4014
-            this.TranslateTo(0, -146, 300);
+            this.TranslateTo(0, -selectTransitionHeight, 300);
 #pragma warning restore CS4014
             await this.FadeTo(0.99, 300);
         }
@@ -283,7 +290,7 @@ namespace TVHome.Views
             View nextItemView = ButtonViewList[nextIndex];
 
             originItemView.TranslateTo(originItemView.TranslationX + 216, originItemView.TranslationY, 300);
-            nextItemView.TranslateTo(nextItemView .TranslationX- 216, 0, 300);
+            nextItemView.TranslateTo(nextItemView.TranslationX - 216, 0, 300);
 
             ButtonViewList[index] = nextItemView;
             ButtonViewList[nextIndex] = originItemView;

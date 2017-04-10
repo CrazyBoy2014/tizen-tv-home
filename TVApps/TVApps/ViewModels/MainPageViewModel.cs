@@ -155,6 +155,48 @@ namespace TVApps.ViewModels
         }
 
         /// <summary>
+        /// Title text font size
+        /// </summary>
+        int titleTextSize;
+
+        /// <summary>
+        /// Title text font size
+        /// </summary>
+        public int TitleTextSize
+        {
+            get
+            {
+                if (titleTextSize == 0)
+                {
+                    titleTextSize = SizeUtils.GetFontSize(84);
+                }
+
+                return titleTextSize;
+            }
+        }
+
+        /// <summary>
+        /// Regular text font size
+        /// </summary>
+        int regularFontSize;
+
+        /// <summary>
+        /// Regular text font size
+        /// </summary>
+        public int RegularFontSize
+        {
+            get
+            {
+                if (regularFontSize == 0)
+                {
+                    regularFontSize = SizeUtils.GetFontSize(28);
+                }
+
+                return regularFontSize;
+            }
+        }
+
+        /// <summary>
         /// Gets and Sets current sorting option index
         /// If change SortingOption index, AppsHolder sorts list
         /// </summary>

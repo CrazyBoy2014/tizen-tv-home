@@ -6,19 +6,6 @@
       PinAppCommand="{Binding ButtonPinAppCommand}"
       DeleteAppCommand="{Binding ButtonDeleteAppCommand}">
 
-  <Grid.Resources>
-    <ResourceDictionary>
-      <Style x:Key="button" TargetType="Button">
-        <Setter Property="BorderColor" Value="#FFFFFF"/>
-        <Setter Property="HeightRequest" Value="40"/>
-        <Setter Property="WidthRequest" Value="598"/>
-        <Setter Property="BorderWidth" Value="2" />
-        <Setter Property="HorizontalOptions" Value="Center"/>
-        <Setter Property="BackgroundColor" Value="Transparent"/>
-      </Style>
-    </ResourceDictionary>
-  </Grid.Resources>
-
   <Grid.RowDefinitions>
     <RowDefinition Height="625*" />
     <RowDefinition Height="375*" />
@@ -43,7 +30,7 @@
       </Picker.Items>
     </Picker>
 
-    <Control:TVButton Text="Options"
+    <Control:TVButton Text="OPTION"
             Clicked="OnOptionsClicked" />
 
   </StackLayout>

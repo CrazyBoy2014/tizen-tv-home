@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+using LibTVRefCommonPortable.Utils;
 using System;
 using Xamarin.Forms;
 
@@ -44,6 +45,11 @@ namespace TVHome.Controls
         public MainPanelButton()
         {
             InitializeComponent();
+
+            ButtonBox.WidthRequest = SizeUtils.GetWidthSize(236);
+            ButtonBox.HeightRequest = SizeUtils.GetHeightSize(260);
+            ButtonTitle.FontSize = SizeUtils.GetFontSize(26);
+
             PropertyChanged += MainPanelButton_PropertyChanged;
         }
 

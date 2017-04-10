@@ -19,15 +19,12 @@
   <StackLayout Grid.Row="0" Grid.Column="1"
                Orientation="Horizontal">
     <Label x:Name="FooterAdditionalText"
-           FontSize="56"
+           FontSize="{Binding RegularFontSize}"
            TextColor="White"
-           HorizontalTextAlignment="Start"
-           VerticalTextAlignment="Center"
+           FontAttributes="Bold"
            Text="{Binding SumOfCheckedApp}" />
-    <Label FontSize="56"
+    <Label FontSize="{Binding RegularFontSize}"
            TextColor="White"
-           HorizontalTextAlignment="Start"
-           VerticalTextAlignment="Center"
            Text=" Pinned" />
   </StackLayout>
 

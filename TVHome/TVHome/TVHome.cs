@@ -78,8 +78,15 @@ namespace TVHome
         /// A Constructor
         /// Sets main page to MainPage instance
         /// </summary>
-        public App()
+        /// <param name="screenWidth">Screen Width</param>
+        /// <param name="screenHeight">Screen Height</param>
+        /// <param name="scaleRatio">Scale ratio</param>
+        public App(int screenWidth, int screenHeight, double scaleRatio)
         {
+            SizeUtils.ScreenWidth = screenWidth;
+            SizeUtils.ScreenHeight = screenHeight;
+            SizeUtils.ScaleRatio = scaleRatio;
+
             MainPage = new MainPage();
         }
 

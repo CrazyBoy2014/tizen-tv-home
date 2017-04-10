@@ -17,37 +17,12 @@
   <ContentPage.Resources>
     <ResourceDictionary>
       <Style x:Key="titleText" TargetType="Label" >
-        <Setter Property="FontSize" Value="187" />
         <Setter Property="TextColor" Value="#FFFFFF" />
         <Setter Property="FontFamily" Value="Breeze Sans Regular" />
       </Style>
       <Style x:Key="backKeyInfoText" TargetType="Label" >
-        <Setter Property="FontSize" Value="62" />
         <Setter Property="TextColor" Value="#99FFFFFF" />
         <Setter Property="FontFamily" Value="Breeze Sans Regular" />
-      </Style>
-      <Style x:Key="buttonTextNormal" TargetType="Label" >
-        <Setter Property="FontSize" Value="62" />
-        <Setter Property="TextColor" Value="#F7F7F7" />
-        <Setter Property="FontFamily" Value="Breeze Sans Regular" />
-      </Style>
-      <Style x:Key="buttonTextPressed" TargetType="Label" >
-        <Setter Property="FontSize" Value="62" />
-        <Setter Property="TextColor" Value="#F7F7F708" />
-        <Setter Property="FontFamily" Value="Breeze Sans Regular" />
-      </Style>
-      <Style x:Key="pinnedText" TargetType="Label" >
-        <Setter Property="FontSize" Value="50" />
-        <Setter Property="TextColor" Value="#F7F7F7" />
-        <Setter Property="FontFamily" Value="Breeze Sans Regular" />
-      </Style>
-
-      <Style x:Key="button" TargetType="Button">
-        <Setter Property="BorderColor" Value="#FFFFFF"/>
-        <Setter Property="HeightRequest" Value="40"/>
-        <Setter Property="BorderWidth" Value="2" />
-        <Setter Property="HorizontalOptions" Value="Center"/>
-        <Setter Property="BackgroundColor" Value="Transparent"/>
       </Style>
     </ResourceDictionary>
   </ContentPage.Resources>
@@ -63,11 +38,12 @@
     <Grid.ColumnSpacing>0</Grid.ColumnSpacing>
 
     <Label Grid.Row="0"
-             Style="{StaticResource titleText}"
-             HorizontalTextAlignment="Center"
-             VerticalOptions="CenterAndExpand"
-             HorizontalOptions="CenterAndExpand"
-             Text="APPS" />
+           Style="{StaticResource titleText}"
+           HorizontalTextAlignment="Center"
+           VerticalOptions="CenterAndExpand"
+           HorizontalOptions="CenterAndExpand"
+           FontSize="{Binding TitleTextSize}"
+           Text="APPS" />
 
     <Grid Grid.Row="0">
       <Grid.RowDefinitions>
@@ -87,13 +63,11 @@
                    VerticalOptions="FillAndExpand"
                    HorizontalOptions="StartAndExpand"
                    Orientation="Horizontal">
-        <Image Source="ic_tizen_apps_additional_back.png"
-               WidthRequest="40"
-               HeightRequest="40"
+        <Image x:Name="BackKeyInfoImage"
+               Source="ic_tizen_apps_additional_back.png"
                VerticalOptions="Center"/>
         <Label x:Name="BackKeyInfo"
                Style="{StaticResource backKeyInfoText}"
-               Margin="6, 0, 0, 0"
                VerticalOptions="Center"
                HorizontalOptions="End"
                HorizontalTextAlignment="Start" />

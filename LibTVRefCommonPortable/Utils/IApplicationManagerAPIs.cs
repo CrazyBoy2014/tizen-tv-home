@@ -93,6 +93,7 @@ namespace LibTVRefCommonPortable.Utils
         /// <summary>
         /// A method for removing the specified recent application
         /// </summary>
+        /// <param name="appId">A application ID</param>
         void DeleteRecentApplication(string appId);
 
         /// <summary>

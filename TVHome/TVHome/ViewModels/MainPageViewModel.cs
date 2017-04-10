@@ -111,6 +111,63 @@ namespace TVHome.ViewModels
         public event PropertyChangedEventHandler PropertyChanged;
 
         /// <summary>
+        /// Main panel icon's width
+        /// </summary>
+        public int MainPanelIconWidth
+        {
+            get
+            {
+                return SizeUtils.GetWidthSize(236);
+            }
+        }
+
+        /// <summary>
+        /// Sub panel's padding size
+        /// </summary>
+        public Thickness SubPanelPadding
+        {
+            get
+            {
+                int lr = SizeUtils.GetWidthSize(74);
+                return new Thickness(lr, 0, lr, SizeUtils.GetWidthSize(26));
+            }
+        }
+
+        /// <summary>
+        /// Sub panel's spacing size
+        /// </summary>
+        public int SubPanelSpacing
+        {
+            get
+            {
+                // TODO : set proper size
+                return SizeUtils.GetWidthSize(34);
+            }
+        }
+
+        /// <summary>
+        /// Information text font size.
+        /// </summary>
+        public int NoContentInformationFontSize
+        {
+            get
+            {
+                return SizeUtils.GetFontSize(28);
+            }
+        }
+
+        /// <summary>
+        /// Sub thumbnail panel's padding size
+        /// </summary>
+        public Thickness SubThumbNailPanelPadding
+        {
+            get
+            {
+                return new Thickness(SizeUtils.GetHeightSize(223), SizeUtils.GetWidthSize(32));
+            }
+        }
+
+        /// <summary>
         /// Constructor
         /// Initialize MainPanel, SubPanel, Command and EventListeners
         /// </summary>
@@ -222,14 +279,22 @@ namespace TVHome.ViewModels
             // TODO : Revert this before release
             //string[] AppControlID = { "org.tizen.settings", "org.tizen.apps", "org.tizen.settings" };
             string[] AppControlID = { "org.tizen.xaapps", "org.tizen.xaapps", "org.tizen.settings" };
-            string[] AppDefaultIconPath = { "ic_tizen_home_menu_recent_normal.png", "ic_tizen_home_menu_apps_normal.png", "ic_tizen_home_menu_settings_normal.png" };
-            string[] AppFocusedIconPath = { "ic_tizen_home_menu_recent_focused.png", "ic_tizen_home_menu_apps_focused.png", "ic_tizen_home_menu_settings_focused.png" };
-            string[] AppSelectedIconPath = { "ic_tizen_home_menu_recent_selected.png", "ic_tizen_home_menu_apps_selected.png", "ic_tizen_home_menu_settings_selected.png" };
-            string[] AppUnselectIconPath = { "ic_tizen_home_menu_recent_unselect.png", "ic_tizen_home_menu_apps_unselect.png", "ic_tizen_home_menu_settings_unselect.png" };
+            string[] AppIconPath =
+                {
+                "ic_tizen_home_menu_{0}_normal.png",
+                "ic_tizen_home_menu_{0}_focused.png",
+                "ic_tizen_home_menu_{0}_selected.png",
+                "ic_tizen_home_menu_{0}_unselect.png"
+            };
 
             List<ShortcutInfo> TempList = new List<ShortcutInfo>();
             for (int i = 0; i < AppName.Length; i++)
             {
+                AppControlAction appControlAction = new AppControlAction()
+                {
+                    AppID = AppControlID[i]
+                };
+
                 ShortcutInfo shortcutInfo = new HomeMenuAppShortcutInfo()
                 {
                     StateDescriptions =
@@ -239,11 +304,8 @@ namespace TVHome.ViewModels
                             new StateDescription
                             {
                                 Label = AppName[i],
-                                IconPath = AppDefaultIconPath[i],
-                                Action = new AppControlAction()
-                                {
-                                    AppID = AppControlID[i]
-                                }
+                                IconPath = String.Format(AppIconPath[0], AppName[i].ToLower()),
+                                Action = appControlAction,
                             }
                         },
                         {
@@ -251,11 +313,8 @@ namespace TVHome.ViewModels
                             new StateDescription
                             {
                                 Label = AppName[i],
-                                IconPath = AppFocusedIconPath[i],
-                                Action = new AppControlAction()
-                                {
-                                    AppID = AppControlID[i]
-                                }
+                                IconPath = String.Format(AppIconPath[1], AppName[i].ToLower()),
+                                Action = appControlAction,
                             }
                         },
                         {
@@ -263,11 +322,8 @@ namespace TVHome.ViewModels
                             new StateDescription
                             {
                                 Label = AppName[i],
-                                IconPath = AppSelectedIconPath[i],
-                                Action = new AppControlAction()
-                                {
-                                    AppID = AppControlID[i]
-                                }
+                                IconPath = String.Format(AppIconPath[2], AppName[i].ToLower()),
+                                Action = appControlAction,
                             }
                         },
                         {
@@ -275,11 +331,8 @@ namespace TVHome.ViewModels
                             new StateDescription
                             {
                                 Label = AppName[i],
-                                IconPath = AppUnselectIconPath[i],
-                                Action = new AppControlAction()
-                                {
-                                    AppID = AppControlID[i]
-                                }
+                                IconPath = String.Format(AppIconPath[3], AppName[i].ToLower()),
+                                Action = appControlAction,
                             }
                         },
                     },
@@ -317,11 +370,51 @@ namespace TVHome.ViewModels
         /// </summary>
         private void MakeSettingsButtons()
         {
-            string[] ShortCutLabel = { "Settings", "Brightness", "Contrast", "Color", "Tint" };
+            string[] ShortCutLabel = { "Brightness", "Contrast", "Color", "Tint" };
+            string[] shortCutActionID = { "org.tizen.settings", "org.tizen.settings", "org.tizen.settings", "org.tizen.settings" };
 
             List<ShortcutInfo> TempList = new List<ShortcutInfo>();
+
+            ShortcutInfo Settings = new SettingShortcutInfo()
+            {
+                StateDescriptions =
+                {
+                    {
+                        "default",
+                        new StateDescription
+                        {
+                            Label = "All Settings",
+                            IconPath = "ic_home_settings_all_138.png",
+                            Action = new AppControlAction()
+                            {
+                                AppID = "org.tizen.settings"
+                            }
+                        }
+                    },
+                    {
+                        "focused",
+                        new StateDescription
+                        {
+                            Label = "All Settings",
+                            IconPath = "ic_home_settings_all_182.png",
+                            Action = new AppControlAction()
+                            {
+                                AppID = "org.tizen.settings"
+                            }
+                        }
+                    },
+                }
+            };
+            Settings.UpdateState();
+            TempList.Add(Settings);
+
             for (int i = 0; i < ShortCutLabel.Length; i++)
             {
+                AppControlAction appControlAction = new AppControlAction()
+                {
+                    AppID = shortCutActionID[i]
+                };
+
                 ShortcutInfo shortcutInfo = new SettingShortcutInfo()
                 {
                     StateDescriptions =
@@ -331,11 +424,17 @@ namespace TVHome.ViewModels
                             new StateDescription
                             {
                                 Label = ShortCutLabel[i],
-                                IconPath = "ic_tizen_home_menu_settings_normal.png",
-                                Action = new AppControlAction()
-                                {
-                                    AppID = "org.tizen.settings"
-                                }
+                                IconPath = "ic_home_settings_" + ShortCutLabel[i].ToLower() + "_138.png",
+                                Action = appControlAction,
+                            }
+                        },
+                        {
+                            "focused",
+                            new StateDescription
+                            {
+                                Label = ShortCutLabel[i],
+                                IconPath = "ic_home_settings_" + ShortCutLabel[i].ToLower() + "_182.png",
+                                Action = appControlAction,
                             }
                         },
                     },
@@ -379,6 +478,7 @@ namespace TVHome.ViewModels
         /// <summary>
         /// Removes specified recent application and updates the list to Recent SubPanel
         /// </summary>
+        /// <param name="appId">A application ID</param>
         private void RemoveRecentApplication(string appId)
         {
             TVHomeImpl.GetInstance.RecentShortcutControllerInstance.Remove(appId);

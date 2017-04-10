@@ -13,6 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+using LibTVRefCommonPortable.Utils;
 using System;
 using Tizen.Xamarin.Forms.Extension;
 using Xamarin.Forms;
@@ -24,15 +25,25 @@ namespace TVHome.Controls
     /// </summary>
     public partial class SubPanelThumbnailButton : PanelButton
     {
+        /// <summary>
+        /// A flag which will enable showing a popup.
+        /// </summary>
         private bool isPopupShowing = false;
+
         /// <summary>
         /// Constructor
         /// </summary>
         public SubPanelThumbnailButton()
         {
             InitializeComponent();
+
+            ButtonBox.WidthRequest = SizeUtils.GetWidthSize(320);
+            ButtonBox.HeightRequest = SizeUtils.GetHeightSize(180);
+            ThumbnailTitle.FontSize = SizeUtils.GetFontSize(26);
+
             //InitializeLongTapGesture();
         }
+
         /*
         private void InitializeLongTapGesture()
         {

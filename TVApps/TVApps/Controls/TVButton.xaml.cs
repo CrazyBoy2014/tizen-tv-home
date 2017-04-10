@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+using LibTVRefCommonPortable.Utils;
 using System;
 using System.Windows.Input;
 using Xamarin.Forms;
@@ -78,6 +79,10 @@ namespace TVApps.Controls
         public TVButton()
         {
             InitializeComponent();
+
+            WidthRequest = SizeUtils.GetWidthSize(300);
+            HeightRequest = SizeUtils.GetHeightSize(80);
+
             HiddenButton.Clicked += ButtonClickListener;
             HiddenButton.Focused += ButtonFocusedListener;
             HiddenButton.Unfocused += ButtonUnfocusedListener;

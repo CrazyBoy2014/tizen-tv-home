@@ -4,8 +4,7 @@
           xmlns:Control="clr-namespace:TVApps.Controls"
           x:Class="TVApps.Controls.AppItemCell">
 
-    <RelativeLayout HeightRequest="342"
-                    WidthRequest="240">
+    <RelativeLayout x:Name="IconLayout">
         <Image x:Name="ButtonImage"
                RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.4795}"
                RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0.6833}"
@@ -55,7 +54,6 @@
                    Grid.RowSpan="3"
                    Grid.Column="2"
                    Opacity="1"
-                   FontSize="56"
                    TextColor="White"
                    LineBreakMode="TailTruncation"
                    HorizontalTextAlignment="Center"

@@ -27,11 +27,20 @@ namespace TVHome.Controls
     public partial class SubPanelReservedButton : PanelButton
     {
         /// <summary>
+        /// SubPanel icon's transition height value when it focused.
+        /// </summary>
+        private int selectTransitionHeight = SizeUtils.GetHeightSize(22);
+
+        /// <summary>
         /// Constructor
         /// </summary>
         public SubPanelReservedButton()
         {
             InitializeComponent();
+
+            ButtonBox.WidthRequest = SizeUtils.GetWidthSize(236);
+            ButtonBox.HeightRequest = SizeUtils.GetHeightSize(240);
+            ButtonTitle.FontSize = SizeUtils.GetFontSize(26);
         }
 
         /// <summary>
@@ -63,7 +72,7 @@ namespace TVHome.Controls
 
 #pragma warning disable CS4014
             ButtonTitle.FadeTo(0.99, 300);
-            ButtonTitle.TranslateTo(0, 22, 300);
+            ButtonTitle.TranslateTo(0, selectTransitionHeight, 300);
             ButtonImage.ScaleTo(1.3, 300);
 #pragma warning restore CS4014
             await ButtonBgImage.ScaleTo(1.3, 300);

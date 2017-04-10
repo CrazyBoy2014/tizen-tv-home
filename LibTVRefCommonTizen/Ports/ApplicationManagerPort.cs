@@ -222,7 +222,7 @@ namespace LibTVRefCommonTizen.Ports
                 appInfo = ApplicationManager.GetInstalledApplication(appID);
                 if (appInfo == null)
                 {
-                    DbgPort.D("Failed to get the installed application(" + appID +")");
+                    DbgPort.D("Failed to get the installed application(" + appID + ")");
                     return false;
                 }
 
@@ -244,7 +244,7 @@ namespace LibTVRefCommonTizen.Ports
         {
             IEnumerable<ApplicationInfo> installedList = await ApplicationManager.GetInstalledApplicationsAsync();
 
-            foreach(var app in installedList)
+            foreach (var app in installedList)
             {
                 if (app.Label.Equals(appLabel))
                 {

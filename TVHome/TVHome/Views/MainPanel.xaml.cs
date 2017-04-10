@@ -20,6 +20,7 @@ using LibTVRefCommonPortable.DataModels;
 using TVHome.ViewModels;
 using Xamarin.Forms;
 using System.Threading.Tasks;
+using LibTVRefCommonPortable.Utils;
 
 namespace TVHome.Views
 {
@@ -28,6 +29,11 @@ namespace TVHome.Views
     /// </summary>
     public partial class MainPanel : Panel
     {
+        /// <summary>
+        /// MainPanel icon's transition height value when it focused.
+        /// </summary>
+        private int selectTransitionHeight = SizeUtils.GetHeightSize(-78);
+
         /// <summary>
         /// Constructor
         /// </summary>
@@ -67,7 +73,7 @@ namespace TVHome.Views
                 {
                     item.DoAction();
                 });
-                PanelButtonGrid.Children.Add(button.View,index,0);
+                PanelButtonGrid.Children.Add(button.View, index, 0);
 
                 index++;
                 menuIndex++;
@@ -107,7 +113,7 @@ namespace TVHome.Views
         public async void SelectPanel()
         {
             await Task.Delay(300);
-            await this.TranslateTo(0, -78, 300);
+            await this.TranslateTo(0, selectTransitionHeight, 300);
         }
 
         /// <summary>

@@ -2,20 +2,7 @@
 <StackLayout  xmlns="http://xamarin.com/schemas/2014/forms"
               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
               xmlns:Controls="clr-namespace:TVApps.Controls"
-              HeightRequest="80"
-              WidthRequest="300"
-              Margin="1, 0, 0, 0"
               x:Class="TVApps.Controls.TVButton">
-
-  <StackLayout.Resources>
-    <ResourceDictionary>
-      <Style x:Key="ButtonText" TargetType="Label" >
-        <Setter Property="FontSize" Value="62" />
-        <Setter Property="TextColor" Value="#F7F7F7" />
-        <Setter Property="FontFamily" Value="Breeze Sans Regular" />
-      </Style>
-    </ResourceDictionary>
-  </StackLayout.Resources>
 
   <Grid x:Name="ButtonGrid"
         BackgroundColor="#000000FF"
@@ -24,10 +11,11 @@
 
     <Label Grid.Row="0" Grid.Column="0"
            x:Name="TitleText"
-           Style="{StaticResource ButtonText}"
-           VerticalOptions="Center"
+           FontSize="{Binding RegularFontSize}"
            HorizontalOptions="Center"
-           TextColor="#F7F7F7"></Label>
+           VerticalOptions="Center"
+           FontFamily="Breeze Sans Regular"
+           TextColor="#F7F7F7"/>
 
     <Controls:NinePatchImage Grid.Row="0" Grid.Column="0"
                              x:Name="BackgroundImage"

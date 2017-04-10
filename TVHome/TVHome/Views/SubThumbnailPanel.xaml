@@ -14,7 +14,7 @@
                     RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0}" >
             <StackLayout x:Name="PanelButtonStack"
                         Orientation="Horizontal"
-                        Padding="222.61,31.65,222.61,31.65"
+                        Padding="{Binding SubThumbNailPanelPadding}"
                         IsVisible="true">
             </StackLayout>
         </ScrollView>
@@ -33,7 +33,7 @@
                   RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToView, ElementName=BackgroundBox ,Property=Width, Factor=0.28858}"
                   Text="No Content to display"
                   HorizontalTextAlignment="Center"
-                  FontSize="40"
+                  FontSize="{Binding NoContentInformationFontSize}"
                   TextColor="White" />
         </RelativeLayout>
     </RelativeLayout>

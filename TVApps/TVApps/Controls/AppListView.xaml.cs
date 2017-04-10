@@ -20,6 +20,7 @@ using LibTVRefCommonPortable.DataModels;
 using System.Collections.Generic;
 using System;
 using System.Threading.Tasks;
+using LibTVRefCommonPortable.Utils;
 
 namespace TVApps.Controls
 {
@@ -79,12 +80,45 @@ namespace TVApps.Controls
         }
 
         /// <summary>
+        /// The lower app list constant value
+        /// </summary>
+        private int appLowerListConstant;
+
+        /// <summary>
+        /// The lower app list constant value
+        /// </summary>
+        public int AppLowerListConstant
+        {
+            get
+            {
+                if (appLowerListConstant == 0)
+                {
+                    appLowerListConstant = SizeUtils.GetHeightSize(-64);
+                }
+
+                return appLowerListConstant;
+            }
+        }
+
+        /// <summary>
         /// A constructor
         /// Adds PropertyChanged event handler
         /// </summary>
         public AppListView()
         {
             InitializeComponent();
+
+            // TODO : set proper size
+            Thickness padding = new Thickness(SizeUtils.GetHeightSize(58), 0, SizeUtils.GetHeightSize(58), 0);
+            // TODO : set proper size
+            int spacing = SizeUtils.GetWidthSize(16);
+
+            AppUpperList.Padding = padding;
+            AppUpperList.Spacing = spacing;
+
+            AppLowerList.Padding = padding;
+            AppLowerList.Spacing = spacing;
+
             AppCount = 0;
             PropertyChanged += AppListViewPropertyChanged;
         }
@@ -115,9 +149,6 @@ namespace TVApps.Controls
                 return;
             }
 
-            // For Test Code
-            //for (var test = 0; test < 4; test++)
-            //{
             foreach (var item in ItemsSource)
             {
                 var viewCell = ItemTemplate.CreateContent() as AppItemCell;
@@ -148,7 +179,6 @@ namespace TVApps.Controls
 
                 AppCount = AppCount + 1;
             }
-            //}
         }
 
         /// <summary>

@@ -30,11 +30,16 @@ namespace TVHome.Views
     /// </summary>
     public partial class SubThumbnailPanel : Panel
     {
+        /// <summary>
+        /// A list has panel button that consist of this SubThumbnailPanel.
+        /// </summary>
         private List<PanelButton> ButtonList;
+
         /// <summary>
         /// Identifies the ShowNoContentsInfo bindable property
         /// </summary>
         public static readonly BindableProperty ShowNoContentsInfoProperty = BindableProperty.Create("ShowNoContentsInfo", typeof(bool), typeof(SubThumbnailPanel), default(bool));
+
         /// <summary>
         /// A flag indicates whether displaying "no content info" is needed or not
         /// </summary>
@@ -43,6 +48,11 @@ namespace TVHome.Views
             get { return (bool)GetValue(ShowNoContentsInfoProperty); }
             set { SetValue(ShowNoContentsInfoProperty, value); }
         }
+
+        /// <summary>
+        /// SubPanel icon's transition height value when it focused.
+        /// </summary>
+        private int selectTransitionHeight = SizeUtils.GetHeightSize(140);
 
         /// <summary>
         /// Constructor
@@ -156,7 +166,7 @@ namespace TVHome.Views
 
 #pragma warning disable CS4014
                 PanelScrollView.ScrollToAsync(0, 0, true);
-                this.TranslateTo(0, 140, 300);
+                this.TranslateTo(0, selectTransitionHeight, 300);
 #pragma warning restore CS4014
                 await this.FadeTo(0, 300);
             }
@@ -205,7 +215,7 @@ namespace TVHome.Views
 
             await Task.Delay(300);
 #pragma warning disable CS4014
-            this.TranslateTo(0, -140, 300);
+            this.TranslateTo(0, -selectTransitionHeight, 300);
 #pragma warning restore CS4014
             await this.FadeTo(0.99, 300);
         }
