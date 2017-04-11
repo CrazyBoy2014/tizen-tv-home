@@ -110,7 +110,7 @@ namespace LibTVRefCommonPortable.Models
                 IconPath = "ic_tizen_home_list_mediahub_normal.png",
                 Action = new AppControlAction
                 {
-                    AppID = "org.tizen.mediahub",
+                    AppID = "org.tizen.xamediahub",
                 }
             };
 

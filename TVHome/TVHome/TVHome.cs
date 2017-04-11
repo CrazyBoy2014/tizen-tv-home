@@ -80,12 +80,20 @@ namespace TVHome
         /// </summary>
         /// <param name="screenWidth">Screen Width</param>
         /// <param name="screenHeight">Screen Height</param>
+        /// <param name="dpi">Screen DPI</param>
         /// <param name="scaleRatio">Scale ratio</param>
-        public App(int screenWidth, int screenHeight, double scaleRatio)
+        public App(int screenWidth, int screenHeight, int dpi, double scaleRatio)
         {
             SizeUtils.ScreenWidth = screenWidth;
             SizeUtils.ScreenHeight = screenHeight;
+            SizeUtils.Dpi = dpi;
             SizeUtils.ScaleRatio = scaleRatio;
+
+            string modelName;
+            if (DependencyService.Get<ISystemSettings>().GetSystemModelName(out modelName))
+            {
+                SizeUtils.SetModelName(modelName);
+            }
 
             MainPage = new MainPage();
         }

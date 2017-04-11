@@ -79,16 +79,6 @@ namespace LibTVRefCommonPortable.Utils
 
             pinnedAppsInfo.Add(new AppShortcutInfo()
             {
-                AppID = "org.tizen.dpm-toolkit",
-            });
-
-            pinnedAppsInfo.Add(new AppShortcutInfo()
-            {
-                AppID = "org.tizen.mediahub",
-            });
-
-            pinnedAppsInfo.Add(new AppShortcutInfo()
-            {
                 AppID = "org.tizen.apps",
             });
 

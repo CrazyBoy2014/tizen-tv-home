@@ -60,7 +60,7 @@ namespace TVApps.TizenTV
         protected override void OnCreate()
         {
             base.OnCreate();
-            var app = new App(MainWindow.ScreenSize.Width, MainWindow.ScreenSize.Height, ElmSharp.Elementary.GetScale());
+            var app = new App(MainWindow.ScreenSize.Width, MainWindow.ScreenSize.Height, MainWindow.ScreenDpi.X, ElmSharp.Elementary.GetScale());
             notification = app;
 
             AppResourcePath = DirectoryInfo.Resource;
@@ -138,6 +138,7 @@ namespace TVApps.TizenTV
             Xamarin.Forms.DependencyService.Register<FileSystemWatcherPort>();
             Xamarin.Forms.DependencyService.Register<ApplicationManagerPort>();
             Xamarin.Forms.DependencyService.Register<FileSystemPort>();
+            Xamarin.Forms.DependencyService.Register<SystemSettingsPort>();
 
             Xamarin.Forms.Platform.Tizen.Forms.Init(instance);
             TizenFormsExtension.Init();

@@ -67,9 +67,54 @@ namespace LibTVRefCommonPortable.Utils
         public static int ScreenWidth { set; get; }
 
         /// <summary>
+        /// Device DPI
+        /// </summary>
+        public static double Dpi { set; get; }
+
+        /// <summary>
         /// Font Scale ratio
         /// </summary>
         public static double ScaleRatio { set; get; }
+
+        /// <summary>
+        /// Platform Model enumerations
+        /// </summary>
+        private enum PlatformModel
+        {
+            TV,
+            Emulator,
+            Other,
+        }
+
+        /// <summary>
+        /// Platform Model Name
+        /// </summary>
+        private static PlatformModel ModelName = PlatformModel.TV;
+
+        /// <summary>
+        /// Set model name of running device.
+        /// </summary>
+        /// <param name="modelName">a model name</param>
+        public static void SetModelName(string modelName)
+        {
+            if (modelName == null)
+            {
+                return;
+            }
+
+            DebuggingUtils.Dbg("ModelName is " + modelName);
+            switch (modelName.ToLower()[0])
+            {
+                case 'e':
+                    ModelName = PlatformModel.Emulator;
+                    break;
+
+                default:
+                case 'x':
+                    ModelName = PlatformModel.Other;
+                    break;
+            }
+        }
 
         /// <summary>
         /// A method provides a converted height size.
@@ -98,7 +143,20 @@ namespace LibTVRefCommonPortable.Utils
         /// <returns>A date</returns>
         public static int GetFontSize(int fontBaseSize)
         {
-            return Convert.ToInt32(((double)((double)fontBaseSize / (double)BaseScreenHeight) * (double)(ScreenHeight)) * ScaleRatio);
+            switch (ModelName)
+            {
+                case PlatformModel.Emulator:
+                    DebuggingUtils.Dbg("Emulator, Font size = " + fontBaseSize + " => " + ((double)((double)fontBaseSize / (double)BaseScreenHeight) * (double)ScreenHeight) * ScaleRatio);
+                    return Convert.ToInt32(((double)((double)fontBaseSize / (double)BaseScreenHeight) * (double)ScreenHeight) * ScaleRatio);
+
+                default:
+                case PlatformModel.Other:
+                case PlatformModel.TV:
+                    // TODO : Remove this if the TV/Other device's dpi is correctly changed.
+                    double tempAdjustmentRatio = 0.3D;
+                    DebuggingUtils.Dbg("TV/Other, Font size = " + fontBaseSize + " => " + ((double)((double)fontBaseSize / (double)BaseScreenHeight) * (double)ScreenHeight) * ScaleRatio * tempAdjustmentRatio);
+                    return Convert.ToInt32(((double)((double)fontBaseSize / (double)BaseScreenHeight) * (double)ScreenHeight) * ScaleRatio * tempAdjustmentRatio);
+            }
         }
     }
 }
