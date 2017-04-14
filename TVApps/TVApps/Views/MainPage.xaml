@@ -8,6 +8,7 @@
              BackgroundColor="#000000"
              CurrentStatus="{Binding CurrentStatus}"
              IsEnabledDeletePopup="{Binding IsEnabledDeletePopup}"
+             IsPinAppRequested="{Binding IsPinAppRequested}"
              DeletePopupAppLabel="{Binding DeletePopupAppLabel}"
              DeletePopupCommand="{Binding DeletePopupCommand}">
   <ContentPage.BindingContext>

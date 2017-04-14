@@ -30,10 +30,7 @@
 
   <StackLayout Grid.Row="0" Grid.Column="2"
                Orientation="Horizontal">
-    <Control:TVButton Text="OK"
-                      Command="{Binding ButtonPinOkCommand}"/>
-
-    <Control:TVButton Text="CANCEL"
-                      Command="{Binding ButtonPinCancelCommand}"/>
+    <Control:TVButton Text="DONE"
+                      Command="{Binding ButtonPinDoneCommand}"/>
   </StackLayout>
 </Grid>

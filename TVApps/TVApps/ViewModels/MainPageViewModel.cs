@@ -21,6 +21,7 @@ using System.ComponentModel;
 using Xamarin.Forms;
 using System;
 using TVApps.Views;
+using System.Runtime.CompilerServices;
 
 namespace TVApps.ViewModels
 {
@@ -115,16 +116,10 @@ namespace TVApps.ViewModels
         public Command ButtonDeleteAppCommand { get; set; }
 
         /// <summary>
-        /// A command will be executed if the ok button in FooterPinStatus is clicked
+        /// A command will be executed if the done button in FooterPinStatus is clicked
         /// </summary>
         /// <see cref="FooterPinStatus"/>
-        public Command ButtonPinOkCommand { get; set; }
-
-        /// <summary>
-        /// A command will be executed if the cancel button in FooterPinStatus is clicked
-        /// </summary>
-        /// <see cref="FooterPinStatus"/>
-        public Command ButtonPinCancelCommand { get; set; }
+        public Command ButtonPinDoneCommand { get; set; }
 
         /// <summary>
         /// Gets and Sets current status of MainPageViewModel
@@ -231,11 +226,24 @@ namespace TVApps.ViewModels
         /// </summary>
         public event PropertyChangedEventHandler PropertyChanged;
 
+        private bool isPinAppRequested = false;
         /// <summary>
         /// A flag indicates whether pin app is requested or not
         /// If TV Home requests pin app to TV Apps, IsPinAppRequested will be true
         /// </summary>
-        private bool IsPinAppRequested;
+        public bool IsPinAppRequested
+        {
+            get
+            {
+                return isPinAppRequested;
+            }
+
+            set
+            {
+                isPinAppRequested = value;
+                OnPropertyChanged();
+            }
+        }
 
         /// <summary>
         /// Constructor
@@ -262,28 +270,13 @@ namespace TVApps.ViewModels
                 ChangeCurrentStatus(AppsStatus.Delete);
             });
 
-            ButtonPinOkCommand = new Command(() =>
+            ButtonPinDoneCommand = new Command(() =>
             {
-                appsHolder.UpdatePinnedApps();
                 ChangeCurrentStatus(AppsStatus.Default);
 
                 if (IsPinAppRequested)
                 {
-                    // TODO : check pinned apps and a number of pinned apps
                     AppControlUtils.SendAppAddedNotificationToHome("org.tizen.settings");
-                    AppControlUtils.SelfTerminate();
-                }
-            });
-
-            ButtonPinCancelCommand = new Command(() =>
-            {
-                appsHolder.ResetPinnedApps();
-                ChangeCurrentStatus(AppsStatus.Default);
-
-                OnPropertyChanged("SumOfCheckedApp");
-
-                if (IsPinAppRequested)
-                {
                     AppControlUtils.SelfTerminate();
                 }
             });
@@ -340,7 +333,6 @@ namespace TVApps.ViewModels
 
             App.SetPinAppRequestListener((s, e) =>
             {
-                // TODO : check concurrency
                 IsPinAppRequested = true;
                 ChangeCurrentStatus(AppsStatus.Pin);
             });
@@ -426,13 +418,13 @@ namespace TVApps.ViewModels
         /// <summary>
         /// A method for invoking PropertyChanged event
         /// </summary>
-        /// <param name="name">The name of property</param>
-        public void OnPropertyChanged(string name)
+        /// <param name="propertyName">The name of property</param>
+        public void OnPropertyChanged([CallerMemberName] string propertyName = null)
         {
             PropertyChangedEventHandler handler = PropertyChanged;
             if (handler != null)
             {
-                handler(this, new PropertyChangedEventArgs(name));
+                handler(this, new PropertyChangedEventArgs(propertyName));
             }
         }
     }

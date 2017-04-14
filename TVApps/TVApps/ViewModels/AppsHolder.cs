@@ -187,6 +187,7 @@ namespace TVApps.ViewModels
                 PinnedApps.Add(appID, appID);
             }
 
+            UpdatePinnedApps();
             ViewModel.OnPropertyChanged("SumOfCheckedApp");
         }
 

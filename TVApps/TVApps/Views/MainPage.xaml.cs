@@ -79,6 +79,20 @@ namespace TVApps.Views
         }
 
         /// <summary>
+        /// Identifies the pin app control request received information bindable property
+        /// </summary>
+        public static readonly BindableProperty IsPinAppRequestedProperty = BindableProperty.Create("IsPinAppRequested", typeof(bool), typeof(MainPage), default(bool));
+
+        /// <summary>
+        /// Gets or sets whether pin app control request received information.
+        /// </summary>
+        public bool IsPinAppRequested
+        {
+            get { return (bool)GetValue(IsPinAppRequestedProperty); }
+            set { SetValue(IsPinAppRequestedProperty, value); }
+        }
+
+        /// <summary>
         /// Identifies the delete popup command bindable property
         /// </summary>
         public static readonly BindableProperty DeletePopupCommandProperty = BindableProperty.Create("DeletePopupCommand", typeof(Command), typeof(MainPage), default(Command));
@@ -242,6 +256,11 @@ namespace TVApps.Views
         /// <see cref="Page.OnBackButtonPressed"/>
         protected override bool OnBackButtonPressed()
         {
+            if (IsPinAppRequested)
+            {
+                return false;
+            }
+
             SynchronizationContext.Current.Post(async (o) =>
             {
                 await OnBackKeyPressedAtMain();
