@@ -65,32 +65,6 @@ namespace LibTVRefCommonPortable.Utils
         }
 
         /// <summary>
-        /// A method provides sample App Shortcuts.
-        /// </summary>
-        /// <returns>a App Shortcut list</returns>
-        private static List<AppShortcutInfo> GetSampleList()
-        {
-            var pinnedAppsInfo = new List<AppShortcutInfo>();
-
-            pinnedAppsInfo.Add(new AppShortcutInfo()
-            {
-                AppID = "org.tizen.settings",
-            });
-
-            pinnedAppsInfo.Add(new AppShortcutInfo()
-            {
-                AppID = "org.tizen.apps",
-            });
-
-            pinnedAppsInfo.Add(new AppShortcutInfo()
-            {
-                AppID = "org.tizen.home",
-            });
-
-            return pinnedAppsInfo;
-        }
-
-        /// <summary>
         /// A method provides a App Shortcut list.
         /// </summary>
         /// <returns>A App Shortcut list.</returns>
@@ -100,9 +74,8 @@ namespace LibTVRefCommonPortable.Utils
 
             if (fileSystem.IsFileExist(storagePath) == false)
             {
-                // TODO : Modify default pinned Apps
                 DebuggingUtils.Err("Set Default Pinned Apps" + storagePath);
-                List<AppShortcutInfo> result = GetSampleList();
+                List<AppShortcutInfo> result = new List<AppShortcutInfo>();
                 Write(result);
                 return result;
             }

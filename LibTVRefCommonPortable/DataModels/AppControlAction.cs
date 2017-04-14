@@ -16,6 +16,7 @@
 
 using System;
 using LibTVRefCommonPortable.Utils;
+using System.Collections.Generic;
 
 namespace LibTVRefCommonPortable.DataModels
 {
@@ -30,13 +31,41 @@ namespace LibTVRefCommonPortable.DataModels
         public string AppID { get; set; }
 
         /// <summary>
+        /// A dictionary which has extra data for App Control
+        /// </summary>
+        private Dictionary<string, string> extraData;
+
+        /// <summary>
+        /// A dictionary which has extra data for App Control
+        /// </summary>
+        public Dictionary<string, string> ExtraData
+        {
+            get
+            {
+                if (extraData == null)
+                {
+                    extraData = new Dictionary<string, string>();
+                }
+
+                return extraData;
+            }
+        }
+
+        /// <summary>
         /// A method which invoke a App Control to the application of the AppID
         /// </summary>
         /// <returns>a next state after App Control invocation</returns>
         public string Execute()
         {
             string result = "default";
-            AppControlUtils.SendLaunchRequest(AppID);
+            if (ExtraData == null)
+            {
+                AppControlUtils.SendLaunchRequest(AppID);
+            }
+            else
+            {
+                AppControlUtils.SendLaunchRequest(AppID, ExtraData);
+            }
 
             return result;
         }

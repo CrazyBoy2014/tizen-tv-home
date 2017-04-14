@@ -15,6 +15,8 @@
  */
 
 
+using System.Collections.Generic;
+
 namespace LibTVRefCommonPortable.Utils
 {
     /// <summary>
@@ -27,6 +29,13 @@ namespace LibTVRefCommonPortable.Utils
         /// </summary>
         /// <param name="pkgID">A package ID of the targeted application.</param>
         void SendLaunchRequest(string pkgID);
+
+        /// <summary>
+        /// Sends the launch request
+        /// </summary>
+        /// <param name="AppId"> The app ID to explicitly launch</param>
+        /// <param name="extraData">The extra data for the app control</param>
+        void SendLaunchRequest(string AppId, IDictionary<string, string> extraData);
 
         /// <summary>
         /// A method sends a add pin request App Control to TVApps app.

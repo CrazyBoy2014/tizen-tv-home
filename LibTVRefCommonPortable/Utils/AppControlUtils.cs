@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+using System.Collections.Generic;
 using Xamarin.Forms;
 
 namespace LibTVRefCommonPortable.Utils
@@ -35,6 +36,21 @@ namespace LibTVRefCommonPortable.Utils
             }
 
             DependencyService.Get<IAppControl>().SendLaunchRequest(pkgID);
+        }
+
+        /// <summary>
+        /// A method makes the package ID's app to be launched.
+        /// </summary>
+        /// <param name="pkgID">A package ID of the targeted application.</param>
+        /// <param name="extraData">A extra data for App Control invoking.</param>
+        public static void SendLaunchRequest(string pkgID, IDictionary<string, string> extraData)
+        {
+            if (DependencyService.Get<IAppControl>() == null)
+            {
+                return;
+            }
+
+            DependencyService.Get<IAppControl>().SendLaunchRequest(pkgID, extraData);
         }
 
         /// <summary>

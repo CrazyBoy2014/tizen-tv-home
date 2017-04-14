@@ -371,7 +371,6 @@ namespace TVHome.ViewModels
         private void MakeSettingsButtons()
         {
             string[] ShortCutLabel = { "Brightness", "Contrast", "Color", "Tint" };
-            string[] shortCutActionID = { "org.tizen.settings", "org.tizen.settings", "org.tizen.settings", "org.tizen.settings" };
 
             List<ShortcutInfo> TempList = new List<ShortcutInfo>();
 
@@ -412,8 +411,9 @@ namespace TVHome.ViewModels
             {
                 AppControlAction appControlAction = new AppControlAction()
                 {
-                    AppID = shortCutActionID[i]
+                    AppID = "org.tizen.settings",
                 };
+                appControlAction.ExtraData.Add("subview", ShortCutLabel[i].ToLower());
 
                 ShortcutInfo shortcutInfo = new SettingShortcutInfo()
                 {
