@@ -184,6 +184,10 @@ namespace TVHome.Views
             }
         }
 
+        /// <summary>
+        /// A method is called when apps subpanel is changed to move mode and change item's IsEnabled property.
+        /// </summary>
+        /// <param name="selectedBtn">A selected button view to move</param>
         private void ChangeIsEnabledProperty(View selectedBtn)
         {
             foreach (var item in PanelButtonStack.Children)
@@ -276,6 +280,9 @@ namespace TVHome.Views
             await this.FadeTo(0.99, 300);
         }
 
+        /// <summary>
+        /// A method is called when back button is pressed in move mode
+        /// </summary>
         public void ChangeToDefaultMode()
         {
             if (isMoveMode)
@@ -297,6 +304,12 @@ namespace TVHome.Views
 
                 OnMoveCommand.Execute(isMoveMode);
                 ChangeLayoutButtons(isMoveMode);
+
+                ButtonViewList.Clear();
+                foreach (var stackItem in PanelButtonStack.Children)
+                {
+                    ButtonViewList.Add(stackItem);
+                }
             }
         }
 

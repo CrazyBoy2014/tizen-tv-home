@@ -179,7 +179,6 @@ namespace TVHome.ViewModels
             MakeMainMenuItems();
             InitStatus();
             InitCommands();
-            SetDefaultAppList();
             MakeSettingsButtons();
 
             UpdateAppList(null, null);
@@ -342,15 +341,6 @@ namespace TVHome.ViewModels
 
             MainList = TempList;
             OnPropertyChanged("MainList");
-        }
-
-        /// <summary>
-        /// Gets default AppList for displaying items and updates the list to Apps SubPanel
-        /// </summary>
-        private void SetDefaultAppList()
-        {
-            AppList = TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetDefaultShortcuts();
-            OnPropertyChanged("AppList");
         }
 
         /// <summary>
