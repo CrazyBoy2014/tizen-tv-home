@@ -37,36 +37,24 @@ namespace TVApps.TizenTV
         private IPlatformNotification notification;
 
         /// <summary>
-        /// Gets and Sets application resource path
-        /// </summary>
-        public static string AppResourcePath
-        {
-            get;
-            private set;
-        }
-
-        /// <summary>
-        /// Gets and Sets application data path
-        /// </summary>
-        public static string AppDataPath
-        {
-            get;
-            private set;
-        }
-
-        /// <summary>
         /// A method will be called when application is created
         /// </summary>
         protected override void OnCreate()
         {
             base.OnCreate();
-            var app = new App(MainWindow.ScreenSize.Width, MainWindow.ScreenSize.Height, MainWindow.ScreenDpi.X, ElmSharp.Elementary.GetScale());
+
+            FileSystemPort.AppDataStroagePath = DirectoryInfo.Data;
+            FileSystemPort.PlatformShareStroagePath = "/opt/usr/home/owner/share/";
+
+            var app = new App(MainWindow.ScreenSize.Width,
+                MainWindow.ScreenSize.Height,
+                MainWindow.ScreenDpi.X,
+                ElmSharp.Elementary.GetScale());
             notification = app;
 
-            AppResourcePath = DirectoryInfo.Resource;
-            AppDataPath = DirectoryInfo.Data;
-
+            DbgPort.D("-----------------------------------");
             DbgPort.D("Apps application is being loaded...");
+            DbgPort.D("-----------------------------------");
             LoadApplication(app);
 
             PackageManagerPort.RegisterCallbacks(notification);

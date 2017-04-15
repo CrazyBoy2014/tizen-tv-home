@@ -34,9 +34,7 @@ namespace LibTVRefCommonPortable.Utils
         /// <summary>
         /// A storage path.
         /// </summary>
-        // TODO : Make this working properly, a accessing below directory is not permitted.
-        // private String storagePath = "/home/owner/apps_rw/xahome/res/pinned_apps_info.xml";
-        private static String storagePath = "/opt/usr/home/owner/share/pinned_apps_info.xml";
+        private static String StoragePath;
 
         /// <summary>
         /// A file system watcher which checks if the targeted storage is changed.
@@ -61,6 +59,10 @@ namespace LibTVRefCommonPortable.Utils
         /// </summary>
         private AppShortcutStorage()
         {
+            // TODO : Make this working properly, a accessing below directory is not permitted.
+            //return DependencyService.Get<IFileSystemAPIs>()?.AppDataStorage + "pinned_apps_info.xml";
+            StoragePath = DependencyService.Get<IFileSystemAPIs>()?.PlatformShareStorage + "pinned_apps_info.xml";
+
             fileSystemWatcher.Run();
         }
 
@@ -72,9 +74,9 @@ namespace LibTVRefCommonPortable.Utils
         {
             IFileSystemAPIs fileSystem = DependencyService.Get<IFileSystemAPIs>();
 
-            if (fileSystem.IsFileExist(storagePath) == false)
+            if (fileSystem.IsFileExist(StoragePath) == false)
             {
-                DebuggingUtils.Err("Set Default Pinned Apps" + storagePath);
+                DebuggingUtils.Err("Set Default Pinned Apps" + StoragePath);
                 List<AppShortcutInfo> result = new List<AppShortcutInfo>();
                 Write(result);
                 return result;
@@ -82,21 +84,21 @@ namespace LibTVRefCommonPortable.Utils
 
             for (int i = 0; i < 5; i++)
             {
-                if (fileSystem.IsFileReady(storagePath))
+                if (fileSystem.IsFileReady(StoragePath))
                 {
                     break;
                 }
                 else if (i >= 4)
                 {
-                    DebuggingUtils.Err("Can't open storage" + storagePath);
+                    DebuggingUtils.Err("Can't open storage" + StoragePath);
                     return new List<AppShortcutInfo>();
                 }
 
                 await Task.Delay(100);
-                DebuggingUtils.Dbg("[" + i + "/5] Waiting for Writing" + storagePath);
+                DebuggingUtils.Dbg("[" + i + "/5] Waiting for Writing" + StoragePath);
             }
 
-            using (Stream fileStream = fileSystem.OpenFile(storagePath, UtilFileMode.Open))
+            using (Stream fileStream = fileSystem.OpenFile(StoragePath, UtilFileMode.Open))
             {
                 Debug.Assert(fileStream != null);
 
@@ -117,7 +119,7 @@ namespace LibTVRefCommonPortable.Utils
         {
             IFileSystemAPIs fileSystem = DependencyService.Get<IFileSystemAPIs>();
 
-            using (Stream fileStream = fileSystem.OpenFile(storagePath, UtilFileMode.Create))
+            using (Stream fileStream = fileSystem.OpenFile(StoragePath, UtilFileMode.Create))
             {
                 Debug.Assert(fileStream != null);
 

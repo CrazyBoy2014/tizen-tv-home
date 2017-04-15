@@ -105,13 +105,13 @@ namespace LibTVRefCommonTizen.Ports
 
                     resultList.Add(new RecentApp()
                     {
-                        instanceID = app.InstanceId,
-                        instanceLabel = app.InstanceName,
-                        appID = app.ApplicationId,
-                        applabel = (app.Label == null || app.Label.Length < 1) ? "No Name" : app.Label,
-                        iconPath = app.IconPath,
-                        launchedTime = app.LaunchTime,
-                        uri = app.Uri,
+                        InstanceID = app.InstanceId,
+                        InstanceLabel = app.InstanceName,
+                        AppID = app.ApplicationId,
+                        Applabel = (app.Label == null || app.Label.Length < 1) ? "No Name" : app.Label,
+                        IconPath = app.IconPath,
+                        LaunchedTime = app.LaunchTime,
+                        Uri = app.Uri,
                     });
                 }
             }

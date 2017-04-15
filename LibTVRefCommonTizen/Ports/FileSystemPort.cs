@@ -26,6 +26,38 @@ namespace LibTVRefCommonTizen.Ports
     public class FileSystemPort : IFileSystemAPIs
     {
         /// <summary>
+        /// A directory path which should be used for app data storing.
+        /// </summary>
+        public static string AppDataStroagePath { private get; set; }
+
+        /// <summary>
+        /// A property of AppDataStroagePath to be exported to PCL.
+        /// </summary>
+        public string AppDataStorage
+        {
+            get
+            {
+                return AppDataStroagePath ?? "";
+            }
+        }
+
+        /// <summary>
+        /// A directory path which should be used for sharing between apps.
+        /// </summary>
+        public static string PlatformShareStroagePath { private get; set; }
+
+        /// <summary>
+        /// A property of PlatformShareStroagePath to be exported to PCL.
+        /// </summary>
+        public string PlatformShareStorage
+        {
+            get
+            {
+                return PlatformShareStroagePath ?? "";
+            }
+        }
+
+        /// <summary>
         /// Opens the given file
         /// </summary>
         /// <param name="filePath">A relative or absolute path for the file that the current FileStream object will encapsulate</param>

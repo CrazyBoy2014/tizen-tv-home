@@ -75,22 +75,44 @@ namespace LibTVRefCommonPortable.Models
             var recentApps = ApplicationManagerUtils.GetRecentApplications();
             foreach (var item in recentApps)
             {
+                if (ManagedApps.IsHiddenRecentApp(item.AppID))
+                {
+                    continue;
+                }
+
                 var defaultStateDescription = new StateDescription()
                 {
-                    Label = item.applabel,
-                    IconPath = item.iconPath,
+                    Label = item.Applabel,
+                    IconPath = item.IconPath,
                     Action = new AppControlAction()
                     {
-                        AppID = item.appID,
+                        AppID = item.AppID,
                     }
                 };
                 var recentShortcutInfo = new RecentShortcutInfo();
-                // TODO : Revert this after getting a API from app framework team.
-                //recentShortcutInfo.ScreenshotPath = "screenshot_" + item.Value[0] + ".png";
-                recentShortcutInfo.ScreenshotPath = "screenshot.png";
+
+                if (item.ScreenShot == null)
+                {
+                    recentShortcutInfo.ScreenshotPath = "screenshot.png";
+
+                    IFileSystemAPIs fsApi = DependencyService.Get<IFileSystemAPIs>();
+                    if (fsApi != null)
+                    {
+                        string testScreenShot = fsApi.PlatformShareStorage + item.AppID + ".png";
+                        if (fsApi.IsFileExist(testScreenShot))
+                        {
+                            recentShortcutInfo.ScreenshotPath = testScreenShot;
+                        }
+                    }
+                }
+                else
+                {
+                    recentShortcutInfo.ScreenshotPath = item.ScreenShot;
+                }
+
                 recentShortcutInfo.StateDescriptions.Add("default", defaultStateDescription);
                 recentShortcutInfo.CurrentStateDescription = defaultStateDescription;
-                recentShortcutInfo.AppID = item.appID;
+                recentShortcutInfo.AppID = item.AppID;
                 recentShortcutInfoList.Add(recentShortcutInfo);
             }
 

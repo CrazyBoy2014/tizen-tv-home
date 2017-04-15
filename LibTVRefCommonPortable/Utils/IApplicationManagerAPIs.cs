@@ -28,37 +28,42 @@ namespace LibTVRefCommonPortable.Utils
         /// <summary>
         /// A Recent instance ID
         /// </summary>
-        public String instanceID;
+        public String InstanceID;
 
         /// <summary>
         /// A Recent instance label
         /// </summary>
-        public String instanceLabel;
+        public String InstanceLabel;
 
         /// <summary>
         /// A app ID
         /// </summary>
-        public String appID;
+        public String AppID;
 
         /// <summary>
         /// A app label
         /// </summary>
-        public String applabel;
+        public String Applabel;
 
         /// <summary>
         /// A app icon path
         /// </summary>
-        public String iconPath;
+        public String IconPath;
 
         /// <summary>
         /// A last launched data
         /// </summary>
-        public DateTime launchedTime;
+        public DateTime LaunchedTime;
 
         /// <summary>
         /// A URI of accessible content if the Recent is a content.
         /// </summary>
-        public String uri;
+        public String Uri;
+
+        /// <summary>
+        /// A File Path of screenshot of the recent app or recent content.
+        /// </summary>
+        public String ScreenShot;
     }
 
     /// <summary>

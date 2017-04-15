@@ -34,38 +34,9 @@ namespace LibTVRefCommonPortable.Models
     public class AppShortcutController
     {
         /// <summary>
-        /// The app ID of TV reference home application
-        /// </summary>
-        // TODO : change application later
-        public static string TVHomeAppID = "org.tizen.xahome";
-
-        /// <summary>
-        /// The app ID of TV reference apps-tray application
-        /// </summary>
-        public static string TVAppsAppID = "org.tizen.xaapps";
-
-        /// <summary>
-        /// The app ID of TV reference apps-tray application
-        /// </summary>
-        public static string MediaHubAppID = "org.tizen.xamediahub";
-
-        /// <summary>
         /// A default app icon for no icon applications.
         /// </summary>
         private static String DefaultAppIcon = "AppIcon.png";
-
-
-        private bool IsNonPinnableApps(string appID)
-        {
-            if (appID.CompareTo(TVHomeAppID) == 0 ||
-                  appID.CompareTo(TVAppsAppID) == 0 ||
-                  appID.CompareTo(MediaHubAppID) == 0)
-            {
-                return true;
-            }
-
-            return false;
-        }
 
         /// <summary>
         /// A method provides installed app list.
@@ -80,6 +51,11 @@ namespace LibTVRefCommonPortable.Models
 
             foreach (KeyValuePair<string, string[]> item in installedAppList)
             {
+                if (ManagedApps.IsNonPinnableApps(item.Key))
+                {
+                    continue;
+                }
+
                 var defaultStateDescription = new StateDescription()
                 {
                     Label = item.Value[0],
@@ -122,7 +98,7 @@ namespace LibTVRefCommonPortable.Models
                 IconPath = "ic_tizen_home_list_allapps_normal.png",
                 Action = new AppControlAction
                 {
-                    AppID = TVAppsAppID,
+                    AppID = ManagedApps.TVAppsAppID,
                 }
             };
 
@@ -139,7 +115,7 @@ namespace LibTVRefCommonPortable.Models
                 IconPath = "ic_tizen_home_list_mediahub_normal.png",
                 Action = new AppControlAction
                 {
-                    AppID = MediaHubAppID,
+                    AppID = ManagedApps.MediaHubAppID,
                 }
             };
 
@@ -195,7 +171,7 @@ namespace LibTVRefCommonPortable.Models
 
             foreach (AppShortcutInfo appShortcutInfo in pinned_apps_info)
             {
-                if (IsNonPinnableApps(appShortcutInfo.AppID))
+                if (ManagedApps.IsNonPinnableApps(appShortcutInfo.AppID))
                 {
                     continue;
                 }
@@ -279,7 +255,7 @@ namespace LibTVRefCommonPortable.Models
 
             foreach (AppShortcutInfo appShortcutInfo in pinned_apps_info)
             {
-                if (IsNonPinnableApps(appShortcutInfo.AppID))
+                if (ManagedApps.IsNonPinnableApps(appShortcutInfo.AppID))
                 {
                     continue;
                 }

@@ -36,34 +36,21 @@ namespace TVHome.TizenTV
         WindowPort windowPort;
 
         /// <summary>
-        /// Gets or set the application resource path
-        /// </summary>
-        public static string AppResourcePath
-        {
-            get;
-            private set;
-        }
-
-        /// <summary>
-        /// Gets or set the application data path
-        /// </summary>
-        public static string AppDataPath
-        {
-            get;
-            private set;
-        }
-
-        /// <summary>
         /// A method will be called when application is created
         /// </summary>
         protected override void OnCreate()
         {
             base.OnCreate();
-            var app = new App(MainWindow.ScreenSize.Width, MainWindow.ScreenSize.Height, MainWindow.ScreenDpi.X, ElmSharp.Elementary.GetScale());
-            notification = app;
 
-            AppResourcePath = DirectoryInfo.Resource;
-            AppDataPath = DirectoryInfo.Data;
+            FileSystemPort.AppDataStroagePath = DirectoryInfo.Data;
+            FileSystemPort.PlatformShareStroagePath = "/opt/usr/home/owner/share/";
+
+            var app = new App(MainWindow.ScreenSize.Width,
+                MainWindow.ScreenSize.Height,
+                MainWindow.ScreenDpi.X,
+                ElmSharp.Elementary.GetScale());
+
+            notification = app;
 
             DbgPort.D("-----------------------------------");
             DbgPort.D("Home application is being loaded...");

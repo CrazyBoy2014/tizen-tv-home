@@ -41,6 +41,16 @@ namespace LibTVRefCommonPortable.Utils
     /// </summary>
     public interface IFileSystemAPIs
     {
+        string AppDataStorage
+        {
+            get;
+        }
+
+        string PlatformShareStorage
+        {
+            get;
+        }
+
         /// <summary>
         /// A method opens a file on the given mode.
         /// </summary>

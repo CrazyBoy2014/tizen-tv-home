@@ -21,6 +21,7 @@ using System.Linq;
 using LibTVRefCommonPortable.DataModels;
 using LibTVRefCommonPortable.Utils;
 using Xamarin.Forms;
+using LibTVRefCommonPortable.Models;
 
 namespace TVHome.ViewModels
 {
@@ -276,9 +277,7 @@ namespace TVHome.ViewModels
         private void MakeMainMenuItems()
         {
             string[] AppName = { "Recent", "Apps", "Settings" };
-            // TODO : Revert this before release
-            //string[] AppControlID = { "org.tizen.settings", "org.tizen.apps", "org.tizen.settings" };
-            string[] AppControlID = { "org.tizen.xaapps", "org.tizen.xaapps", "org.tizen.settings" };
+            string[] AppControlID = { ManagedApps.TVAppsAppID, ManagedApps.TVAppsAppID, ManagedApps.SettingsAppID };
             string[] AppIconPath =
                 {
                 "ic_tizen_home_menu_{0}_normal.png",
