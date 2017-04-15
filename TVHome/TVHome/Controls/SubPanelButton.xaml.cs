@@ -15,7 +15,6 @@
  */
 
 using System;
-using System.Windows.Input;
 using LibTVRefCommonPortable.Utils;
 using Xamarin.Forms;
 using Tizen.Xamarin.Forms.Extension;
@@ -49,9 +48,17 @@ namespace TVHome.Controls
         {
             InitializeComponent();
 
-            ButtonBox.WidthRequest = SizeUtils.GetWidthSize(236);
-            ButtonBox.HeightRequest = SizeUtils.GetHeightSize(240);
+            ButtonBox.WidthRequest = SizeUtils.GetWidthSize(182);
+            ButtonBox.HeightRequest = SizeUtils.GetHeightSize(230);
             ButtonTitle.FontSize = SizeUtils.GetFontSize(26);
+
+            MessagingCenter.Subscribe<App, string>(this, "NavigationKeyPressed", (sender, e) =>
+            {
+                if (isMoveMode && IsEnabled)
+                {
+                    OnMoveCommand.Execute(e);
+                }
+            });
 
             //InitializeLongTapGesture();
         }
@@ -88,20 +95,20 @@ namespace TVHome.Controls
                 DirectionPriorities = new ContextPopupDirectionPriorities(ContextPopupDirection.Down, ContextPopupDirection.Up, ContextPopupDirection.Right, ContextPopupDirection.Left)
             };
 
-            popup.Items.Add(new ContextPopupItem("UNPIN"));
             popup.Items.Add(new ContextPopupItem("MOVE"));
+            popup.Items.Add(new ContextPopupItem("UNPIN"));
 
             popup.SelectedIndexChanged += (sender, args) =>
             {
                 var ctxPopup = sender as ContextPopup;
                 if (ctxPopup.SelectedIndex == 0)
                 {
-                    OnUnpinCommand.Execute("");
+                    OnMoveFinishedCommand.Execute("");
                     ctxPopup.Dismiss();
                 }
                 else if (ctxPopup.SelectedIndex == 1)
                 {
-                    OnMoveFinishedCommand.Execute("");
+                    OnUnpinCommand.Execute("");
                     ctxPopup.Dismiss();
                 }
             };
@@ -142,7 +149,8 @@ namespace TVHome.Controls
         /// A method for handling the button when button is changed to move mode
         /// </summary>
         /// <param name="moveMode">A flag indicates whether the button is move mode or not</param>
-        public override async void ChangeMoveMode(bool moveMode)
+        /// <param name="isDefault">A flag indicates whether this method is called by ChangeToDefaultMode method</param>
+        public override async void ChangeMoveMode(bool moveMode, bool isDefault)
         {
 #pragma warning disable CS4014
             if (moveMode)
@@ -159,16 +167,22 @@ namespace TVHome.Controls
                     LeftBtnImg.FadeTo(0, 300);
                     await RightBtnImg.FadeTo(0, 300);
                 }
-
-                LeftBtnImg.FadeTo(1, 300);
-                await RightBtnImg.FadeTo(1, 300);
             }
             else
             {
                 isMoveMode = false;
+                if (!isDefault)
+                {
+                    View.TranslateTo(SizeUtils.GetWidthSize((int)View.TranslationX), 0, 300);
+                }
+                else
+                {
+                    View.TranslateTo(0, 0, 300);
+                }
 
+                OnFocused(null, null);
                 LeftBtnImg.FadeTo(0, 300);
-                RightBtnImg.FadeTo(0, 300);
+                await RightBtnImg.FadeTo(0, 300);
             }
 #pragma warning restore CS4014
         }
@@ -233,26 +247,6 @@ namespace TVHome.Controls
 #pragma warning restore CS4014
                 await ButtonImage.ScaleTo(1, 300);
             }
-        }
-
-        /// <summary>
-        /// A method is called when right navigation button is clicked
-        /// </summary>
-        /// <param name="sender">The source of the event</param>
-        /// <param name="e">The event that is occurred when right navigation button is clicked</param>
-        private void OnMoveToRightClicked(object sender, EventArgs e)
-        {
-            OnMoveCommand.Execute("right");
-        }
-
-        /// <summary>
-        /// A method is called when left navigation button is clicked
-        /// </summary>
-        /// <param name="sender">The source of the event</param>
-        /// <param name="e">The event that is occurred when left navigation button is clicked</param>
-        private void OnMoveToLeftClicked(object sender, EventArgs e)
-        {
-            OnMoveCommand.Execute("left");
         }
     }
 }

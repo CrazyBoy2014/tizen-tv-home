@@ -88,7 +88,8 @@ namespace TVHome.Controls
         /// A method for handling the button when button is changed to move mode
         /// </summary>
         /// <param name="isMoveMode">A flag indicates whether the button is move mode or not</param>
-        public abstract void ChangeMoveMode(bool isMoveMode);
+        /// <param name="isDefault">A flag indicates whether this method is called by ChangeToDefaultMode method</param>
+        public abstract void ChangeMoveMode(bool isMoveMode, bool isDefault);
 
         /// <summary>
         /// A method for changing the button's LayoutOptions according to parameter

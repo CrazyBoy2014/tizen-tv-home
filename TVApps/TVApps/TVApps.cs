@@ -202,5 +202,9 @@ namespace TVApps
             });
         }
 
+        public void OnNavigationKeyPressed(string keyName)
+        {
+
+        }
     }
 }

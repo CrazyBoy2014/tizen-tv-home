@@ -139,13 +139,13 @@ namespace TVHome.Views
                 }
                 else
                 {
-                    PageMainPanel.FadeTo(1, 300);
                     PageMainPanel.IsVisible = true;
+                    PageMainPanel.FadeTo(1, 300);
                     bounds.Height -= 300;
                     bounds.Y += 300;
                 }
 
-                AppsSubPanel.LayoutTo(bounds, 0);
+                AppsSubPanel.LayoutTo(bounds, 300);
             });
 
             MessagingCenter.Subscribe<App, TVHomeStatus>(this, App.AppStatus, (sender, arg) =>
@@ -216,11 +216,13 @@ namespace TVHome.Views
         /// <returns>Always returns true</returns>
         protected override bool OnBackButtonPressed()
         {
-            ToggleIconified();
-
             if (AppsSubPanel.isMoveMode)
             {
                 AppsSubPanel.ChangeToDefaultMode();
+            }
+            else
+            {
+                ToggleIconified();
             }
 
             return true;

@@ -192,6 +192,11 @@ namespace TVHome
             MessagingCenter.Send<App>(this, "MenuKeyPressed");
         }
 
+        public void OnNavigationKeyPressed(string keyName)
+        {
+            MessagingCenter.Send<App, string>(this, "NavigationKeyPressed", keyName);
+        }
+
         /// <summary>
         /// A method for handling application installed event
         /// </summary>

@@ -115,11 +115,11 @@ namespace TVHome.Views
                         button.OnMoveCommand = new Command<string>((direction) =>
                         {
                             int index = ButtonViewList.IndexOf(button.View);
-                            if (direction.Equals("right"))
+                            if (direction.Equals("Right"))
                             {
                                 MoveItemToRight(index);
                             }
-                            else if (direction.Equals("left"))
+                            else if (direction.Equals("Left"))
                             {
                                 MoveItemToLeft(index);
                             }
@@ -133,10 +133,15 @@ namespace TVHome.Views
                             OnMoveCommand.Execute(isMoveMode);
 
                             ChangeLayoutButtons(isMoveMode);
-                            button.ChangeMoveMode(isMoveMode);
+                            ChangeIsEnabledProperty(button.View);
+                            button.ChangeMoveMode(isMoveMode, false);
 
                             if (!isMoveMode)
                             {
+                                foreach (var viewItem in ButtonViewList)
+                                {
+                                    viewItem.TranslateTo(SizeUtils.GetWidthSize((int)viewItem.TranslationX), 0, 0);
+                                }
                                 OnMoveVMCommand.Execute(ButtonViewList);
                             }
                         });
@@ -176,6 +181,17 @@ namespace TVHome.Views
             {
                 isFocused = false;
                 FocusPanel();
+            }
+        }
+
+        private void ChangeIsEnabledProperty(View selectedBtn)
+        {
+            foreach (var item in PanelButtonStack.Children)
+            {
+                if (item != selectedBtn)
+                {
+                    item.IsEnabled = !isMoveMode;
+                }
             }
         }
 
@@ -234,6 +250,11 @@ namespace TVHome.Views
         {
             if (isFocused)
             {
+                if (!isMoveMode)
+                {
+                    OnFocusedCommand.Execute("");
+                }
+
                 return;
             }
 
@@ -260,17 +281,22 @@ namespace TVHome.Views
             if (isMoveMode)
             {
                 isMoveMode = !isMoveMode;
-                OnMoveCommand.Execute(isMoveMode);
-                ChangeLayoutButtons(isMoveMode);
 
                 foreach (var item in ButtonList)
                 {
                     if (item.isMoveMode)
                     {
-                        item.ChangeMoveMode(isMoveMode);
-                        break;
+                        ChangeIsEnabledProperty(item.View);
+                        item.ChangeMoveMode(isMoveMode, true);
+                    }
+                    else
+                    {
+                        item.View.TranslateTo(0, 0, 0);
                     }
                 }
+
+                OnMoveCommand.Execute(isMoveMode);
+                ChangeLayoutButtons(isMoveMode);
             }
         }
 
@@ -289,8 +315,11 @@ namespace TVHome.Views
 
             View nextItemView = ButtonViewList[nextIndex];
 
-            originItemView.TranslateTo(originItemView.TranslationX + 216, originItemView.TranslationY, 300);
-            nextItemView.TranslateTo(nextItemView.TranslationX - 216, 0, 300);
+            int translateX = SizeUtils.GetWidthSize((int)originItemView.TranslationX + 216);
+            int translateY = SizeUtils.GetWidthSize((int)originItemView.TranslationY);
+            originItemView.TranslateTo(translateX, translateY, 300);
+            translateX = SizeUtils.GetWidthSize((int)nextItemView.TranslationX - 216);
+            nextItemView.TranslateTo(translateX, 0, 300);
 
             ButtonViewList[index] = nextItemView;
             ButtonViewList[nextIndex] = originItemView;
@@ -312,8 +341,11 @@ namespace TVHome.Views
 
             View prevItemView = ButtonViewList[prevIndex];
 
-            originItemView.TranslateTo(originItemView.TranslationX - 216, originItemView.TranslationY, 300);
-            prevItemView.TranslateTo(prevItemView.TranslationX + 216, 0, 300);
+            int translateX = SizeUtils.GetWidthSize((int)originItemView.TranslationX - 216);
+            int translateY = SizeUtils.GetWidthSize((int)originItemView.TranslationY);
+            originItemView.TranslateTo(translateX, translateY, 300);
+            translateX = SizeUtils.GetWidthSize((int)prevItemView.TranslationX + 216);
+            prevItemView.TranslateTo(translateX, 0, 300);
 
             ButtonViewList[index] = prevItemView;
             ButtonViewList[prevIndex] = originItemView;

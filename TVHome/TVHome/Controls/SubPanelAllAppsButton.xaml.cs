@@ -37,8 +37,8 @@ namespace TVHome.Controls
         {
             InitializeComponent();
 
-            ButtonBox.WidthRequest = SizeUtils.GetWidthSize(236);
-            ButtonBox.HeightRequest = SizeUtils.GetHeightSize(240);
+            ButtonBox.WidthRequest = SizeUtils.GetWidthSize(182);
+            ButtonBox.HeightRequest = SizeUtils.GetHeightSize(230);
             ButtonTitle.FontSize = SizeUtils.GetFontSize(26);
         }
 
@@ -96,7 +96,8 @@ namespace TVHome.Controls
         /// A method for handling the button when button is changed to move mode
         /// </summary>
         /// <param name="isMoveMode">A flag indicates whether the button is move mode or not</param>
-        public override void ChangeMoveMode(bool isMoveMode)
+        /// <param name="isDefault">A flag indicates whether this method is called by ChangeToDefaultMode method</param>
+        public override void ChangeMoveMode(bool isMoveMode, bool isDefault)
         {
 
         }
