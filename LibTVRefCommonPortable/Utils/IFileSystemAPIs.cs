@@ -46,6 +46,11 @@ namespace LibTVRefCommonPortable.Utils
             get;
         }
 
+        string AppResourceStorage
+        {
+            get;
+        }
+
         string PlatformShareStorage
         {
             get;

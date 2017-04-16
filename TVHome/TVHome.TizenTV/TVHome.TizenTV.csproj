@@ -143,6 +143,12 @@
     <Content Include="res\img_tizen_home_list_dim_apps.png" />
     <Content Include="res\img_tizen_home_list_dim_recent.png" />
     <Content Include="res\img_tizen_home_menu_focused_bg.png" />
+    <Content Include="res\org.tizen.example.Amazon.TizenTV.png" />
+    <Content Include="res\org.tizen.example.Hulu.TizenTV.png" />
+    <Content Include="res\org.tizen.example.Netflix.TizenTV.png" />
+    <Content Include="res\org.tizen.example.Vimeo.TizenTV.png" />
+    <Content Include="res\org.tizen.example.XBox.TizenTV.png" />
+    <Content Include="res\org.tizen.example.Youtube.TizenTV.png" />
     <Content Include="res\screenshot.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

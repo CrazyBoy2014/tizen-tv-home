@@ -41,6 +41,16 @@ namespace LibTVRefCommonTizen.Ports
             }
         }
 
+        public static string AppResourceStoragePath { private get; set; }
+
+        public string AppResourceStorage
+        {
+            get
+            {
+                return AppResourceStoragePath ?? "";
+            }
+        }
+
         /// <summary>
         /// A directory path which should be used for sharing between apps.
         /// </summary>

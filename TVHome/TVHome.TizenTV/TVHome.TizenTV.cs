@@ -43,6 +43,7 @@ namespace TVHome.TizenTV
             base.OnCreate();
 
             FileSystemPort.AppDataStroagePath = DirectoryInfo.Data;
+            FileSystemPort.AppResourceStoragePath = DirectoryInfo.Resource;
             FileSystemPort.PlatformShareStroagePath = "/opt/usr/home/owner/share/";
 
             var app = new App(MainWindow.ScreenSize.Width,

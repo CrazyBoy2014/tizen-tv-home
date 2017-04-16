@@ -98,7 +98,9 @@ namespace LibTVRefCommonPortable.Models
                     IFileSystemAPIs fsApi = DependencyService.Get<IFileSystemAPIs>();
                     if (fsApi != null)
                     {
-                        string testScreenShot = fsApi.PlatformShareStorage + item.AppID + ".png";
+                        // Temporary, use preinstalled screenshot
+                        //string testScreenShot = fsApi.PlatformShareStorage + item.AppID + ".png";
+                        string testScreenShot = fsApi.AppResourceStorage + item.AppID + ".png";
                         if (fsApi.IsFileExist(testScreenShot))
                         {
                             recentShortcutInfo.ScreenshotPath = testScreenShot;
