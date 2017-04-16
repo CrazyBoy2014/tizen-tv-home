@@ -29,6 +29,7 @@
   </StackLayout>
 
   <StackLayout Grid.Row="0" Grid.Column="2"
+               HorizontalOptions="End"
                Orientation="Horizontal">
     <Control:TVButton Text="DONE"
                       Command="{Binding ButtonPinDoneCommand}"/>
