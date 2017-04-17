@@ -50,6 +50,11 @@ namespace TVHome.Views
         /// </summary>
         private int selectTransitionHeight = SizeUtils.GetHeightSize(146);
 
+        public IList<View> GetSubPanelButtons()
+        {
+            return PanelButtonStack.Children;
+        }
+
         /// <summary>
         /// Constructor
         /// </summary>

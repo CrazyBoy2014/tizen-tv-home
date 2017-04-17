@@ -15,13 +15,14 @@
  */
 
 using System.Collections.Generic;
-using LibTVRefCommonPortable.DataModels;
 using LibTVRefCommonPortable.Utils;
 using Xamarin.Forms;
 using TVHome.ViewModels;
+using Xamarin.Forms.PlatformConfiguration.TizenSpecific;
 
 namespace TVHome.Views
 {
+    using Tizen = Xamarin.Forms.PlatformConfiguration.Tizen;
     /// <summary>
     /// A custom view for displaying main page of TV Home
     /// </summary>
@@ -150,11 +151,68 @@ namespace TVHome.Views
 
             MessagingCenter.Subscribe<App, TVHomeStatus>(this, App.AppStatus, (sender, arg) =>
             {
-                if (arg == TVHomeStatus.OnSleep)
+                switch (arg)
                 {
-                    PageMainPanel.InitialFocusing();
+                    case TVHomeStatus.OnResume:
+                        InitializeRecentSubPanelButtonFocusChain();
+                        break;
+                    case TVHomeStatus.OnSleep:
+                        PageMainPanel.InitialFocusing();
+                        break;
                 }
             });
+        }
+
+        protected override void OnAppearing()
+        {
+            base.OnAppearing();
+
+            InitializeMainPanelButtonFocusChain();
+            InitializeSubPanelButtonFocusChain();
+            PageMainPanel.InitialFocusing();
+        }
+
+        private void InitializeMainPanelButtonFocusChain()
+        {
+            Button recentMainPanelButton = PageMainPanel.GetButtonToFocusing(0);
+            Button appsMainPanelButton = PageMainPanel.GetButtonToFocusing(1);
+            Button settingMainPanelButton = PageMainPanel.GetButtonToFocusing(2);
+
+            recentMainPanelButton.On<Tizen>().SetNextFocusRightView(appsMainPanelButton);
+            appsMainPanelButton.On<Tizen>().SetNextFocusLeftView(recentMainPanelButton);
+            appsMainPanelButton.On<Tizen>().SetNextFocusRightView(settingMainPanelButton);
+            settingMainPanelButton.On<Tizen>().SetNextFocusLeftView(appsMainPanelButton);
+        }
+
+        private void InitializeRecentSubPanelButtonFocusChain()
+        {
+            List<View> recentSubPanelButtons = new List<View>(RecentSubPanel.GetSubPanelButtons());
+            Button recentMainPanelButton = PageMainPanel.GetButtonToFocusing(0);
+
+            foreach (var item in recentSubPanelButtons)
+            {
+                item.FindByName<Button>("ButtonFocusArea").On<Tizen>().SetNextFocusUpView(recentMainPanelButton);
+            }
+        }
+
+        private void InitializeSubPanelButtonFocusChain()
+        {
+            List<View> appsSubPanelButtons = new List<View>(AppsSubPanel.GetSubPanelButtons());
+            List<View> settingSubPanelButtons = new List<View>(SettingsSubPanel.GetSubPanelButtons());
+
+
+            Button appsMainPanelButton = PageMainPanel.GetButtonToFocusing(1);
+            Button settingMainPanelButton = PageMainPanel.GetButtonToFocusing(2);
+
+            foreach (var item in appsSubPanelButtons)
+            {
+                item.FindByName<Button>("ButtonFocusArea").On<Tizen>().SetNextFocusUpView(appsMainPanelButton);
+            }
+
+            foreach (var item in settingSubPanelButtons)
+            {
+                item.FindByName<Button>("ButtonFocusArea").On<Tizen>().SetNextFocusUpView(settingMainPanelButton);
+            }
         }
 
         /// <summary>

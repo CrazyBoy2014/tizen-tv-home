@@ -144,6 +144,11 @@ namespace TVHome.Views
             }
         }
 
+        public IList<View> GetSubPanelButtons()
+        {
+            return PanelButtonStack.Children;
+        }
+
         /// <summary>
         /// A method for hiding the panel
         /// </summary>

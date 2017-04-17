@@ -91,6 +91,12 @@ namespace TVHome.Views
             button.FindByName<Button>("ButtonFocusArea").Focus();
         }
 
+        public Button GetButtonToFocusing(int index)
+        {
+            var button = PanelButtonGrid.Children[index];
+            return button.FindByName<Button>("ButtonFocusArea");
+        }
+
         /// <summary>
         /// A method for translating when panel is focused
         /// </summary>
