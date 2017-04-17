@@ -145,7 +145,6 @@ namespace TVApps.Views
 
             PropertyChanged += MainPagePropertyChanged;
             SetCurrentStatus(AppsStatus.Default);
-            PlayShowAnimation();
 
             // TODO: This code is temporary for menu option test
             App.SetMenuKeyListener((e, arg) =>
@@ -157,6 +156,19 @@ namespace TVApps.Views
                     MessagingCenter.Send<MainPage, string>(this, "ChangeCurrentStatus", AppsStatus.LongPress.ToString());
                 }
             });
+        }
+
+        protected override async void OnAppearing()
+        {
+            base.OnAppearing();
+            await AppList.TranslateTo(0, showTransitionHeight, 0);
+#pragma warning disable CS4014
+            AppList.TranslateTo(0, 0, 667);
+#pragma warning restore CS4014
+            await PageDimBox.FadeTo(0.0, 667);
+            PageDimBox.IsVisible = false;
+            await Task.Delay(1);
+            AppList.InitializeFocus();
         }
 
         /// <summary>

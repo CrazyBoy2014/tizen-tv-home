@@ -148,7 +148,7 @@ namespace TVApps.Controls
             IconLayout.WidthRequest = SizeUtils.GetWidthSize(240);
             // TODO : set proper size
             IconLayout.HeightRequest = SizeUtils.GetHeightSize(342);
-            ButtonTitle.FontSize = SizeUtils.GetFontSize(28);
+            ButtonTitle.FontSize = SizeUtils.GetFontSize(25);
 
             ButtonTitle.PropertyChanged += ButtonTitlePropertyChanged;
             OptionMenuPinToggleButton.Text = IsPinned ? "UNPIN" : "PIN";
