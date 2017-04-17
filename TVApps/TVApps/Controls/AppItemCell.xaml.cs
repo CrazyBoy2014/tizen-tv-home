@@ -191,7 +191,7 @@ namespace TVApps.Controls
                         CheckImage.FadeTo((IsChecked) ? 0.99 : 0.0, 150);
                         DimImage.FadeTo((IsChecked) ? 0.99 : 0.0, 150);
                         DimImage.TranslateTo(0.0, (IsChecked) ? height2 : 0.0, 150);
-                        DimImage.ScaleTo((IsChecked) ? 1.32 : 0.0, 300);
+                        DimImage.ScaleTo((IsChecked) ? 1.34 : 0.0, 300);
                     });
                 }
                 else
@@ -199,7 +199,7 @@ namespace TVApps.Controls
                     CheckImage.FadeTo((IsChecked) ? 0.99 : 0.0, 300);
                     DimImage.FadeTo((IsChecked) ? 0.99 : 0.0, 300);
                     DimImage.TranslateTo(0.0, (IsChecked) ? height2 : 0.0, 300);
-                    DimImage.ScaleTo((IsChecked) ? 1.32 : 0.0, 300);
+                    DimImage.ScaleTo((IsChecked) ? 1.34 : 0.0, 300);
                 }
 
                 return;
@@ -280,7 +280,7 @@ namespace TVApps.Controls
 
             if (IsChecked)
             {
-                DimImage.ScaleTo(1.32, 300);
+                DimImage.ScaleTo(1.34, 300);
                 DimImage.TranslateTo(0.0, height2, 300);
                 CheckImage.TranslateTo(0.0, height2, 300);
             }
