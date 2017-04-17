@@ -132,22 +132,7 @@ namespace TVApps.ViewModels
         /// </summary>
         public Command DeletePopupCommand { get; set; }
 
-        /// <summary>
-        /// Gets and Sets current sorting option of AppsHolder
-        /// </summary>
-        /// <see cref="AppsHolder"/>
-        private SortingOptions SortingOption
-        {
-            get
-            {
-                return appsHolder.SortingOption;
-            }
-
-            set
-            {
-                appsHolder.SortingOption = value;
-            }
-        }
+        public Command<int> SortOptionIndexCommand { get; set; }
 
         /// <summary>
         /// Title text font size
@@ -188,31 +173,6 @@ namespace TVApps.ViewModels
                 }
 
                 return regularFontSize;
-            }
-        }
-
-        /// <summary>
-        /// Gets and Sets current sorting option index
-        /// If change SortingOption index, AppsHolder sorts list
-        /// </summary>
-        public int SortOptionIndex
-        {
-            get
-            {
-                return Convert.ToInt32(SortingOption);
-            }
-
-            set
-            {
-                SortingOptions newSortingOption = (SortingOptions)Enum.ToObject(typeof(SortingOptions), value);
-                if (newSortingOption != SortingOption)
-                {
-                    SortingOption = newSortingOption;
-                    if (InstalledAppList != null)
-                    {
-                        appsHolder.SortApps(SortingOption);
-                    }
-                }
             }
         }
 
@@ -279,6 +239,11 @@ namespace TVApps.ViewModels
                     AppControlUtils.SendAppAddedNotificationToHome("org.tizen.settings");
                     AppControlUtils.SelfTerminate();
                 }
+            });
+
+            SortOptionIndexCommand = new Command<int>((sortingOption) =>
+            {
+                appsHolder.SortApps((SortingOptions)Enum.ToObject(typeof(SortingOptions), sortingOption));
             });
 
             DeletePopupCommand = new Command<Dictionary<string, string>>(async (arg) =>
@@ -378,7 +343,7 @@ namespace TVApps.ViewModels
             appsHolder = new AppsHolder(this);
 
             // TODO : set default value as RecentlyInstalled
-            SortingOption = SortingOptions.Ascending;
+            appsHolder.SortingOption = SortingOptions.Ascending;
             ChangeCurrentStatus(AppsStatus.Default);
         }
 

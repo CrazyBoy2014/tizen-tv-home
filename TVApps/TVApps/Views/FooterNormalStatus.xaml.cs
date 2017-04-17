@@ -19,15 +19,20 @@ using Tizen.Xamarin.Forms.Extension;
 using LibTVRefCommonPortable.Utils;
 using System.Windows.Input;
 using System;
+using TVApps.Controls;
+using System.Collections.Generic;
 
 namespace TVApps.Views
 {
     /// <summary>
     /// A custom view for displaying footer when CurrentStatus of MainPage is AppsStatus.Default
     /// </summary>
-    public partial class FooterNormalStatus : Grid
+    public partial class FooterNormalStatus : RelativeLayout
     {
         private bool isPopupShowing = false;
+
+        private DropdownList SortButton;
+        private TVButton OptionButton;
 
         /// <summary>
         /// A command will be executed if the Pin option is selected
@@ -49,12 +54,59 @@ namespace TVApps.Views
             set { SetValue(DeleteAppCommandProperty, value); }
         }
 
+        public static readonly BindableProperty SortOptionIndexCommandProperty = BindableProperty.Create("SortOptionIndexCommand", typeof(Command), typeof(FooterNormalStatus), null);
+        public ICommand SortOptionIndexCommand
+        {
+            get { return (ICommand)GetValue(SortOptionIndexCommandProperty); }
+            set { SetValue(SortOptionIndexCommandProperty, value); }
+        }
+
         /// <summary>
         /// A constructor
         /// </summary>
         public FooterNormalStatus()
         {
             InitializeComponent();
+
+            CreateSortButton();
+            CreateOptionButton();
+        }
+
+        private void CreateOptionButton()
+        {
+            OptionButton = new TVButton()
+            {
+                Text = "OPTION",
+            };
+            OptionButton.Clicked += OnOptionsClicked;
+
+            this.Children.Add(OptionButton,
+                heightConstraint: Constraint.Constant(SizeUtils.GetHeightSize(80)),
+                widthConstraint: Constraint.Constant(SizeUtils.GetWidthSize(300)),
+                yConstraint: Constraint.Constant(SizeUtils.GetHeightSize(762)),
+                xConstraint: Constraint.Constant(SizeUtils.GetWidthSize(96 + 1130 + 300 + 2)));
+        }
+
+        private void CreateSortButton()
+        {
+            List<string> SortList = new List<string> { "Recentely Installed", "Recently Used", "A - Z", "Z - A" };
+
+            SortButton = new DropdownList();
+            SortButton.ItemsSource = SortList;
+
+            SortButton.ItemSelected += (s, e) =>
+            {
+                if (SortList.Contains(e.SelectedItem.ToString()))
+                {
+                    SortOptionIndexCommand?.Execute(SortList.IndexOf(e.SelectedItem.ToString()));
+                }
+            };
+
+            this.Children.Add(SortButton,
+                heightConstraint: Constraint.Constant(SizeUtils.GetHeightSize(80)),
+                widthConstraint: Constraint.Constant(SizeUtils.GetWidthSize(300)),
+                yConstraint: Constraint.Constant(SizeUtils.GetHeightSize(762)),
+                xConstraint: Constraint.Constant(SizeUtils.GetWidthSize(96 + 1130)));
         }
 
         void OnOptionsClicked(object sender, EventArgs e)

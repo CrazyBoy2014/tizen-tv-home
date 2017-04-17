@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+using LibTVRefCommonPortable.Utils;
+using TVApps.Controls;
 using Xamarin.Forms;
 
 namespace TVApps.Views
@@ -21,14 +23,28 @@ namespace TVApps.Views
     /// <summary>
     /// A custom view for displaying footer when CurrentStatus of MainPage is AppsStatus.Delete
     /// </summary>
-    public partial class FooterDeleteStatus : Grid
+    public partial class FooterDeleteStatus : RelativeLayout
     {
+        private TVButton CancelButton;
         /// <summary>
         /// A constructor
         /// </summary>
         public FooterDeleteStatus()
         {
             InitializeComponent();
+
+            CancelButton = new TVButton()
+            {
+                Text = "CANCEL",
+            };
+
+            CancelButton.SetBinding(TVButton.CommandProperty, new Binding("ButtonDeleteCancelCommand"));
+
+            this.Children.Add(CancelButton,
+                heightConstraint: Constraint.Constant(SizeUtils.GetHeightSize(80)),
+                widthConstraint: Constraint.Constant(SizeUtils.GetWidthSize(300)),
+                yConstraint: Constraint.Constant(SizeUtils.GetHeightSize(762)),
+                xConstraint: Constraint.Constant(SizeUtils.GetWidthSize(96 + 1130 + 300 + 2)));
         }
     }
 }

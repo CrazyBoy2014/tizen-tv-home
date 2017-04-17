@@ -38,6 +38,21 @@
     <Grid.RowSpacing>0</Grid.RowSpacing>
     <Grid.ColumnSpacing>0</Grid.ColumnSpacing>
 
+    <Views:FooterNormalStatus Grid.Row="1"
+                              Grid.RowSpan="3"
+                              x:Name="FooterNormal"
+                              IsVisible="true" />
+
+    <Views:FooterPinStatus Grid.Row="1"
+                           Grid.RowSpan="3"
+                           x:Name="FooterPin"
+                           IsVisible="false" />
+
+    <Views:FooterDeleteStatus Grid.Row="1"
+                              Grid.RowSpan="3"
+                              x:Name="FooterDelete"
+                              IsVisible="false" />
+
     <Label Grid.Row="0"
            Style="{StaticResource titleText}"
            HorizontalTextAlignment="Center"
@@ -84,18 +99,6 @@
         </DataTemplate>
       </Controls:AppListView.ItemTemplate>
     </Controls:AppListView>
-
-    <Views:FooterNormalStatus Grid.Row="3"
-                                x:Name="FooterNormal"
-                                IsVisible="true" />
-
-    <Views:FooterPinStatus Grid.Row="3"
-                             x:Name="FooterPin"
-                             IsVisible="false" />
-
-    <Views:FooterDeleteStatus Grid.Row="3"
-                               x:Name="FooterDelete"
-                               IsVisible="false" />
 
     <BoxView x:Name="PageDimBox"
              Color="Black"

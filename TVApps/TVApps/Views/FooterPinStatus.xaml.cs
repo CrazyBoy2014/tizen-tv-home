@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+using LibTVRefCommonPortable.Utils;
+using TVApps.Controls;
 using Xamarin.Forms;
 
 namespace TVApps.Views
@@ -21,8 +23,11 @@ namespace TVApps.Views
     /// <summary>
     /// A custom view for displaying footer when CurrentStatus of MainPage is AppsStatus.Pin
     /// </summary>
-    public partial class FooterPinStatus : Grid
+    public partial class FooterPinStatus : RelativeLayout
     {
+        private TVButton DoneButton;
+        private Label SumOfCheckedAppLabel;
+
         /// <summary>
         /// Identifies the SumOfCheckedApp bindable property
         /// </summary>
@@ -43,6 +48,55 @@ namespace TVApps.Views
         public FooterPinStatus()
         {
             InitializeComponent();
+
+            CreateDoneButton();
+            CreateFooterAdditionalText();
+        }
+
+        private void CreateFooterAdditionalText()
+        {
+            SetBinding(FooterPinStatus.SumOfCheckedAppProperty, new Binding("SumOfCheckedApp"));
+
+            SumOfCheckedAppLabel = new Label()
+            {
+                Text = SumOfCheckedApp + " Pinned",
+                WidthRequest = SizeUtils.GetWidthSize(600),
+                HeightRequest = SizeUtils.GetHeightSize(32),
+                FontSize = SizeUtils.GetFontSize(28),
+                TextColor = Color.White,
+            };
+
+            this.Children.Add(SumOfCheckedAppLabel,
+                heightConstraint: Constraint.Constant(SizeUtils.GetHeightSize(32)),
+                widthConstraint: Constraint.Constant(SizeUtils.GetWidthSize(600)),
+                yConstraint: Constraint.Constant(SizeUtils.GetHeightSize(762)),
+                xConstraint: Constraint.Constant(SizeUtils.GetWidthSize(96)));
+
+            PropertyChanged += FooterPinStatusPropertyChanged;
+        }
+
+        private void CreateDoneButton()
+        {
+            DoneButton = new TVButton()
+            {
+                Text = "DONE",
+            };
+
+            DoneButton.SetBinding(TVButton.CommandProperty, new Binding("ButtonPinDoneCommand"));
+
+            this.Children.Add(DoneButton,
+                heightConstraint: Constraint.Constant(SizeUtils.GetHeightSize(80)),
+                widthConstraint: Constraint.Constant(SizeUtils.GetWidthSize(300)),
+                yConstraint: Constraint.Constant(SizeUtils.GetHeightSize(762)),
+                xConstraint: Constraint.Constant(SizeUtils.GetWidthSize(96 + 1130 + 300 + 2)));
+        }
+
+        private void FooterPinStatusPropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName.Equals("SumOfCheckedApp"))
+            {
+                SumOfCheckedAppLabel.Text = SumOfCheckedApp + " Pinned";
+            }
         }
     }
 }
