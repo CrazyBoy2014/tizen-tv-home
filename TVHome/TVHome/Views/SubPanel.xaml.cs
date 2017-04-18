@@ -22,6 +22,7 @@ using System.Threading.Tasks;
 using System.Windows.Input;
 using System.Collections.Generic;
 using LibTVRefCommonPortable.Utils;
+using System;
 
 namespace TVHome.Views
 {
@@ -177,6 +178,8 @@ namespace TVHome.Views
                 PanelButtonStack.Children.Add(button.View);
                 ButtonViewList.Add(button.View);
             }
+
+            OnItemSourceChanged(EventArgs.Empty);
 
             if (!isFocused)
             {

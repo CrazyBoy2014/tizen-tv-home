@@ -22,6 +22,7 @@ using Xamarin.Forms.PlatformConfiguration.TizenSpecific;
 
 namespace TVHome.Views
 {
+    using System.Runtime.CompilerServices;
     using Tizen = Xamarin.Forms.PlatformConfiguration.Tizen;
     /// <summary>
     /// A custom view for displaying main page of TV Home
@@ -167,8 +168,14 @@ namespace TVHome.Views
         {
             base.OnAppearing();
 
+            AppsSubPanel.ItemSourceChanged += (s, e)=>
+            {
+                InitializeAppsSubPanelButtonFocusChain();
+            };
+
             InitializeMainPanelButtonFocusChain();
-            InitializeSubPanelButtonFocusChain();
+            InitializeAppsSubPanelButtonFocusChain();
+            InitializeSettingsSubPanelButtonFocusChain();
             PageMainPanel.InitialFocusing();
         }
 
@@ -195,19 +202,22 @@ namespace TVHome.Views
             }
         }
 
-        private void InitializeSubPanelButtonFocusChain()
+        private void InitializeAppsSubPanelButtonFocusChain()
         {
             List<View> appsSubPanelButtons = new List<View>(AppsSubPanel.GetSubPanelButtons());
-            List<View> settingSubPanelButtons = new List<View>(SettingsSubPanel.GetSubPanelButtons());
-
 
             Button appsMainPanelButton = PageMainPanel.GetButtonToFocusing(1);
-            Button settingMainPanelButton = PageMainPanel.GetButtonToFocusing(2);
 
             foreach (var item in appsSubPanelButtons)
             {
                 item.FindByName<Button>("ButtonFocusArea").On<Tizen>().SetNextFocusUpView(appsMainPanelButton);
             }
+        }
+
+        private void InitializeSettingsSubPanelButtonFocusChain()
+        {
+            List<View> settingSubPanelButtons = new List<View>(SettingsSubPanel.GetSubPanelButtons());
+            Button settingMainPanelButton = PageMainPanel.GetButtonToFocusing(2);
 
             foreach (var item in settingSubPanelButtons)
             {

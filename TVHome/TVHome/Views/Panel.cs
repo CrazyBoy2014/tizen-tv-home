@@ -18,6 +18,7 @@ using System.Collections.Generic;
 using System.Windows.Input;
 using LibTVRefCommonPortable.DataModels;
 using Xamarin.Forms;
+using System;
 
 namespace TVHome.Views
 {
@@ -96,6 +97,21 @@ namespace TVHome.Views
         {
             get { return (IEnumerable<ShortcutInfo>)GetValue(ItemsSourceProperty); }
             set { SetValue(ItemsSourceProperty, value); }
+        }
+
+        /// <summary>
+        /// A Event Handler to notify if itemSource is changed.
+        /// </summary>
+        public event EventHandler ItemSourceChanged;
+
+        /// <summary>
+        /// A Event Handler invoker method.
+        /// </summary>
+        /// <param name="e">A event argument. But this is always EventArgs.Empty</param>
+        protected virtual void OnItemSourceChanged(EventArgs e)
+        {
+            EventHandler handler = ItemSourceChanged;
+            handler?.Invoke(this, e);
         }
 
         /// <summary>
