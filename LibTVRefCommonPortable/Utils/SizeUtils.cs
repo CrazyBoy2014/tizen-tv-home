@@ -153,8 +153,8 @@ namespace LibTVRefCommonPortable.Utils
                 case PlatformModel.Other:
                 case PlatformModel.TV:
                     // TODO : Remove this if the TV/Other device's dpi is correctly changed.
-                    double tempAdjustmentRatio = 0.3D;
-                    //DebuggingUtils.Dbg("TV/Other, Font size = " + fontBaseSize + " => " + ((double)((double)fontBaseSize / (double)BaseScreenHeight) * (double)ScreenHeight) * ScaleRatio * tempAdjustmentRatio);
+                    //DebuggingUtils.Dbg(String.Format("TV/Other, fontBaseSize = {0}, BaseScreenHeight = {1}, ScreenHeight = {2}, ScaleRatio = {3}", fontBaseSize, BaseScreenHeight, ScreenHeight, ScaleRatio));
+                    double tempAdjustmentRatio = 0.22D;
                     return Convert.ToInt32(((double)((double)fontBaseSize / (double)BaseScreenHeight) * (double)ScreenHeight) * ScaleRatio * tempAdjustmentRatio);
             }
         }
