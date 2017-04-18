@@ -102,6 +102,12 @@
     <Content Include="res\ic_black.png" />
     <Content Include="res\ic_blue.png" />
     <Content Include="res\ic_green.png" />
+    <Content Include="res\ic_home_menu_addpin_138.png" />
+    <Content Include="res\ic_home_menu_addpin_182.png" />
+    <Content Include="res\ic_home_menu_apps_138.png" />
+    <Content Include="res\ic_home_menu_apps_182.png" />
+    <Content Include="res\ic_launcher_mediahub_138.png" />
+    <Content Include="res\ic_launcher_mediahub_182.png" />
     <Content Include="res\ic_red.png" />
     <Content Include="res\ic_tizen_apps_additional_back.png" />
     <Content Include="res\ic_tizen_apps_launcher_pinmark.png" />
@@ -134,6 +140,7 @@
     <Content Include="res\ic_tizen_option_menu_list_box_check_normal.png" />
     <Content Include="res\ic_tizen_option_menu_list_box_check_selected.png" />
     <Content Include="res\ic_yellow.png" />
+    <Content Include="res\img_home_list_dimmed_apps_60.png" />
     <Content Include="res\img_tizen_apps_list_dimmed.png" />
     <Content Include="res\img_tizen_apps_list_dimmed_check.png" />
     <Content Include="res\img_tizen_home_list_bg_focused.png" />

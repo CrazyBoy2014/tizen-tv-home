@@ -92,37 +92,72 @@ namespace LibTVRefCommonPortable.Models
         /// <param name="returnPinnedAppsInfo">A App Shortcut list contains the additional Shortcuts.</param>
         private void AddAllAppsAndMediaHubShortcut(ref List<ShortcutInfo> returnPinnedAppsInfo)
         {
-            var allAppsStateDescription = new StateDescription()
+            var allAppsShortcutInfo = new AppShortcutInfo()
             {
-                Label = "All apps",
-                IconPath = "ic_tizen_home_list_allapps_normal.png",
-                Action = new AppControlAction
+                StateDescriptions =
                 {
-                    AppID = ManagedApps.TVAppsAppID,
+                    {
+                        "default",
+                        new StateDescription
+                        {
+                            Label = "All apps",
+                            IconPath = "ic_home_menu_apps_138.png",
+                            Action = new AppControlAction
+                            {
+                                AppID = ManagedApps.TVAppsAppID,
+                            }
+                        }
+                    },
+                    {
+                        "focused",
+                        new StateDescription
+                        {
+                            Label = "All apps",
+                            IconPath = "ic_home_menu_apps_182.png",
+                            Action = new AppControlAction
+                            {
+                                AppID = ManagedApps.TVAppsAppID,
+                            }
+                        }
+                    },
                 }
             };
 
-            var allAppsShortcutInfo = new AppShortcutInfo();
-
-            allAppsShortcutInfo.StateDescriptions.Add("default", allAppsStateDescription);
-            allAppsShortcutInfo.CurrentStateDescription = allAppsStateDescription;
-
+            allAppsShortcutInfo.UpdateState();
             returnPinnedAppsInfo.Insert(0, allAppsShortcutInfo);
 
-            var mediaHubStateDescription = new StateDescription()
+            var mediaHubShortcutInfo = new AppShortcutInfo()
             {
-                Label = "Media Hub",
-                IconPath = "ic_tizen_home_list_mediahub_normal.png",
-                Action = new AppControlAction
+                StateDescriptions =
                 {
-                    AppID = ManagedApps.MediaHubAppID,
+                    {
+                        "default",
+                        new StateDescription
+                        {
+                            Label = "Media Hub",
+                            IconPath = "ic_launcher_mediahub_138.png",
+                            Action = new AppControlAction
+                            {
+                                AppID = ManagedApps.MediaHubAppID,
+                            }
+                        }
+                    },
+                    {
+                        "focused",
+                        new StateDescription
+                        {
+                            Label = "Media Hub",
+                            IconPath = "ic_launcher_mediahub_182.png",
+                            Action = new AppControlAction
+                            {
+                                AppID = ManagedApps.MediaHubAppID,
+                            }
+                        }
+                    },
                 }
             };
 
-            var mediaHubShortcutInfo = new AppShortcutInfo();
-            mediaHubShortcutInfo.StateDescriptions.Add("default", mediaHubStateDescription);
-            mediaHubShortcutInfo.CurrentStateDescription = mediaHubStateDescription;
-
+            mediaHubShortcutInfo.UpdateState();
             returnPinnedAppsInfo.Insert(1, mediaHubShortcutInfo);
         }
 
@@ -134,26 +169,48 @@ namespace LibTVRefCommonPortable.Models
         /// <param name="returnPinnedAppsInfo">A App Shortcut list contains the additional Shortcuts.</param>
         private void AppendAddPinShortcut(ref List<ShortcutInfo> returnPinnedAppsInfo)
         {
-            var addPinStateDescription = new StateDescription()
+            var addPinShortcutInfo = new AppShortcutInfo()
             {
-                Label = "Add pin",
-                IconPath = "ic_tizen_home_list_addpin_normal.png",
-                Action = new CommandAction()
+                StateDescriptions =
                 {
-                    NextStateDescription = "default",
-                    Command = new Command<string>((key) =>
                     {
-                        AppControlUtils.SendAddAppRequestToApps();
-                    }),
-                    CommandParameter = "",
+                        "default",
+                        new StateDescription
+                        {
+                            Label = "Add pin",
+                            IconPath = "ic_home_menu_addpin_138.png",
+                            Action = new CommandAction()
+                            {
+                                NextStateDescription = "default",
+                                Command = new Command<string>((key) =>
+                                {
+                                    AppControlUtils.SendAddAppRequestToApps();
+                                }),
+                                CommandParameter = "",
+                            }
+                        }
+                    },
+                    {
+                        "focused",
+                        new StateDescription
+                        {
+                            Label = "Add pin",
+                            IconPath = "ic_home_menu_addpin_182.png",
+                            Action = new CommandAction()
+                            {
+                                NextStateDescription = "default",
+                                Command = new Command<string>((key) =>
+                                {
+                                    AppControlUtils.SendAddAppRequestToApps();
+                                }),
+                                CommandParameter = "",
+                            }
+                        }
+                    },
                 }
             };
 
-            var addPinShortcutInfo = new AppShortcutInfo();
-
-            addPinShortcutInfo.StateDescriptions.Add("default", addPinStateDescription);
-            addPinShortcutInfo.CurrentStateDescription = addPinStateDescription;
-
+            addPinShortcutInfo.UpdateState();
             returnPinnedAppsInfo.Add(addPinShortcutInfo);
         }
 
