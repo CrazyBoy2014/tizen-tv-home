@@ -46,5 +46,10 @@ namespace TVApps.Views
                 yConstraint: Constraint.Constant(SizeUtils.GetHeightSize(762)),
                 xConstraint: Constraint.Constant(SizeUtils.GetWidthSize(96 + 1130 + 300 + 2)));
         }
+
+        public Button GetCancelButton()
+        {
+            return CancelButton.FindByName<Button>("HiddenButton");
+        }
     }
 }

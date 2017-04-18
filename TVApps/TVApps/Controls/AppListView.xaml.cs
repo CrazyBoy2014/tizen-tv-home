@@ -136,6 +136,16 @@ namespace TVApps.Controls
             }
         }
 
+        public IList<View> GetAppsUpperList()
+        {
+            return AppUpperList.Children;
+        }
+
+        public IList<View> GetAppsLowerList()
+        {
+            return AppLowerList.Children;
+        }
+
         /// <summary>
         /// A method creates and adds AppItemCells binded with ItemsSource
         /// </summary>

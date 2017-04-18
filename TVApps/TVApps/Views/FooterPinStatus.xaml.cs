@@ -91,6 +91,11 @@ namespace TVApps.Views
                 xConstraint: Constraint.Constant(SizeUtils.GetWidthSize(96 + 1130 + 300 + 2)));
         }
 
+        public Button GetDoneButton()
+        {
+            return DoneButton.FindByName<Button>("HiddenButton");
+        }
+
         private void FooterPinStatusPropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
             if (e.PropertyName.Equals("SumOfCheckedApp"))

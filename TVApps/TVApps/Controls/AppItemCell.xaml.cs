@@ -236,6 +236,8 @@ namespace TVApps.Controls
             TextArea.TranslateTo(0, (isShow) ? -height90 : 0, 100);
             TextArea.FadeTo((isShow) ? 0.0 : 0.99, 100);
             OptionMenuArea.TranslateTo(0, (isShow) ? -height144 : 0, 100);
+            OptionMenuPinToggleButton.IsEnabled = (isShow) ? true : false;
+            OptionMenuDeleteButton.IsEnabled = (isShow) ? true : false;
         }
 
         /// <summary>

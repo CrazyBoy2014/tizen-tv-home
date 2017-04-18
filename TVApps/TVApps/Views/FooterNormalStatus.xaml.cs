@@ -72,6 +72,11 @@ namespace TVApps.Views
             CreateOptionButton();
         }
 
+        public DropdownList GetSortDropdownList()
+        {
+            return SortButton;
+        }
+
         private void CreateOptionButton()
         {
             OptionButton = new TVButton()

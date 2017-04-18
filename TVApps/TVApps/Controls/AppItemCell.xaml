@@ -93,10 +93,12 @@
           <Control:TVButton x:Name="OptionMenuPinToggleButton"
                             Grid.Row="0"
                             Command="{Binding OptionMenuPinToggleCommand}"
+                            IsEnabled="false"
                             Text="UNPIN" />
           <Control:TVButton x:Name="OptionMenuDeleteButton"
                             Grid.Row="1"
                             Command="{Binding OptionMenuDeleteCommand}"
+                            IsEnabled="false"
                             Text="DELETE" />
         </Grid>
 
