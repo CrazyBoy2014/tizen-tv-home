@@ -41,8 +41,7 @@ namespace TVApps.ViewModels
     /// </summary>
     public enum SortingOptions
     {
-        RecentlyInstalled = 0,
-        RecentlyUsed,
+        Newest = 0,
         Ascending,
         Descending,
     };

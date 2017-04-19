@@ -185,12 +185,6 @@ namespace LibTVRefCommonPortable.DataModels
         public DateTime Installed { get; set; }
 
         /// <summary>
-        /// A app's last used time.
-        /// </summary>
-        [XmlIgnore]
-        public DateTime LastUsed { get; set; }
-
-        /// <summary>
         /// A pin command of the Option menu.
         /// </summary>
         [XmlIgnore]

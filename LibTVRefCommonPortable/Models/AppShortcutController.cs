@@ -71,7 +71,6 @@ namespace LibTVRefCommonPortable.Models
                     IsRemovable = ApplicationManagerUtils.GetAppInfoRemovable(item.Key),
                     // TODO : Fill these correctly by using Tizen Device APIs
                     Installed = DateUtils.GetRandomDate(),
-                    LastUsed = DateUtils.GetRandomDate(),
                 };
 
                 appShortcutInfo.StateDescriptions.Add("default", defaultStateDescription);
