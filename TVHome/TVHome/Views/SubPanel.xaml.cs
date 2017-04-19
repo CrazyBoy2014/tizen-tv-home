@@ -247,6 +247,7 @@ namespace TVHome.Views
             {
                 item.IsEnabled = true;
                 item.FindByName<Image>("ButtonDimmedImage").Opacity = 0.99;
+                item.FindByName<Image>("ButtonDimmedImage").ScaleTo(1.0, 300);
             }
 
 #pragma warning disable CS4014
