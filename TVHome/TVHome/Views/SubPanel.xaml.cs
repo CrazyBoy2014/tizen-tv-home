@@ -278,6 +278,7 @@ namespace TVHome.Views
 
             foreach (var item in PanelButtonStack.Children)
             {
+                item.FindByName<Image>("ButtonDimmedImage").Scale = 1.3;
                 item.FindByName<Image>("ButtonDimmedImage").Opacity = 0;
             }
 
