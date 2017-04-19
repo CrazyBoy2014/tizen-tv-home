@@ -21,6 +21,7 @@ using System.Collections.Generic;
 using System;
 using System.Threading.Tasks;
 using LibTVRefCommonPortable.Utils;
+using System.Windows.Input;
 
 namespace TVApps.Controls
 {
@@ -99,6 +100,8 @@ namespace TVApps.Controls
                 return appLowerListConstant;
             }
         }
+
+        public ICommand OnChangeFocusChainingCommand { get; set; }
 
         /// <summary>
         /// A constructor
@@ -188,6 +191,11 @@ namespace TVApps.Controls
                 }
 
                 AppCount = AppCount + 1;
+            }
+
+            if (OnChangeFocusChainingCommand != null)
+            {
+                OnChangeFocusChainingCommand.Execute("");
             }
         }
 

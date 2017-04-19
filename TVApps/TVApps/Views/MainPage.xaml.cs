@@ -123,21 +123,6 @@ namespace TVApps.Views
         */
 
         /// <summary>
-        /// A method runs animation when TV Apps is started
-        /// </summary>
-        private async void PlayShowAnimation()
-        {
-            await AppList.TranslateTo(0, showTransitionHeight, 0);
-#pragma warning disable CS4014
-            AppList.TranslateTo(0, 0, 667);
-#pragma warning restore CS4014
-            await PageDimBox.FadeTo(0.0, 667);
-            PageDimBox.IsVisible = false;
-            await Task.Delay(1);
-            AppList.InitializeFocus();
-        }
-
-        /// <summary>
         /// A constructor
         /// Adds PropertyChanged event handler and MenuKey event listener
         /// </summary>
@@ -165,6 +150,11 @@ namespace TVApps.Views
                     MessagingCenter.Send<MainPage, string>(this, "ChangeCurrentStatus", AppsStatus.LongPress.ToString());
                 }
             });
+
+            AppList.OnChangeFocusChainingCommand = new Command(() =>
+            {
+                MakeFocusChaining();
+            });
         }
 
         protected override async void OnAppearing()
@@ -179,7 +169,11 @@ namespace TVApps.Views
             PageDimBox.IsVisible = false;
             await Task.Delay(1);
             AppList.InitializeFocus();
+            MakeFocusChaining();
+        }
 
+        private void MakeFocusChaining()
+        {
             List<View> upperList = AppList.GetAppsUpperList().ToList();
             List<View> lowerList = AppList.GetAppsLowerList().ToList();
 
@@ -365,7 +359,7 @@ namespace TVApps.Views
                     break;
             }
 
-            SetFocusChainingWithCurrentStatus(status);
+            MakeFocusChaining();
         }
 
         /// <summary>
