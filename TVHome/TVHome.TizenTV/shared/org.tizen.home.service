@@ -1,0 +1,7 @@
+[Unit]
+Description=Home-tv
+Requires=launchpad-process-pool.service
+After=launchpad-process-pool.service
+
+[Service]
+ExecStart=/bin/sh -c -l '/usr/bin/aul_test launch org.tizen.xahome'
