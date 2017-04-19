@@ -305,7 +305,7 @@ namespace TVApps.Controls
 
             if (IsChecked)
             {
-                DimImage.ScaleTo(1.02, 300);
+                DimImage.ScaleTo(1.1, 300);
                 DimImage.TranslateTo(0.0, 0.0, 300);
                 CheckImage.TranslateTo(0.0, 0.0, 300);
             }
