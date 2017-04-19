@@ -79,21 +79,21 @@ namespace TVHome.Controls
                             ButtonBlurImage.Opacity = 0;
                             ButtonBgImage.Opacity = 0;
                             ButtonTitle.Opacity = 0;
-                        });
+                        }, easing: Easing.SinIn);
                         break;
                     case "focused":
                         ButtonTitle.FadeTo(0.8, 100);
                         ButtonBgImage.FadeTo(0.99, 100);
                         ButtonBgImage.ScaleTo(1.0, 100);
                         ButtonBlurImage.ScaleTo(1.0, 100);
-                        View.FadeTo(0.6, 100);
+                        View.FadeTo(0.7, 100);
                         break;
                     default:
                         ButtonTitle.FadeTo(0, 100);
                         ButtonBgImage.FadeTo(0, 100);
                         ButtonBgImage.ScaleTo(0.01, 100);
                         ButtonBlurImage.ScaleTo(0.01, 100);
-                        View.FadeTo(0.3, 100);
+                        View.FadeTo(0.4, 100);
                         break;
                 }
 #pragma warning restore CS4014
