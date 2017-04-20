@@ -86,14 +86,12 @@ namespace TVHome.Controls
                         ButtonBgImage.FadeTo(0.99, 100);
                         ButtonBgImage.ScaleTo(1.0, 100);
                         ButtonBlurImage.ScaleTo(1.0, 100);
-                        View.FadeTo(0.7, 100);
                         break;
                     default:
                         ButtonTitle.FadeTo(0, 100);
                         ButtonBgImage.FadeTo(0, 100);
                         ButtonBgImage.ScaleTo(0.01, 100);
                         ButtonBlurImage.ScaleTo(0.01, 100);
-                        View.FadeTo(0.4, 100);
                         break;
                 }
 #pragma warning restore CS4014
