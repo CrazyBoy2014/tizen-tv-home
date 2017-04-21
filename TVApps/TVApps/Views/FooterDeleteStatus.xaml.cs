@@ -15,6 +15,7 @@
  */
 
 using LibTVRefCommonPortable.Utils;
+using System.Windows.Input;
 using TVApps.Controls;
 using Xamarin.Forms;
 
@@ -25,7 +26,8 @@ namespace TVApps.Views
     /// </summary>
     public partial class FooterDeleteStatus : RelativeLayout
     {
-        private TVButton CancelButton;
+        private Button CancelButton;
+
         /// <summary>
         /// A constructor
         /// </summary>
@@ -33,12 +35,12 @@ namespace TVApps.Views
         {
             InitializeComponent();
 
-            CancelButton = new TVButton()
+            CancelButton = new Button()
             {
                 Text = "CANCEL",
             };
 
-            CancelButton.SetBinding(TVButton.CommandProperty, new Binding("ButtonDeleteCancelCommand"));
+            CancelButton.SetBinding(Button.CommandProperty, new Binding("ButtonDeleteCancelCommand"));
 
             this.Children.Add(CancelButton,
                 heightConstraint: Constraint.Constant(SizeUtils.GetHeightSize(80)),
@@ -49,7 +51,7 @@ namespace TVApps.Views
 
         public Button GetCancelButton()
         {
-            return CancelButton.FindByName<Button>("HiddenButton");
+            return CancelButton;
         }
     }
 }

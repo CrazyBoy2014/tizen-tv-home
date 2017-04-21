@@ -24,7 +24,7 @@
                RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToView, ElementName=ButtonImage, Property=Width, Factor=0.5853}"
                RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.3918}"
                RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0.3}"
-               Source="ic_tizen_apps_launcher_pinmark.png"
+               Source="ic_apps_launcher_pinmark.png"
                Opacity="0" />
         <Grid x:Name="TextArea"
               RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.0936}"
@@ -47,7 +47,7 @@
             <Image x:Name="PinnedIcon"
                    Grid.Row="1"
                    Grid.Column="1"
-                   Source="ic_tizen_apps_launcher_checkmark.png"
+                   Source="ic_apps_launcher_checkmark.png"
                    Opacity="0"/>
             <Label x:Name="ButtonTitle"
                    Grid.Row="0"
@@ -90,12 +90,12 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
             <Grid.RowSpacing>0</Grid.RowSpacing>
-          <Control:TVButton x:Name="OptionMenuPinToggleButton"
+          <Button x:Name="OptionMenuPinToggleButton"
                             Grid.Row="0"
                             Command="{Binding OptionMenuPinToggleCommand}"
                             IsEnabled="false"
                             Text="UNPIN" />
-          <Control:TVButton x:Name="OptionMenuDeleteButton"
+          <Button x:Name="OptionMenuDeleteButton"
                             Grid.Row="1"
                             Command="{Binding OptionMenuDeleteCommand}"
                             IsEnabled="false"

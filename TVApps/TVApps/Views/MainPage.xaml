@@ -10,7 +10,8 @@
              IsEnabledDeletePopup="{Binding IsEnabledDeletePopup}"
              IsPinAppRequested="{Binding IsPinAppRequested}"
              DeletePopupAppLabel="{Binding DeletePopupAppLabel}"
-             DeletePopupCommand="{Binding DeletePopupCommand}">
+             DeletePopupCommand="{Binding DeletePopupCommand}"
+             SumOfCheckedApp="{Binding SumOfCheckedApp}">
   <ContentPage.BindingContext>
     <ViewModels:MainPageViewModel />
   </ContentPage.BindingContext>
@@ -22,8 +23,19 @@
         <Setter Property="FontFamily" Value="Breeze Sans Regular" />
       </Style>
       <Style x:Key="backKeyInfoText" TargetType="Label" >
-        <Setter Property="TextColor" Value="#99FFFFFF" />
+        <Setter Property="TextColor" Value="#FFFFFF" />
         <Setter Property="FontFamily" Value="Breeze Sans Regular" />
+        <Setter Property="Opacity" Value="0.08" />
+      </Style>
+      <Style x:Key="AddionalInfoTextMedium" TargetType="Label" >
+        <Setter Property="TextColor" Value="#FFFFFF" />
+        <Setter Property="FontFamily" Value="Breeze Sans Bold" />
+        <Setter Property="Opacity" Value="0.7" />
+      </Style>
+      <Style x:Key="AddionalInfoTextLight" TargetType="Label" >
+        <Setter Property="TextColor" Value="#FFFFFF" />
+        <Setter Property="FontFamily" Value="Breeze Sans Light" />
+        <Setter Property="Opacity" Value="0.7" />
       </Style>
     </ResourceDictionary>
   </ContentPage.Resources>
@@ -59,9 +71,39 @@
            VerticalOptions="CenterAndExpand"
            HorizontalOptions="CenterAndExpand"
            FontSize="{Binding TitleTextSize}"
-           Text="APPS" />
+           Text="APPS"
+           x:Name="TitleLabel"/>
 
-    <Grid Grid.Row="0">
+    <Grid Grid.Row="0" x:Name="AddtionalInfo" IsVisible="false">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="50*" />
+        <ColumnDefinition Width="389*" />
+        <ColumnDefinition Width="122*" />
+        <ColumnDefinition Width="389*" />
+        <ColumnDefinition Width="50*" />
+      </Grid.ColumnDefinitions>
+      <Grid Grid.Row="0" Grid.Column="2" x:Name="AdditionalInfoText">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="48*" />
+          <ColumnDefinition Width="52*" />
+        </Grid.ColumnDefinitions>
+        <Label Grid.Row="0" Grid.Column="0" x:Name="AdditionalInfoText1"
+            Style="{StaticResource AddionalInfoTextMedium}"
+            HorizontalTextAlignment="Center"
+            VerticalOptions="CenterAndExpand"
+            HorizontalOptions="CenterAndExpand"
+            FontSize="{Binding AddtionalInfoTextSize}" />
+        <Label Grid.Row="0" Grid.Column="1" x:Name="AdditionalInfoText2"
+            Style="{StaticResource AddionalInfoTextLight}"
+            HorizontalTextAlignment="Center"
+            VerticalOptions="CenterAndExpand"
+            HorizontalOptions="CenterAndExpand"
+            FontSize="{Binding AddtionalInfoTextSize}" />
+      </Grid>
+    </Grid>
+
+
+    <Grid Grid.Row="0" x:Name="Header">
       <Grid.RowDefinitions>
         <RowDefinition Height="37*" />
         <RowDefinition Height="34*" />
@@ -78,9 +120,10 @@
                    Grid.ColumnSpan="2"
                    VerticalOptions="FillAndExpand"
                    HorizontalOptions="StartAndExpand"
-                   Orientation="Horizontal">
+                   Orientation="Horizontal"
+                   x:Name="backinfo">
         <Image x:Name="BackKeyInfoImage"
-               Source="ic_tizen_apps_additional_back.png"
+               Source="ic_apps_additional_back.png"
                VerticalOptions="Center"/>
         <Label x:Name="BackKeyInfo"
                Style="{StaticResource backKeyInfoText}"

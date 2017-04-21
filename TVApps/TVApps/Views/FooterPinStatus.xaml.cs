@@ -15,6 +15,7 @@
  */
 
 using LibTVRefCommonPortable.Utils;
+using System.Windows.Input;
 using TVApps.Controls;
 using Xamarin.Forms;
 
@@ -25,9 +26,9 @@ namespace TVApps.Views
     /// </summary>
     public partial class FooterPinStatus : RelativeLayout
     {
-        private TVButton DoneButton;
-        private Label SumOfCheckedAppLabel;
-
+        private Button DoneButton;
+        //private Label SumOfCheckedAppLabel;
+        /*
         /// <summary>
         /// Identifies the SumOfCheckedApp bindable property
         /// </summary>
@@ -41,6 +42,7 @@ namespace TVApps.Views
             get { return (int)GetValue(SumOfCheckedAppProperty); }
             set { SetValue(SumOfCheckedAppProperty, value); }
         }
+        */
 
         /// <summary>
         /// A constructor
@@ -50,9 +52,9 @@ namespace TVApps.Views
             InitializeComponent();
 
             CreateDoneButton();
-            CreateFooterAdditionalText();
+            //CreateFooterAdditionalText();
         }
-
+        /*
         private void CreateFooterAdditionalText()
         {
             SetBinding(FooterPinStatus.SumOfCheckedAppProperty, new Binding("SumOfCheckedApp"));
@@ -74,34 +76,35 @@ namespace TVApps.Views
 
             PropertyChanged += FooterPinStatusPropertyChanged;
         }
+        */
 
         private void CreateDoneButton()
         {
-            DoneButton = new TVButton()
+            DoneButton = new Button()
             {
-                Text = "DONE",
+                Text = "Done",
             };
 
-            DoneButton.SetBinding(TVButton.CommandProperty, new Binding("ButtonPinDoneCommand"));
+            DoneButton.SetBinding(Button.CommandProperty, new Binding("ButtonPinDoneCommand"));
 
             this.Children.Add(DoneButton,
                 heightConstraint: Constraint.Constant(SizeUtils.GetHeightSize(80)),
                 widthConstraint: Constraint.Constant(SizeUtils.GetWidthSize(300)),
                 yConstraint: Constraint.Constant(SizeUtils.GetHeightSize(762)),
                 xConstraint: Constraint.Constant(SizeUtils.GetWidthSize(96 + 1130 + 300 + 2)));
-        }
+       }
 
         public Button GetDoneButton()
         {
-            return DoneButton.FindByName<Button>("HiddenButton");
+            return DoneButton;
         }
-
+        /*
         private void FooterPinStatusPropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
             if (e.PropertyName.Equals("SumOfCheckedApp"))
             {
                 SumOfCheckedAppLabel.Text = SumOfCheckedApp + " Pinned";
             }
-        }
+        }*/
     }
 }

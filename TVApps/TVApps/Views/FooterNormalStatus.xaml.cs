@@ -32,7 +32,7 @@ namespace TVApps.Views
         private bool isPopupShowing = false;
 
         private DropdownList SortButton;
-        private TVButton OptionButton;
+        private Button OptionButton;
 
         /// <summary>
         /// A command will be executed if the Pin option is selected
@@ -79,7 +79,7 @@ namespace TVApps.Views
 
         private void CreateOptionButton()
         {
-            OptionButton = new TVButton()
+            OptionButton = new Button()
             {
                 Text = "OPTION",
             };

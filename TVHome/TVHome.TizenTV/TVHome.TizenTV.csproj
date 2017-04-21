@@ -99,6 +99,9 @@
     <Content Include="res\btn_tizen_option_menu_nocontent_bg.9.png" />
     <Content Include="res\focus_circle.png" />
     <Content Include="res\focus_circle_inverse.png" />
+    <Content Include="res\ic_apps_additional_back.png" />
+    <Content Include="res\ic_apps_launcher_pinmark.png" />
+    <Content Include="res\ic_apps_launcher_checkmark.png" />
     <Content Include="res\ic_black.png" />
     <Content Include="res\ic_blue.png" />
     <Content Include="res\ic_green.png" />

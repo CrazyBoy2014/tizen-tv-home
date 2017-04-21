@@ -115,6 +115,20 @@ namespace TVApps.Views
             set { SetValue(DeletePopupCommandProperty, value); }
         }
 
+        /// <summary>
+        /// Identifies the SumOfCheckedApp bindable property
+        /// </summary>
+        public static readonly BindableProperty SumOfCheckedAppProperty = BindableProperty.Create("SumOfCheckedApp", typeof(int), typeof(MainPage), default(int));
+
+        /// <summary>
+        /// Gets or sets count of checked AppItemCell
+        /// </summary>
+        public int SumOfCheckedApp
+        {
+            get { return (int)GetValue(SumOfCheckedAppProperty); }
+            set { SetValue(SumOfCheckedAppProperty, value); }
+        }
+
         /*
         private async void PlayHideAnimation()
         {
@@ -337,25 +351,33 @@ namespace TVApps.Views
                     FooterPin.IsVisible = false;
                     FooterDelete.IsVisible = false;
                     BackKeyInfo.Text = "Quit";
+                    AddtionalInfo.IsVisible = false;
+                    TitleLabel.IsVisible = true;
                     AppList.InitializeFocus();
                     break;
                 case AppsStatus.Pin:
                     FooterNormal.IsVisible = false;
                     FooterPin.IsVisible = true;
                     FooterDelete.IsVisible = false;
-                    BackKeyInfo.Text = "Back";
+                    AddtionalInfo.IsVisible = true;
+                    TitleLabel.IsVisible = false;
+                    BackKeyInfo.Text = "Front";
                     break;
                 case AppsStatus.Delete:
                     FooterNormal.IsVisible = false;
                     FooterPin.IsVisible = false;
                     FooterDelete.IsVisible = true;
-                    BackKeyInfo.Text = "Back";
+                    AddtionalInfo.IsVisible = true;
+                    TitleLabel.IsVisible = false;
+                    BackKeyInfo.Text = "Front";
                     break;
                 case AppsStatus.LongPress:
                     FooterNormal.IsVisible = true;
                     FooterPin.IsVisible = false;
                     FooterDelete.IsVisible = false;
-                    BackKeyInfo.Text = "Back";
+                    AddtionalInfo.IsVisible = false;
+                    TitleLabel.IsVisible = true;
+                    BackKeyInfo.Text = "Front";
                     break;
             }
 
@@ -385,6 +407,11 @@ namespace TVApps.Views
                     DeletePopupCommand?.Execute(ret);
                 }
             }
+            else if (e.PropertyName.Equals("SumOfCheckedApp"))
+            {
+                AdditionalInfoText1.Text = SumOfCheckedApp.ToString() + " Apps";
+                AdditionalInfoText2.Text = "Checked";
+            }
         }
 
         /// <summary>
@@ -409,7 +436,10 @@ namespace TVApps.Views
             if (answer)
             {
                 AppControlUtils.SelfTerminate();
-                return true;
+            }
+            else
+            {
+                AppList.InitializeFocus();
             }
 
             return true;

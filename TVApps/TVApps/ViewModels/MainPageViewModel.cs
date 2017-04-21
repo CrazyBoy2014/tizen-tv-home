@@ -154,6 +154,21 @@ namespace TVApps.ViewModels
             }
         }
 
+        int addtionalInfoTextSize;
+
+        public int AddtionalInfoTextSize
+        {
+            get
+            {
+                if (addtionalInfoTextSize == 0)
+                {
+                    addtionalInfoTextSize = SizeUtils.GetFontSize(32);
+                }
+
+                return addtionalInfoTextSize;
+            }
+        }
+
         /// <summary>
         /// Regular text font size
         /// </summary>
