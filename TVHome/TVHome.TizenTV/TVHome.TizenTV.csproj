@@ -49,6 +49,9 @@
     <None Include="shared\res\xahome.png" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Sniper.cs" />
+    <Compile Include="SniperException.cs" />
+    <Compile Include="SniperInterOp.cs" />
     <Compile Include="TVHome.TizenTV.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

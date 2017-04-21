@@ -18,6 +18,8 @@ using Tizen.Applications;
 using LibTVRefCommonPortable.Utils;
 using LibTVRefCommonTizen.Ports;
 using Tizen.Xamarin.Forms.Extension.Renderer;
+using CoreApp;
+using System;
 
 namespace TVHome.TizenTV
 {
@@ -66,7 +68,7 @@ namespace TVHome.TizenTV
             windowPort = new WindowPort();
             windowPort.MainWindow = MainWindow;
 
-            // Grab key events
+            /// Grab key events
             MainWindow.KeyGrab(ElmSharp.EvasKeyEventArgs.PlatformHomeButtonName, true);
             MainWindow.KeyGrab(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName, true);
             MainWindow.KeyGrab("Up", false);
@@ -74,6 +76,36 @@ namespace TVHome.TizenTV
             MainWindow.KeyGrab("Left", false);
             MainWindow.KeyGrab("Right", false);
             windowPort.SetKeyGrabExclusively(ElmSharp.EvasKeyEventArgs.PlatformHomeButtonName);
+
+            /// Sniper
+            try
+            {
+                Sniper sniper = new Sniper((IntPtr)MainWindow, "/tmp", 960, 540);
+                sniper.UpdatedEvent += OnScreenUpdate;
+                sniper.AddRemoveEvent += SniperAddRemoveEvent;
+                sniper.SkipUpdateEvent += SniperSkipUpdateEvent;
+                sniper.StartMonitor();
+            }
+            catch (SniperException e)
+            {
+                DbgPort.E("Failed to create sniper object : " + e.Message);
+            }
+        }
+
+        private void SniperSkipUpdateEvent(object sender, Sniper.Event e)
+        {
+            DbgPort.D(" [Sniper SkipUpdateEvent] : " + e.Info);
+            (sender as Sniper).SkipUpdateFlag = true;
+        }
+
+        private void SniperAddRemoveEvent(object sender, Sniper.Event e)
+        {
+            DbgPort.D(" [Sniper SniperAddRemoveEvent] : " + e.Info);
+        }
+
+        private void OnScreenUpdate(object sender, Sniper.Event e)
+        {
+            DbgPort.D(" [Sniper OnScreenUpdate] : " + e.Info);
         }
 
         /// <summary>
