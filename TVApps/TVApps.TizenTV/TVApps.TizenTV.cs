@@ -58,7 +58,7 @@ namespace TVApps.TizenTV
             LoadApplication(app);
 
             PackageManagerPort.RegisterCallbacks(notification);
-
+            MainWindow.Alpha = true;
             MainWindow.KeyUp += KeyUpListener;
 
             MainWindow.KeyGrab(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName, true);

@@ -142,6 +142,8 @@
     <Content Include="res\ic_tizen_option_menu_list_box_check_normal.png" />
     <Content Include="res\ic_tizen_option_menu_list_box_check_selected.png" />
     <Content Include="res\ic_yellow.png" />
+    <Content Include="res\img_apps_list_dimmed_85.9.png" />
+    <Content Include="res\img_apps_list_dimmed_95.9.png" />
     <Content Include="res\img_home_list_dimmed_apps_60.png" />
     <Content Include="res\img_tizen_apps_list_dimmed.png" />
     <Content Include="res\img_tizen_apps_list_dimmed_check.png" />
