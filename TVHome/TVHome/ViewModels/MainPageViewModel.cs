@@ -188,7 +188,6 @@ namespace TVHome.ViewModels
             App.SetAppPinnedNotificationListener((s, e) =>
             {
                 // TODO : Make this for Move a pinned app/Show pinned apps(scroll to last)
-                ChangeCurrentStatus(HomeStatus.SubPanelFocused);
                 ChangeSelectedPanelName(HomeMenuItem.Apps);
                 if (e.arg.Length > 0)
                 {

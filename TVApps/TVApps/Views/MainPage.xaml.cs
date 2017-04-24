@@ -168,6 +168,7 @@ namespace TVApps.Views
             AppList.OnChangeFocusChainingCommand = new Command(() =>
             {
                 MakeFocusChaining();
+                AppList.InitializeFocus();
             });
         }
 
@@ -359,24 +360,18 @@ namespace TVApps.Views
                     FooterNormal.IsVisible = false;
                     FooterPin.IsVisible = true;
                     FooterDelete.IsVisible = false;
-                    AddtionalInfo.IsVisible = true;
-                    TitleLabel.IsVisible = false;
                     BackKeyInfo.Text = "Front";
                     break;
                 case AppsStatus.Delete:
                     FooterNormal.IsVisible = false;
                     FooterPin.IsVisible = false;
                     FooterDelete.IsVisible = true;
-                    AddtionalInfo.IsVisible = true;
-                    TitleLabel.IsVisible = false;
                     BackKeyInfo.Text = "Front";
                     break;
                 case AppsStatus.LongPress:
                     FooterNormal.IsVisible = true;
                     FooterPin.IsVisible = false;
                     FooterDelete.IsVisible = false;
-                    AddtionalInfo.IsVisible = false;
-                    TitleLabel.IsVisible = true;
                     BackKeyInfo.Text = "Front";
                     break;
             }
@@ -405,6 +400,10 @@ namespace TVApps.Views
                     ret.Add("AppLabel", DeletePopupAppLabel);
                     ret.Add("answer", answer ? "yes" : "no");
                     DeletePopupCommand?.Execute(ret);
+                }
+                else
+                {
+                    AppList.InitializeFocus();
                 }
             }
             else if (e.PropertyName.Equals("SumOfCheckedApp"))

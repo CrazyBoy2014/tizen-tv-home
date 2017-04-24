@@ -164,6 +164,15 @@ namespace TVHome.Views
                 button.OnFocusedCommand = new Command(() =>
                 {
                     FocusPanel();
+
+                    if (SizeUtils.GetWidthSize((int)button.View.X) - SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) < 0)
+                    {
+                        ScrollToLeft();
+                    }
+                    else if (SizeUtils.GetWidthSize((int)button.View.X) + SizeUtils.GetWidthSize(216) > SizeUtils.GetWidthSize(1920))
+                    {
+                        ScrollToRight();
+                    }
                 });
                 button.OnClickedCommand = new Command(() =>
                 {
@@ -190,6 +199,20 @@ namespace TVHome.Views
                 isFocused = false;
                 FocusPanel();
             }
+        }
+
+        private async void ScrollToRight()
+        {
+            double distance = SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) + SizeUtils.GetWidthSize(216);
+            await Task.Delay(1);
+            await PanelScrollView.ScrollToAsync(distance, 0, true);
+        }
+
+        private async void ScrollToLeft()
+        {
+            double distance = SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) - SizeUtils.GetWidthSize(216);
+            await Task.Delay(1);
+            await PanelScrollView.ScrollToAsync(distance, 0, true);
         }
 
         /// <summary>

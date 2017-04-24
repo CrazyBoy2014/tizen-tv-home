@@ -126,6 +126,11 @@ namespace TVHome.Views
 
             App.SetHomeKeyListener((e, arg) =>
             {
+                if (AppsSubPanel.isMoveMode)
+                {
+                    AppsSubPanel.ChangeToDefaultMode();
+                }
+
                 ToggleIconified();
             });
 

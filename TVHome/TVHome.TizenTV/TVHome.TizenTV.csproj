@@ -84,12 +84,11 @@
     <Content Include="res\AppIcon.png" />
     <Content Include="res\background.jpg" />
     <Content Include="res\bg_dimmed.png" />
+    <Content Include="res\btn_home_list_move_left.png" />
+    <Content Include="res\btn_home_list_move_right.png" />
+    <Content Include="res\btn_option_menu_nocontent_bg.9.png" />
     <Content Include="res\btn_tizen_dropdown_line_dimmed.9.png" />
     <Content Include="res\btn_tizen_dropdown_line_normal.9.png" />
-    <Content Include="res\btn_tizen_home_list_move_left_focused.png" />
-    <Content Include="res\btn_tizen_home_list_move_left_normal.png" />
-    <Content Include="res\btn_tizen_home_list_move_right_focused.png" />
-    <Content Include="res\btn_tizen_home_list_move_right_normal.png" />
     <Content Include="res\btn_tizen_option_box_dimmed.9.png" />
     <Content Include="res\btn_tizen_option_box_normal.9.png" />
     <Content Include="res\btn_tizen_option_menu_bg_focused.9.png" />
