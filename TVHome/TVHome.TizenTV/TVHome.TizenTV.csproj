@@ -132,6 +132,7 @@
     <Content Include="res\img_apps_list_dimmed_85.9.png" />
     <Content Include="res\img_apps_list_dimmed_95.9.png" />
     <Content Include="res\img_apps_list_dimmed_check.png" />
+    <Content Include="res\img_apps_list_stroke.png" />
     <Content Include="res\img_home_list_dimmed_apps_60.png" />
     <Content Include="res\img_tizen_apps_list_dimmed.png" />
     <Content Include="res\img_tizen_apps_list_dimmed_check.png" />

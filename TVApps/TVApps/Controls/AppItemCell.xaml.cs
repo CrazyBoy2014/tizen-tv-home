@@ -122,6 +122,11 @@ namespace TVApps.Controls
         private int height2 = SizeUtils.GetHeightSize(2);
 
         /// <summary>
+        /// 19 px height size
+        /// </summary>
+        private int height19 = SizeUtils.GetHeightSize(19);
+
+        /// <summary>
         /// 28 px height size
         /// </summary>
         private int height28 = SizeUtils.GetHeightSize(28);
@@ -188,15 +193,16 @@ namespace TVApps.Controls
                     {
                         ButtonImage.ScaleTo(1.32, 150);
                         TextArea.TranslateTo(0.0, height28, 150);
-                        CheckImage.FadeTo((IsChecked) ? 0.99 : 0.0, 150);
+                        StrokeImage.FadeTo((IsChecked) ? 0.99 : 0.0, 150);
                         DimImage.FadeTo((IsChecked) ? 0.99 : 0.0, 150);
                         DimImage.TranslateTo(0.0, (IsChecked) ? height2 : 0.0, 150);
+                        StrokeImage.ScaleTo((IsChecked) ? 1.34 : 0.0, 300);
                         DimImage.ScaleTo((IsChecked) ? 1.34 : 0.0, 300);
                     });
                 }
                 else
                 {
-                    CheckImage.FadeTo((IsChecked) ? 0.99 : 0.0, 300);
+                    StrokeImage.FadeTo((IsChecked) ? 0.99 : 0.0, 300);
                     DimImage.FadeTo((IsChecked) ? 0.99 : 0.0, 300);
                     DimImage.TranslateTo(0.0, (IsChecked) ? height2 : 0.0, 300);
                     DimImage.ScaleTo((IsChecked) ? 1.34 : 0.0, 300);
@@ -221,9 +227,9 @@ namespace TVApps.Controls
         /// <param name="size">IconSize for change scale and position</param>
         public void ChangeIconSize(IconSize size)
         {
-            ButtonImage.ScaleTo((size == IconSize.Normal) ? 1.0 : 1.32, 50);
-            ButtonImage.TranslateTo(0.0, (size == IconSize.Normal) ? 0.0 : height2, 100);
-            TextArea.TranslateTo(0.0, (size == IconSize.Normal) ? 0.0 : height28, 50);
+            ButtonImage.ScaleTo((size == IconSize.Normal) ? 1.0 : 1.32, 167);
+            ButtonImage.TranslateTo(0.0, (size == IconSize.Normal) ? 0.0 : height2, 167);
+            TextArea.TranslateTo(0.0, (size == IconSize.Normal) ? 0.0 : height19, 167);
         }
 
         /// <summary>
@@ -232,10 +238,11 @@ namespace TVApps.Controls
         /// <param name="isShow">A flag indicates whether the option menu should be showed or not</param>
         public void ShowOptionMenu(bool isShow)
         {
-            ButtonImage.TranslateTo(0, (isShow) ? -height90 : 0, 100);
-            TextArea.TranslateTo(0, (isShow) ? -height90 : 0, 100);
+            ButtonImage.ScaleTo((isShow) ? 1 : 1.32, 167);
+            ButtonImage.TranslateTo(0, (isShow) ? -height90 : 0, 334);
+            TextArea.TranslateTo(0, (isShow) ? -height19 : height19, 167);
             TextArea.FadeTo((isShow) ? 0.0 : 0.99, 100);
-            OptionMenuArea.TranslateTo(0, (isShow) ? -height144 : 0, 100);
+            OptionMenuArea.TranslateTo(0, (isShow) ? -height144 : 0, 334);
             OptionMenuPinToggleButton.IsEnabled = (isShow) ? true : false;
             OptionMenuDeleteButton.IsEnabled = (isShow) ? true : false;
         }
@@ -275,16 +282,16 @@ namespace TVApps.Controls
 
             OnFocusedCommand?.Execute("");
 
+            if (IsChecked)
+            {
+                DimImage.ScaleTo(1.34, 167);
+                StrokeImage.ScaleTo(1.34, 167);
+                DimImage.TranslateTo(0.0, height2, 167);
+            }
+
             if (!IsShowOptions)
             {
                 ChangeIconSize(IconSize.Focused);
-            }
-
-            if (IsChecked)
-            {
-                DimImage.ScaleTo(1.34, 300);
-                DimImage.TranslateTo(0.0, height2, 300);
-                CheckImage.TranslateTo(0.0, height2, 300);
             }
         }
 
@@ -305,9 +312,9 @@ namespace TVApps.Controls
 
             if (IsChecked)
             {
-                DimImage.ScaleTo(1.1, 300);
-                DimImage.TranslateTo(0.0, 0.0, 300);
-                CheckImage.TranslateTo(0.0, 0.0, 300);
+                DimImage.ScaleTo(1.1, 167);
+                DimImage.TranslateTo(0.0, 0.0, 167);
+                StrokeImage.ScaleTo(1.1, 167);
             }
         }
     }

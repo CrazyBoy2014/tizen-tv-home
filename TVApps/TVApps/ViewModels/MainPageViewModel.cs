@@ -96,6 +96,22 @@ namespace TVApps.ViewModels
             set;
         }
 
+        public string PinnedAppName
+        {
+            get
+            {
+                return appsHolder.PinnedAppName;
+            }
+        }
+
+        public string UnpinnedAppName
+        {
+            get
+            {
+                return appsHolder.UnpinnedAppName;
+            }
+        }
+
         /// <summary>
         /// A command will be executed if the cancel button in FooterDeleteStatus is clicked
         /// </summary>
@@ -154,8 +170,14 @@ namespace TVApps.ViewModels
             }
         }
 
+        /// <summary>
+        /// Additional info font size
+        /// </summary>
         int addtionalInfoTextSize;
 
+        /// <summary>
+        /// Additional info font size
+        /// </summary>
         public int AddtionalInfoTextSize
         {
             get
@@ -166,6 +188,17 @@ namespace TVApps.ViewModels
                 }
 
                 return addtionalInfoTextSize;
+            }
+        }
+
+        /// <summary>
+        /// Additional info layout's spacing size
+        /// </summary>
+        public int AdditionalInfoSpacing
+        {
+            get
+            {
+                return SizeUtils.GetWidthSize(12);
             }
         }
 

@@ -39,6 +39,7 @@ namespace TVApps.Views
         private DropdownList sortList;
         private Button doneButton;
         private Button cancelButton;
+        private static int pinnedAppCount = 0;
 
         /// <summary>
         /// SubPanel icon's transition height value when it focused.
@@ -129,8 +130,35 @@ namespace TVApps.Views
             set { SetValue(SumOfCheckedAppProperty, value); }
         }
 
+        /// <summary>
+        /// Identifies the PinnedAppName bindable property
+        /// </summary>
+        public static readonly BindableProperty PinnedAppNameProperty = BindableProperty.Create("PinnedAppName", typeof(string), typeof(MainPage), "");
 
-        private async void PlayHideAnimation()
+        /// <summary>
+        /// Gets or sets name of pinned app
+        /// </summary>
+        public string PinnedAppName
+        {
+            get { return (string)GetValue(PinnedAppNameProperty); }
+            set { SetValue(PinnedAppNameProperty, value); }
+        }
+
+        /// <summary>
+        /// Identifies the PinnedAppName bindable property
+        /// </summary>
+        public static readonly BindableProperty UnpinnedAppNameProperty = BindableProperty.Create("UnpinnedAppName", typeof(string), typeof(MainPage), "");
+
+        /// <summary>
+        /// Gets or sets name of unpinned app
+        /// </summary>
+        public string UnpinnedAppName
+        {
+            get { return (string)GetValue(UnpinnedAppNameProperty); }
+            set { SetValue(UnpinnedAppNameProperty, value); }
+        }
+
+        private void PlayHideAnimation()
         {
             var animation = new Animation();
             var headerAnimation = new Animation(v => Header.Opacity = v, 1, 0);
@@ -164,7 +192,8 @@ namespace TVApps.Views
             BackKeyInfoImage.HeightRequest = backKeyImageSize;
             BackKeyInfo.FontSize = SizeUtils.GetFontSize(28);
             BackKeyInfo.Margin = new Thickness(SizeUtils.GetWidthSize(6), 0, 0, 0);
-
+            AdditionalInfoText1.FontSize = SizeUtils.GetFontSize(32);
+            AdditionalInfoText2.FontSize = SizeUtils.GetFontSize(32);
 
             PropertyChanged += MainPagePropertyChanged;
             SetCurrentStatus(AppsStatus.Default);
@@ -200,6 +229,8 @@ namespace TVApps.Views
             await Task.Delay(1);
             AppList.InitializeFocus();
             MakeFocusChaining();
+
+            pinnedAppCount = SumOfCheckedApp;
         }
 
         private void MakeFocusChaining()
@@ -423,8 +454,23 @@ namespace TVApps.Views
             }
             else if (e.PropertyName.Equals("SumOfCheckedApp"))
             {
-                AdditionalInfoText1.Text = SumOfCheckedApp.ToString() + " Apps";
-                AdditionalInfoText2.Text = "Checked";
+                if (CurrentStatus == AppsStatus.Pin)
+                {
+                    AddtionalInfo.IsVisible = true;
+                    TitleLabel.IsVisible = false;
+                    if (pinnedAppCount > SumOfCheckedApp)
+                    {
+                        AdditionalInfoText1.Text = UnpinnedAppName;
+                        AdditionalInfoText2.Text = "Unpinned";
+                    }
+                    else
+                    {
+                        AdditionalInfoText1.Text = PinnedAppName;
+                        AdditionalInfoText2.Text = "Pinned";
+                    }
+
+                    pinnedAppCount = SumOfCheckedApp;
+                }
             }
         }
 

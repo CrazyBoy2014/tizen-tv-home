@@ -51,6 +51,9 @@ namespace TVApps.ViewModels
         /// </summary>
         public Dictionary<string, string> PinnedApps;
 
+        public string PinnedAppName;
+        public string UnpinnedAppName;
+
         /// <summary>
         /// A constructor
         /// Initializes installed and pinned app list
@@ -178,6 +181,8 @@ namespace TVApps.ViewModels
                 selectedApp.IsChecked = false;
                 selectedApp.IsPinned = false;
                 PinnedApps.Remove(appID);
+                UnpinnedAppName = selectedApp.CurrentStateDescription.Label;
+                ViewModel.OnPropertyChanged("UnpinnedAppName");
             }
             else
             {
@@ -185,6 +190,8 @@ namespace TVApps.ViewModels
                 selectedApp.IsChecked = true;
                 selectedApp.IsPinned = true;
                 PinnedApps.Add(appID, appID);
+                PinnedAppName = selectedApp.CurrentStateDescription.Label;
+                ViewModel.OnPropertyChanged("PinnedAppName");
             }
 
             UpdatePinnedApps();
@@ -414,7 +421,6 @@ namespace TVApps.ViewModels
             List<AppShortcutInfo> pinnedAppList = new List<AppShortcutInfo>();
             foreach (var item in PinnedApps)
             {
-                DebuggingUtils.Dbg("Pinned App : " + item.Key);
                 pinnedAppList.Add(new AppShortcutInfo()
                 {
                     AppID = item.Key,
