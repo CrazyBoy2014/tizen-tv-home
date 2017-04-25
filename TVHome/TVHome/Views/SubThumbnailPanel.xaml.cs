@@ -207,7 +207,7 @@ namespace TVHome.Views
         /// </summary>
         public override async void FocusPanel()
         {
-            if (isFocused)
+            if (isFocused || ShowNoContentsInfo)
             {
                 return;
             }

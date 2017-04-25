@@ -29,6 +29,8 @@ namespace TVHome.Views
     /// </summary>
     public partial class MainPanel : Panel
     {
+        public delegate void SelectEventHandler(HomeMenuItem item);
+        public SelectEventHandler OnItemSelectedHandler;
         /// <summary>
         /// MainPanel icon's transition height value when it focused.
         /// </summary>
@@ -71,7 +73,8 @@ namespace TVHome.Views
                 });
                 button.OnClickedCommand = new Command(() =>
                 {
-                    item.DoAction();
+                    OnItemSelectedHandler?.Invoke(ItemName);
+                    //item.DoAction();
                 });
                 PanelButtonGrid.Children.Add(button.View, index, 0);
 
@@ -128,6 +131,11 @@ namespace TVHome.Views
         public override async void ShowPanel()
         {
             await this.ScaleTo(1, 0);
+        }
+        public void SetButtonFocus(int idx)
+        {
+            var button = PanelButtonGrid.Children[idx];
+            button.FindByName<Button>("ButtonFocusArea").Focus();
         }
     }
 }

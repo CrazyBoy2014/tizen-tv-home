@@ -167,6 +167,27 @@ namespace TVHome.Views
                         break;
                 }
             });
+            PageMainPanel.OnItemSelectedHandler += (id) => {
+                DebuggingUtils.Dbg("Selected Item " + id);
+                switch (id)
+                {
+                    case HomeMenuItem.Recent:
+                        RecentSubPanel.FocusPanel();
+                        AppsSubPanel.HidePanel();
+                        SettingsSubPanel.HidePanel();
+                        break;
+                    case HomeMenuItem.Apps:
+                        RecentSubPanel.HidePanel();
+                        AppsSubPanel.FocusPanel();
+                        SettingsSubPanel.HidePanel();
+                        break;
+                    case HomeMenuItem.Settings:
+                        RecentSubPanel.HidePanel();
+                        AppsSubPanel.HidePanel();
+                        SettingsSubPanel.FocusPanel();
+                        break;
+                }
+            };
         }
 
         protected override void OnAppearing()
@@ -292,6 +313,18 @@ namespace TVHome.Views
             if (AppsSubPanel.isMoveMode)
             {
                 AppsSubPanel.ChangeToDefaultMode();
+            }
+            else if (AppsSubPanel.isFocused)
+            {
+                PageMainPanel.SetButtonFocus(1);
+            }
+            else if (RecentSubPanel.isFocused)
+            {
+                PageMainPanel.SetButtonFocus(0);
+            }
+            else if (SettingsSubPanel.isFocused)
+            {
+                PageMainPanel.SetButtonFocus(2);
             }
             else
             {
