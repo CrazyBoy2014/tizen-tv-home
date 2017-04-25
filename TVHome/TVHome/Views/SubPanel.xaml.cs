@@ -371,10 +371,30 @@ namespace TVHome.Views
             View nextItemView = ButtonViewList[nextIndex];
 
             int translateX = SizeUtils.GetWidthSize((int)originItemView.TranslationX + 216);
-            int translateY = SizeUtils.GetWidthSize((int)originItemView.TranslationY);
-            originItemView.TranslateTo(translateX, translateY, 300);
-            translateX = SizeUtils.GetWidthSize((int)nextItemView.TranslationX - 216);
-            nextItemView.TranslateTo(translateX, 0, 300);
+            int nextTranslateX = SizeUtils.GetWidthSize((int)nextItemView.TranslationX - 216);
+
+            var animation = new Animation();
+
+            var originScaleDown = new Animation(v => originItemView.Scale = v, 1, 0.92);
+            var originScaleUp = new Animation(v => originItemView.Scale = v, 0.92, 1);
+            var originTranslate = new Animation(v => originItemView.TranslationX = v, SizeUtils.GetWidthSize((int)originItemView.TranslationX), translateX);
+            var nextScaleDown = new Animation(v => nextItemView.Scale = v, 1, 0.81);
+            var nextScaleUp = new Animation(v => nextItemView.Scale = v, 0.81, 1);
+            var nextTranslate = new Animation(v => nextItemView.TranslationX = v, SizeUtils.GetWidthSize((int)nextItemView.TranslationX), nextTranslateX);
+
+            animation.Add(0, 0.5, originScaleDown);
+            animation.Add(0.5, 1, originScaleUp);
+            animation.Add(0, 1, originTranslate);
+            animation.Add(0, 0.5, nextScaleDown);
+            animation.Add(0.5, 1, nextScaleUp);
+            animation.Add(0, 1, nextTranslate);
+
+            animation.Commit(this, "MoveRightAnimation", 334);
+
+            if (SizeUtils.GetWidthSize((int)(originItemView.X + translateX+ 216)) - SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) > SizeUtils.GetWidthSize(1920))
+            {
+                ScrollToRight();
+            }
 
             ButtonViewList[index] = nextItemView;
             ButtonViewList[nextIndex] = originItemView;
@@ -397,10 +417,30 @@ namespace TVHome.Views
             View prevItemView = ButtonViewList[prevIndex];
 
             int translateX = SizeUtils.GetWidthSize((int)originItemView.TranslationX - 216);
-            int translateY = SizeUtils.GetWidthSize((int)originItemView.TranslationY);
-            originItemView.TranslateTo(translateX, translateY, 300);
-            translateX = SizeUtils.GetWidthSize((int)prevItemView.TranslationX + 216);
-            prevItemView.TranslateTo(translateX, 0, 300);
+            int prevTranslateX = SizeUtils.GetWidthSize((int)prevItemView.TranslationX + 216);
+
+            var animation = new Animation();
+
+            var originScaleDown = new Animation(v => originItemView.Scale = v, 1, 0.92);
+            var originScaleUp = new Animation(v => originItemView.Scale = v, 0.92, 1);
+            var originTranslate = new Animation(v => originItemView.TranslationX = v, SizeUtils.GetWidthSize((int)originItemView.TranslationX), translateX);
+            var prevScaleDown = new Animation(v => prevItemView.Scale = v, 1, 0.81);
+            var prevScaleUp = new Animation(v => prevItemView.Scale = v, 0.81, 1);
+            var prevTranslate = new Animation(v => prevItemView.TranslationX = v, SizeUtils.GetWidthSize((int)prevItemView.TranslationX), prevTranslateX);
+
+            animation.Add(0, 0.5, originScaleDown);
+            animation.Add(0.5, 1, originScaleUp);
+            animation.Add(0, 1, originTranslate);
+            animation.Add(0, 0.5, prevScaleDown);
+            animation.Add(0.5, 1, prevScaleUp);
+            animation.Add(0, 1, prevTranslate);
+
+            animation.Commit(this, "MoveLeftAnimation", 334);
+
+            if (SizeUtils.GetWidthSize((int)(originItemView.X + translateX)) - SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) < 0)
+            {
+                ScrollToLeft();
+            }
 
             ButtonViewList[index] = prevItemView;
             ButtonViewList[prevIndex] = originItemView;

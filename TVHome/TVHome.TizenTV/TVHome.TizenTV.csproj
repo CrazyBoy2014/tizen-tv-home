@@ -78,11 +78,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <None Include="res\pinned_apps_info.xml" />
-  </ItemGroup>
-  <ItemGroup>
     <Content Include="res\AppIcon.png" />
-    <Content Include="res\background.jpg" />
     <Content Include="res\bg_dimmed.png" />
     <Content Include="res\btn_home_list_move_left.png" />
     <Content Include="res\btn_home_list_move_right.png" />
@@ -96,23 +92,15 @@
     <Content Include="res\btn_tizen_option_menu_bg_selected.9.png" />
     <Content Include="res\btn_tizen_option_menu_list_box_bg.9.png" />
     <Content Include="res\btn_tizen_option_menu_nocontent_bg.9.png" />
-    <Content Include="res\focus_circle.png" />
-    <Content Include="res\focus_circle_inverse.png" />
     <Content Include="res\ic_apps_additional_back.png" />
     <Content Include="res\ic_apps_launcher_pinmark.png" />
     <Content Include="res\ic_apps_launcher_checkmark.png" />
-    <Content Include="res\ic_black.png" />
-    <Content Include="res\ic_blue.png" />
-    <Content Include="res\ic_green.png" />
     <Content Include="res\ic_home_menu_addpin_138.png" />
     <Content Include="res\ic_home_menu_addpin_182.png" />
     <Content Include="res\ic_home_menu_apps_138.png" />
     <Content Include="res\ic_home_menu_apps_182.png" />
     <Content Include="res\ic_launcher_mediahub_138.png" />
     <Content Include="res\ic_launcher_mediahub_182.png" />
-    <Content Include="res\ic_red.png" />
-    <Content Include="res\ic_tizen_apps_additional_back.png" />
-    <Content Include="res\ic_tizen_apps_launcher_pinmark.png" />
     <Content Include="res\ic_tizen_home_list_addpin_focused.png" />
     <Content Include="res\ic_tizen_home_list_addpin_normal.png" />
     <Content Include="res\ic_tizen_home_list_allapps_focused.png" />
@@ -141,9 +129,9 @@
     <Content Include="res\ic_tizen_option_menu_list_box_check_focused.png" />
     <Content Include="res\ic_tizen_option_menu_list_box_check_normal.png" />
     <Content Include="res\ic_tizen_option_menu_list_box_check_selected.png" />
-    <Content Include="res\ic_yellow.png" />
     <Content Include="res\img_apps_list_dimmed_85.9.png" />
     <Content Include="res\img_apps_list_dimmed_95.9.png" />
+    <Content Include="res\img_apps_list_dimmed_check.png" />
     <Content Include="res\img_home_list_dimmed_apps_60.png" />
     <Content Include="res\img_tizen_apps_list_dimmed.png" />
     <Content Include="res\img_tizen_apps_list_dimmed_check.png" />
