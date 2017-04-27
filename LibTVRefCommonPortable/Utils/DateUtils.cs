@@ -34,7 +34,7 @@ namespace LibTVRefCommonPortable.Utils
         /// <returns>A date</returns>
         public static DateTime GetRandomDate()
         {
-            DateTime baseDate = new DateTime(2015, 1, 1);
+            DateTime baseDate = DateTime.Now.AddYears(-10);
             return baseDate.AddDays(seed.Next((DateTime.Now - baseDate).Days));
         }
     }
