@@ -82,7 +82,6 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="res\AppIcon.png" />
-    <Content Include="res\bg_dimmed.png" />
     <Content Include="res\btn_home_list_move_left.png" />
     <Content Include="res\btn_home_list_move_right.png" />
     <Content Include="res\btn_option_menu_nocontent_bg.9.png" />

@@ -17,11 +17,11 @@
             RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToView, ElementName=ButtonBox, Property=Height, Factor=1}"
             RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToView, ElementName=ButtonBox, Property=Width, Factor=1}"
             Aspect="Fill"
-            BorderTop="89"
-            BorderBottom="89"
-            BorderLeft="4"
-            BorderRight="4"
-            Source="ic_tizen_list_thumbnail_gradient_normal.9.png" />
+            BorderTop="2"
+            BorderBottom="2"
+            BorderLeft="1"
+            BorderRight="1"
+            Source="ic_list_thumbnail_gradient_normal.9.png" />
     <Image x:Name="ThumbnailIcon"
             RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToView, ElementName=ButtonBox, Property=Width, Factor=0.043}"
             RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToView, ElementName=ButtonBox, Property=Height, Factor=0.689}"
