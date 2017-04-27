@@ -72,7 +72,26 @@ namespace LibTVRefCommonPortable.Models
         {
             List<RecentShortcutInfo> recentShortcutInfoList = new List<RecentShortcutInfo>();
 
-            var recentApps = ApplicationManagerUtils.GetRecentApplications();
+            var defaultStateDescription = new StateDescription()
+            {
+                Label = "Youtube",
+                IconPath = "ic_home_settings_all_138.png",
+                Action = new AppControlAction()
+                {
+                    AppID = "org.tizen.example.Youtube.TizenTV",
+                }
+            };
+            var recentShortcutInfo = new RecentShortcutInfo();
+            string testScreenShot = "org.tizen.example.Youtube.Tizen.png";
+
+            recentShortcutInfo.ScreenshotPath = testScreenShot;
+
+            recentShortcutInfo.StateDescriptions.Add("default", defaultStateDescription);
+            recentShortcutInfo.CurrentStateDescription = defaultStateDescription;
+            recentShortcutInfo.AppID = "org.tizen.example.Youtube.TizenTV";
+            recentShortcutInfoList.Add(recentShortcutInfo);
+
+            /*var recentApps = ApplicationManagerUtils.GetRecentApplications();
             foreach (var item in recentApps)
             {
                 if (ManagedApps.IsHiddenRecentApp(item.AppID))
@@ -116,7 +135,7 @@ namespace LibTVRefCommonPortable.Models
                 recentShortcutInfo.CurrentStateDescription = defaultStateDescription;
                 recentShortcutInfo.AppID = item.AppID;
                 recentShortcutInfoList.Add(recentShortcutInfo);
-            }
+            }*/
 
             return recentShortcutInfoList;
 

@@ -104,6 +104,8 @@
     <Content Include="res\ic_home_menu_apps_182.png" />
     <Content Include="res\ic_launcher_mediahub_138.png" />
     <Content Include="res\ic_launcher_mediahub_182.png" />
+    <Content Include="res\ic_list_thumbnail_gradient_focused.9.png" />
+    <Content Include="res\ic_list_thumbnail_gradient_normal.9.png" />
     <Content Include="res\ic_tizen_home_list_addpin_focused.png" />
     <Content Include="res\ic_tizen_home_list_addpin_normal.png" />
     <Content Include="res\ic_tizen_home_list_allapps_focused.png" />
@@ -125,8 +127,6 @@
     <Content Include="res\ic_tizen_home_menu_settings_selected.png" />
     <Content Include="res\ic_tizen_home_menu_settings_unselect.png" />
     <Content Include="res\ic_tizen_home_menu_settings_unselected.png" />
-    <Content Include="res\ic_tizen_list_thumbnail_gradient_focused.9.png" />
-    <Content Include="res\ic_tizen_list_thumbnail_gradient_normal.9.png" />
     <Content Include="res\ic_tizen_option_box_more_dimmed.png" />
     <Content Include="res\ic_tizen_option_box_more_normal.png" />
     <Content Include="res\ic_tizen_option_menu_list_box_check_focused.png" />
