@@ -22,21 +22,21 @@
     <ResourceDictionary>
       <Style x:Key="titleText" TargetType="Label" >
         <Setter Property="TextColor" Value="#FFFFFF" />
-        <Setter Property="FontFamily" Value="Breeze Sans Regular" />
+        <Setter Property="FontFamily" Value="BreezeSans" />
       </Style>
       <Style x:Key="backKeyInfoText" TargetType="Label" >
         <Setter Property="TextColor" Value="#FFFFFF" />
-        <Setter Property="FontFamily" Value="Breeze Sans Regular" />
+        <Setter Property="FontFamily" Value="BreezeSans" />
         <Setter Property="Opacity" Value="0.08" />
       </Style>
       <Style x:Key="AddionalInfoTextMedium" TargetType="Label" >
         <Setter Property="TextColor" Value="#FFFFFF" />
-        <Setter Property="FontFamily" Value="Breeze Sans Bold" />
+        <Setter Property="FontFamily" Value="BreezeSans" />
         <Setter Property="Opacity" Value="0.7" />
       </Style>
       <Style x:Key="AddionalInfoTextLight" TargetType="Label" >
         <Setter Property="TextColor" Value="#FFFFFF" />
-        <Setter Property="FontFamily" Value="Breeze Sans Light" />
+        <Setter Property="FontFamily" Value="BreezeSans" />
         <Setter Property="Opacity" Value="0.7" />
       </Style>
     </ResourceDictionary>
@@ -87,7 +87,7 @@
           HorizontalTextAlignment="Center"
           VerticalOptions="CenterAndExpand"
           FontSize="{Binding AddtionalInfoTextSize}" />
-      <Label Text="is"
+      <Label x:Name="AdditionalInfoIs" Text="is"
           Style="{StaticResource AddionalInfoTextLight}"
           HorizontalTextAlignment="Center"
           VerticalOptions="CenterAndExpand"

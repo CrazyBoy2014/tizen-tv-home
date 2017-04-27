@@ -195,6 +195,10 @@ namespace TVApps.Views
             AdditionalInfoText1.FontSize = SizeUtils.GetFontSize(32);
             AdditionalInfoText2.FontSize = SizeUtils.GetFontSize(32);
 
+            TitleLabel.On<Tizen>().SetFontWeight(FontWeight.Normal);
+            BackKeyInfo.On<Tizen>().SetFontWeight(FontWeight.Normal);
+            AdditionalInfoIs.On<Tizen>().SetFontWeight(FontWeight.Light);
+
             PropertyChanged += MainPagePropertyChanged;
             SetCurrentStatus(AppsStatus.Default);
 
@@ -458,6 +462,9 @@ namespace TVApps.Views
                 {
                     AddtionalInfo.IsVisible = true;
                     TitleLabel.IsVisible = false;
+                    AdditionalInfoText1.On<Tizen>().SetFontWeight(FontWeight.Medium);
+                    AdditionalInfoText2.On<Tizen>().SetFontWeight(FontWeight.Light);
+                    AdditionalInfoIs.On<Tizen>().SetFontWeight(FontWeight.Light);
                     if (pinnedAppCount > SumOfCheckedApp)
                     {
                         AdditionalInfoText1.Text = UnpinnedAppName;

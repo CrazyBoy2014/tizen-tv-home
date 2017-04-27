@@ -44,9 +44,6 @@
     <Compile Include="Controls\SubPanelAllAppsButton.xaml.cs">
       <DependentUpon>SubPanelAllAppsButton.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Controls\SubPanelReservedButton.xaml.cs">
-      <DependentUpon>SubPanelReservedButton.xaml</DependentUpon>
-    </Compile>
     <Compile Include="Controls\SubPanelButton.xaml.cs">
       <DependentUpon>SubPanelButton.xaml</DependentUpon>
     </Compile>

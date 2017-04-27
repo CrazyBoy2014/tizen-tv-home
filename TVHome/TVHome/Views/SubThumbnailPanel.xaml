@@ -34,7 +34,7 @@
                     BorderBottom="2"
                     BorderLeft="2"
                     BorderRight="2"/>
-            <Label x:Name="Text"
+            <Label x:Name="NoContentInfoText"
                   RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToView, ElementName=NoContentInfo ,Property=Height, Factor=0.3}"
                   RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToView, ElementName=NoContentInfo ,Property=Width, Factor=0.354167}"
                   RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToView, ElementName=NoContentInfo ,Property=Height, Factor=0.181818}"
@@ -42,6 +42,7 @@
                   HorizontalTextAlignment="Center"
                   VerticalTextAlignment="Center"
                   Text="No Content to display"
+                  FontFamily="BreezeSans"
                   FontSize="{Binding NoContentInformationFontSize}"
                   TextColor="White" />
         </RelativeLayout>

@@ -22,9 +22,11 @@ using System.Threading.Tasks;
 using Tizen.Xamarin.Forms.Extension;
 using LibTVRefCommonPortable.Utils;
 using System.Collections.Generic;
+using Xamarin.Forms.PlatformConfiguration.TizenSpecific;
 
 namespace TVHome.Views
 {
+    using Tizen = Xamarin.Forms.PlatformConfiguration.Tizen;
     /// <summary>
     /// SubThumnailPanel in Main Page for Recent
     /// </summary>
@@ -62,6 +64,7 @@ namespace TVHome.Views
             InitializeComponent();
             isFocused = false;
             PropertyChanged += OnItemsSourcePropertyChanged;
+            NoContentInfoText.On<Tizen>().SetFontWeight(FontWeight.Light);
 
             ButtonList = new List<PanelButton>();
 

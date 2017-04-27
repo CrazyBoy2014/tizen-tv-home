@@ -58,6 +58,7 @@
                    LineBreakMode="TailTruncation"
                    HorizontalTextAlignment="Center"
                    VerticalTextAlignment="End"
+                   FontFamily="BreezeSans"
                    Text="{Binding CurrentStateDescription.Label}" />
             <BoxView Grid.Row="1"
                      Grid.Column="3"

@@ -47,7 +47,6 @@
     <None Include="shared\res\xaapps.png" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Renderer\CustomButtonRenderer.cs" />
     <Compile Include="Renderer\NinePatchImageRenderer.cs" />
     <Compile Include="TVApps.TizenTV.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

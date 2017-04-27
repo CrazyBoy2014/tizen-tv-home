@@ -105,14 +105,10 @@ namespace TVHome.Views
                 if (item is AppShortcutInfo)
                 {
                     if (item.StateDescriptions["default"].Label.Equals("All apps")
-                        || item.StateDescriptions["default"].Label.Equals("Add pin"))
+                        || item.StateDescriptions["default"].Label.Equals("Add pin")
+                        || item.StateDescriptions["default"].Label.Equals("Media Hub"))
                     {
                         button = new SubPanelAllAppsButton();
-                        ButtonList.Add(button);
-                    }
-                    else if (item.StateDescriptions["default"].Label.Equals("Media Hub"))
-                    {
-                        button = new SubPanelReservedButton();
                         ButtonList.Add(button);
                     }
                     else

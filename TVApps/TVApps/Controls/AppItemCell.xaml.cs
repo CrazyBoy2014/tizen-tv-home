@@ -19,9 +19,11 @@ using System;
 using System.ComponentModel;
 using System.Windows.Input;
 using Xamarin.Forms;
+using Xamarin.Forms.PlatformConfiguration.TizenSpecific;
 
 namespace TVApps.Controls
 {
+    using Tizen = Xamarin.Forms.PlatformConfiguration.Tizen;
     /// <summary>
     /// A enumeration for AppItemCell icon size
     /// </summary>
@@ -281,6 +283,7 @@ namespace TVApps.Controls
             OnPropertyChanged("IsFocused");
 
             OnFocusedCommand?.Execute("");
+            ButtonTitle.On<Tizen>().SetFontWeight(FontWeight.Medium);
 
             if (IsChecked)
             {
@@ -304,6 +307,7 @@ namespace TVApps.Controls
         {
             IsFocused = false;
             OnPropertyChanged("IsFocused");
+            ButtonTitle.On<Tizen>().SetFontWeight(FontWeight.Normal);
 
             if (!IsShowOptions)
             {
