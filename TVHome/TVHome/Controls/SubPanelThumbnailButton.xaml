@@ -34,6 +34,7 @@
             RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToView, ElementName=ButtonBox, Property=Width, Factor=0.75}"
             RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToView, ElementName=ButtonBox, Property=Height, Factor=0.166}"
             LineBreakMode="TailTruncation"
+            FontFamily="BreezeSans"
             Text="{Binding CurrentStateDescription.Label}"
             TextColor="#FFFFFF"/>
     <Button x:Name="ButtonFocusArea"

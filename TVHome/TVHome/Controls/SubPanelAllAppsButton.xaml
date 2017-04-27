@@ -25,6 +25,7 @@
            Opacity="0.6"
            TextColor="White"
            LineBreakMode="TailTruncation"
+           FontFamily="BreezeSans"
            HorizontalTextAlignment="Center"
            Text="{Binding CurrentStateDescription.Label}" />
     <Button x:Name = "ButtonFocusArea"

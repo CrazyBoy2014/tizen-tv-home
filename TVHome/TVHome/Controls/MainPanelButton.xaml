@@ -9,7 +9,7 @@
         <Image x:Name="ButtonBgImage"
                RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1}"
                RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
-               Source="img_tizen_home_menu_focused_bg.png"
+               Source="img_home_menu_focused_bg.png"
                Opacity="0"
                Scale="0" />
         <Image x:Name="ButtonBlurImage"
@@ -31,6 +31,7 @@
                RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0.85}"
                Opacity="0"
                TextColor="White"
+               FontFamily="BreezeSans"
                LineBreakMode="TailTruncation"
                HorizontalTextAlignment="Center"
                Text="{Binding CurrentStateDescription.Label}" />

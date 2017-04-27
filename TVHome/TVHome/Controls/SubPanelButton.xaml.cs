@@ -18,6 +18,7 @@ using System;
 using LibTVRefCommonPortable.Utils;
 using Xamarin.Forms;
 using Tizen.Xamarin.Forms.Extension;
+using Xamarin.Forms.PlatformConfiguration.TizenSpecific;
 
 namespace TVHome.Controls
 {
@@ -51,6 +52,7 @@ namespace TVHome.Controls
             ButtonBox.WidthRequest = SizeUtils.GetWidthSize(182);
             ButtonBox.HeightRequest = SizeUtils.GetHeightSize(230);
             ButtonTitle.FontSize = SizeUtils.GetFontSize(26);
+            ButtonTitle.On<Xamarin.Forms.PlatformConfiguration.Tizen>().SetFontWeight(FontWeight.Normal);
 
             MessagingCenter.Subscribe<App, string>(this, "NavigationKeyPressed", (sender, e) =>
             {
@@ -224,6 +226,7 @@ namespace TVHome.Controls
             }
 
 #pragma warning disable CS4014
+            ButtonTitle.On<Xamarin.Forms.PlatformConfiguration.Tizen>().SetFontWeight(FontWeight.Medium);
             ButtonTitle.FadeTo(0.99, 300);
             ButtonTitle.TranslateTo(0, selectTransitionHeight, 300);
 #pragma warning restore CS4014
@@ -242,6 +245,7 @@ namespace TVHome.Controls
             if (!isMoveMode)
             {
 #pragma warning disable CS4014
+                ButtonTitle.On<Xamarin.Forms.PlatformConfiguration.Tizen>().SetFontWeight(FontWeight.Normal);
                 ButtonTitle.FadeTo(0.5, 300);
                 ButtonTitle.TranslateTo(0, 0, 300);
 #pragma warning restore CS4014

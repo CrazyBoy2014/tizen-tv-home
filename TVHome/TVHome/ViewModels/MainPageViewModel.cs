@@ -278,10 +278,10 @@ namespace TVHome.ViewModels
             string[] AppControlID = { ManagedApps.TVAppsAppID, ManagedApps.TVAppsAppID, ManagedApps.SettingsAppID };
             string[] AppIconPath =
                 {
-                "ic_tizen_home_menu_{0}_normal.png",
-                "ic_tizen_home_menu_{0}_focused.png",
-                "ic_tizen_home_menu_{0}_selected.png",
-                "ic_tizen_home_menu_{0}_unselect.png"
+                "ic_home_menu_{0}_normal.png",
+                "ic_home_menu_{0}_focused.png",
+                "ic_home_menu_{0}_selected.png",
+                "ic_home_menu_{0}_unselected.png"
             };
 
             List<ShortcutInfo> TempList = new List<ShortcutInfo>();
