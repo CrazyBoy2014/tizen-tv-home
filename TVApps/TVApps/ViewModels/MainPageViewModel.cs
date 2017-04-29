@@ -389,8 +389,7 @@ namespace TVApps.ViewModels
         {
             appsHolder = new AppsHolder(this);
 
-            // TODO : set default value as RecentlyInstalled
-            appsHolder.SortingOption = SortingOptions.Ascending;
+            appsHolder.SortingOption = SortingOptions.Newest;
             ChangeCurrentStatus(AppsStatus.Default);
         }
 

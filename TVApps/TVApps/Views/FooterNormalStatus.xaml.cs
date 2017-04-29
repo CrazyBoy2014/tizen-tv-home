@@ -98,6 +98,7 @@ namespace TVApps.Views
 
             SortButton = new DropdownList();
             SortButton.ItemsSource = SortList;
+            SortButton.SelectedItem = SortList[0];
 
             SortButton.ItemSelected += (s, e) =>
             {
