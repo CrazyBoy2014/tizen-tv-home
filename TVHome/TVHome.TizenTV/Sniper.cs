@@ -1,6 +1,8 @@
 using System;
 using System.IO;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using Tizen;
 
 namespace CoreApp
 {
@@ -23,8 +25,9 @@ namespace CoreApp
             public string Info;
         }
 
-        private void WriteLog(string message)
+        private void WriteLog(string message, [CallerFilePath] string file = "", [CallerMemberName] string func = "", [CallerLineNumber] int line = 0)
         {
+            Log.Debug("sniper", message);
         }
 
         private void AddedCallback(string appId, string instanceId)
@@ -184,7 +187,7 @@ namespace CoreApp
             }
             catch (DllNotFoundException e)
             {
-                WriteLog("Loadable library is not found\n");
+                WriteLog("Loadable library is not found " + e.StackTrace);
             }
 
             WriteLog("Sniper starts monitoring : " + storagePath + "ImageSize : " + imageWidth + "x" + imageHeight);
@@ -198,7 +201,7 @@ namespace CoreApp
             }
             catch (DllNotFoundException e)
             {
-                WriteLog("Loadable library is not found\n");
+                WriteLog("Loadable library is not found " + e.StackTrace);
             }
 
             WriteLog("Sniper stops monitoring : " + storagePath + "ImageSize : " + imageWidth + "x" + imageHeight);
@@ -212,7 +215,7 @@ namespace CoreApp
             }
             catch (DllNotFoundException e)
             {
-                WriteLog("Loadable library is not found\n");
+                WriteLog("Loadable library is not found " + e.StackTrace);
             }
 
             WriteLog("Sniper requests update (" + instanceId + ") : " + storagePath + "ImageSize : " + imageWidth + "x" + imageHeight);

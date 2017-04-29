@@ -249,9 +249,9 @@ namespace TVApps.Views
             Button button;
             Button nextButton;
 
-            for (int i = 1; i < upperCount-1; i++)
+            for (int i = 1; i < upperCount - 1; i++)
             {
-                prevButton = upperList[i-1].FindByName<Button>("ButtonFocusArea");
+                prevButton = upperList[i - 1].FindByName<Button>("ButtonFocusArea");
                 button = upperList[i].FindByName<Button>("ButtonFocusArea");
                 nextButton = upperList[i + 1].FindByName<Button>("ButtonFocusArea");
 
@@ -267,7 +267,7 @@ namespace TVApps.Views
                 button?.On<Tizen>()?.SetNextFocusDownView(
                     lowerList[i].FindByName<Button>("ButtonFocusArea"));
 
-                if (i == upperCount-2)
+                if (i == upperCount - 2)
                 {
                     button?.On<Tizen>()?.SetNextFocusDownView(lowerList[i].FindByName<Button>("ButtonFocusArea"));
 
@@ -295,13 +295,13 @@ namespace TVApps.Views
                 button?.On<Tizen>()?.SetNextFocusUpView(
                     upperList[i].FindByName<Button>("ButtonFocusArea"));
 
-                if (i == lowerCount-2)
+                if (i == lowerCount - 2)
                 {
-                    nextButton?.On<Tizen>()?.SetNextFocusUpView(upperList[i+1].FindByName<Button>("ButtonFocusArea"));
+                    nextButton?.On<Tizen>()?.SetNextFocusUpView(upperList[i + 1].FindByName<Button>("ButtonFocusArea"));
 
                     if (upperCount > lowerCount)
                     {
-                        nextButton?.On<Tizen>()?.SetNextFocusRightView(upperList[upperCount-1].FindByName<Button>("ButtonFocusArea"));
+                        nextButton?.On<Tizen>()?.SetNextFocusRightView(upperList[upperCount - 1].FindByName<Button>("ButtonFocusArea"));
                     }
                     else
                     {
@@ -361,7 +361,7 @@ namespace TVApps.Views
                 button?.On<Tizen>()?.SetNextFocusDownView(doneButton);
             }
 
-            if (lowerList.Count > 0 )
+            if (lowerList.Count > 0)
             {
                 doneButton?.On<Tizen>()?.SetNextFocusUpView(lowerList[lowerList.Count - 1].FindByName<Button>("ButtonFocusArea"));
             }

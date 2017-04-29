@@ -191,11 +191,12 @@ namespace LibTVRefCommonTizen.Ports
                         continue;
                     }
 
-                    result = new string[3];
+                    result = new string[4];
 
                     result[0] = appInfo.Label;
                     result[1] = appInfo.ApplicationId;
                     result[2] = (System.IO.File.Exists(appInfo.IconPath)) ? appInfo.IconPath : DefaultAppIcon;
+                    result[3] = "" + pkgInfo.InstalledTime;
                     resultList.Add(appInfo.ApplicationId, result);
                 }
 

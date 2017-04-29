@@ -58,7 +58,7 @@ namespace LibTVRefCommonPortable.Utils
         /// <summary>
         /// A method will be called when the Nativation remote control key is pressed.
         /// </summary>
-        /// <param name="apkeyNamepID">A pressed remote control key name</param>
+        /// <param name="keyName">A pressed remote control key name</param>
         void OnNavigationKeyPressed(string keyName);
     }
 }

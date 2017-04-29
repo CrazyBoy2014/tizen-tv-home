@@ -54,6 +54,7 @@ namespace TVApps.Views
             CreateDoneButton();
             //CreateFooterAdditionalText();
         }
+
         /*
         private void CreateFooterAdditionalText()
         {
@@ -98,6 +99,7 @@ namespace TVApps.Views
         {
             return DoneButton;
         }
+
         /*
         private void FooterPinStatusPropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
         {

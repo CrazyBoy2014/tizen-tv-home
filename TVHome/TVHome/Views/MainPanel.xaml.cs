@@ -132,6 +132,7 @@ namespace TVHome.Views
         {
             await this.ScaleTo(1, 0);
         }
+
         public void SetButtonFocus(int idx)
         {
             var button = PanelButtonGrid.Children[idx];

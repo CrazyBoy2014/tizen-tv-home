@@ -144,6 +144,7 @@ namespace TVHome.Views
                                 {
                                     viewItem.TranslateTo(SizeUtils.GetWidthSize((int)viewItem.TranslationX), 0, 0);
                                 }
+
                                 OnMoveVMCommand.Execute(ButtonViewList);
                             }
                         });
@@ -261,6 +262,7 @@ namespace TVHome.Views
         /// </summary>
         public override async void ShowPanel()
         {
+#pragma warning disable CS4014
             isFocused = false;
             foreach (var item in PanelButtonStack.Children)
             {
@@ -269,7 +271,6 @@ namespace TVHome.Views
                 item.FindByName<Image>("ButtonDimmedImage").ScaleTo(1.0, 300);
             }
 
-#pragma warning disable CS4014
             this.TranslateTo(0, 0, 300);
 #pragma warning restore CS4014
             await this.FadeTo(0.3, 300);
@@ -387,7 +388,7 @@ namespace TVHome.Views
 
             animation.Commit(this, "MoveRightAnimation", 334);
 
-            if (SizeUtils.GetWidthSize((int)(originItemView.X + translateX+ 216)) - SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) > SizeUtils.GetWidthSize(1920))
+            if (SizeUtils.GetWidthSize((int)(originItemView.X + translateX + 216)) - SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) > SizeUtils.GetWidthSize(1920))
             {
                 ScrollToRight();
             }

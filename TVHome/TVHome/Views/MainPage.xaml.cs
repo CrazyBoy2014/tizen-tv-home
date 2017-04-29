@@ -167,7 +167,8 @@ namespace TVHome.Views
                         break;
                 }
             });
-            PageMainPanel.OnItemSelectedHandler += (id) => {
+            PageMainPanel.OnItemSelectedHandler += (id) =>
+            {
                 DebuggingUtils.Dbg("Selected Item " + id);
                 switch (id)
                 {
@@ -194,7 +195,7 @@ namespace TVHome.Views
         {
             base.OnAppearing();
 
-            AppsSubPanel.ItemSourceChanged += (s, e)=>
+            AppsSubPanel.ItemSourceChanged += (s, e) =>
             {
                 InitializeAppsSubPanelButtonFocusChain();
             };

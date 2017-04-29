@@ -66,11 +66,16 @@ namespace LibTVRefCommonPortable.Models
                     }
                 };
 
+                long longDate;
+                if (long.TryParse(item.Value[3], out longDate) == false)
+                {
+                    longDate = long.MinValue;
+                }
+
                 var appShortcutInfo = new AppShortcutInfo()
                 {
                     IsRemovable = ApplicationManagerUtils.GetAppInfoRemovable(item.Key),
-                    // TODO : Fill these correctly by using Tizen Device APIs
-                    Installed = DateUtils.GetRandomDate(),
+                    Installed = new DateTime(longDate),
                 };
 
                 appShortcutInfo.StateDescriptions.Add("default", defaultStateDescription);
