@@ -48,6 +48,7 @@
     <Compile Include="Ports\AppControlPort.cs" />
     <Compile Include="Ports\ApplicationManagerPort.cs" />
     <Compile Include="Ports\DbgPort.cs" />
+    <Compile Include="Ports\MediaContentPort.cs" />
     <Compile Include="Ports\SystemSettingsPort.cs" />
     <Compile Include="Ports\WindowPort.cs" />
     <Compile Include="Ports\FileSystemPort.cs" />

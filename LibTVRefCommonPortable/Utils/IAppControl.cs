@@ -25,17 +25,12 @@ namespace LibTVRefCommonPortable.Utils
     public interface IAppControl
     {
         /// <summary>
-        /// A method makes the package ID's app to be launched.
-        /// </summary>
-        /// <param name="pkgID">A package ID of the targeted application.</param>
-        void SendLaunchRequest(string pkgID);
-
-        /// <summary>
         /// Sends the launch request
         /// </summary>
-        /// <param name="AppId"> The app ID to explicitly launch</param>
+        /// <param name="appId"> The app ID to explicitly launch</param>
         /// <param name="extraData">The extra data for the app control</param>
-        void SendLaunchRequest(string AppId, IDictionary<string, string> extraData);
+        /// <param name="fileUri">The file uri to be opened</param>
+        void SendLaunchRequest(string appId, IDictionary<string, string> extraData, string fileUri);
 
         /// <summary>
         /// A method sends a add pin request App Control to TVApps app.

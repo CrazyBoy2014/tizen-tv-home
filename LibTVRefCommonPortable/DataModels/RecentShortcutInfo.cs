@@ -15,18 +15,33 @@
  */
 
 using System;
+using System.Collections;
 
 namespace LibTVRefCommonPortable.DataModels
 {
     /// <summary>
+    /// Types for recent shortcut
+    /// </summary>
+    public enum RecentShortcutType
+    {
+        Application = 0,
+        Media = 1,
+    }
+
+    /// <summary>
     /// A Recent Shortcut information
     /// </summary>
-    public class RecentShortcutInfo : ShortcutInfo
+    public class RecentShortcutInfo : ShortcutInfo, IComparable
     {
         /// <summary>
-        /// An application ID
+        /// A type for the content of the shortcut
         /// </summary>
-        public string AppID { get; set; }
+        public RecentShortcutType Type { get; set; }
+
+        /// <summary>
+        /// An Id for the content of the shortcut
+        /// </summary>
+        public string Id { get; set; }
         /// <summary>
         /// A Last used Time
         /// </summary>
@@ -43,6 +58,12 @@ namespace LibTVRefCommonPortable.DataModels
         public override void UpdateState()
         {
             SetCurrentState("default");
+        }
+
+        int IComparable.CompareTo(object target)
+        {
+            var rightShortcutInfo = target as RecentShortcutInfo;
+            return Date.CompareTo(rightShortcutInfo.Date);
         }
     }
 }

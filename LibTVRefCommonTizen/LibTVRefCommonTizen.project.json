@@ -4,6 +4,7 @@
     "Microsoft.NETCore.App": "1.1.0",
     "Tizen": "1.0.3",
     "Tizen.Applications": "1.5.1",
+    "Tizen.Content.MediaContent": "1.0.19",
     "Xamarin.Forms": "2.3.5-r233-003",
     "Xamarin.Forms.Platform.Tizen": "2.3.5-r233-003"
   },

@@ -56,40 +56,15 @@ namespace LibTVRefCommonTizen.Ports
         /// Sends the launch request
         /// </summary>
         /// <param name="AppId"> The app ID to explicitly launch</param>
-        public void SendLaunchRequest(string AppId)
-        {
-            try
-            {
-                AppControl appControl = new AppControl();
-
-                if (AppId == null || AppId.Length <= 0)
-                {
-                    DebuggingUtils.Err("The AppID is null or blank");
-                    return;
-                }
-
-                appControl.ApplicationId = AppId;
-
-                AppControl.SendLaunchRequest(appControl);
-            }
-            catch (InvalidOperationException)
-            {
-                DebuggingUtils.Err("Failed to create AppControl");
-            }
-        }
-
-        /// <summary>
-        /// Sends the launch request
-        /// </summary>
-        /// <param name="AppId"> The app ID to explicitly launch</param>
         /// <param name="extraData">The extra data for the app control</param>
-        public void SendLaunchRequest(string AppId, IDictionary<string, string> extraData)
+        /// <param name="fileUri">The file URI to be opened</param>
+        public void SendLaunchRequest(string appId, IDictionary<string, string> extraData = null, string fileUri = null)
         {
             try
             {
                 AppControl appControl = new AppControl();
 
-                if (AppId == null || AppId.Length <= 0)
+                if (appId == null || appId.Length <= 0)
                 {
                     DebuggingUtils.Err("The AppID is null or blank");
                     return;
@@ -97,13 +72,25 @@ namespace LibTVRefCommonTizen.Ports
 
                 string value;
 
-                appControl.ApplicationId = AppId;
-                foreach (var key in extraData.Keys)
+                appControl.ApplicationId = appId;
+
+                if (extraData != null)
                 {
-                    if (extraData.TryGetValue(key, out value))
+                    foreach (var key in extraData.Keys)
                     {
-                        appControl.ExtraData.Add(key, value);
+                        if (extraData.TryGetValue(key, out value))
+                        {
+                            appControl.ExtraData.Add(key, value);
+                        }
                     }
+                }
+
+                if (fileUri != null && fileUri.Length != 0)
+                {
+                    appControl.Uri = fileUri;
+                    appControl.LaunchMode = AppControlLaunchMode.Group;
+                    appControl.Mime = "video/*";
+                    appControl.Operation = AppControlOperations.View;
                 }
 
                 AppControl.SendLaunchRequest(appControl);

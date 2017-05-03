@@ -25,32 +25,19 @@ namespace LibTVRefCommonPortable.Utils
     public sealed class AppControlUtils
     {
         /// <summary>
-        /// A method makes the package ID's app to be launched.
+        /// A method makes the app to be launched.
         /// </summary>
-        /// <param name="pkgID">A package ID of the targeted application.</param>
-        public static void SendLaunchRequest(string pkgID)
-        {
-            if (DependencyService.Get<IAppControl>() == null)
-            {
-                return;
-            }
-
-            DependencyService.Get<IAppControl>().SendLaunchRequest(pkgID);
-        }
-
-        /// <summary>
-        /// A method makes the package ID's app to be launched.
-        /// </summary>
-        /// <param name="pkgID">A package ID of the targeted application.</param>
+        /// <param name="appID">A application ID of the targeted application.</param>
         /// <param name="extraData">A extra data for App Control invoking.</param>
-        public static void SendLaunchRequest(string pkgID, IDictionary<string, string> extraData)
+        /// <param name="fileUri">A file Uri to be opened.</param>
+        public static void SendLaunchRequest(string appID, IDictionary<string, string> extraData = null, string fileUri = null)
         {
             if (DependencyService.Get<IAppControl>() == null)
             {
                 return;
             }
 
-            DependencyService.Get<IAppControl>().SendLaunchRequest(pkgID, extraData);
+            DependencyService.Get<IAppControl>().SendLaunchRequest(appID, extraData, fileUri);
         }
 
         /// <summary>

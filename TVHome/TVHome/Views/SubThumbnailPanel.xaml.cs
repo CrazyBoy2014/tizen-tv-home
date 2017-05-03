@@ -126,7 +126,7 @@ namespace TVHome.Views
                 });
                 button.OnClearCommand = new Command(() =>
                 {
-                    OnClearVMCommand.Execute(item.AppID);
+                    OnClearVMCommand.Execute(item.Id);
                 });
                 button.OnClearAllCommand = new Command(() =>
                 {

@@ -31,6 +31,16 @@ namespace LibTVRefCommonPortable.DataModels
         public string AppID { get; set; }
 
         /// <summary>
+        /// A file URI to be open
+        /// </summary>
+        public string FileUri { get; set; }
+
+        /// <summary>
+        /// A media id of MediaContent
+        /// </summary>
+        public string MediaId { get; set; }
+
+        /// <summary>
         /// A dictionary which has extra data for App Control
         /// </summary>
         private Dictionary<string, string> extraData;
@@ -57,17 +67,9 @@ namespace LibTVRefCommonPortable.DataModels
         /// <returns>a next state after App Control invocation</returns>
         public string Execute()
         {
-            string result = "default";
-            if (ExtraData == null)
-            {
-                AppControlUtils.SendLaunchRequest(AppID);
-            }
-            else
-            {
-                AppControlUtils.SendLaunchRequest(AppID, ExtraData);
-            }
-
-            return result;
+            // Warn : Do NOT pass 'E'xtraData, it will create a new Dictionary and it might cause unexpected situation.
+            AppControlUtils.SendLaunchRequest(AppID, extraData, FileUri);
+            return "default";
         }
     }
 }
