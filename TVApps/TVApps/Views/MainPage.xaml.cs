@@ -526,9 +526,11 @@ namespace TVApps.Views
                 return false;
             }
 
-            SynchronizationContext.Current.Post(async (o) =>
+            SynchronizationContext.Current.Post((o) =>
             {
-                await OnBackKeyPressedAtMain();
+#pragma warning disable CS4014
+                OnBackKeyPressedAtMain();
+#pragma warning restore CS4014
             }, "");
             return true;
         }
