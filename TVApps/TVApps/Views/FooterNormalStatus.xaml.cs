@@ -130,7 +130,7 @@ namespace TVApps.Views
             };
 
             popup.Items.Add(new ContextPopupItem("PIN"));
-            popup.Items.Add(new ContextPopupItem("DELETE"));
+            popup.Items.Add(new ContextPopupItem("          DELETE          "));
 
             //TODO: need to change the event callback
             popup.SelectedIndexChanged += (s, args) =>
@@ -160,7 +160,9 @@ namespace TVApps.Views
                 isPopupShowing = false;
             };
 
-            popup.Show(sender as View);
+            View anchor = sender as View;
+
+            popup.Show(anchor, anchor.Width/2, 0);
             isPopupShowing = true;
         }
     }

@@ -39,7 +39,6 @@ namespace TVApps.Views
         private DropdownList sortList;
         private Button doneButton;
         private Button cancelButton;
-        private static int pinnedAppCount = 0;
 
         /// <summary>
         /// SubPanel icon's transition height value when it focused.
@@ -116,48 +115,6 @@ namespace TVApps.Views
             set { SetValue(DeletePopupCommandProperty, value); }
         }
 
-        /// <summary>
-        /// Identifies the SumOfCheckedApp bindable property
-        /// </summary>
-        public static readonly BindableProperty SumOfCheckedAppProperty = BindableProperty.Create("SumOfCheckedApp", typeof(int), typeof(MainPage), default(int));
-
-        /// <summary>
-        /// Gets or sets count of checked AppItemCell
-        /// </summary>
-        public int SumOfCheckedApp
-        {
-            get { return (int)GetValue(SumOfCheckedAppProperty); }
-            set { SetValue(SumOfCheckedAppProperty, value); }
-        }
-
-        /// <summary>
-        /// Identifies the PinnedAppName bindable property
-        /// </summary>
-        public static readonly BindableProperty PinnedAppNameProperty = BindableProperty.Create("PinnedAppName", typeof(string), typeof(MainPage), "");
-
-        /// <summary>
-        /// Gets or sets name of pinned app
-        /// </summary>
-        public string PinnedAppName
-        {
-            get { return (string)GetValue(PinnedAppNameProperty); }
-            set { SetValue(PinnedAppNameProperty, value); }
-        }
-
-        /// <summary>
-        /// Identifies the PinnedAppName bindable property
-        /// </summary>
-        public static readonly BindableProperty UnpinnedAppNameProperty = BindableProperty.Create("UnpinnedAppName", typeof(string), typeof(MainPage), "");
-
-        /// <summary>
-        /// Gets or sets name of unpinned app
-        /// </summary>
-        public string UnpinnedAppName
-        {
-            get { return (string)GetValue(UnpinnedAppNameProperty); }
-            set { SetValue(UnpinnedAppNameProperty, value); }
-        }
-
         private void PlayHideAnimation()
         {
             var animation = new Animation();
@@ -192,12 +149,7 @@ namespace TVApps.Views
             BackKeyInfoImage.HeightRequest = backKeyImageSize;
             BackKeyInfo.FontSize = SizeUtils.GetFontSize(28);
             BackKeyInfo.Margin = new Thickness(SizeUtils.GetWidthSize(6), 0, 0, 0);
-            AdditionalInfoText1.FontSize = SizeUtils.GetFontSize(32);
-            AdditionalInfoText2.FontSize = SizeUtils.GetFontSize(32);
-
-            TitleLabel.On<Tizen>().SetFontWeight(FontWeight.Normal);
             BackKeyInfo.On<Tizen>().SetFontWeight(FontWeight.Normal);
-            AdditionalInfoIs.On<Tizen>().SetFontWeight(FontWeight.Light);
 
             PropertyChanged += MainPagePropertyChanged;
             SetCurrentStatus(AppsStatus.Default);
@@ -233,8 +185,6 @@ namespace TVApps.Views
             await Task.Delay(1);
             AppList.InitializeFocus();
             MakeFocusChaining();
-
-            pinnedAppCount = SumOfCheckedApp;
         }
 
         private void MakeFocusChaining()
@@ -400,10 +350,9 @@ namespace TVApps.Views
                 case AppsStatus.Default:
                     FooterNormal.IsVisible = true;
                     FooterPin.IsVisible = false;
+                    FooterPin.additionalInfo.IsVisible = false;
                     FooterDelete.IsVisible = false;
                     BackKeyInfo.Text = "Quit";
-                    AddtionalInfo.IsVisible = false;
-                    TitleLabel.IsVisible = true;
                     AppList.InitializeFocus();
                     break;
                 case AppsStatus.Pin:
@@ -454,29 +403,6 @@ namespace TVApps.Views
                 else
                 {
                     AppList.InitializeFocus();
-                }
-            }
-            else if (e.PropertyName.Equals("SumOfCheckedApp"))
-            {
-                if (CurrentStatus == AppsStatus.Pin)
-                {
-                    AddtionalInfo.IsVisible = true;
-                    TitleLabel.IsVisible = false;
-                    AdditionalInfoText1.On<Tizen>().SetFontWeight(FontWeight.Medium);
-                    AdditionalInfoText2.On<Tizen>().SetFontWeight(FontWeight.Light);
-                    AdditionalInfoIs.On<Tizen>().SetFontWeight(FontWeight.Light);
-                    if (pinnedAppCount > SumOfCheckedApp)
-                    {
-                        AdditionalInfoText1.Text = UnpinnedAppName;
-                        AdditionalInfoText2.Text = "Unpinned";
-                    }
-                    else
-                    {
-                        AdditionalInfoText1.Text = PinnedAppName;
-                        AdditionalInfoText2.Text = "Pinned";
-                    }
-
-                    pinnedAppCount = SumOfCheckedApp;
                 }
             }
         }

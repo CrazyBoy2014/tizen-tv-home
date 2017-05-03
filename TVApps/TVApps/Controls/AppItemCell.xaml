@@ -80,29 +80,6 @@
                 Unfocused="OnUnFocused"
                 Clicked="OnClicked"
                 Opacity="0" />
-
-        <Grid x:Name="OptionMenuArea"
-              RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.4235}"
-              RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0.8666}"
-              RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1}"
-              RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0.0667}">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*" />
-                <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
-            <Grid.RowSpacing>0</Grid.RowSpacing>
-          <Button x:Name="OptionMenuPinToggleButton"
-                            Grid.Row="0"
-                            Command="{Binding OptionMenuPinToggleCommand}"
-                            IsEnabled="false"
-                            Text="UNPIN" />
-          <Button x:Name="OptionMenuDeleteButton"
-                            Grid.Row="1"
-                            Command="{Binding OptionMenuDeleteCommand}"
-                            IsEnabled="false"
-                            Text="DELETE" />
-        </Grid>
-
     </RelativeLayout>
 </ViewCell>
 

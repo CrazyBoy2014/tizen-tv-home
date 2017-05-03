@@ -192,17 +192,6 @@ namespace TVApps.ViewModels
         }
 
         /// <summary>
-        /// Additional info layout's spacing size
-        /// </summary>
-        public int AdditionalInfoSpacing
-        {
-            get
-            {
-                return SizeUtils.GetWidthSize(12);
-            }
-        }
-
-        /// <summary>
         /// Regular text font size
         /// </summary>
         int regularFontSize;
@@ -372,6 +361,11 @@ namespace TVApps.ViewModels
             MessagingCenter.Subscribe<AppShortcutInfo, string>(this, "OptionMenuDelete", (sender, arg) =>
             {
                 appsHolder.CheckDeleteApp(arg);
+            });
+
+            MessagingCenter.Subscribe<AppShortcutInfo>(this, "ChangeToDefaultMode", (sender) =>
+            {
+                appsHolder.ChangeToDefaultStatus();
             });
 
             TVHomeImpl.GetInstance.AppShortcutControllerInstance.AddFileSystemChangedListener((sender, arg) =>

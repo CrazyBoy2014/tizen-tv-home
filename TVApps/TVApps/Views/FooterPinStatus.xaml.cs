@@ -15,9 +15,8 @@
  */
 
 using LibTVRefCommonPortable.Utils;
-using System.Windows.Input;
-using TVApps.Controls;
 using Xamarin.Forms;
+using Xamarin.Forms.PlatformConfiguration.TizenSpecific;
 
 namespace TVApps.Views
 {
@@ -27,8 +26,11 @@ namespace TVApps.Views
     public partial class FooterPinStatus : RelativeLayout
     {
         private Button DoneButton;
-        //private Label SumOfCheckedAppLabel;
-        /*
+        private Xamarin.Forms.Label AppNameLabel;
+        private Xamarin.Forms.Label AfterLabel;
+        private static int pinnedAppCount = 0;
+        public StackLayout additionalInfo;
+
         /// <summary>
         /// Identifies the SumOfCheckedApp bindable property
         /// </summary>
@@ -42,7 +44,34 @@ namespace TVApps.Views
             get { return (int)GetValue(SumOfCheckedAppProperty); }
             set { SetValue(SumOfCheckedAppProperty, value); }
         }
-        */
+
+        /// <summary>
+        /// Identifies the PinnedAppName bindable property
+        /// </summary>
+        public static readonly BindableProperty PinnedAppNameProperty = BindableProperty.Create("PinnedAppName", typeof(string), typeof(FooterPinStatus), null);
+
+        /// <summary>
+        /// Gets or sets name of pinned app
+        /// </summary>
+        public string PinnedAppName
+        {
+            get { return (string)GetValue(PinnedAppNameProperty); }
+            set { SetValue(PinnedAppNameProperty, value); }
+        }
+
+        /// <summary>
+        /// Identifies the UnpinnedAppName bindable property
+        /// </summary>
+        public static readonly BindableProperty UnpinnedAppNameProperty = BindableProperty.Create("UnpinnedAppName", typeof(string), typeof(FooterPinStatus), null);
+
+        /// <summary>
+        /// Gets or sets name of unpinned app
+        /// </summary>
+        public string UnpinnedAppName
+        {
+            get { return (string)GetValue(UnpinnedAppNameProperty); }
+            set { SetValue(UnpinnedAppNameProperty, value); }
+        }
 
         /// <summary>
         /// A constructor
@@ -52,32 +81,56 @@ namespace TVApps.Views
             InitializeComponent();
 
             CreateDoneButton();
-            //CreateFooterAdditionalText();
+            CreateFooterAdditionalText();
+
+            pinnedAppCount = SumOfCheckedApp;
         }
 
-        /*
         private void CreateFooterAdditionalText()
         {
-            SetBinding(FooterPinStatus.SumOfCheckedAppProperty, new Binding("SumOfCheckedApp"));
+            SetBinding(FooterPinStatus.PinnedAppNameProperty, new Binding("PinnedAppName"));
+            SetBinding(FooterPinStatus.UnpinnedAppNameProperty, new Binding("UnpinnedAppName"));
 
-            SumOfCheckedAppLabel = new Label()
+            additionalInfo = new StackLayout()
             {
-                Text = SumOfCheckedApp + " Pinned",
-                WidthRequest = SizeUtils.GetWidthSize(600),
-                HeightRequest = SizeUtils.GetHeightSize(32),
-                FontSize = SizeUtils.GetFontSize(28),
-                TextColor = Color.White,
+                Orientation = StackOrientation.Horizontal,
+                Spacing = SizeUtils.GetWidthSize(8),
+                HorizontalOptions = LayoutOptions.Start
             };
 
-            this.Children.Add(SumOfCheckedAppLabel,
-                heightConstraint: Constraint.Constant(SizeUtils.GetHeightSize(32)),
+            this.Children.Add(additionalInfo,
+                heightConstraint: Constraint.Constant(SizeUtils.GetHeightSize(128)),
                 widthConstraint: Constraint.Constant(SizeUtils.GetWidthSize(600)),
                 yConstraint: Constraint.Constant(SizeUtils.GetHeightSize(762)),
                 xConstraint: Constraint.Constant(SizeUtils.GetWidthSize(96)));
 
+            additionalInfo.IsVisible = false;
+
+            AppNameLabel = new Xamarin.Forms.Label()
+            {
+                HeightRequest = SizeUtils.GetHeightSize(36),
+                FontSize = SizeUtils.GetFontSize(32),
+                FontFamily = "BreezeSans",
+                TextColor = Color.White,
+                Opacity = 0.7,
+                HorizontalTextAlignment = TextAlignment.Start,
+            };
+            AppNameLabel.On<Xamarin.Forms.PlatformConfiguration.Tizen>().SetFontWeight(FontWeight.Medium);
+
+            AfterLabel = new Xamarin.Forms.Label()
+            {
+                HeightRequest = SizeUtils.GetHeightSize(36),
+                FontSize = SizeUtils.GetFontSize(32),
+                FontFamily = "BreezeSans",
+                TextColor = Color.White,
+                Opacity = 0.7,
+                HorizontalTextAlignment = TextAlignment.Start
+            };
+            AfterLabel.On<Xamarin.Forms.PlatformConfiguration.Tizen>().SetFontWeight(FontWeight.Light);
+
             PropertyChanged += FooterPinStatusPropertyChanged;
         }
-        */
+
 
         private void CreateDoneButton()
         {
@@ -92,7 +145,7 @@ namespace TVApps.Views
                 heightConstraint: Constraint.Constant(SizeUtils.GetHeightSize(80)),
                 widthConstraint: Constraint.Constant(SizeUtils.GetWidthSize(300)),
                 yConstraint: Constraint.Constant(SizeUtils.GetHeightSize(762)),
-                xConstraint: Constraint.Constant(SizeUtils.GetWidthSize(96 + 1130 + 300 + 2)));
+                xConstraint: Constraint.Constant(SizeUtils.GetWidthSize(96 + 1332 + 96)));
        }
 
         public Button GetDoneButton()
@@ -100,13 +153,32 @@ namespace TVApps.Views
             return DoneButton;
         }
 
-        /*
         private void FooterPinStatusPropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
             if (e.PropertyName.Equals("SumOfCheckedApp"))
             {
-                SumOfCheckedAppLabel.Text = SumOfCheckedApp + " Pinned";
+                if (pinnedAppCount > SumOfCheckedApp)
+                {
+                    AppNameLabel.Text = UnpinnedAppName;
+                    AfterLabel.Text = "is Unpinned";
+                }
+                else
+                {
+                    AppNameLabel.Text = PinnedAppName;
+                    AfterLabel.Text = "is Pinned";
+                }
+
+                if (AppNameLabel.Text == null)
+                {
+                    pinnedAppCount = SumOfCheckedApp;
+                    return;
+                }
+
+                additionalInfo.Children.Add(AppNameLabel);
+                additionalInfo.Children.Add(AfterLabel);
+                additionalInfo.IsVisible = true;
+                pinnedAppCount = SumOfCheckedApp;
             }
-        }*/
+        }
     }
 }

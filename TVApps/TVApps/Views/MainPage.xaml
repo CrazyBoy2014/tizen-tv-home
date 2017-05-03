@@ -10,10 +10,7 @@
              IsEnabledDeletePopup="{Binding IsEnabledDeletePopup}"
              IsPinAppRequested="{Binding IsPinAppRequested}"
              DeletePopupAppLabel="{Binding DeletePopupAppLabel}"
-             DeletePopupCommand="{Binding DeletePopupCommand}"
-             SumOfCheckedApp="{Binding SumOfCheckedApp}"
-             PinnedAppName="{Binding PinnedAppName}"
-             UnpinnedAppName="{Binding UnpinnedAppName}">
+             DeletePopupCommand="{Binding DeletePopupCommand}">
   <ContentPage.BindingContext>
     <ViewModels:MainPageViewModel />
   </ContentPage.BindingContext>
@@ -28,16 +25,6 @@
         <Setter Property="TextColor" Value="#FFFFFF" />
         <Setter Property="FontFamily" Value="BreezeSans" />
         <Setter Property="Opacity" Value="0.08" />
-      </Style>
-      <Style x:Key="AddionalInfoTextMedium" TargetType="Label" >
-        <Setter Property="TextColor" Value="#FFFFFF" />
-        <Setter Property="FontFamily" Value="BreezeSans" />
-        <Setter Property="Opacity" Value="0.7" />
-      </Style>
-      <Style x:Key="AddionalInfoTextLight" TargetType="Label" >
-        <Setter Property="TextColor" Value="#FFFFFF" />
-        <Setter Property="FontFamily" Value="BreezeSans" />
-        <Setter Property="Opacity" Value="0.7" />
       </Style>
     </ResourceDictionary>
   </ContentPage.Resources>
@@ -60,7 +47,10 @@
     <Views:FooterPinStatus Grid.Row="1"
                            Grid.RowSpan="3"
                            x:Name="FooterPin"
-                           IsVisible="false" />
+                           IsVisible="false"
+                           PinnedAppName="{Binding PinnedAppName}"
+                           UnpinnedAppName="{Binding UnpinnedAppName}"
+                           SumOfCheckedApp="{Binding SumOfCheckedApp}"/>
 
     <Views:FooterDeleteStatus Grid.Row="1"
                               Grid.RowSpan="3"
@@ -75,29 +65,6 @@
            FontSize="{Binding TitleTextSize}"
            Text="APPS"
            x:Name="TitleLabel"/>
-
-    <StackLayout Grid.Row="0"
-                 x:Name="AddtionalInfo"
-                 IsVisible="false"
-                 Orientation="Horizontal"
-                 HorizontalOptions="CenterAndExpand"
-                 Spacing="{Binding AdditionalInfoSpacing}">
-      <Label x:Name="AdditionalInfoText1"
-          Style="{StaticResource AddionalInfoTextMedium}"
-          HorizontalTextAlignment="Center"
-          VerticalOptions="CenterAndExpand"
-          FontSize="{Binding AddtionalInfoTextSize}" />
-      <Label x:Name="AdditionalInfoIs" Text="is"
-          Style="{StaticResource AddionalInfoTextLight}"
-          HorizontalTextAlignment="Center"
-          VerticalOptions="CenterAndExpand"
-          FontSize="{Binding AddtionalInfoTextSize}" />
-      <Label x:Name="AdditionalInfoText2"
-          Style="{StaticResource AddionalInfoTextLight}"
-          HorizontalTextAlignment="Center"
-          VerticalOptions="CenterAndExpand"
-          FontSize="{Binding AddtionalInfoTextSize}" />
-    </StackLayout>
 
     <Grid Grid.Row="0" x:Name="Header">
       <Grid.RowDefinitions>

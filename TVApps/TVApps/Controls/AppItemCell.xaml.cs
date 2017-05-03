@@ -20,6 +20,7 @@ using System.ComponentModel;
 using System.Windows.Input;
 using Xamarin.Forms;
 using Xamarin.Forms.PlatformConfiguration.TizenSpecific;
+using Tizen.Xamarin.Forms.Extension;
 
 namespace TVApps.Controls
 {
@@ -118,6 +119,30 @@ namespace TVApps.Controls
             set { SetValue(IsFocusedProperty, value); }
         }
 
+        public static readonly BindableProperty PinCommandProperty = BindableProperty.Create("PinCommand", typeof(ICommand), typeof(AppItemCell));
+
+        public ICommand PinCommand
+        {
+            get { return (ICommand)GetValue(PinCommandProperty); }
+            set { SetValue(PinCommandProperty, value); }
+        }
+
+        public static readonly BindableProperty DeleteCommandProperty = BindableProperty.Create("DeleteCommand", typeof(ICommand), typeof(AppItemCell));
+
+        public ICommand DeleteCommand
+        {
+            get { return (ICommand)GetValue(DeleteCommandProperty); }
+            set { SetValue(DeleteCommandProperty, value); }
+        }
+
+        public static readonly BindableProperty ToDefaultCommandProperty = BindableProperty.Create("ToDefaultCommand", typeof(ICommand), typeof(AppItemCell));
+
+        public ICommand ToDefaultCommand
+        {
+            get { return (ICommand)GetValue(ToDefaultCommandProperty); }
+            set { SetValue(ToDefaultCommandProperty, value); }
+        }
+
         /// <summary>
         /// 2 px height size
         /// </summary>
@@ -143,6 +168,8 @@ namespace TVApps.Controls
         /// </summary>
         private int height144 = SizeUtils.GetHeightSize(144);
 
+        private bool isPopupShowing = false;
+
         /// <summary>
         /// A constructor
         /// Adds PropertyChanged event handler
@@ -158,7 +185,6 @@ namespace TVApps.Controls
             ButtonTitle.FontSize = SizeUtils.GetFontSize(25);
 
             ButtonTitle.PropertyChanged += ButtonTitlePropertyChanged;
-            OptionMenuPinToggleButton.Text = IsPinned ? "UNPIN" : "PIN";
             PropertyChanged += AppItemCellPropertyChanged;
         }
 
@@ -173,7 +199,6 @@ namespace TVApps.Controls
             if (e.PropertyName.CompareTo("IsPinned") == 0)
             {
                 PinnedIcon.FadeTo((IsPinned) ? 0.99 : 0.0, 300);
-                OptionMenuPinToggleButton.Text = (IsPinned) ? "UNPIN" : "PIN";
 
                 return;
             }
@@ -244,9 +269,76 @@ namespace TVApps.Controls
             ButtonImage.TranslateTo(0, (isShow) ? -height90 : 0, 334);
             TextArea.TranslateTo(0, (isShow) ? -height19 : height19, 167);
             TextArea.FadeTo((isShow) ? 0.0 : 0.99, 100);
-            OptionMenuArea.TranslateTo(0, (isShow) ? -height144 : 0, 334);
-            OptionMenuPinToggleButton.IsEnabled = (isShow) ? true : false;
-            OptionMenuDeleteButton.IsEnabled = (isShow) ? true : false;
+
+            if (isShow)
+            {
+                ShowContextPopup();
+            }
+        }
+
+        private void ShowContextPopup()
+        {
+            if (isPopupShowing)
+            {
+                return;
+            }
+
+            ContextPopup popup = new ContextPopup
+            {
+                IsAutoHidingEnabled = true,
+                Orientation = ContextPopupOrientation.Vertical,
+                DirectionPriorities = new ContextPopupDirectionPriorities(ContextPopupDirection.Down, ContextPopupDirection.Right, ContextPopupDirection.Left, ContextPopupDirection.Up),
+            };
+
+            if (IsPinned)
+            {
+                popup.Items.Add(new ContextPopupItem("UNPIN"));
+            }
+            else
+            {
+                popup.Items.Add(new ContextPopupItem("PIN"));
+            }
+
+            popup.Items.Add(new ContextPopupItem("DELETE"));
+
+            //TODO: need to change the event callback
+            popup.SelectedIndexChanged += (s, args) =>
+            {
+                var ctxPopup = s as ContextPopup;
+
+                DebuggingUtils.Dbg("selected item : " + (ctxPopup.SelectedItem as ContextPopupItem).Label + " (" + ctxPopup.SelectedIndex + ")");
+                switch (ctxPopup.SelectedIndex)
+                {
+                    case 0:
+                        //PIN
+                        PinCommand?.Execute("");
+                        break;
+                    case 1:
+                        //DELETE
+                        DeleteCommand?.Execute("");
+                        break;
+                    default:
+                        break;
+                }
+
+                popup.Dismiss();
+            };
+
+            popup.Dismissed += (s, args) =>
+            {
+                var ctxPopup = s as ContextPopup;
+
+                if (ctxPopup.SelectedIndex != 0 || ctxPopup.SelectedIndex != 1)
+                {
+                    ToDefaultCommand?.Execute("");
+                }
+
+                isPopupShowing = false;
+                ShowOptionMenu(false);
+            };
+
+            popup.Show(this.View, this.View.Width / 2, this.View.Height - height144);
+            isPopupShowing = true;
         }
 
         /// <summary>

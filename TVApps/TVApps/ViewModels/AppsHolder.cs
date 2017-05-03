@@ -231,6 +231,11 @@ namespace TVApps.ViewModels
             ViewModel.ChangeCurrentStatus(AppsStatus.Default);
         }
 
+        public void ChangeToDefaultStatus()
+        {
+            ViewModel.ChangeCurrentStatus(AppsStatus.Default);
+        }
+
         /// <summary>
         /// Removes the pinned app by app ID
         /// </summary>

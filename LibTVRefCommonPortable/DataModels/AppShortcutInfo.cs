@@ -196,6 +196,9 @@ namespace LibTVRefCommonPortable.DataModels
         [XmlIgnore]
         public Command OptionMenuDeleteCommand { get; set; }
 
+        [XmlIgnore]
+        public Command ToDefaultCommand { get; set; }
+
         /// <summary>
         /// A Constructor.
         /// Initializes AppShortcutInfo.
@@ -210,6 +213,11 @@ namespace LibTVRefCommonPortable.DataModels
             OptionMenuDeleteCommand = new Command(() =>
             {
                 MessagingCenter.Send<AppShortcutInfo, string>(this, "OptionMenuDelete", AppID);
+            });
+
+            ToDefaultCommand = new Command(() =>
+            {
+                MessagingCenter.Send<AppShortcutInfo>(this, "ChangeToDefaultMode");
             });
         }
 
