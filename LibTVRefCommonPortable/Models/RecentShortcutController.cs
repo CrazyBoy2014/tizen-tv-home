@@ -172,13 +172,18 @@ namespace LibTVRefCommonPortable.Models
                 {
                     Label = item.DisplayName,
                     IconPath = "ic_launcher_mediahub_138.png",
-                    Action = new AppControlAction()
+                    Action = new MediaControlAction()
                     {
                         AppID = "org.tizen.xamediahub",
-                        MediaId = item.MediaId,
                         FileUri = "file://" + item.FilePath,
                     }
                 };
+                var mediaControlAction = defaultStateDescription.Action as MediaControlAction;
+
+                mediaControlAction.ExtraData.Add("View By", "All");
+                mediaControlAction.ExtraData.Add("Media type", "Video");
+                mediaControlAction.ExtraData.Add("Media Id", item.MediaId);
+
                 var recentShortcutInfo = new RecentShortcutInfo();
 
                 recentShortcutInfo.ScreenshotPath = item.ThumbnailPath;

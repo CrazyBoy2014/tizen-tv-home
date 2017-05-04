@@ -15,21 +15,29 @@
  */
 
 using System;
+using LibTVRefCommonPortable.Utils;
 
 namespace LibTVRefCommonPortable.DataModels
 {
     /// <summary>
     /// A Media ControlAction.
     /// </summary>
-    class MediaControlAction : IAction
+    class MediaControlAction : AppControlAction
     {
+        /// <summary>
+        /// A file URI to be open
+        /// </summary>
+        public string FileUri { get; set; }
+
         /// <summary>
         /// A method execute a action.
         /// </summary>
         /// <returns>A next statue of a Shortcut.</returns>
-        public string Execute()
+        new public string Execute()
         {
-            throw new NotImplementedException();
+            // Warn : Do NOT pass 'E'xtraData, it will create a new Dictionary and it might cause unexpected situation.
+            AppControlUtils.SendLaunchRequest(AppID, extraData, FileUri);
+            return "default";
         }
     }
 }
