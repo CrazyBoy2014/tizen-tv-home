@@ -16,7 +16,6 @@
 
 using System;
 using System.Collections.Generic;
-using Tizen;
 using Tizen.Content.MediaContent;
 using LibTVRefCommonPortable.Utils;
 

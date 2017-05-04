@@ -38,6 +38,7 @@ namespace TVApps.Views
             CancelButton = new Button()
             {
                 Text = "CANCEL",
+                FontSize = SizeUtils.GetFontSize(28),
             };
 
             CancelButton.SetBinding(Button.CommandProperty, new Binding("ButtonDeleteCancelCommand"));

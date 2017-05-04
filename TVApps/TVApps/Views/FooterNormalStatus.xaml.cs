@@ -82,6 +82,7 @@ namespace TVApps.Views
             OptionButton = new Button()
             {
                 Text = "OPTION",
+                FontSize = SizeUtils.GetFontSize(28),
             };
             OptionButton.Clicked += OnOptionsClicked;
 

@@ -137,6 +137,7 @@ namespace TVApps.Views
             DoneButton = new Button()
             {
                 Text = "Done",
+                FontSize = SizeUtils.GetFontSize(28),
             };
 
             DoneButton.SetBinding(Button.CommandProperty, new Binding("ButtonPinDoneCommand"));
