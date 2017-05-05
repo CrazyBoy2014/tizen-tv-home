@@ -119,6 +119,10 @@ namespace TVHome.Controls
                 {
                     OnDefaultModeCommand.Execute("");
                 }
+                else if (ctxPopup.SelectedIndex == 1)
+                {
+                    OnShowOptionsCommand?.Execute(isShowOptions);
+                }
             };
 
             popup.Show(View, View.Width / 2, View.Height - (moveTransitionHeight + selectTransitionHeight));
@@ -175,16 +179,18 @@ namespace TVHome.Controls
             {
                 if (!isDefault)
                 {
-                    View.TranslateTo(SizeUtils.GetWidthSize((int)View.TranslationX), 0, 300);
+                    await View.TranslateTo(SizeUtils.GetWidthSize((int)View.TranslationX), 0, 300);
                 }
                 else
                 {
                     await View.TranslateTo(0, SizeUtils.GetHeightSize((int)View.TranslationY), 0);
-                    View.TranslateTo(0, 0, 300);
+                    await View.TranslateTo(0, 0, 300);
                 }
 
                 OnFocused(null, null);
             }
+
+            OnShowOptionsCommand?.Execute(moveMode);
 #pragma warning restore CS4014
         }
 
@@ -198,7 +204,10 @@ namespace TVHome.Controls
             else
             {
                 await View.TranslateTo(0, 0, 300);
+                OnFocused(null, null);
             }
+
+            OnShowOptionsCommand?.Execute(showOptions);
         }
 
         /// <summary>
@@ -209,7 +218,7 @@ namespace TVHome.Controls
         public override async void OnFocused(object sender, FocusEventArgs e)
         {
             isFocused = true;
-            if (isMoveMode)
+            if (isMoveMode || isShowOptions)
             {
                 return;
             }

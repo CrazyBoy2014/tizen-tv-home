@@ -39,6 +39,7 @@ namespace TVApps.Views
         private DropdownList sortList;
         private Button doneButton;
         private Button cancelButton;
+        private bool isShowOptions = false;
 
         /// <summary>
         /// SubPanel icon's transition height value when it focused.
@@ -132,7 +133,7 @@ namespace TVApps.Views
             animation.Add(0.2, 0.8, appListAnimation);
             animation.Add(0.2, 1, mainAnimation);
 
-            animation.Commit(this, "QuitAnimation", 16, 834);
+            animation.Commit(this, "QuitAnimation", 16, 834, null, (v, s) => AppControlUtils.SelfTerminate());
         }
 
 
@@ -169,6 +170,18 @@ namespace TVApps.Views
             {
                 MakeFocusChaining();
                 AppList.InitializeFocus();
+            });
+
+            FooterNormal.ChangeBackKeyInfoCommand = new Command<bool>((isShowingPopup) =>
+            {
+                if (isShowingPopup)
+                {
+                    BackKeyInfo.Text = "Front";
+                }
+                else
+                {
+                    BackKeyInfo.Text = "Quit";
+                }
             });
         }
 
@@ -353,7 +366,14 @@ namespace TVApps.Views
                     FooterPin.additionalInfo.IsVisible = false;
                     FooterDelete.IsVisible = false;
                     BackKeyInfo.Text = "Quit";
-                    AppList.InitializeFocus();
+                    if (isShowOptions)
+                    {
+                        isShowOptions = false;
+                    }
+                    else
+                    {
+                        AppList.InitializeFocus();
+                    }
                     break;
                 case AppsStatus.Pin:
                     FooterNormal.IsVisible = false;
@@ -429,8 +449,6 @@ namespace TVApps.Views
             if (answer)
             {
                 PlayHideAnimation();
-                await Task.Delay(800);
-                AppControlUtils.SelfTerminate();
             }
             else
             {

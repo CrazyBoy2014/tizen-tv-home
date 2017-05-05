@@ -3,7 +3,6 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:Views="clr-namespace:TVHome.Views"
              x:Class="TVHome.Views.MainPanel">
-    <!-- TODO : Grid.ColumnSpacing should be -94 after taking Focus managemant -->
     <Grid x:Name="PanelButtonGrid">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*" />
@@ -12,6 +11,6 @@
             <ColumnDefinition Width="{Binding MainPanelIconWidth}" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
-        <Grid.ColumnSpacing>0</Grid.ColumnSpacing>
+        <Grid.ColumnSpacing>-94</Grid.ColumnSpacing>
     </Grid>
 </Views:Panel>

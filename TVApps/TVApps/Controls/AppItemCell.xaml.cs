@@ -335,6 +335,7 @@ namespace TVApps.Controls
 
                 isPopupShowing = false;
                 ShowOptionMenu(false);
+                View.Focus();
             };
 
             popup.Show(this.View, this.View.Width / 2, this.View.Height - height144);

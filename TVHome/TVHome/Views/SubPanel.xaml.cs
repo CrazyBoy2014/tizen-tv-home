@@ -155,8 +155,6 @@ namespace TVHome.Views
                             {
                                 OnMoveVMCommand.Execute(ButtonViewList);
                             }
-
-                            OnShowOptionsCommand.Execute(isMoveMode);
                         });
                     }
 
@@ -188,11 +186,15 @@ namespace TVHome.Views
                 button.OnUnpinCommand = new Command(() =>
                 {
                     AppShortcutInfo shortcut = (AppShortcutInfo)button.View.BindingContext;
-                    OnUnpinVMCommand.Execute(shortcut.AppID);
+                    OnUnpinVMCommand?.Execute(shortcut.AppID);
                 });
                 button.OnDefaultModeCommand = new Command(() =>
                 {
                     ChangeToDefaultMode();
+                });
+                button.OnShowOptionsCommand = new Command<bool>((param) =>
+                {
+                    OnShowOptionsCommand?.Execute(param);
                 });
 
                 PanelButtonStack.Children.Add(button.View);
@@ -349,8 +351,6 @@ namespace TVHome.Views
                 {
                     ButtonViewList.Add(stackItem);
                 }
-
-                OnShowOptionsCommand.Execute(isMoveMode);
             }
             else if (isShowOptions)
             {
@@ -364,8 +364,6 @@ namespace TVHome.Views
                         ChangeIsEnabledProperty(item.View, true);
                     }
                 }
-
-                OnShowOptionsCommand?.Execute(isShowOptions);
             }
         }
 

@@ -68,6 +68,8 @@ namespace TVHome.Controls
 
         public ICommand OnDefaultModeCommand { get; set; }
 
+        public ICommand OnShowOptionsCommand { get; set; }
+
         /// <summary>
         /// Handles Button Focused event
         /// </summary>

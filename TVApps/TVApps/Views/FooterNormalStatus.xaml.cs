@@ -61,6 +61,8 @@ namespace TVApps.Views
             set { SetValue(SortOptionIndexCommandProperty, value); }
         }
 
+        public ICommand ChangeBackKeyInfoCommand { get; set; }
+
         /// <summary>
         /// A constructor
         /// </summary>
@@ -131,7 +133,7 @@ namespace TVApps.Views
             };
 
             popup.Items.Add(new ContextPopupItem("PIN"));
-            popup.Items.Add(new ContextPopupItem("          DELETE          "));
+            popup.Items.Add(new ContextPopupItem("           DELETE           "));
 
             //TODO: need to change the event callback
             popup.SelectedIndexChanged += (s, args) =>
@@ -159,12 +161,14 @@ namespace TVApps.Views
             popup.Dismissed += (s, args) =>
             {
                 isPopupShowing = false;
+                ChangeBackKeyInfoCommand?.Execute(isPopupShowing);
             };
 
             View anchor = sender as View;
 
             popup.Show(anchor, anchor.Width/2, 0);
             isPopupShowing = true;
+            ChangeBackKeyInfoCommand?.Execute(isPopupShowing);
         }
     }
 }
