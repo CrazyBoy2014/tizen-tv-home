@@ -42,9 +42,9 @@ namespace TVHome.Views
         private List<View> ButtonViewList;
 
         /// <summary>
-        /// A Command will be executed the button is moved.
+        /// A Command will be executed the option menus are showed.
         /// </summary>
-        public ICommand OnMoveCommand { get; set; }
+        public ICommand OnShowOptionsCommand { get; set; }
 
         /// <summary>
         /// SubPanel icon's transition height value when it focused.
@@ -64,6 +64,7 @@ namespace TVHome.Views
             InitializeComponent();
             isFocused = false;
             isMoveMode = false;
+            isShowOptions = false;
 
             ButtonList = new List<PanelButton>();
             ButtonViewList = new List<View>();
@@ -71,13 +72,21 @@ namespace TVHome.Views
 
             MessagingCenter.Subscribe<App>(this, "MenuKeyPressed", (sender) =>
             {
+                isShowOptions = true;
+
                 if (isFocused)
                 {
                     foreach (var item in ButtonList)
                     {
-                        if (item.isFocused)
+                        if (item is SubPanelButton)
                         {
-                            item.ShowContextPopup();
+                            if (item.isFocused)
+                            {
+                                OnShowOptionsCommand?.Execute(isShowOptions);
+                                item.ShowContextPopup();
+                                item.ChangeShowOptionsMode(isShowOptions);
+                                ChangeIsEnabledProperty(item.View, false);
+                            }
                         }
                     }
                 }
@@ -116,37 +125,38 @@ namespace TVHome.Views
                         button = new SubPanelButton();
                         button.OnMoveCommand = new Command<string>((direction) =>
                         {
+                            if (button.rightMoving || button.leftMoving)
+                            {
+                                return;
+                            }
+
                             int index = ButtonViewList.IndexOf(button.View);
                             if (direction.Equals("Right"))
                             {
-                                MoveItemToRight(index);
+                                button.rightMoving = true;
+                                MoveItemToRight(index, button);
                             }
                             else if (direction.Equals("Left"))
                             {
-                                MoveItemToLeft(index);
+                                button.leftMoving = true;
+                                MoveItemToLeft(index, button);
                             }
                         });
 
                         button.OnMoveFinishedCommand = new Command(() =>
                         {
-                            // TODO : This is triggered by LongTap event.
                             isMoveMode = !isMoveMode;
+                            isShowOptions = false;
 
-                            OnMoveCommand.Execute(isMoveMode);
-
-                            ChangeLayoutButtons(isMoveMode);
-                            ChangeIsEnabledProperty(button.View);
+                            ChangeIsEnabledProperty(button.View, false);
                             button.ChangeMoveMode(isMoveMode, false);
 
                             if (!isMoveMode)
                             {
-                                foreach (var viewItem in ButtonViewList)
-                                {
-                                    viewItem.TranslateTo(SizeUtils.GetWidthSize((int)viewItem.TranslationX), 0, 0);
-                                }
-
                                 OnMoveVMCommand.Execute(ButtonViewList);
                             }
+
+                            OnShowOptionsCommand.Execute(isMoveMode);
                         });
                     }
 
@@ -179,6 +189,10 @@ namespace TVHome.Views
                 {
                     AppShortcutInfo shortcut = (AppShortcutInfo)button.View.BindingContext;
                     OnUnpinVMCommand.Execute(shortcut.AppID);
+                });
+                button.OnDefaultModeCommand = new Command(() =>
+                {
+                    ChangeToDefaultMode();
                 });
 
                 PanelButtonStack.Children.Add(button.View);
@@ -216,26 +230,14 @@ namespace TVHome.Views
         /// A method is called when apps subpanel is changed to move mode and change item's IsEnabled property.
         /// </summary>
         /// <param name="selectedBtn">A selected button view to move</param>
-        private void ChangeIsEnabledProperty(View selectedBtn)
+        private void ChangeIsEnabledProperty(View selectedBtn, bool isEnabled)
         {
             foreach (var item in PanelButtonStack.Children)
             {
                 if (item != selectedBtn)
                 {
-                    item.IsEnabled = !isMoveMode;
+                    item.IsEnabled = isEnabled;
                 }
-            }
-        }
-
-        /// <summary>
-        /// A method for changing button's LayoutOptions in SubPanel according to parameter
-        /// </summary>
-        /// <param name="isMoveMode">A flag indicates whether the SubPanel is MoveMode or not</param>
-        private void ChangeLayoutButtons(bool isMoveMode)
-        {
-            foreach (var item in ButtonList)
-            {
-                item.ChangeLayoutOptions(isMoveMode);
             }
         }
 
@@ -327,12 +329,13 @@ namespace TVHome.Views
             if (isMoveMode)
             {
                 isMoveMode = !isMoveMode;
+                isShowOptions = false;
 
                 foreach (var item in ButtonList)
                 {
                     if (item.isMoveMode)
                     {
-                        ChangeIsEnabledProperty(item.View);
+                        ChangeIsEnabledProperty(item.View, true);
                         item.ChangeMoveMode(isMoveMode, true);
                     }
                     else
@@ -341,14 +344,28 @@ namespace TVHome.Views
                     }
                 }
 
-                OnMoveCommand.Execute(isMoveMode);
-                ChangeLayoutButtons(isMoveMode);
-
                 ButtonViewList.Clear();
                 foreach (var stackItem in PanelButtonStack.Children)
                 {
                     ButtonViewList.Add(stackItem);
                 }
+
+                OnShowOptionsCommand.Execute(isMoveMode);
+            }
+            else if (isShowOptions)
+            {
+                isShowOptions = !isShowOptions;
+
+                foreach (var item in ButtonList)
+                {
+                    if (item.isFocused)
+                    {
+                        item.ChangeShowOptionsMode(isShowOptions);
+                        ChangeIsEnabledProperty(item.View, true);
+                    }
+                }
+
+                OnShowOptionsCommand?.Execute(isShowOptions);
             }
         }
 
@@ -356,8 +373,9 @@ namespace TVHome.Views
         /// A method for moving the selected item to right
         /// </summary>
         /// <param name="index">A index of item to be moved</param>
-        private void MoveItemToRight(int index)
+        private void MoveItemToRight(int index, PanelButton button)
         {
+            var btn = button as SubPanelButton;
             View originItemView = ButtonViewList[index];
             int nextIndex = index + 1;
             if (nextIndex >= PanelButtonStack.Children.Count - 1)
@@ -386,7 +404,7 @@ namespace TVHome.Views
             animation.Add(0.5, 1, nextScaleUp);
             animation.Add(0, 1, nextTranslate);
 
-            animation.Commit(this, "MoveRightAnimation", 334);
+            animation.Commit(this, "MoveRightAnimation", 16, 334, null, (v, c)=> btn.rightMoving = false);
 
             if (SizeUtils.GetWidthSize((int)(originItemView.X + translateX + 216)) - SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) > SizeUtils.GetWidthSize(1920))
             {
@@ -401,8 +419,9 @@ namespace TVHome.Views
         /// A method for moving the selected item to left
         /// </summary>
         /// <param name="index">A index of item to be moved</param>
-        private void MoveItemToLeft(int index)
+        private void MoveItemToLeft(int index, PanelButton button)
         {
+            var btn = button as SubPanelButton;
             View originItemView = ButtonViewList[index];
             int prevIndex = index - 1;
 
@@ -432,7 +451,7 @@ namespace TVHome.Views
             animation.Add(0.5, 1, prevScaleUp);
             animation.Add(0, 1, prevTranslate);
 
-            animation.Commit(this, "MoveLeftAnimation", 334);
+            animation.Commit(this, "MoveLeftAnimation", 16, 334, null, (v,c)=> btn.leftMoving = false);
 
             if (SizeUtils.GetWidthSize((int)(originItemView.X + translateX)) - SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) < 0)
             {

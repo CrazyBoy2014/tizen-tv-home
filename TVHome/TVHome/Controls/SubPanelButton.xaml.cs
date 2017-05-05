@@ -28,11 +28,6 @@ namespace TVHome.Controls
     public partial class SubPanelButton : PanelButton
     {
         /// <summary>
-        /// A flag which enable showing a popup
-        /// </summary>
-        private bool isPopupShowing = false;
-
-        /// <summary>
         /// SubPanel icon's transition height value when it focused.
         /// </summary>
         private int selectTransitionHeight = SizeUtils.GetHeightSize(22);
@@ -58,7 +53,7 @@ namespace TVHome.Controls
             {
                 if (isMoveMode && IsEnabled)
                 {
-                    OnMoveCommand.Execute(e);
+                    OnMoveCommand?.Execute(e);
                 }
             });
 
@@ -85,7 +80,7 @@ namespace TVHome.Controls
         /// </summary>
         public override void ShowContextPopup()
         {
-            if (isPopupShowing)
+            if (isShowOptions)
             {
                 return;
             }
@@ -106,22 +101,29 @@ namespace TVHome.Controls
                 if (ctxPopup.SelectedIndex == 0)
                 {
                     OnMoveFinishedCommand.Execute("");
-                    ctxPopup.Dismiss();
                 }
                 else if (ctxPopup.SelectedIndex == 1)
                 {
                     OnUnpinCommand.Execute("");
-                    ctxPopup.Dismiss();
                 }
+
+                popup.Dismiss();
             };
 
             popup.Dismissed += (sender, args) =>
             {
-                isPopupShowing = false;
+                var ctxPopup = sender as ContextPopup;
+                isShowOptions = false;
+
+                if (ctxPopup.SelectedIndex == -1)
+                {
+                    OnDefaultModeCommand.Execute("");
+                }
             };
 
-            popup.Show(View);
-            isPopupShowing = true;
+            popup.Show(View, View.Width / 2, View.Height - (moveTransitionHeight + selectTransitionHeight));
+            ButtonTitle.FadeTo(0, 300);
+            isShowOptions = true;
         }
 
 
@@ -154,13 +156,12 @@ namespace TVHome.Controls
         /// <param name="isDefault">A flag indicates whether this method is called by ChangeToDefaultMode method</param>
         public override async void ChangeMoveMode(bool moveMode, bool isDefault)
         {
+            isMoveMode = moveMode;
+
 #pragma warning disable CS4014
             if (moveMode)
             {
                 ButtonTitle.FadeTo(0, 300);
-                View.TranslateTo(0, -moveTransitionHeight, 300);
-                ButtonImage.ScaleTo(1, 300);
-                isMoveMode = true;
 
                 for (int i = 0; i < 2; i++)
                 {
@@ -172,39 +173,32 @@ namespace TVHome.Controls
             }
             else
             {
-                isMoveMode = false;
                 if (!isDefault)
                 {
                     View.TranslateTo(SizeUtils.GetWidthSize((int)View.TranslationX), 0, 300);
                 }
                 else
                 {
+                    await View.TranslateTo(0, SizeUtils.GetHeightSize((int)View.TranslationY), 0);
                     View.TranslateTo(0, 0, 300);
                 }
 
                 OnFocused(null, null);
-                LeftBtnImg.FadeTo(0, 300);
-                await RightBtnImg.FadeTo(0, 300);
             }
 #pragma warning restore CS4014
         }
 
-        /// <summary>
-        /// A method for changing the button's LayoutOptions according to parameter
-        /// </summary>
-        /// <param name="isMoveMode">A flag indicates whether the SubPanel is MoveMode or not</param>
-        public override void ChangeLayoutOptions(bool isMoveMode)
+        public override async void ChangeShowOptionsMode(bool showOptions)
         {
-            if (isMoveMode)
+            if (showOptions)
             {
-                View.VerticalOptions = LayoutOptions.End;
+                View.TranslateTo(0, -moveTransitionHeight, 300);
+                ButtonImage.ScaleTo(1, 300);
             }
             else
             {
-                View.VerticalOptions = LayoutOptions.Start;
+                await View.TranslateTo(0, 0, 300);
             }
-
-            View.TranslateTo(0, 0, 0);
         }
 
         /// <summary>
@@ -227,7 +221,7 @@ namespace TVHome.Controls
 
 #pragma warning disable CS4014
             ButtonTitle.On<Xamarin.Forms.PlatformConfiguration.Tizen>().SetFontWeight(FontWeight.Medium);
-            ButtonTitle.FadeTo(0.99, 300);
+            ButtonTitle.FadeTo(0.8, 300);
             ButtonTitle.TranslateTo(0, selectTransitionHeight, 300);
 #pragma warning restore CS4014
             await ButtonImage.ScaleTo(1.3, 300);
@@ -242,11 +236,11 @@ namespace TVHome.Controls
         {
             isFocused = false;
 
-            if (!isMoveMode)
+            if (!isMoveMode && !isShowOptions)
             {
 #pragma warning disable CS4014
                 ButtonTitle.On<Xamarin.Forms.PlatformConfiguration.Tizen>().SetFontWeight(FontWeight.Normal);
-                ButtonTitle.FadeTo(0.5, 300);
+                ButtonTitle.FadeTo(0.6, 300);
                 ButtonTitle.TranslateTo(0, 0, 300);
 #pragma warning restore CS4014
                 await ButtonImage.ScaleTo(1, 300);

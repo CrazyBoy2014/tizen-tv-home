@@ -137,6 +137,8 @@ namespace TVHome.Views
         /// </summary>
         public bool isMoveMode;
 
+        public bool isShowOptions;
+
         /// <summary>
         /// A method for handling panel focused event
         /// </summary>

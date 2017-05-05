@@ -134,10 +134,10 @@ namespace TVHome.Views
                 ToggleIconified();
             });
 
-            AppsSubPanel.OnMoveCommand = new Command<bool>((isMoveMode) =>
+            AppsSubPanel.OnShowOptionsCommand = new Command<bool>((isShowOptions) =>
             {
                 var bounds = AppsSubPanel.Bounds;
-                if (isMoveMode)
+                if (isShowOptions)
                 {
                     PageMainPanel.FadeTo(0, 300);
                     PageMainPanel.IsVisible = false;
@@ -146,13 +146,13 @@ namespace TVHome.Views
                 }
                 else
                 {
-                    PageMainPanel.IsVisible = true;
                     PageMainPanel.FadeTo(1, 300);
                     bounds.Height -= 300;
                     bounds.Y += 300;
+                    PageMainPanel.IsVisible = true;
                 }
 
-                AppsSubPanel.LayoutTo(bounds, 300);
+                AppsSubPanel.LayoutTo(bounds, 0);
             });
 
             MessagingCenter.Subscribe<App, TVHomeStatus>(this, App.AppStatus, (sender, arg) =>
@@ -311,7 +311,7 @@ namespace TVHome.Views
         /// <returns>Always returns true</returns>
         protected override bool OnBackButtonPressed()
         {
-            if (AppsSubPanel.isMoveMode)
+            if (AppsSubPanel.isMoveMode || AppsSubPanel.isShowOptions)
             {
                 AppsSubPanel.ChangeToDefaultMode();
             }

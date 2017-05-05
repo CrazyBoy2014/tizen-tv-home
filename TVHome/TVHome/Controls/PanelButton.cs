@@ -28,6 +28,9 @@ namespace TVHome.Controls
     {
         public bool isMoveMode;
         public bool isFocused;
+        public bool isShowOptions;
+        public bool rightMoving;
+        public bool leftMoving;
         /// <summary>
         /// A Command will be executed the button is focused.
         /// </summary>
@@ -63,6 +66,8 @@ namespace TVHome.Controls
         /// </summary>
         public ICommand OnClearAllCommand { get; set; }
 
+        public ICommand OnDefaultModeCommand { get; set; }
+
         /// <summary>
         /// Handles Button Focused event
         /// </summary>
@@ -92,14 +97,10 @@ namespace TVHome.Controls
         public abstract void ChangeMoveMode(bool isMoveMode, bool isDefault);
 
         /// <summary>
-        /// A method for changing the button's LayoutOptions according to parameter
-        /// </summary>
-        /// <param name="isMoveMode">A flag indicates whether the SubPanel is MoveMode or not</param>
-        public abstract void ChangeLayoutOptions(bool isMoveMode);
-
-        /// <summary>
         /// A method for showing context popup
         /// </summary>
         public abstract void ShowContextPopup();
+
+        public abstract void ChangeShowOptionsMode(bool isShowOptions);
     }
 }

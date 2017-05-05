@@ -185,14 +185,6 @@ namespace TVHome.Controls
         }
 
         /// <summary>
-        /// A method for changing the button's LayoutOptions according to parameter
-        /// </summary>
-        /// <param name="isMoveMode">A flag indicates whether the SubPanel is MoveMode or not</param>
-        public override void ChangeLayoutOptions(bool isMoveMode)
-        {
-        }
-
-        /// <summary>
         /// A method for showing Context popup
         /// </summary>
         public override void ShowContextPopup()
@@ -234,6 +226,10 @@ namespace TVHome.Controls
 
             popup.Show(View);
             isPopupShowing = true;
+        }
+
+        public override void ChangeShowOptionsMode(bool showOptions)
+        {
         }
     }
 }
