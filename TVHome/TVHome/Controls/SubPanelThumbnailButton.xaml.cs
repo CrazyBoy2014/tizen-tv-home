@@ -120,19 +120,6 @@ namespace TVHome.Controls
             {
                 OnFocusedCommand.Execute("");
             }
-            // Height, Width 확장 Animiation
-            //var Animation = new Animation();
-            //var viewHeightAnimation = new Animation(v => View.HeightRequest = v, 180, 216);
-            //var viewWidthAnimation = new Animation(v => View.WidthRequest = v, 320, 384);
-            //var imageWidthAnimation = new Animation(v => ThumbnailImage.Scale = v, 1, 1.2);
-            //var imagePositionAnimation = new Animation(v => ThumbnailImage.TranslationX = v, 0, 32);
-            //var titleAnimation = new Animation(v => ThumbnailTitle.Opacity = v, 0, 0.99);
-            //Animation.Add(0, 1, viewHeightAnimation);
-            //Animation.Add(0, 1, viewWidthAnimation);
-            //Animation.Add(0, 1, imageWidthAnimation);
-            //Animation.Add(0, 1, imagePositionAnimation);
-            //Animation.Add(0, 1, titleAnimation);
-            //Animation.Commit(ThumbnailTitle, "FocusedAnimation", 16, 300);
 
 #pragma warning disable CS4014
             ThumbnailGradient.Source = "ic_list_thumbnail_gradient_focused.9.png";
@@ -151,20 +138,6 @@ namespace TVHome.Controls
         public override async void OnUnfocused(object sender, FocusEventArgs e)
         {
             isFocused = false;
-            // Height, Width 확장 Animiation
-            //var Animation = new Animation();
-            //var viewHeightAnimation = new Animation(v => View.HeightRequest = v, 216, 180);
-            //var viewWidthAnimation = new Animation(v => View.WidthRequest = v, 384, 320);
-            //var imageWidthAnimation = new Animation(v => ThumbnailImage.Scale = v, 1.2, 1);
-            //var imagePositionAnimation = new Animation(v => ThumbnailImage.TranslationX = v, 32, 0);
-            //var titleAnimation = new Animation(v => ThumbnailTitle.Opacity = v, 0.99, 0);
-            //Animation.Add(0, 1, viewHeightAnimation);
-            //Animation.Add(0, 1, viewWidthAnimation);
-            //Animation.Add(0, 1, imageWidthAnimation);
-            //Animation.Add(0, 1, imagePositionAnimation);
-            //Animation.Add(0, 1, titleAnimation);
-            //Animation.Commit(ThumbnailTitle, "UnfocusedAnimation", 16, 300);
-
 #pragma warning disable CS4014
             //ThumbnailTitle.FadeTo(0.3, 300);
             ThumbnailGradient.Source = "ic_list_thumbnail_gradient_normal.9.png";

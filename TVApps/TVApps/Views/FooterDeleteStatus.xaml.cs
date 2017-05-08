@@ -46,7 +46,7 @@ namespace TVApps.Views
             this.Children.Add(CancelButton,
                 heightConstraint: Constraint.Constant(SizeUtils.GetHeightSize(80)),
                 widthConstraint: Constraint.Constant(SizeUtils.GetWidthSize(300)),
-                yConstraint: Constraint.Constant(SizeUtils.GetHeightSize(762)),
+                yConstraint: Constraint.Constant(SizeUtils.GetHeightSize(662)),
                 xConstraint: Constraint.Constant(SizeUtils.GetWidthSize(96 + 1130 + 300 + 2)));
         }
 

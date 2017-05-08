@@ -31,42 +31,54 @@
 
   <Grid>
     <Grid.RowDefinitions>
-      <RowDefinition Height="95*" />
-      <RowDefinition Height="329*" />
-      <RowDefinition Height="52*" />
-      <RowDefinition Height="64*" />
+      <RowDefinition Height="224*" />
+      <RowDefinition Height="66*" />
+      <RowDefinition Height="34*" />
+      <RowDefinition Height="498*" />
+      <RowDefinition Height="16*" />
+      <RowDefinition Height="114*" />
+      <RowDefinition Height="128*" />
     </Grid.RowDefinitions>
     <Grid.RowSpacing>0</Grid.RowSpacing>
     <Grid.ColumnSpacing>0</Grid.ColumnSpacing>
 
-    <Views:FooterNormalStatus Grid.Row="1"
-                              Grid.RowSpan="3"
+    <Views:FooterNormalStatus Grid.Row="2"
+                              Grid.RowSpan="5"
                               x:Name="FooterNormal"
                               IsVisible="true" />
 
-    <Views:FooterPinStatus Grid.Row="1"
-                           Grid.RowSpan="3"
+    <Views:FooterPinStatus Grid.Row="2"
+                           Grid.RowSpan="5"
                            x:Name="FooterPin"
                            IsVisible="false"
                            PinnedAppName="{Binding PinnedAppName}"
                            UnpinnedAppName="{Binding UnpinnedAppName}"
                            SumOfCheckedApp="{Binding SumOfCheckedApp}"/>
 
-    <Views:FooterDeleteStatus Grid.Row="1"
-                              Grid.RowSpan="3"
+    <Views:FooterDeleteStatus Grid.Row="2"
+                              Grid.RowSpan="5"
                               x:Name="FooterDelete"
                               IsVisible="false" />
+      <Grid Grid.Row="0"
+               Grid.RowSpan="2">
+          <Grid.RowDefinitions>
+              <RowDefinition Height="108*" />
+              <RowDefinition Height="96*" />
+              <RowDefinition Height="86*" />
+          </Grid.RowDefinitions>
+          <Label Grid.Row="1"
+                 Style="{StaticResource titleText}"
+                 HorizontalTextAlignment="Center"
+                 VerticalOptions="CenterAndExpand"
+                 HorizontalOptions="CenterAndExpand"
+                 FontSize="{Binding TitleTextSize}"
+                 Text="APPS"
+                 x:Name="TitleLabel"/>
+      </Grid>
 
-    <Label Grid.Row="0"
-           Style="{StaticResource titleText}"
-           HorizontalTextAlignment="Center"
-           VerticalOptions="CenterAndExpand"
-           HorizontalOptions="CenterAndExpand"
-           FontSize="{Binding TitleTextSize}"
-           Text="APPS"
-           x:Name="TitleLabel"/>
-
-    <Grid Grid.Row="0" x:Name="Header">
+    <Grid Grid.Row="0"
+          Grid.RowSpan="2"
+          x:Name="Header">
       <Grid.RowDefinitions>
         <RowDefinition Height="37*" />
         <RowDefinition Height="34*" />
@@ -98,6 +110,7 @@
 
     <Controls:AppListView x:Name="AppList"
                           Grid.Row="1"
+                          Grid.RowSpan="4"
                           ItemsSource="{Binding InstalledAppList}">
       <Controls:AppListView.ItemTemplate>
         <DataTemplate>
@@ -109,7 +122,7 @@
     <BoxView x:Name="PageDimBox"
              Color="Black"
              Grid.Row="0"
-             Grid.RowSpan="4"
+             Grid.RowSpan="7"
              Grid.Column="0"
              Opacity="0.99"/>
   </Grid>

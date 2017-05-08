@@ -101,7 +101,7 @@ namespace TVApps.Views
             this.Children.Add(additionalInfo,
                 heightConstraint: Constraint.Constant(SizeUtils.GetHeightSize(128)),
                 widthConstraint: Constraint.Constant(SizeUtils.GetWidthSize(600)),
-                yConstraint: Constraint.Constant(SizeUtils.GetHeightSize(762)),
+                yConstraint: Constraint.Constant(SizeUtils.GetHeightSize(662)),
                 xConstraint: Constraint.Constant(SizeUtils.GetWidthSize(96)));
 
             additionalInfo.IsVisible = false;
@@ -145,7 +145,7 @@ namespace TVApps.Views
             this.Children.Add(DoneButton,
                 heightConstraint: Constraint.Constant(SizeUtils.GetHeightSize(80)),
                 widthConstraint: Constraint.Constant(SizeUtils.GetWidthSize(300)),
-                yConstraint: Constraint.Constant(SizeUtils.GetHeightSize(762)),
+                yConstraint: Constraint.Constant(SizeUtils.GetHeightSize(662)),
                 xConstraint: Constraint.Constant(SizeUtils.GetWidthSize(96 + 1332 + 96)));
        }
 
