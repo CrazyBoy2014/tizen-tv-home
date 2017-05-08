@@ -92,7 +92,7 @@ namespace LibTVRefCommonPortable.DataModels
             {
                 if (item.Value.Equals(CurrentStateDescription))
                 {
-                    DebuggingUtils.Dbg("[" + item.Key + "] => [" + state + "]");
+                    //DebuggingUtils.Dbg("[" + item.Key + "] => [" + state + "]");
                     break;
                 }
             }

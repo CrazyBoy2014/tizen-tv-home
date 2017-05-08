@@ -574,12 +574,12 @@ namespace TVHome.ViewModels
                 {
                     if (index == panelName)
                     {
-                        DebuggingUtils.Dbg(index.ToString() + " To Focused");
+                        //DebuggingUtils.Dbg(index.ToString() + " To Focused");
                         item.ChangeStatus("focused");
                     }
                     else
                     {
-                        DebuggingUtils.Dbg(index.ToString() + " To Default");
+                        //DebuggingUtils.Dbg(index.ToString() + " To Default");
                         item.ChangeStatus("default");
                     }
 
