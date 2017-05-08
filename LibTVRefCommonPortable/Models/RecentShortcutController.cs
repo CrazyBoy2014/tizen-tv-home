@@ -186,7 +186,20 @@ namespace LibTVRefCommonPortable.Models
 
                 var recentShortcutInfo = new RecentShortcutInfo();
 
-                recentShortcutInfo.ScreenshotPath = item.ThumbnailPath;
+                recentShortcutInfo.ScreenshotPath = item.FilePath + ".tn";
+
+                if (item.ThumbnailPath != null)
+                {
+                    IFileSystemAPIs fsApi = DependencyService.Get<IFileSystemAPIs>();
+                    if (fsApi != null)
+                    {
+                        if (fsApi.IsFileExist(item.ThumbnailPath))
+                        {
+                            recentShortcutInfo.ScreenshotPath = item.ThumbnailPath;
+                        }
+                    }
+                }
+
                 recentShortcutInfo.StateDescriptions.Add("default", defaultStateDescription);
                 recentShortcutInfo.CurrentStateDescription = defaultStateDescription;
                 recentShortcutInfo.Id = "org.tizen.xamediahub";
