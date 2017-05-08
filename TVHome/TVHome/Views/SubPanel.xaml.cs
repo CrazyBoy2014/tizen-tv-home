@@ -303,16 +303,7 @@ namespace TVHome.Views
 
             foreach (var item in PanelButtonStack.Children)
             {
-                var panelButton = item.FindByName<Button>("ButtonFocusArea");
-                if (panelButton.IsFocused == true)
-                {
-                    item.FindByName<Image>("ButtonDimmedImage").Scale = 1.3;
-                }
-                else
-                {
-                    item.FindByName<Image>("ButtonDimmedImage").Scale = 1.0;
-                }
-
+                item.FindByName<Image>("ButtonDimmedImage").Scale = 1.0;
                 item.FindByName<Image>("ButtonDimmedImage").Opacity = 0;
             }
 
