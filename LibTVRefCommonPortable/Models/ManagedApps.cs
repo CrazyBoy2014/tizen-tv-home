@@ -93,6 +93,13 @@ namespace LibTVRefCommonPortable.Models
                 return true;
             }
 
+            // TODO : remove this, only for TDC
+            if (appID.Contains("etflix") ||
+                  appID.StartsWith("org.volt"))
+            {
+                return true;
+            }
+
             return false;
         }
     }
