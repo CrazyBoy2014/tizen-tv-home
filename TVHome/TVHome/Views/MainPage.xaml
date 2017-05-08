@@ -12,13 +12,17 @@
     </ContentPage.BindingContext>
     <ContentPage.Content>
         <RelativeLayout>
-            <Image x:Name="DimmedBgImage"
+            <Controls:NinePatchImage x:Name="DimmedBgImage"
                   RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1}"
                   RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
                   RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0}"
                   RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0}"
-                  Source="ic_list_thumbnail_gradient_normal.9.png"
-                  Aspect="Fill"/>
+                  Source="bg_home_gradient_dimmed.9.png"
+                  Aspect="Fill"
+                  BorderTop="2"
+                  BorderBottom="2"
+                  BorderLeft="2"
+                  BorderRight="2"/>
             <Views:MainPanel x:Name="PageMainPanel"
                              RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.22}"
                              RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
