@@ -5,8 +5,11 @@ namespace CoreApp
 {
     internal static partial class InterOp
     {
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         public delegate void CallbackAddedRemoved(string appId, string instanceId);
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         public delegate void CallbackUpdated(string appId, string instanceId, string filename);
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         public delegate int CallbackSkipUpdate(string appid, string instanceId, string filename);
 
         [StructLayout(LayoutKind.Sequential)]

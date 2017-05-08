@@ -13,6 +13,7 @@ namespace CoreApp
         private int imageWidth;
         private int imageHeight;
         public bool SkipUpdateFlag;
+		private static InterOp.SniperCallback callbacks;
 
         public event EventHandler<Event> UpdatedEvent;
         public event EventHandler<Event> AddRemoveEvent;
@@ -166,8 +167,6 @@ namespace CoreApp
 
         public void StartMonitor()
         {
-            InterOp.SniperCallback callbacks;
-
             try
             {
                 callbacks = new InterOp.SniperCallback();
