@@ -71,7 +71,7 @@ namespace TVHome.TizenTV
             /// Grab key events
             MainWindow.KeyGrab(ElmSharp.EvasKeyEventArgs.PlatformHomeButtonName, true);
             MainWindow.KeyGrab(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName, true);
-            MainWindow.KeyGrab("XF86SysMenu", true);
+            MainWindow.KeyGrab("XF86Info", true);
             MainWindow.KeyGrab("Up", false);
             MainWindow.KeyGrab("Down", false);
             MainWindow.KeyGrab("Left", false);
@@ -125,7 +125,7 @@ namespace TVHome.TizenTV
                 }
             }
             else if (e.KeyName.CompareTo(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName) == 0 ||
-                e.KeyName.CompareTo("XF86SysMenu") == 0)
+                e.KeyName.CompareTo("XF86Info") == 0)
             {
                 if (notification != null)
                 {
@@ -152,6 +152,7 @@ namespace TVHome.TizenTV
             PackageManagerPort.UnregisterCallbacks();
             MainWindow.KeyUngrab(ElmSharp.EvasKeyEventArgs.PlatformHomeButtonName);
             MainWindow.KeyUngrab(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName);
+            MainWindow.KeyUngrab("XF86Info");
             MainWindow.KeyUngrab("Up");
             MainWindow.KeyUngrab("Down");
             MainWindow.KeyUngrab("Left");

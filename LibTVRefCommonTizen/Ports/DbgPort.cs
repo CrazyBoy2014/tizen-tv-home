@@ -47,6 +47,12 @@ namespace LibTVRefCommonTizen.Ports
         /// </summary>
         public static string TAG = "home";
 
+
+        /// <summary>
+        /// A flag which enables console log writting
+        /// </summary>
+        private static readonly bool IsNeedToShowInConsole = true;
+
         public static string Prefix
         {
             set;
@@ -108,6 +114,10 @@ namespace LibTVRefCommonTizen.Ports
         public static void D(string message, [CallerFilePath] System.String file = "", [CallerMemberName] System.String func = "", [CallerLineNumber] System.Int32 line = 0)
         {
             Log.Debug(TAG, Prefix + ", " + message, file, func, line);
+            if (IsNeedToShowInConsole)
+            {
+                Console.WriteLine(String.Format("{0}, {1}:{2},{3}", message, file.Substring(file.LastIndexOf("\\")), line, func));
+            }
 
         }
 
@@ -121,6 +131,10 @@ namespace LibTVRefCommonTizen.Ports
         public static void E(string message, [CallerFilePath] System.String file = "", [CallerMemberName] System.String func = "", [CallerLineNumber] System.Int32 line = 0)
         {
             Log.Error(TAG, Prefix + ", " + message, file, func, line);
+            if (IsNeedToShowInConsole)
+            {
+                Console.WriteLine(String.Format("{0}, {1}:{2},{3}", message, file.Substring(file.LastIndexOf("\\")), line, func));
+            }
         }
     }
 }

@@ -89,10 +89,17 @@ namespace TVHome
             SizeUtils.Dpi = dpi;
             SizeUtils.ScaleRatio = scaleRatio;
 
-            string modelName;
-            if (DependencyService.Get<ISystemSettings>().GetSystemModelName(out modelName))
+            try
             {
-                SizeUtils.SetModelName(modelName);
+                string modelName;
+                if (DependencyService.Get<ISystemSettings>().GetSystemModelName(out modelName))
+                {
+                    SizeUtils.SetModelName(modelName);
+                }
+            }
+            catch (Exception e)
+            {
+                DebuggingUtils.Err("Cant get model name!!!, " + e.Message);
             }
 
             MainPage = new MainPage();

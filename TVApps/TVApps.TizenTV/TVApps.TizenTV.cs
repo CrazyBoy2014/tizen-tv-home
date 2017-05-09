@@ -62,6 +62,7 @@ namespace TVApps.TizenTV
             MainWindow.KeyUp += KeyUpListener;
 
             MainWindow.KeyGrab(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName, true);
+            MainWindow.KeyGrab("XF86Info", true);
         }
 
         /// <summary>
@@ -73,7 +74,8 @@ namespace TVApps.TizenTV
         private void KeyUpListener(object sender, ElmSharp.EvasKeyEventArgs args)
         {
             DebuggingUtils.Dbg("[TVApps.TizenTV.cs] Key Pressed :" + args.KeyName);
-            if (args.KeyName.CompareTo(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName) == 0)
+            if (args.KeyName.CompareTo(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName) == 0 ||
+                args.KeyName.CompareTo("XF86Info") == 0)
             {
                 if (notification != null)
                 {
@@ -92,6 +94,7 @@ namespace TVApps.TizenTV
             notification = null;
             PackageManagerPort.UnregisterCallbacks();
             MainWindow.KeyUngrab(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName);
+            MainWindow.KeyUngrab("XF86Info");
         }
 
         /// <summary>
