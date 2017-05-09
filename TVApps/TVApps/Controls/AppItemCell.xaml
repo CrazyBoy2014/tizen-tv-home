@@ -1,36 +1,32 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<ViewCell xmlns="http://xamarin.com/schemas/2014/forms"
-          xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-          xmlns:Control="clr-namespace:TVApps.Controls"
-          x:Class="TVApps.Controls.AppItemCell">
-
-    <RelativeLayout x:Name="IconLayout">
-        <Image x:Name="ButtonImage"
-               RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.4795}"
-               RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0.6833}"
-               RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.2923}"
-               RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0.1583}"
-               Source="{Binding CurrentStateDescription.IconPath}" />
-        <Image x:Name="DimImage"
-               RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToView, ElementName=ButtonImage, Property=Height, Factor=1}"
-               RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToView, ElementName=ButtonImage, Property=Width, Factor=1}"
-               RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.2923}"
-               RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0.1583}"
-               Source="img_apps_list_dimmed_check.png"
-               Opacity="0"
-               Scale="0" />
-      <Image x:Name="StrokeImage"
-               RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToView, ElementName=ButtonImage, Property=Height, Factor=1}"
-               RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToView, ElementName=ButtonImage, Property=Width, Factor=1}"
-               RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.2923}"
-               RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0.1583}"
-               Source="img_apps_list_stroke.png"
-               Opacity="0" />
-        <Grid x:Name="TextArea"
-              RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.0936}"
-              RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
-              RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.8244}">
-            <Grid.RowDefinitions>
+<Grid xmlns="http://xamarin.com/schemas/2014/forms"
+      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+      xmlns:Control="clr-namespace:TVApps.Controls"
+      x:Class="TVApps.Controls.AppItemCell"
+      AppDescription ="{Binding CurrentStateDescription}"
+      IsPinned="{Binding IsPinned}"
+      IsChecked="{Binding IsChecked}"
+      IsShowOptions="{Binding IsShowOptions}"
+      IsDim="{Binding IsDim}"
+      IsFocused="{Binding IsFocused}"
+      PinCommand="{Binding OptionMenuPinToggleCommand}"
+      DeleteCommand="{Binding OptionMenuDeleteCommand}"
+      ToDefaultCommand="{Binding ToDefaultCommand}">
+    <Image x:Name="ButtonImage"
+           Source=""
+           VerticalOptions="Start"/>
+    <Image x:Name="DimImage"
+           VerticalOptions="Start"
+           Source="img_apps_list_dimmed_75.png"
+           Opacity="0"
+           Scale="0" />
+    <Image x:Name="StrokeImage"
+           VerticalOptions="Start"
+           Source="img_apps_list_stroke.png"
+           Opacity="0" />
+    <Grid x:Name="TextArea"
+          VerticalOptions="Start">
+        <Grid.RowDefinitions>
                 <RowDefinition Height="6*" />
                 <RowDefinition Height="18*" />
                 <RowDefinition Height="8*" />
@@ -59,27 +55,22 @@
                    HorizontalTextAlignment="Center"
                    VerticalTextAlignment="End"
                    FontFamily="BreezeSans"
-                   Text="{Binding CurrentStateDescription.Label}" />
+                   Text="" />
             <BoxView Grid.Row="1"
                      Grid.Column="3"
                      Opacity="0" />
         </Grid>
 
         <!-- TODO: This BoxView is temporary code for Long Press test -->
-        <BoxView x:Name="ItemDim"
-                 Color="Black"
-                 Opacity="0.0"
-                 RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.7369}"
-                 RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
-                 RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.2631}"/>
+    <BoxView x:Name="ItemDim"
+             VerticalOptions="Start"
+             Color="Black"
+             Opacity="0.0"/>
 
-        <Button x:Name = "ButtonFocusArea"
-                RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1}"
-                RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
-                Focused="OnFocused"
-                Unfocused="OnUnFocused"
-                Clicked="OnClicked"
-                Opacity="0" />
-    </RelativeLayout>
-</ViewCell>
+    <Button x:Name = "ButtonFocusArea"
+            Focused="OnFocused"
+            Unfocused="OnUnFocused"
+            Clicked="OnClicked"
+            Opacity="0" />
+</Grid>
 

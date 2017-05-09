@@ -18,6 +18,7 @@ using LibTVRefCommonPortable.DataModels;
 using LibTVRefCommonPortable.Utils;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using Xamarin.Forms;
 
@@ -75,8 +76,11 @@ namespace TVApps.ViewModels
             {
                 SetApps();
             });
+            SynchronizationContext.Current.Post((o) =>
+            {
+                SetApps();
+            }, "");
 
-            SetApps();
         }
 
         /// <summary>

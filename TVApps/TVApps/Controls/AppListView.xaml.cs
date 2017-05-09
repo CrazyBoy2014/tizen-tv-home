@@ -164,16 +164,8 @@ namespace TVApps.Controls
 
             foreach (var item in ItemsSource)
             {
-                var viewCell = ItemTemplate.CreateContent() as AppItemCell;
-                viewCell.View.BindingContext = item;
-                viewCell.SetBinding(AppItemCell.IsPinnedProperty, new Binding("BindingContext.IsPinned", source: viewCell.View));
-                viewCell.SetBinding(AppItemCell.IsCheckedProperty, new Binding("BindingContext.IsChecked", source: viewCell.View));
-                viewCell.SetBinding(AppItemCell.IsShowOptionsProperty, new Binding("BindingContext.IsShowOptions", source: viewCell.View));
-                viewCell.SetBinding(AppItemCell.IsDimProperty, new Binding("BindingContext.IsDim", source: viewCell.View));
-                viewCell.SetBinding(AppItemCell.IsFocusedProperty, new Binding("BindingContext.IsFocused", mode: BindingMode.TwoWay, source: viewCell.View));
-                viewCell.SetBinding(AppItemCell.PinCommandProperty, new Binding("BindingContext.OptionMenuPinToggleCommand", source: viewCell.View));
-                viewCell.SetBinding(AppItemCell.DeleteCommandProperty, new Binding("BindingContext.OptionMenuDeleteCommand", source: viewCell.View));
-                viewCell.SetBinding(AppItemCell.ToDefaultCommandProperty, new Binding("BindingContext.ToDefaultCommand", source: viewCell.View));
+                var viewCell = new AppItemCell();
+                viewCell.BindingContext = item;
                 viewCell.OnClickedCommand = new Command(() =>
                 {
                     item.DoAction();
@@ -186,11 +178,11 @@ namespace TVApps.Controls
 
                 if (AppCount % 2 == 0)
                 {
-                    AppUpperList.Children.Add(viewCell.View);
+                    AppUpperList.Children.Add(viewCell);
                 }
                 else
                 {
-                    AppLowerList.Children.Add(viewCell.View);
+                    AppLowerList.Children.Add(viewCell);
                 }
 
                 AppCount = AppCount + 1;
