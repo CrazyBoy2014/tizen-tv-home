@@ -26,6 +26,7 @@ using Xamarin.Forms.PlatformConfiguration.TizenSpecific;
 
 namespace TVHome.Views
 {
+    using System.Threading;
     using Tizen = Xamarin.Forms.PlatformConfiguration.Tizen;
     /// <summary>
     /// SubThumnailPanel in Main Page for Recent
@@ -145,6 +146,8 @@ namespace TVHome.Views
                 isFocused = false;
                 FocusPanel();
             }
+
+            PanelScrollView.ScrollToAsync(110, 0, false);
         }
 
         public IList<View> GetSubPanelButtons()
@@ -171,9 +174,8 @@ namespace TVHome.Views
                 {
                     item.IsEnabled = false;
                 }
-
 #pragma warning disable CS4014
-                PanelScrollView.ScrollToAsync(0, 0, true);
+                PanelScrollView.ScrollToAsync(110, 0, true);
                 this.TranslateTo(0, selectTransitionHeight, 300);
 #pragma warning restore CS4014
                 await this.FadeTo(0, 300);
@@ -197,7 +199,6 @@ namespace TVHome.Views
                 {
                     item.IsEnabled = true;
                 }
-
 #pragma warning disable CS4014
                 this.TranslateTo(0, 0, 300);
 #pragma warning restore CS4014
