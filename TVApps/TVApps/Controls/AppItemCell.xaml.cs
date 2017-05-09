@@ -298,8 +298,8 @@ namespace TVApps.Controls
         public void ShowOptionMenu(bool isShow)
         {
             ButtonImage.ScaleTo((isShow) ? 1 : 1.195, 167);
-            ButtonImage.TranslateTo(0, (isShow) ? 0 : height84, 334);
-            TextArea.TranslateTo(0, (isShow) ? height300 : height284, 167);
+            ButtonImage.TranslateTo(0, (isShow) ? 0 : height100, 334);
+            TextArea.TranslateTo(0, (isShow) ? height300 : height300, 167);
             TextArea.FadeTo((isShow) ? 0.0 : 0.99, 50);
 
             if (isShow)
@@ -367,6 +367,7 @@ namespace TVApps.Controls
 
                 isPopupShowing = false;
                 ShowOptionMenu(false);
+                ButtonFocusArea.Focus();
             };
 
             popup.Show(this, this.Width / 2, this.Height - height144);
