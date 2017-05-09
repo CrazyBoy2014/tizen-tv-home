@@ -46,7 +46,8 @@ namespace TVHome.TizenTV
 
             FileSystemPort.AppDataStroagePath = DirectoryInfo.Data;
             FileSystemPort.AppResourceStoragePath = DirectoryInfo.Resource;
-            FileSystemPort.PlatformShareStroagePath = "/opt/usr/home/owner/share/";
+            string platformShareStoragePath = "/opt/usr/home/owner/share/";
+            FileSystemPort.PlatformShareStroagePath = platformShareStoragePath;
 
             var app = new App(MainWindow.ScreenSize.Width,
                 MainWindow.ScreenSize.Height,
@@ -81,7 +82,7 @@ namespace TVHome.TizenTV
             /// Sniper
             try
             {
-                Sniper sniper = new Sniper((IntPtr)MainWindow, "/tmp", 960, 540);
+                Sniper sniper = new Sniper((IntPtr)MainWindow, platformShareStoragePath, 960, 540);
                 sniper.UpdatedEvent += OnScreenUpdate;
                 sniper.AddRemoveEvent += SniperAddRemoveEvent;
                 sniper.SkipUpdateEvent += SniperSkipUpdateEvent;
