@@ -198,8 +198,10 @@ namespace TVHome.Controls
         {
             if (showOptions)
             {
+#pragma warning disable CS4014
                 View.TranslateTo(0, -moveTransitionHeight, 300);
                 ButtonImage.ScaleTo(1, 300);
+#pragma warning restore CS4014
             }
             else
             {
