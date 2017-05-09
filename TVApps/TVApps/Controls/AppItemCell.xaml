@@ -62,11 +62,6 @@
         </Grid>
 
         <!-- TODO: This BoxView is temporary code for Long Press test -->
-    <BoxView x:Name="ItemDim"
-             VerticalOptions="Start"
-             Color="Black"
-             Opacity="0.0"/>
-
     <Button x:Name = "ButtonFocusArea"
             Focused="OnFocused"
             Unfocused="OnUnFocused"

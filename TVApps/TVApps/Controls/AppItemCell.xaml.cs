@@ -212,8 +212,6 @@ namespace TVApps.Controls
             TextArea.HeightRequest = height32;
             TextArea.TranslationY = height284;
             ButtonTitle.FontSize = SizeUtils.GetFontSize(28);
-            ItemDim.WidthRequest = Width164;
-            ItemDim.HeightRequest = Width164;
 
             ButtonFocusArea.WidthRequest = Width240;
             ButtonFocusArea.HeightRequest = Height332;
@@ -241,8 +239,8 @@ namespace TVApps.Controls
                     this.AbortAnimation("CheckedAnimation");
                     this.Animate("CheckedAnimation", (v) =>
                     {
-                        var scale = 1.195 - (0.22) * v;
-                        var translationY = height300 - (11) * v;
+                        var scale = 1.195 - (0.195) * v;
+                        var translationY = height300 - height16 * v;
                         ButtonImage.Scale = scale;
                         TextArea.TranslationY = translationY;
                     },
@@ -272,10 +270,10 @@ namespace TVApps.Controls
                 ChangeIconSize(IconSize.Normal);
                 ShowOptionMenu(IsShowOptions);
             }
-            else if (e.PropertyName.CompareTo("IsDim") == 0)
-            {
-                ItemDim.FadeTo((IsDim) ? 0.5 : 0.0, 100);
-            }
+            //else if (e.PropertyName.CompareTo("IsDim") == 0)
+            //{
+            //    ItemDim.FadeTo((IsDim) ? 0.5 : 0.0, 100);
+            //}
             else if(e.PropertyName.CompareTo("AppDescription") == 0)
             {
                 ButtonImage.Source = AppDescription.IconPath;
