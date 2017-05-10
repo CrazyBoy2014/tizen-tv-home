@@ -76,7 +76,8 @@ namespace LibTVRefCommonPortable.Models
         {
             if (appID.CompareTo(TVHomeAppID) == 0 ||
                   appID.CompareTo(TVAppsAppID) == 0 ||
-                  appID.CompareTo(MediaHubAppID) == 0)
+                  appID.CompareTo(MediaHubAppID) == 0 ||
+                  appID.CompareTo(SettingsAppID) == 0)
             {
                 return true;
             }
@@ -88,7 +89,8 @@ namespace LibTVRefCommonPortable.Models
         {
             if (appID.CompareTo(TVHomeAppID) == 0 ||
                   appID.CompareTo(TVAppsAppID) == 0 ||
-                  appID.CompareTo(MediaHubAppID) == 0)
+                  appID.CompareTo(MediaHubAppID) == 0 ||
+                  appID.CompareTo(SettingsAppID) == 0)
             {
                 return true;
             }
