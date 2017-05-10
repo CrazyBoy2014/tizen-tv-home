@@ -153,5 +153,8 @@ namespace TVHome.Views
         /// A method for handling to show panel
         /// </summary>
         public abstract void ShowPanel();
+
+        public delegate void ItemClickEventHandler();
+        public ItemClickEventHandler OnItemClickEventHandler;
     }
 }

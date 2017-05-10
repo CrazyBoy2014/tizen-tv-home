@@ -189,6 +189,18 @@ namespace TVHome.Views
                         break;
                 }
             };
+            AppsSubPanel.OnItemClickEventHandler += () =>
+            {
+                ToggleIconified();
+            };
+            RecentSubPanel.OnItemClickEventHandler += () =>
+            {
+                ToggleIconified();
+            };
+            SettingsSubPanel.OnItemClickEventHandler += () =>
+            {
+                ToggleIconified();
+            };
         }
 
         protected override void OnAppearing()

@@ -124,6 +124,7 @@ namespace TVHome.Views
                 button.OnClickedCommand = new Command(() =>
                 {
                     item.DoAction();
+                    OnItemClickEventHandler?.Invoke();
                 });
                 button.OnClearCommand = new Command(() =>
                 {

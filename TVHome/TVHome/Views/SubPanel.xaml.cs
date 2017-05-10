@@ -182,6 +182,8 @@ namespace TVHome.Views
                 button.OnClickedCommand = new Command(() =>
                 {
                     item.DoAction();
+                    if(!item.StateDescriptions["default"].Label.Equals("Add pin"))
+                        OnItemClickEventHandler?.Invoke();
                 });
                 button.OnUnpinCommand = new Command(() =>
                 {
