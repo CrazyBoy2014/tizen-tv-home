@@ -138,5 +138,10 @@ namespace TVHome.Views
             var button = PanelButtonGrid.Children[idx];
             button.FindByName<Button>("ButtonFocusArea").Focus();
         }
+
+        public override void MenuKeyPressed()
+        {
+
+        }
     }
 }

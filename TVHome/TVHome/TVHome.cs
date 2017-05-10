@@ -192,11 +192,10 @@ namespace TVHome
         public void OnMenuKeyPressed()
         {
             DebuggingUtils.Dbg("\" Menu Key \" ");
-            /* MenuKeyListener.Invoke(this, new TVHomeEventArgs()
-             {
-                 arg = "",
-             });*/
-            MessagingCenter.Send<App>(this, "MenuKeyPressed");
+            MenuKeyListener.Invoke(this, new TVHomeEventArgs()
+            {
+                arg = "",
+            });
         }
 
         public void OnNavigationKeyPressed(string keyName)

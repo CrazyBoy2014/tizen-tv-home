@@ -63,7 +63,7 @@ namespace LibTVRefCommonPortable.DataModels
         int IComparable.CompareTo(object target)
         {
             var rightShortcutInfo = target as RecentShortcutInfo;
-            return Date.CompareTo(rightShortcutInfo.Date);
+            return Date.CompareTo(rightShortcutInfo.Date) * -1;
         }
     }
 }

@@ -164,7 +164,7 @@ namespace TVHome.ViewModels
         {
             get
             {
-                return new Thickness(SizeUtils.GetHeightSize(223), SizeUtils.GetWidthSize(32));
+                return new Thickness(SizeUtils.GetWidthSize(96), SizeUtils.GetWidthSize(32));
             }
         }
 

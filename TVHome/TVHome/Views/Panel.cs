@@ -156,5 +156,10 @@ namespace TVHome.Views
 
         public delegate void ItemClickEventHandler();
         public ItemClickEventHandler OnItemClickEventHandler;
+
+        /// <summary>
+        /// A method for handling when menu key is pressed
+        /// </summary>
+        public abstract void MenuKeyPressed();
     }
 }

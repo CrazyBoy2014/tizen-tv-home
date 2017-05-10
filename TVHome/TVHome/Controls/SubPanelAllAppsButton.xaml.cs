@@ -77,6 +77,7 @@ namespace TVHome.Controls
             ButtonTitle.TranslateTo(0, selectTransitionHeight, 300);
 #pragma warning restore CS4014
             await ButtonImage.ScaleTo(1.3, 300);
+            ButtonDimmedImage.Scale = 1.3;
         }
 
         /// <summary>
@@ -92,6 +93,7 @@ namespace TVHome.Controls
             ButtonTitle.TranslateTo(0, 0, 300);
 #pragma warning restore CS4014
             await ButtonImage.ScaleTo(1.0, 300);
+            ButtonDimmedImage.Scale = 1.0;
         }
 
         /// <summary>

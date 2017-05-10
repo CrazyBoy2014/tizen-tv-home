@@ -68,20 +68,20 @@ namespace TVHome.Views
             NoContentInfoText.On<Tizen>().SetFontWeight(FontWeight.Light);
 
             ButtonList = new List<PanelButton>();
+        }
 
-            MessagingCenter.Subscribe<App>(this, "MenuKeyPressed", (sender) =>
+        public override void MenuKeyPressed()
+        {
+            if (isFocused)
             {
-                if (isFocused)
+                foreach (var item in ButtonList)
                 {
-                    foreach (var item in ButtonList)
+                    if (item.isFocused)
                     {
-                        if (item.isFocused)
-                        {
-                            item.ShowContextPopup();
-                        }
+                        item.ShowContextPopup();
                     }
                 }
-            });
+            }
         }
 
         /// <summary>
@@ -106,49 +106,66 @@ namespace TVHome.Views
                     NoContentInfo.IsVisible = false;
                 }
             }
-            else if (e.PropertyName != "ItemsSource")
+            else if (e.PropertyName == "ItemsSource")
             {
-                return;
-            }
-
-            PanelButtonStack.Children.Clear();
-            ButtonList.Clear();
-            foreach (RecentShortcutInfo item in ItemsSource)
-            {
-                PanelButton button = new SubPanelThumbnailButton();
-                button.View.BindingContext = item;
-                button.OnFocusedCommand = new Command(() =>
+                PanelButtonStack.Children.Clear();
+                ButtonList.Clear();
+                foreach (RecentShortcutInfo item in ItemsSource)
                 {
+                    PanelButton button = new SubPanelThumbnailButton();
+                    button.View.BindingContext = item;
+                    button.OnFocusedCommand = new Command(() =>
+                    {
+                        FocusPanel();
+                        if (SizeUtils.GetWidthSize((int)button.View.X) - SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) < 0)
+                        {
+                            ScrollToLeft();
+                        }
+                        else if (SizeUtils.GetWidthSize((int)button.View.X) + SizeUtils.GetWidthSize(320) > SizeUtils.GetWidthSize(1920))
+                        {
+                            ScrollToRight();
+                        }
+                    });
+                    button.OnClickedCommand = new Command(() =>
+                    {
+                        item.DoAction();
+                    });
+                    button.OnClearCommand = new Command(() =>
+                    {
+                        OnClearVMCommand.Execute(item.Id);
+                    });
+                    button.OnClearAllCommand = new Command(() =>
+                    {
+                        OnClearAllVMCommand.Execute("");
+                    });
+                    PanelButtonStack.Children.Add(button.View);
+                    ButtonList.Add(button);
+                }
+
+                if (!isFocused)
+                {
+                    HidePanel();
+                }
+                else
+                {
+                    isFocused = false;
                     FocusPanel();
-                });
-                button.OnClickedCommand = new Command(() =>
-                {
-                    item.DoAction();
-                    OnItemClickEventHandler?.Invoke();
-                });
-                button.OnClearCommand = new Command(() =>
-                {
-                    OnClearVMCommand.Execute(item.Id);
-                });
-                button.OnClearAllCommand = new Command(() =>
-                {
-                    OnClearAllVMCommand.Execute("");
-                });
-                PanelButtonStack.Children.Add(button.View);
-                ButtonList.Add(button);
+                }
             }
+        }
 
-            if (!isFocused)
-            {
-                HidePanel();
-            }
-            else
-            {
-                isFocused = false;
-                FocusPanel();
-            }
+        private async void ScrollToRight()
+        {
+            double distance = SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) + SizeUtils.GetWidthSize(320);
+            await Task.Delay(1);
+            await PanelScrollView.ScrollToAsync(distance, 0, true);
+        }
 
-            PanelScrollView.ScrollToAsync(110, 0, false);
+        private async void ScrollToLeft()
+        {
+            double distance = SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) - SizeUtils.GetWidthSize(320);
+            await Task.Delay(1);
+            await PanelScrollView.ScrollToAsync(distance, 0, true);
         }
 
         public IList<View> GetSubPanelButtons()
@@ -176,7 +193,7 @@ namespace TVHome.Views
                     item.IsEnabled = false;
                 }
 #pragma warning disable CS4014
-                PanelScrollView.ScrollToAsync(110, 0, true);
+                PanelScrollView.ScrollToAsync(0, 0, true);
                 this.TranslateTo(0, selectTransitionHeight, 300);
 #pragma warning restore CS4014
                 await this.FadeTo(0, 300);

@@ -69,28 +69,29 @@ namespace TVHome.Views
             ButtonList = new List<PanelButton>();
             ButtonViewList = new List<View>();
             PropertyChanged += OnItemsSourcePropertyChanged;
+        }
 
-            MessagingCenter.Subscribe<App>(this, "MenuKeyPressed", (sender) =>
+
+        public override void MenuKeyPressed()
+        {
+            isShowOptions = true;
+
+            if (isFocused)
             {
-                isShowOptions = true;
-
-                if (isFocused)
+                foreach (var item in ButtonList)
                 {
-                    foreach (var item in ButtonList)
+                    if (item is SubPanelButton)
                     {
-                        if (item is SubPanelButton)
+                        if (item.isFocused)
                         {
-                            if (item.isFocused)
-                            {
-                                OnShowOptionsCommand?.Execute(isShowOptions);
-                                item.ShowContextPopup();
-                                item.ChangeShowOptionsMode(isShowOptions);
-                                ChangeIsEnabledProperty(item.View, false);
-                            }
+                            OnShowOptionsCommand?.Execute(isShowOptions);
+                            item.ShowContextPopup();
+                            item.ChangeShowOptionsMode(isShowOptions);
+                            ChangeIsEnabledProperty(item.View, false);
                         }
                     }
                 }
-            });
+            }
         }
         /// <summary>
         /// A event handler for handling property changed event

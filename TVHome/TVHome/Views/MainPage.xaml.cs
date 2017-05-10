@@ -134,6 +134,18 @@ namespace TVHome.Views
                 ToggleIconified();
             });
 
+            App.SetMenuKeyListener((e, arg) =>
+            {
+                if (AppsSubPanel.isFocused)
+                {
+                    AppsSubPanel.MenuKeyPressed();
+                }
+                else if (RecentSubPanel.isFocused)
+                {
+                    RecentSubPanel.MenuKeyPressed();
+                }
+            });
+
             AppsSubPanel.OnShowOptionsCommand = new Command<bool>((isShowOptions) =>
             {
                 var bounds = AppsSubPanel.Bounds;
