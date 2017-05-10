@@ -133,6 +133,7 @@ namespace LibTVRefCommonPortable.Models
                     recentShortcutInfo.StateDescriptions.Add("default", defaultStateDescription);
                     recentShortcutInfo.CurrentStateDescription = defaultStateDescription;
                     recentShortcutInfo.Id = item.AppID;
+                    recentShortcutInfo.Date = item.LaunchedTime;
                     recentShortcutInfoList.Add(recentShortcutInfo);
                 }
             }
@@ -201,6 +202,7 @@ namespace LibTVRefCommonPortable.Models
                 recentShortcutInfo.StateDescriptions.Add("default", defaultStateDescription);
                 recentShortcutInfo.CurrentStateDescription = defaultStateDescription;
                 recentShortcutInfo.Id = "org.tizen.xamediahub";
+                recentShortcutInfo.Date = item.PlayedAt;
                 recentShortcutInfoList.Add(recentShortcutInfo);
             }
 
