@@ -280,7 +280,7 @@ namespace TVHome.Views
 
             this.TranslateTo(0, 0, 300);
 #pragma warning restore CS4014
-            await this.FadeTo(0.3, 300);
+            await this.FadeTo(1, 300);
         }
 
         /// <summary>
@@ -314,7 +314,6 @@ namespace TVHome.Views
 #pragma warning disable CS4014
             this.TranslateTo(0, -selectTransitionHeight, 300);
 #pragma warning restore CS4014
-            await this.FadeTo(0.99, 300);
         }
 
         /// <summary>

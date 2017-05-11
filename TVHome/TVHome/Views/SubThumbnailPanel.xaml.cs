@@ -208,7 +208,7 @@ namespace TVHome.Views
             if (NoContentInfo.IsVisible)
             {
                 NoContentInfo.IsEnabled = false;
-                await this.FadeTo(0.8, 0);
+                await this.FadeTo(1, 0);
             }
             else
             {
@@ -220,7 +220,7 @@ namespace TVHome.Views
 #pragma warning disable CS4014
                 this.TranslateTo(0, 0, 300);
 #pragma warning restore CS4014
-                await this.FadeTo(0.3, 300);
+                await this.FadeTo(1, 300);
             }
         }
 
@@ -244,7 +244,6 @@ namespace TVHome.Views
 #pragma warning disable CS4014
             this.TranslateTo(0, -selectTransitionHeight, 300);
 #pragma warning restore CS4014
-            await this.FadeTo(0.99, 300);
         }
     }
 }
