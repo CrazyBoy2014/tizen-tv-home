@@ -84,7 +84,6 @@ namespace TVHome.Views
         {
 #pragma warning disable CS4014
             SubPanelDictionary[SelectedMenuName]?.TranslateTo(0.0, 0.0, 150);
-            SubPanelDictionary[SelectedMenuName]?.FadeTo(0.3, 150);
             DimmedBgImage.FadeTo(0.5, 150);
             PageMainPanel.TranslateTo(0.0, 0.0, 150);
 #pragma warning restore CS4014
