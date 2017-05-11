@@ -146,6 +146,15 @@ namespace TVHome.ViewModels
             }
         }
 
+        public int SubThumbPanelSpacing
+        {
+            get
+            {
+                // TODO : set proper size
+                return SizeUtils.GetWidthSize(27);
+            }
+        }
+
         /// <summary>
         /// Information text font size.
         /// </summary>

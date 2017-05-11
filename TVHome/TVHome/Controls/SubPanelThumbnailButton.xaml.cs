@@ -127,7 +127,7 @@ namespace TVHome.Controls
             //ThumbnailTitle.FadeTo(0.8, 300);
             ThumnailDimLayer.FadeTo(0.0, 300);
 #pragma warning restore CS4014
-            await View.ScaleTo(1.11, 300);
+            await View.ScaleTo(1.2, 300);
         }
 
         /// <summary>

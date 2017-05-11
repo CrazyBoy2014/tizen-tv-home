@@ -16,6 +16,7 @@
             <StackLayout x:Name="PanelButtonStack"
                         Orientation="Horizontal"
                         Padding="{Binding SubThumbNailPanelPadding}"
+                        Spacing="{Binding SubThumbPanelSpacing}"
                         IsVisible="true">
             </StackLayout>
         </ScrollView>
