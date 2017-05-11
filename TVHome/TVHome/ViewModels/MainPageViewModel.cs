@@ -146,12 +146,12 @@ namespace TVHome.ViewModels
             }
         }
 
-        public int SubThumbPanelSpacing
+        public double SubThumbPanelSpacing
         {
             get
             {
                 // TODO : set proper size
-                return SizeUtils.GetWidthSize(27);
+                return SizeUtils.GetWidthSizeDouble(27.5);
             }
         }
 

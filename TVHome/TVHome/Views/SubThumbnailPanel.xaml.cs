@@ -26,6 +26,7 @@ using Xamarin.Forms.PlatformConfiguration.TizenSpecific;
 
 namespace TVHome.Views
 {
+    using System;
     using System.Threading;
     using Tizen = Xamarin.Forms.PlatformConfiguration.Tizen;
     /// <summary>
@@ -216,6 +217,7 @@ namespace TVHome.Views
                 foreach (var item in PanelButtonStack.Children)
                 {
                     item.IsEnabled = true;
+                    item.FindByName<Xamarin.Forms.Image>("ThumnailDimLayer").Opacity = 1;
                 }
 #pragma warning disable CS4014
                 this.TranslateTo(0, 0, 300);
@@ -235,7 +237,10 @@ namespace TVHome.Views
             }
 
             OnFocusedCommand.Execute("");
-
+            foreach (var item in PanelButtonStack.Children)
+            {
+                item.FindByName<Xamarin.Forms.Image>("ThumnailDimLayer").Opacity = 0;
+            }
             isFocused = true;
             var button = PanelButtonStack.Children[0];
             button.FindByName<Button>("ButtonFocusArea").Focus();
@@ -244,6 +249,17 @@ namespace TVHome.Views
 #pragma warning disable CS4014
             this.TranslateTo(0, -selectTransitionHeight, 300);
 #pragma warning restore CS4014
+        }
+
+        public override void ForceHidePanel()
+        {
+            foreach (var item in PanelButtonStack.Children)
+            {
+                item.IsEnabled = true;
+                item.FindByName<Xamarin.Forms.Image>("ThumnailDimLayer").Opacity = 1;
+            }
+            this.TranslationY = selectTransitionHeight;
+            Opacity = 1;
         }
     }
 }

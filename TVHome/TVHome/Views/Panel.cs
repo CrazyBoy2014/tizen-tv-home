@@ -148,6 +148,7 @@ namespace TVHome.Views
         /// A method for handling to hide panel
         /// </summary>
         public abstract void HidePanel();
+        public abstract void ForceHidePanel();
 
         /// <summary>
         /// A method for handling to show panel

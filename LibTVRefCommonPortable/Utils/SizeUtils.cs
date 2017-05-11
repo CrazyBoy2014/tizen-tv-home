@@ -136,6 +136,11 @@ namespace LibTVRefCommonPortable.Utils
             return Convert.ToInt32((double)((double)widthBaseSize / (double)BaseScreenWidth) * (double)(ScreenWidth));
         }
 
+        public static double GetWidthSizeDouble(double widthBaseSize)
+        {
+            return (double)(widthBaseSize / (double)BaseScreenWidth) * (double)(ScreenWidth);
+        }
+
         /// <summary>
         /// A method provides a converted font size.
         /// </summary>

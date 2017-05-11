@@ -21,6 +21,7 @@ using TVHome.ViewModels;
 using Xamarin.Forms;
 using System.Threading.Tasks;
 using LibTVRefCommonPortable.Utils;
+using System;
 
 namespace TVHome.Views
 {
@@ -142,6 +143,11 @@ namespace TVHome.Views
         public override void MenuKeyPressed()
         {
 
+        }
+
+        public override void ForceHidePanel()
+        {
+            throw new NotImplementedException();
         }
     }
 }

@@ -275,7 +275,7 @@ namespace TVHome.Views
             {
                 item.IsEnabled = true;
                 item.FindByName<Image>("ButtonDimmedImage").Opacity = 0.99;
-                item.FindByName<Image>("ButtonDimmedImage").ScaleTo(1.0, 300);
+                //item.FindByName<Image>("ButtonDimmedImage").ScaleTo(1.0, 300);
             }
 
             this.TranslateTo(0, 0, 300);
@@ -451,6 +451,16 @@ namespace TVHome.Views
 
             ButtonViewList[index] = prevItemView;
             ButtonViewList[prevIndex] = originItemView;
+        }
+
+        public override void ForceHidePanel()
+        {
+            foreach (var item in PanelButtonStack.Children)
+            {
+                item.FindByName<Image>("ButtonDimmedImage").Opacity = 0.99;
+            }
+            TranslationY = selectTransitionHeight;
+            Opacity = 1;
         }
     }
 }

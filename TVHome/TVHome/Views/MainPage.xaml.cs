@@ -67,6 +67,7 @@ namespace TVHome.Views
         /// </summary>
         private async void Iconified()
         {
+            SubPanelDictionary[SelectedMenuName]?.ForceHidePanel();
 #pragma warning disable CS4014
             SubPanelDictionary[SelectedMenuName]?.TranslateTo(0.0, SizeUtils.GetHeightSize(100), 150);
             SubPanelDictionary[SelectedMenuName]?.FadeTo(0,150);
