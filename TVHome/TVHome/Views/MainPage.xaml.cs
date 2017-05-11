@@ -68,9 +68,11 @@ namespace TVHome.Views
         private async void Iconified()
         {
 #pragma warning disable CS4014
-            SubPanelDictionary[SelectedMenuName]?.TranslateTo(0.0, SizeUtils.GetWidthSize(100), 150);
+            SubPanelDictionary[SelectedMenuName]?.TranslateTo(0.0, SizeUtils.GetHeightSize(100), 150);
+            SubPanelDictionary[SelectedMenuName]?.FadeTo(0,150);
             DimmedBgImage.FadeTo(0.0, 150);
 #pragma warning restore CS4014
+            PageMainPanel.TranslateTo(0.0, 0.0, 150);
             await PageMainPanel.ScaleTo(0.0, 150);
             DependencyService.Get<IWindowAPIs>().SetIconified(true);
         }
@@ -82,8 +84,10 @@ namespace TVHome.Views
         {
 #pragma warning disable CS4014
             SubPanelDictionary[SelectedMenuName]?.TranslateTo(0.0, 0.0, 150);
+            SubPanelDictionary[SelectedMenuName]?.FadeTo(0.3, 150);
             DimmedBgImage.FadeTo(0.5, 150);
 #pragma warning restore CS4014
+            PageMainPanel.TranslateTo(0.0, 0.0, 150);
             await PageMainPanel.ScaleTo(1.0, 150);
             DependencyService.Get<IWindowAPIs>().SetIconified(false);
         }
