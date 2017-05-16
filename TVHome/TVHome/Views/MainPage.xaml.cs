@@ -70,7 +70,7 @@ namespace TVHome.Views
             SubPanelDictionary[SelectedMenuName]?.ForceHidePanel();
 #pragma warning disable CS4014
             SubPanelDictionary[SelectedMenuName]?.TranslateTo(0.0, SizeUtils.GetHeightSize(100), 150);
-            SubPanelDictionary[SelectedMenuName]?.FadeTo(0,150);
+            SubPanelDictionary[SelectedMenuName]?.FadeTo(0, 150);
             DimmedBgImage.FadeTo(0.0, 150);
             PageMainPanel.TranslateTo(0.0, 0.0, 150);
 #pragma warning restore CS4014
@@ -86,7 +86,7 @@ namespace TVHome.Views
 #pragma warning disable CS4014
             SubPanelDictionary[SelectedMenuName]?.TranslateTo(0.0, 0.0, 150);
             SubPanelDictionary[SelectedMenuName]?.FadeTo(1.0, 150);
-            DimmedBgImage.FadeTo(0.5, 150);
+            DimmedBgImage.FadeTo(1, 150);
             PageMainPanel.TranslateTo(0.0, 0.0, 150);
 #pragma warning restore CS4014
             await PageMainPanel.ScaleTo(1.0, 150);
@@ -259,10 +259,11 @@ namespace TVHome.Views
 
             for (var i = 0; i < recentSubPanelButtons.Count; i++)
             {
-                if(i != 0)
+                if (i != 0)
                 {
                     recentSubPanelButtons[i].FindByName<Button>("ButtonFocusArea").On<Tizen>().SetNextFocusLeftView(recentSubPanelButtons[i - 1].FindByName<Button>("ButtonFocusArea"));
                 }
+
                 if (i != recentSubPanelButtons.Count - 1)
                 {
                     recentSubPanelButtons[i].FindByName<Button>("ButtonFocusArea").On<Tizen>().SetNextFocusRightView(recentSubPanelButtons[i + 1].FindByName<Button>("ButtonFocusArea"));
@@ -288,6 +289,7 @@ namespace TVHome.Views
                 {
                     appsSubPanelButtons[i].FindByName<Button>("ButtonFocusArea").On<Tizen>().SetNextFocusLeftView(appsSubPanelButtons[i - 1].FindByName<Button>("ButtonFocusArea"));
                 }
+
                 if (i != appsSubPanelButtons.Count - 1)
                 {
                     appsSubPanelButtons[i].FindByName<Button>("ButtonFocusArea").On<Tizen>().SetNextFocusRightView(appsSubPanelButtons[i + 1].FindByName<Button>("ButtonFocusArea"));

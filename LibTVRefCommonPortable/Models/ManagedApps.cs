@@ -97,7 +97,8 @@ namespace LibTVRefCommonPortable.Models
 
             // TODO : remove this, only for TDC
             if (appID.Contains("etflix") ||
-                  appID.StartsWith("org.volt"))
+                  appID.StartsWith("org.volt") ||
+                    appID.StartsWith("org.tizen.emanual"))
             {
                 return true;
             }

@@ -40,7 +40,7 @@ namespace LibTVRefCommonTizen.Ports
             contentFilter.Offset = 0;
             contentFilter.Count = limitation;
 
-            IEnumerable<MediaInformation> mediaInformations = null;
+            IEnumerable<MediaInformation> mediaInformations = new List<MediaInformation>();
 
             try
             {
@@ -53,15 +53,15 @@ namespace LibTVRefCommonTizen.Ports
 
             foreach (var mediaInformation in mediaInformations)
             {
-                recentlyPlayedVideos.Add(new RecentlyPlayedMedia()
+                recentlyPlayedVideos.Add(
+                    new RecentlyPlayedMedia()
                     {
                         MediaId = mediaInformation.MediaId,
                         ThumbnailPath = mediaInformation.ThumbnailPath,
                         DisplayName = mediaInformation.DisplayName,
                         PlayedAt = mediaInformation.PlayedAt,
                         FilePath = mediaInformation.FilePath,
-                    }
-                );
+                    });
             }
 
             return recentlyPlayedVideos;

@@ -241,6 +241,7 @@ namespace TVHome.Views
             {
                 item.FindByName<Xamarin.Forms.Image>("ThumnailDimLayer").Opacity = 0;
             }
+
             isFocused = true;
             var button = PanelButtonStack.Children[0];
             button.FindByName<Button>("ButtonFocusArea").Focus();
@@ -258,6 +259,7 @@ namespace TVHome.Views
                 item.IsEnabled = true;
                 item.FindByName<Xamarin.Forms.Image>("ThumnailDimLayer").Opacity = 1;
             }
+
             this.TranslationY = selectTransitionHeight;
             Opacity = 1;
         }

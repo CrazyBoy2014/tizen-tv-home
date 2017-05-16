@@ -183,8 +183,10 @@ namespace TVHome.Views
                 button.OnClickedCommand = new Command(() =>
                 {
                     item.DoAction();
-                    if(!item.StateDescriptions["default"].Label.Equals("Add pin"))
+                    if (!item.StateDescriptions["default"].Label.Equals("Add pin"))
+                    {
                         OnItemClickEventHandler?.Invoke();
+                    }
                 });
                 button.OnUnpinCommand = new Command(() =>
                 {
@@ -235,6 +237,7 @@ namespace TVHome.Views
         /// A method is called when apps subpanel is changed to move mode and change item's IsEnabled property.
         /// </summary>
         /// <param name="selectedBtn">A selected button view to move</param>
+        /// <param name="isEnabled">TODO : Comment this</param>
         private void ChangeIsEnabledProperty(View selectedBtn, bool isEnabled)
         {
             foreach (var item in PanelButtonStack.Children)
@@ -364,6 +367,7 @@ namespace TVHome.Views
         /// A method for moving the selected item to right
         /// </summary>
         /// <param name="index">A index of item to be moved</param>
+        /// <param name="button">TODO : Comment this</param>
         private void MoveItemToRight(int index, PanelButton button)
         {
             var btn = button as SubPanelButton;
@@ -395,7 +399,7 @@ namespace TVHome.Views
             animation.Add(0.5, 1, nextScaleUp);
             animation.Add(0, 1, nextTranslate);
 
-            animation.Commit(this, "MoveRightAnimation", 16, 334, null, (v, c)=> btn.rightMoving = false);
+            animation.Commit(this, "MoveRightAnimation", 16, 334, null, (v, c) => btn.rightMoving = false);
 
             if (SizeUtils.GetWidthSize((int)(originItemView.X + translateX + 216)) - SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) > SizeUtils.GetWidthSize(1920))
             {
@@ -410,6 +414,7 @@ namespace TVHome.Views
         /// A method for moving the selected item to left
         /// </summary>
         /// <param name="index">A index of item to be moved</param>
+        /// <param name="button">TODO : Comment this</param>
         private void MoveItemToLeft(int index, PanelButton button)
         {
             var btn = button as SubPanelButton;
@@ -442,7 +447,7 @@ namespace TVHome.Views
             animation.Add(0.5, 1, prevScaleUp);
             animation.Add(0, 1, prevTranslate);
 
-            animation.Commit(this, "MoveLeftAnimation", 16, 334, null, (v,c)=> btn.leftMoving = false);
+            animation.Commit(this, "MoveLeftAnimation", 16, 334, null, (v, c) => btn.leftMoving = false);
 
             if (SizeUtils.GetWidthSize((int)(originItemView.X + translateX)) - SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) < 0)
             {
@@ -459,6 +464,7 @@ namespace TVHome.Views
             {
                 item.FindByName<Image>("ButtonDimmedImage").Opacity = 0.99;
             }
+
             TranslationY = selectTransitionHeight;
             Opacity = 1;
         }

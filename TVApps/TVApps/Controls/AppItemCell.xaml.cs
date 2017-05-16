@@ -166,6 +166,8 @@ namespace TVApps.Controls
         /// </summary>
         private int height144 = SizeUtils.GetHeightSize(144);
 
+        private int height271 = SizeUtils.GetHeightSize(271);
+
         private int height284 = SizeUtils.GetHeightSize(284);
 
         private int height300 = SizeUtils.GetHeightSize(300);
@@ -274,7 +276,7 @@ namespace TVApps.Controls
             //{
             //    ItemDim.FadeTo((IsDim) ? 0.5 : 0.0, 100);
             //}
-            else if(e.PropertyName.CompareTo("AppDescription") == 0)
+            else if (e.PropertyName.CompareTo("AppDescription") == 0)
             {
                 ButtonImage.Source = AppDescription.IconPath;
                 ButtonTitle.Text = AppDescription.Label;
@@ -299,7 +301,7 @@ namespace TVApps.Controls
         {
             ButtonImage.ScaleTo((isShow) ? 1 : 1.195, 167);
             ButtonImage.TranslateTo(0, (isShow) ? 0 : height100, 334);
-            TextArea.TranslateTo(0, (isShow) ? height300 : height300, 167);
+            TextArea.TranslateTo(0, (isShow) ? height271 : height300, 167);
             TextArea.FadeTo((isShow) ? 0.0 : 0.99, 50);
 
             if (isShow)

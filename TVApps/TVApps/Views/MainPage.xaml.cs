@@ -336,16 +336,13 @@ namespace TVApps.Views
         {
             switch (status)
             {
-                case AppsStatus.Default:
-                    SetFocusChainingUpAndDownForDefaultMode();
-                    break;
                 case AppsStatus.Pin:
                     SetFocusChainingUpAndDownForPinMode();
                     break;
                 case AppsStatus.Delete:
                     SetFocusChainingUpAndDownForDeleteMode();
                     break;
-                case AppsStatus.LongPress:
+                default:
                     SetFocusChainingUpAndDownForDefaultMode();
                     break;
             }
@@ -374,6 +371,7 @@ namespace TVApps.Views
                     {
                         AppList.InitializeFocus();
                     }
+
                     break;
                 case AppsStatus.Pin:
                     FooterNormal.IsVisible = false;

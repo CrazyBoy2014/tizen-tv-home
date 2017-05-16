@@ -79,7 +79,7 @@ namespace TVApps
                     SizeUtils.SetModelName(modelName);
                 }
             }
-            catch(Exception e)
+            catch (Exception e)
             {
                 DebuggingUtils.Err("Cant get model name!!!, " + e.Message);
             }

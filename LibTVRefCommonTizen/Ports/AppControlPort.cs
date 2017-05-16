@@ -55,7 +55,7 @@ namespace LibTVRefCommonTizen.Ports
         /// <summary>
         /// Sends the launch request
         /// </summary>
-        /// <param name="AppId"> The app ID to explicitly launch</param>
+        /// <param name="appId"> The app ID to explicitly launch</param>
         /// <param name="extraData">The extra data for the app control</param>
         /// <param name="fileUri">The file URI to be opened</param>
         public void SendLaunchRequest(string appId, IDictionary<string, string> extraData = null, string fileUri = null)

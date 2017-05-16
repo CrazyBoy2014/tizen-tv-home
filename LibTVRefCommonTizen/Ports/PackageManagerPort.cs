@@ -118,11 +118,18 @@ namespace LibTVRefCommonTizen.Ports
                 }
 
                 result = new string[3];
-                result[0] = (item.Label == null || item.Label.Length <= 0) ? "No Name" : item.Label;
+                var itemLabel = "No Name";
+
+                if (item.Label != null && item.Label.Length > 0)
+                {
+                    itemLabel = item.Label;
+                }
+
+                result[0] = itemLabel;
                 result[1] = item.Id;
                 result[2] = (System.IO.File.Exists(item.IconPath)) ? item.IconPath : "AppIcon.png";
 
-                pkgList.Add(item.Label, result);
+                pkgList.Add(itemLabel, result);
             }
 
             return pkgList;

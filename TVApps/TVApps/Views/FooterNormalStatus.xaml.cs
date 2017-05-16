@@ -166,7 +166,7 @@ namespace TVApps.Views
 
             View anchor = sender as View;
 
-            popup.Show(anchor, anchor.Width/2, 0);
+            popup.Show(anchor, anchor.Width / 2, 0);
             isPopupShowing = true;
             ChangeBackKeyInfoCommand?.Execute(isPopupShowing);
         }
