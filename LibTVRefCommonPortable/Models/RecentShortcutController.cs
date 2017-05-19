@@ -161,7 +161,7 @@ namespace LibTVRefCommonPortable.Models
             }
 
             IMediaContentAPIs apiSet = DependencyService.Get<IMediaContentAPIs>();
-            var recentPlayedMedia = DependencyService.Get<IMediaContentAPIs>().GetRecentlyPladyedMedia(10);
+            var recentPlayedMedia = DependencyService.Get<IMediaContentAPIs>().GetRecentlyPlayedMedia(10);
 
 
             foreach (var item in recentPlayedMedia)

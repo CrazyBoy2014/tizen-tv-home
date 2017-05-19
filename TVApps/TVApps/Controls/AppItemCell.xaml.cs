@@ -109,15 +109,15 @@ namespace TVApps.Controls
         /// <summary>
         /// Identifies the IsFocused bindable property
         /// </summary>
-        public static readonly BindableProperty IsFocusedProperty = BindableProperty.Create("IsFocused", typeof(bool), typeof(AppItemCell), default(bool), BindingMode.TwoWay);
+        public static readonly BindableProperty IsItemFocusedProperty = BindableProperty.Create("IsFocused", typeof(bool), typeof(AppItemCell), default(bool), BindingMode.TwoWay);
 
         /// <summary>
         /// Gets or sets focus state of AppItemCell
         /// </summary>
-        public bool IsFocused
+        public bool IsItemFocused
         {
-            get { return (bool)GetValue(IsFocusedProperty); }
-            set { SetValue(IsFocusedProperty, value); }
+            get { return (bool)GetValue(IsItemFocusedProperty); }
+            set { SetValue(IsItemFocusedProperty, value); }
         }
 
         public static readonly BindableProperty PinCommandProperty = BindableProperty.Create("PinCommand", typeof(ICommand), typeof(AppItemCell));
@@ -406,7 +406,7 @@ namespace TVApps.Controls
         /// <param name="e">The event that is occurred when button is focused</param>
         private void OnFocused(object sender, EventArgs e)
         {
-            IsFocused = true;
+            IsItemFocused = true;
             OnPropertyChanged("IsFocused");
 
             OnFocusedCommand?.Execute("");
@@ -431,7 +431,7 @@ namespace TVApps.Controls
         /// <param name="e">The event that is occurred when button is unfocused</param>
         private void OnUnFocused(object sender, EventArgs e)
         {
-            IsFocused = false;
+            IsItemFocused = false;
             OnPropertyChanged("IsFocused");
             ButtonTitle.On<Tizen>().SetFontWeight(FontWeight.Normal);
 

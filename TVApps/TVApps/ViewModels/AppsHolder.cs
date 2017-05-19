@@ -52,7 +52,14 @@ namespace TVApps.ViewModels
         /// </summary>
         public Dictionary<string, string> PinnedApps;
 
+        /// <summary>
+        /// A name of pinned application
+        /// </summary>
         public string PinnedAppName;
+
+        /// <summary>
+        /// A name of unpinned application
+        /// </summary>
         public string UnpinnedAppName;
 
         /// <summary>
@@ -235,6 +242,9 @@ namespace TVApps.ViewModels
             ViewModel.ChangeCurrentStatus(AppsStatus.Default);
         }
 
+        /// <summary>
+        /// A method for changing status of applications to Default
+        /// </summary>
         public void ChangeToDefaultStatus()
         {
             ViewModel.ChangeCurrentStatus(AppsStatus.Default);
@@ -260,10 +270,10 @@ namespace TVApps.ViewModels
         }
 
         /// <summary>
-        /// A method sends application delete request
-        /// If application is pinned, removes in PinnedApps
+        /// A method for checking the application is removable
+        /// If the application is removable, show Delete Popup
         /// </summary>
-        /// <param name="appID">The ID of application for deleting</param>
+        /// <param name="appID">The ID of application for checking</param>
         public void CheckDeleteApp(string appID)
         {
             DebuggingUtils.Dbg("check that the app( " + appID + ") can be deleted");
@@ -281,6 +291,11 @@ namespace TVApps.ViewModels
             }
         }
 
+        /// <summary>
+        /// A method sends application delete request
+        /// If application is pinned, removes in PinnedApps
+        /// </summary>
+        /// <param name="appID">The ID of application for deleting</param>
         public void DeleteApp(string appID)
         {
             // if the app to be deleted is pinned, remove the app in the pinned apps list

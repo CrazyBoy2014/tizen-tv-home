@@ -6,19 +6,59 @@ using Tizen;
 
 namespace CoreApp
 {
+    /// <summary>
+    /// Handles recent screen shot of launched applications
+    /// </summary>
     public class Sniper
     {
+        /// <summary>
+        /// Main window of the application
+        /// </summary>
         private IntPtr nativeWindow;
+
+        /// <summary>
+        /// A path of storage for recent screen shot of launched application
+        /// </summary>
         private string storagePath;
+
+        /// <summary>
+        /// A width of recent screen shot
+        /// </summary>
         private int imageWidth;
+
+        /// <summary>
+        /// A height of recent screen shot
+        /// </summary>
         private int imageHeight;
+
+        /// <summary>
+        /// A flag indicates whether updating recent screen shot or not
+        /// </summary>
         public bool SkipUpdateFlag;
+
+        /// <summary>
+        /// Callbacks of sniper events
+        /// </summary>
 		private static InterOp.SniperCallback callbacks;
 
+        /// <summary>
+        /// A EventHandler handles recent screen shot update event
+        /// </summary>
         public event EventHandler<Event> UpdatedEvent;
+
+        /// <summary>
+        /// A EventHandler handles add or remove application
+        /// </summary>
         public event EventHandler<Event> AddRemoveEvent;
+
+        /// <summary>
+        /// A EventHandler handles skip update event
+        /// </summary>
         public event EventHandler<Event> SkipUpdateEvent;
 
+        /// <summary>
+        /// TODO : Comment this
+        /// </summary>
         public class Event : EventArgs
         {
             public string AppId;
@@ -26,11 +66,23 @@ namespace CoreApp
             public string Info;
         }
 
+        /// <summary>
+        /// A method for writing debug log
+        /// </summary>
+        /// <param name="message">A log message</param>
+        /// <param name="file">A path of caller file</param>
+        /// <param name="func">A name of caller function</param>
+        /// <param name="line">A line number of caller line</param>
         private void WriteLog(string message, [CallerFilePath] string file = "", [CallerMemberName] string func = "", [CallerLineNumber] int line = 0)
         {
             Log.Debug("sniper", message);
         }
 
+        /// <summary>
+        /// A method for handling launched application
+        /// </summary>
+        /// <param name="appId">A ID of launched application</param>
+        /// <param name="instanceId">A instance ID of launched application</param>
         private void AddedCallback(string appId, string instanceId)
         {
             EventHandler<Event> handler = AddRemoveEvent;
@@ -60,6 +112,11 @@ namespace CoreApp
             handler(this, eventInfo);
         }
 
+        /// <summary>
+        /// A method for handling terminated application
+        /// </summary>
+        /// <param name="appId">A ID of terminated application</param>
+        /// <param name="instanceId">A instance ID of terminated application</param>
         private void RemovedCallback(string appId, string instanceId)
         {
             EventHandler<Event> handler = AddRemoveEvent;
@@ -89,6 +146,12 @@ namespace CoreApp
             handler(this, eventInfo);
         }
 
+        /// <summary>
+        /// A method for handling application screen is updated
+        /// </summary>
+        /// <param name="appId">A ID of application that screen is updated</param>
+        /// <param name="instanceId">A instance ID of application that screen is updated</param>
+        /// <param name="Filename">A path of application screen shot</param>
         private void UpdatedCallback(string appId, string instanceId, string Filename)
         {
             EventHandler<Event> handler = UpdatedEvent;
@@ -118,6 +181,13 @@ namespace CoreApp
             handler(this, eventInfo);
         }
 
+        /// <summary>
+        /// A method for handling screen update is skipped
+        /// </summary>
+        /// <param name="appId">A ID of application that screen update is skipped</param>
+        /// <param name="instanceId">A instance ID of application that screen update is skipped</param>
+        /// <param name="Filename">A path of application screen shot</param>
+        /// <returns>Returns finish code</returns>
         private int SkipUpdateCallback(string appId, string instanceId, string Filename)
         {
             EventHandler<Event> handler = SkipUpdateEvent;
@@ -156,15 +226,26 @@ namespace CoreApp
             return 0;
         }
 
-        public Sniper(IntPtr win, string path, int w, int h)
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="window">Main window of this application</param>
+        /// <param name="path">Storage path</param>
+        /// <param name="width">Screen shot width</param>
+        /// <param name="height">Screen shot height</param>
+        public Sniper(IntPtr window, string path, int width, int height)
         {
-            nativeWindow = win;
+            nativeWindow = window;
             storagePath = path;
-            imageWidth = w;
-            imageHeight = h;
+            imageWidth = width;
+            imageHeight = height;
             SkipUpdateFlag = false;
         }
 
+        /// <summary>
+        /// A method for starting monitoring
+        /// Adds callbacks and initialize Sniper class
+        /// </summary>
         public void StartMonitor()
         {
             try
@@ -192,6 +273,9 @@ namespace CoreApp
             WriteLog("Sniper starts monitoring : " + storagePath + "ImageSize : " + imageWidth + "x" + imageHeight);
         }
 
+        /// <summary>
+        /// A method stops monitoring
+        /// </summary>
         public void StopMonitor()
         {
             try
@@ -206,6 +290,10 @@ namespace CoreApp
             WriteLog("Sniper stops monitoring : " + storagePath + "ImageSize : " + imageWidth + "x" + imageHeight);
         }
 
+        /// <summary>
+        /// A method requests updating application screen shot
+        /// </summary>
+        /// <param name="instanceId">A instance ID of application</param>
         public void RequestUpdate(string instanceId)
         {
             try

@@ -69,16 +69,28 @@ namespace TVHome.Views
             set { SetValue(OnMoveVMCommandProperty, value); }
         }
 
+        /// <summary>
+        /// Identifies the OnClearVMCommand bindable property
+        /// </summary>
         public static readonly BindableProperty OnClearVMCommandProperty = BindableProperty.Create("OnClearVMCommand", typeof(ICommand), typeof(SubThumbnailPanel));
 
+        /// <summary>
+        /// A command is executed when item remove is clicked
+        /// </summary>
         public ICommand OnClearVMCommand
         {
             get { return (ICommand)GetValue(OnClearVMCommandProperty); }
             set { SetValue(OnClearVMCommandProperty, value); }
         }
 
+        /// <summary>
+        /// Identifies the OnClearAllVMCommand bindable property
+        /// </summary>
         public static readonly BindableProperty OnClearAllVMCommandProperty = BindableProperty.Create("OnClearAllVMCommand", typeof(ICommand), typeof(SubThumbnailPanel));
 
+        /// <summary>
+        /// A command is executed when item remove all is clicked
+        /// </summary>
         public ICommand OnClearAllVMCommand
         {
             get { return (ICommand)GetValue(OnClearAllVMCommandProperty); }
@@ -148,6 +160,10 @@ namespace TVHome.Views
         /// A method for handling to hide panel
         /// </summary>
         public abstract void HidePanel();
+
+        /// <summary>
+        ///  A method for handling to hide panel without animation
+        /// </summary>
         public abstract void ForceHidePanel();
 
         /// <summary>
@@ -156,6 +172,10 @@ namespace TVHome.Views
         public abstract void ShowPanel();
 
         public delegate void ItemClickEventHandler();
+
+        /// <summary>
+        /// A EventHandler for handling Item is clicked
+        /// </summary>
         public ItemClickEventHandler OnItemClickEventHandler;
 
         /// <summary>

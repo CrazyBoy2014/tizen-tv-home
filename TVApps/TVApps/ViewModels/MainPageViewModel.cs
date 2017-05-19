@@ -96,6 +96,9 @@ namespace TVApps.ViewModels
             set;
         }
 
+        /// <summary>
+        /// Gets or sets recently pinned application name
+        /// </summary>
         public string PinnedAppName
         {
             get
@@ -104,6 +107,9 @@ namespace TVApps.ViewModels
             }
         }
 
+        /// <summary>
+        /// Gets or sets recently unpinned application name
+        /// </summary>
         public string UnpinnedAppName
         {
             get
@@ -223,6 +229,7 @@ namespace TVApps.ViewModels
         public event PropertyChangedEventHandler PropertyChanged;
 
         private bool isPinAppRequested = false;
+
         /// <summary>
         /// A flag indicates whether pin app is requested or not
         /// If TV Home requests pin app to TV Apps, IsPinAppRequested will be true

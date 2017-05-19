@@ -194,6 +194,10 @@ namespace TVHome.Controls
 #pragma warning restore CS4014
         }
 
+        /// <summary>
+        /// A method for changing context popup mode
+        /// </summary>
+        /// <param name="showOptions">Options for change context popup mode</param>
         public override async void ChangeShowOptionsMode(bool showOptions)
         {
             if (showOptions)

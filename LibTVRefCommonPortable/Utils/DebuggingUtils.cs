@@ -44,11 +44,13 @@ namespace LibTVRefCommonPortable.Utils
 
         /// <summary>
         /// Default implementation of IDebuggingAPIs interface .
-        /// This is required for the unit testing of the Calculator application. </summary>
+        /// This is required for the unit testing of the Calculator application.
+        /// </summary>
         private class DefaultSM : IDebuggingAPIs
         {
             /// <summary>
-            /// A method displays a error log. </summary>
+            /// A method displays a error log.
+            /// </summary>
             /// <param name="message"> A error message.</param>
             /// <param name="file"> A file name.</param>
             /// <param name="func"> A function name.</param>
@@ -58,7 +60,8 @@ namespace LibTVRefCommonPortable.Utils
             }
 
             /// <summary>
-            /// A method displays a dialog with a given message. </summary>
+            /// A method displays a dialog with a given message.
+            /// </summary>
             /// <param name="message"> A debugging message.</param>
             /// <param name="file"> A file name.</param>
             /// <param name="func"> A function name.</param>
@@ -68,7 +71,8 @@ namespace LibTVRefCommonPortable.Utils
             }
 
             /// <summary>
-            /// A method displays a debugging log. </summary>
+            /// A method displays a debugging log.
+            /// </summary>
             /// <param name="message"> A debugging message.</param>
             public void Popup(string message)
             {
@@ -76,7 +80,8 @@ namespace LibTVRefCommonPortable.Utils
         }
 
         /// <summary>
-        /// DebuggingUtils constructor which set interface instance. </summary>
+        /// DebuggingUtils constructor which set interface instance.
+        /// </summary>
         private DebuggingUtils()
         {
             if (DependencyService.Get<IDebuggingAPIs>() != null)
@@ -90,7 +95,8 @@ namespace LibTVRefCommonPortable.Utils
         }
 
         /// <summary>
-        /// A method displays a debugging message </summary>
+        /// A method displays a debugging message
+        /// </summary>
         /// <param name="message"> A list of command line arguments.</param>
         /// <param name="file"> A file name.</param>
         /// <param name="func"> A function name.</param>
@@ -101,7 +107,8 @@ namespace LibTVRefCommonPortable.Utils
         }
 
         /// <summary>
-        /// A method displays a error message </summary>
+        /// A method displays a error message
+        /// </summary>
         /// <param name="message"> A list of command line arguments.</param>
         /// <param name="file"> A file name.</param>
         /// <param name="func"> A function name.</param>
@@ -112,7 +119,8 @@ namespace LibTVRefCommonPortable.Utils
         }
 
         /// <summary>
-        /// A method displays a pop up  message </summary>
+        /// A method displays a pop up  message
+        /// </summary>
         /// <param name="message"> A list of command line arguments.</param>
         public static void Popup(string message)
         {

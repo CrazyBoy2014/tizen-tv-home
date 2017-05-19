@@ -31,7 +31,12 @@ namespace TVHome.Views
     public partial class MainPanel : Panel
     {
         public delegate void SelectEventHandler(HomeMenuItem item);
+
+        /// <summary>
+        /// A EventHandler for Item selected event
+        /// </summary>
         public SelectEventHandler OnItemSelectedHandler;
+
         /// <summary>
         /// MainPanel icon's transition height value when it focused.
         /// </summary>
@@ -95,6 +100,11 @@ namespace TVHome.Views
             button.FindByName<Button>("ButtonFocusArea").Focus();
         }
 
+        /// <summary>
+        /// A method for getting focusable element of Panel Button
+        /// </summary>
+        /// <param name="index">A index of panel button to get</param>
+        /// <returns>A Button element of Panel Button</returns>
         public Button GetButtonToFocusing(int index)
         {
             var button = PanelButtonGrid.Children[index];
@@ -134,20 +144,23 @@ namespace TVHome.Views
             await this.ScaleTo(1, 0);
         }
 
-        public void SetButtonFocus(int idx)
+        /// <summary>
+        /// A method for setting focus to Panel Button
+        /// </summary>
+        /// <param name="index">A index of Panel Button to set focus</param>
+        public void SetButtonFocus(int index)
         {
-            var button = PanelButtonGrid.Children[idx];
+            var button = PanelButtonGrid.Children[index];
             button.FindByName<Button>("ButtonFocusArea").Focus();
         }
 
+
         public override void MenuKeyPressed()
         {
-
         }
 
         public override void ForceHidePanel()
         {
-            throw new NotImplementedException();
         }
     }
 }

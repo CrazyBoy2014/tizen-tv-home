@@ -21,15 +21,27 @@ using LibTVRefCommonPortable.Utils;
 
 namespace LibTVRefCommonTizen.Ports
 {
+    /// <summary>
+    /// Handles the MediaContent APIs
+    /// </summary>
     public class MediaContentPort : IMediaContentAPIs
     {
+        /// <summary>
+        /// The constructor of this class
+        /// Connects content database
+        /// </summary>
         public MediaContentPort()
         {
             DbgPort.D("MediaContentPort");
             ContentDatabase.Connect();
         }
 
-        public IEnumerable<RecentlyPlayedMedia> GetRecentlyPladyedMedia(int limitation)
+        /// <summary>
+        /// A method for getting recently played media content list
+        /// </summary>
+        /// <param name="limitation">Maximum count of list</param>
+        /// <returns>The recently played media content list</returns>
+        public IEnumerable<RecentlyPlayedMedia> GetRecentlyPlayedMedia(int limitation)
         {
             var recentlyPlayedVideos = new List<RecentlyPlayedMedia>();
             var contentFilter = new ContentFilter();

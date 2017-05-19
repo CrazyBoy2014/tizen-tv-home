@@ -41,16 +41,25 @@ namespace LibTVRefCommonPortable.Utils
     /// </summary>
     public interface IFileSystemAPIs
     {
+        /// <summary>
+        /// A directory path which should be used for app data storing.
+        /// </summary>
         string AppDataStorage
         {
             get;
         }
 
+        /// <summary>
+        /// A directory path which should be used for app resource storing.
+        /// </summary>
         string AppResourceStorage
         {
             get;
         }
 
+        /// <summary>
+        /// A directory path which should be used for sharing between apps.
+        /// </summary>
         string PlatformShareStorage
         {
             get;

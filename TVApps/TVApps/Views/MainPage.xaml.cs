@@ -36,11 +36,6 @@ namespace TVApps.Views
     /// </summary>
     public partial class MainPage : ContentPage
     {
-        private DropdownList sortList;
-        private Button doneButton;
-        private Button cancelButton;
-        private bool isShowOptions = false;
-
         /// <summary>
         /// SubPanel icon's transition height value when it focused.
         /// </summary>
@@ -116,6 +111,9 @@ namespace TVApps.Views
             set { SetValue(DeletePopupCommandProperty, value); }
         }
 
+        /// <summary>
+        /// A method for animation when application is terminated
+        /// </summary>
         private void PlayHideAnimation()
         {
             var animation = new Animation();
@@ -135,7 +133,6 @@ namespace TVApps.Views
 
             animation.Commit(this, "QuitAnimation", 16, 834, null, (v, s) => AppControlUtils.SelfTerminate());
         }
-
 
         /// <summary>
         /// A constructor
@@ -185,6 +182,10 @@ namespace TVApps.Views
             });
         }
 
+        /// <summary>
+        /// A method for customizing behavior immediately prior to the Page becoming visible
+        /// Sets focus chain and Moves focus to first App icon
+        /// </summary>
         protected override async void OnAppearing()
         {
             base.OnAppearing();
@@ -200,6 +201,9 @@ namespace TVApps.Views
             MakeFocusChaining();
         }
 
+        /// <summary>
+        /// A method for setting focus chain in list
+        /// </summary>>
         private void MakeFocusChaining()
         {
             List<View> upperList = AppList.GetAppsUpperList().ToList();
@@ -276,16 +280,24 @@ namespace TVApps.Views
             SetFocusChainingWithCurrentStatus(CurrentStatus);
         }
 
+        /// <summary>
+        /// Sets focus chain between two items
+        /// </summary>
+        /// <param name="left">A left App icon</param>
+        /// <param name="right">A right App icon</param>
         private void SetFocusChainingLeftAndRight(Button left, Button right)
         {
             left?.On<Tizen>()?.SetNextFocusRightView(right);
             right?.On<Tizen>()?.SetNextFocusLeftView(left);
         }
 
+        /// <summary>
+        /// A method for setting focus chain list with FooterNormalStatus
+        /// </summary>
         private void SetFocusChainingUpAndDownForDefaultMode()
         {
             List<View> lowerList = AppList.GetAppsLowerList().ToList();
-            sortList = FooterNormal.GetSortDropdownList();
+            DropdownList sortList = FooterNormal.GetSortDropdownList();
 
             foreach (var item in lowerList)
             {
@@ -294,10 +306,13 @@ namespace TVApps.Views
             }
         }
 
+        /// <summary>
+        /// A method for setting focus chain list with FooterDeleteStatus
+        /// </summary>
         private void SetFocusChainingUpAndDownForDeleteMode()
         {
             List<View> lowerList = AppList.GetAppsLowerList().ToList();
-            cancelButton = FooterDelete.GetCancelButton();
+            Button cancelButton = FooterDelete.GetCancelButton();
 
             foreach (var item in lowerList)
             {
@@ -313,10 +328,13 @@ namespace TVApps.Views
             cancelButton?.On<Tizen>()?.SetNextFocusLeftView(cancelButton);
         }
 
+        /// <summary>
+        /// A method for setting focus chain list with FooterPinStatus
+        /// </summary>
         private void SetFocusChainingUpAndDownForPinMode()
         {
             List<View> lowerList = AppList.GetAppsLowerList().ToList();
-            doneButton = FooterPin.GetDoneButton();
+            Button doneButton = FooterPin.GetDoneButton();
 
             foreach (var item in lowerList)
             {
@@ -332,6 +350,10 @@ namespace TVApps.Views
             doneButton?.On<Tizen>()?.SetNextFocusLeftView(doneButton);
         }
 
+        /// <summary>
+        /// A method for changing focus chain list by Status
+        /// </summary>
+        /// <param name="status">The TVApps Application status</param>
         private void SetFocusChainingWithCurrentStatus(AppsStatus status)
         {
             switch (status)
@@ -363,15 +385,7 @@ namespace TVApps.Views
                     FooterPin.additionalInfo.IsVisible = false;
                     FooterDelete.IsVisible = false;
                     BackKeyInfo.Text = "Quit";
-                    if (isShowOptions)
-                    {
-                        isShowOptions = false;
-                    }
-                    else
-                    {
-                        AppList.InitializeFocus();
-                    }
-
+                    AppList.InitializeFocus();
                     break;
                 case AppsStatus.Pin:
                     FooterNormal.IsVisible = false;

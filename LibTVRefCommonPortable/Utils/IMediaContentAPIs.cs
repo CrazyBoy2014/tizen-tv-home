@@ -20,17 +20,47 @@ using System.Collections.Generic;
 
 namespace LibTVRefCommonPortable.Utils
 {
+    /// <summary>
+    /// A information of recently played media content
+    /// </summary>
     public struct RecentlyPlayedMedia
     {
+        /// <summary>
+        /// A id of media content
+        /// </summary>
         public string MediaId;
+
+        /// <summary>
+        /// A path of media content thumbnail
+        /// </summary>
         public string ThumbnailPath;
+
+        /// <summary>
+        /// A path of media content
+        /// </summary>
         public string FilePath;
+
+        /// <summary>
+        /// A title of media content
+        /// </summary>
         public string DisplayName;
+
+        /// <summary>
+        /// Last played time of media content
+        /// </summary>
         public DateTime PlayedAt;
     }
 
+    /// <summary>
+    /// A interface for getting recently played media contents.
+    /// </summary>
     public interface IMediaContentAPIs
     {
-        IEnumerable<RecentlyPlayedMedia> GetRecentlyPladyedMedia(int limitation);
+        /// <summary>
+        /// A method for getting recently played media content list
+        /// </summary>
+        /// <param name="limitation">Maximum count of list</param>
+        /// <returns>The recently played media content list</returns>
+        IEnumerable<RecentlyPlayedMedia> GetRecentlyPlayedMedia(int limitation);
     }
 }

@@ -152,6 +152,10 @@ namespace TVHome.Controls
         {
         }
 
+        /// <summary>
+        /// A method for changing context popup mode
+        /// </summary>
+        /// <param name="showOptions">Options for change context popup mode</param>
         public override void ChangeShowOptionsMode(bool showOptions)
         {
         }

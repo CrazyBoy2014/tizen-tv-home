@@ -101,6 +101,9 @@ namespace TVApps.Controls
             }
         }
 
+        /// <summary>
+        /// A command will be executed if focus chain is changed
+        /// </summary>
         public ICommand OnChangeFocusChainingCommand { get; set; }
 
         /// <summary>
@@ -139,11 +142,19 @@ namespace TVApps.Controls
             }
         }
 
+        /// <summary>
+        /// A method for getting upper app list
+        /// </summary>
+        /// <returns>A list of views in upper side</returns>
         public IList<View> GetAppsUpperList()
         {
             return AppUpperList.Children;
         }
 
+        /// <summary>
+        /// A method for getting lower app list
+        /// </summary>
+        /// <returns>A list of views in lower side</returns>
         public IList<View> GetAppsLowerList()
         {
             return AppLowerList.Children;

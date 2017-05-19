@@ -22,6 +22,9 @@ using Xamarin.Forms.Platform.Tizen.Native;
 
 namespace LibTVRefCommonTizen.Ports
 {
+    /// <summary>
+    /// Handles the SystemSettings APIs
+    /// </summary>
     public class SystemSettingsPort : ISystemSettings
     {
         public static readonly int ErrorNone = 0;
@@ -33,7 +36,11 @@ namespace LibTVRefCommonTizen.Ports
             internal static extern int SystemInfoGetPlatformString(string key, out string value);
         }
 
-
+        /// <summary>
+        /// A method for getting system model name.
+        /// </summary>
+        /// <param name="modelName">The system model name</param>
+        /// <returns>The result whether getting the modelName is done</returns>
         public bool GetSystemModelName(out string modelName)
         {
             if (SystemInfo.SystemInfoGetPlatformString(KeyModelName, out modelName) != ErrorNone)

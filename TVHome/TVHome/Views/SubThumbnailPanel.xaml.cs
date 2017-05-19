@@ -71,6 +71,9 @@ namespace TVHome.Views
             ButtonList = new List<PanelButton>();
         }
 
+        /// <summary>
+        ///
+        /// </summary>
         public override void MenuKeyPressed()
         {
             if (isFocused)
@@ -155,6 +158,9 @@ namespace TVHome.Views
             }
         }
 
+        /// <summary>
+        /// A method for scrolling to right
+        /// </summary>
         private async void ScrollToRight()
         {
             double distance = SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) + SizeUtils.GetWidthSize(320);
@@ -162,6 +168,9 @@ namespace TVHome.Views
             await PanelScrollView.ScrollToAsync(distance, 0, true);
         }
 
+        /// <summary>
+        /// A method for scrolling to left
+        /// </summary>
         private async void ScrollToLeft()
         {
             double distance = SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) - SizeUtils.GetWidthSize(320);
@@ -169,6 +178,10 @@ namespace TVHome.Views
             await PanelScrollView.ScrollToAsync(distance, 0, true);
         }
 
+        /// <summary>
+        /// A method for getting Panel Buttons
+        /// </summary>
+        /// <returns>A list of panel button views</returns>
         public IList<View> GetSubPanelButtons()
         {
             return PanelButtonStack.Children;
@@ -252,6 +265,9 @@ namespace TVHome.Views
 #pragma warning restore CS4014
         }
 
+        /// <summary>
+        ///  A method for handling to hide panel without animation
+        /// </summary>
         public override void ForceHidePanel()
         {
             foreach (var item in PanelButtonStack.Children)

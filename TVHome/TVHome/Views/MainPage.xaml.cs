@@ -220,6 +220,10 @@ namespace TVHome.Views
             };
         }
 
+        /// <summary>
+        /// A method for customizing behavior immediately prior to the Page becoming visible
+        /// Sets focus chain and Moves focus to Apps icon in Main Panel
+        /// </summary>
         protected override void OnAppearing()
         {
             base.OnAppearing();
@@ -235,6 +239,9 @@ namespace TVHome.Views
             PageMainPanel.InitialFocusing();
         }
 
+        /// <summary>
+        /// A method for setting focus chain in Main Panel
+        /// </summary>
         private void InitializeMainPanelButtonFocusChain()
         {
             Button recentMainPanelButton = PageMainPanel.GetButtonToFocusing(0);
@@ -247,6 +254,9 @@ namespace TVHome.Views
             settingMainPanelButton.On<Tizen>().SetNextFocusLeftView(appsMainPanelButton);
         }
 
+        /// <summary>
+        /// A method for setting focus chain in Recent Sub Panel
+        /// </summary>
         private void InitializeRecentSubPanelButtonFocusChain()
         {
             List<View> recentSubPanelButtons = new List<View>(RecentSubPanel.GetSubPanelButtons());
@@ -271,6 +281,9 @@ namespace TVHome.Views
             }
         }
 
+        /// <summary>
+        /// A method for setting focus chain in Apps Sub Panel
+        /// </summary>
         private void InitializeAppsSubPanelButtonFocusChain()
         {
             List<View> appsSubPanelButtons = new List<View>(AppsSubPanel.GetSubPanelButtons());
@@ -297,6 +310,9 @@ namespace TVHome.Views
             }
         }
 
+        /// <summary>
+        /// A method for setting focus chain in Settings Sub Panel
+        /// </summary>
         private void InitializeSettingsSubPanelButtonFocusChain()
         {
             List<View> settingSubPanelButtons = new List<View>(SettingsSubPanel.GetSubPanelButtons());

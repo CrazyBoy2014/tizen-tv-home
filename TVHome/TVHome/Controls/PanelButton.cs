@@ -103,6 +103,10 @@ namespace TVHome.Controls
         /// </summary>
         public abstract void ShowContextPopup();
 
-        public abstract void ChangeShowOptionsMode(bool isShowOptions);
+        /// <summary>
+        /// A method for changing context popup mode
+        /// </summary>
+        /// <param name="showOptions">Options for change context popup mode</param>
+        public abstract void ChangeShowOptionsMode(bool showOptions);
     }
 }

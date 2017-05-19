@@ -219,6 +219,9 @@ namespace TVHome.Views
             }
         }
 
+        /// <summary>
+        /// A method for scrolling to right
+        /// </summary>
         private async void ScrollToRight()
         {
             double distance = SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) + SizeUtils.GetWidthSize(216);
@@ -226,6 +229,9 @@ namespace TVHome.Views
             await PanelScrollView.ScrollToAsync(distance, 0, true);
         }
 
+        /// <summary>
+        /// A method for scrolling to left
+        /// </summary>
         private async void ScrollToLeft()
         {
             double distance = SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) - SizeUtils.GetWidthSize(216);
@@ -458,6 +464,9 @@ namespace TVHome.Views
             ButtonViewList[prevIndex] = originItemView;
         }
 
+        /// <summary>
+        ///  A method for handling to hide panel without animation
+        /// </summary>
         public override void ForceHidePanel()
         {
             foreach (var item in PanelButtonStack.Children)

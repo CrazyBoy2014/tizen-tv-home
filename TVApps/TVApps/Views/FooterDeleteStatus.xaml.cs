@@ -29,6 +29,15 @@ namespace TVApps.Views
         private Button CancelButton;
 
         /// <summary>
+        /// Gets Cancel Button
+        /// </summary>
+        /// <returns>Returns Cancel Button</returns>
+        public Button GetCancelButton()
+        {
+            return CancelButton;
+        }
+
+        /// <summary>
         /// A constructor
         /// </summary>
         public FooterDeleteStatus()
@@ -48,11 +57,6 @@ namespace TVApps.Views
                 widthConstraint: Constraint.Constant(SizeUtils.GetWidthSize(300)),
                 yConstraint: Constraint.Constant(SizeUtils.GetHeightSize(662)),
                 xConstraint: Constraint.Constant(SizeUtils.GetWidthSize(96 + 1130 + 300 + 2)));
-        }
-
-        public Button GetCancelButton()
-        {
-            return CancelButton;
         }
     }
 }

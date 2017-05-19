@@ -54,6 +54,9 @@ namespace TVApps.Views
             set { SetValue(DeleteAppCommandProperty, value); }
         }
 
+        /// <summary>
+        /// A command will be executed if the Sort DropdownList item is selected
+        /// </summary>
         public static readonly BindableProperty SortOptionIndexCommandProperty = BindableProperty.Create("SortOptionIndexCommand", typeof(Command), typeof(FooterNormalStatus), null);
         public ICommand SortOptionIndexCommand
         {
@@ -61,6 +64,9 @@ namespace TVApps.Views
             set { SetValue(SortOptionIndexCommandProperty, value); }
         }
 
+        /// <summary>
+        /// A command will be executed if the Context Popup is showed or dismissed
+        /// </summary>
         public ICommand ChangeBackKeyInfoCommand { get; set; }
 
         /// <summary>
@@ -74,11 +80,18 @@ namespace TVApps.Views
             CreateOptionButton();
         }
 
+        /// <summary>
+        /// Gets Sort DropdownList
+        /// </summary>
+        /// <returns>Returns Sort DropdownList</returns>
         public DropdownList GetSortDropdownList()
         {
             return SortButton;
         }
 
+        /// <summary>
+        /// Creates Option Button
+        /// </summary>
         private void CreateOptionButton()
         {
             OptionButton = new Button()
@@ -95,6 +108,9 @@ namespace TVApps.Views
                 xConstraint: Constraint.Constant(SizeUtils.GetWidthSize(96 + 1130 + 300 + 2)));
         }
 
+        /// <summary>
+        /// Creates Sort DropdownList
+        /// </summary>
         private void CreateSortButton()
         {
             List<string> SortList = new List<string> { "Newest", "A - Z", "Z - A" };
@@ -118,6 +134,11 @@ namespace TVApps.Views
                 xConstraint: Constraint.Constant(SizeUtils.GetWidthSize(96 + 1130)));
         }
 
+        /// <summary>
+        /// A method for handling Option Button is clicked
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occurred when OptionButton is clicked</param>
         void OnOptionsClicked(object sender, EventArgs e)
         {
             if (isPopupShowing)

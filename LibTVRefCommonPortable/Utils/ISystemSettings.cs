@@ -16,8 +16,16 @@
 
 namespace LibTVRefCommonPortable.Utils
 {
+    /// <summary>
+    /// A interface for getting system setting informations.
+    /// </summary>
     public interface ISystemSettings
     {
+        /// <summary>
+        /// A method for getting system model name.
+        /// </summary>
+        /// <param name="modelName">The system model name</param>
+        /// <returns>The result whether getting the modelName is done</returns>
         bool GetSystemModelName(out string modelName);
     }
 }

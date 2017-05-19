@@ -26,10 +26,34 @@ namespace TVApps.Views
     public partial class FooterPinStatus : RelativeLayout
     {
         private Button DoneButton;
-        private Xamarin.Forms.Label AppNameLabel;
-        private Xamarin.Forms.Label AfterLabel;
-        private static int pinnedAppCount = 0;
+        /// <summary>
+        /// Gets Done Button
+        /// </summary>
+        /// <returns>Returns Done Button object</returns>
+        public Button GetDoneButton()
+        {
+            return DoneButton;
+        }
+
+        /// <summary>
+        /// A Container for additional information labels
+        /// </summary>
         public StackLayout additionalInfo;
+
+        /// <summary>
+        /// A label for displaying pinned or unpinned application name
+        /// </summary>
+        private Xamarin.Forms.Label AppNameLabel;
+
+        /// <summary>
+        /// A label for displaying pin or unpin information
+        /// </summary>
+        private Xamarin.Forms.Label AfterLabel;
+
+        /// <summary>
+        /// Counts of pinned applications
+        /// </summary>
+        private static int pinnedAppCount = 0;
 
         /// <summary>
         /// Identifies the SumOfCheckedApp bindable property
@@ -86,6 +110,9 @@ namespace TVApps.Views
             pinnedAppCount = SumOfCheckedApp;
         }
 
+        /// <summary>
+        /// Creates Labels and Container
+        /// </summary>
         private void CreateFooterAdditionalText()
         {
             SetBinding(FooterPinStatus.PinnedAppNameProperty, new Binding("PinnedAppName"));
@@ -131,7 +158,9 @@ namespace TVApps.Views
             PropertyChanged += FooterPinStatusPropertyChanged;
         }
 
-
+        /// <summary>
+        /// Creates Done Button
+        /// </summary>
         private void CreateDoneButton()
         {
             DoneButton = new Button()
@@ -147,13 +176,13 @@ namespace TVApps.Views
                 widthConstraint: Constraint.Constant(SizeUtils.GetWidthSize(300)),
                 yConstraint: Constraint.Constant(SizeUtils.GetHeightSize(662)),
                 xConstraint: Constraint.Constant(SizeUtils.GetWidthSize(96 + 1332 + 96)));
-       }
-
-        public Button GetDoneButton()
-        {
-            return DoneButton;
         }
 
+        /// <summary>
+        /// This method is called when the properties of FooterPinStatus is changed
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occurred when Property is changed</param>
         private void FooterPinStatusPropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
             if (e.PropertyName.Equals("SumOfCheckedApp"))

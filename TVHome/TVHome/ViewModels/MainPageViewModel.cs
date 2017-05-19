@@ -57,14 +57,17 @@ namespace TVHome.ViewModels
         /// Gets or set MainList for MainPanel
         /// </summary>
         public IEnumerable<ShortcutInfo> MainList { get; set; }
+
         /// <summary>
         /// Gets or set RecentList for Recent SubPanel
         /// </summary>
         public IEnumerable<ShortcutInfo> RecentList { get; set; }
+
         /// <summary>
         /// Gets or set AppList for Apps SubPanel
         /// </summary>
         public IEnumerable<ShortcutInfo> AppList { get; set; }
+
         /// <summary>
         /// Gets or set SettingsList for Settings SubPanel
         /// </summary>
@@ -74,28 +77,47 @@ namespace TVHome.ViewModels
         /// A command for executing when MainPanel is focused.
         /// </summary>
         public Command MainPanelFocusedCommand { get; set; }
+
         /// <summary>
         /// A command for executing when SubPanel is focused.
         /// </summary>
         public Command SubPanelFocusedCommand { get; set; }
+
         /// <summary>
         /// A command for changing the status to Move status
         /// </summary>
         public Command SetMoveStatusCommand { get; set; }
+
         /// <summary>
         /// A command for changing the status to Unpin status
         /// </summary>
         public Command SetUnpinStatusCommand { get; set; }
 
+        /// <summary>
+        /// A command for moving item in sub panel
+        /// </summary>
         public Command OnMoveCommand { get; set; }
+
+        /// <summary>
+        /// A command for unpin item in sub panel
+        /// </summary>
         public Command OnUnpinCommand { get; set; }
+
+        /// <summary>
+        /// A command for delete a recent item
+        /// </summary>
         public Command OnClearCommand { get; set; }
+
+        /// <summary>
+        /// A command for delete all recent items
+        /// </summary>
         public Command OnClearAllCommand { get; set; }
 
         /// <summary>
         /// Gets or set CurrentStatus of HomeStatus
         /// </summary>
         public HomeStatus CurrentStatus { get; private set; }
+
         /// <summary>
         /// Gets or set SelectedMenuName of HomeMenuItem
         /// </summary>
@@ -135,7 +157,7 @@ namespace TVHome.ViewModels
         }
 
         /// <summary>
-        /// Sub panel's spacing size
+        /// Apps, Settings sub panel's spacing size
         /// </summary>
         public int SubPanelSpacing
         {
@@ -146,6 +168,9 @@ namespace TVHome.ViewModels
             }
         }
 
+        /// <summary>
+        /// Recent sub panel's spacing size
+        /// </summary>
         public double SubThumbPanelSpacing
         {
             get
@@ -599,11 +624,19 @@ namespace TVHome.ViewModels
             }
         }
 
+        /// <summary>
+        /// A method for unpin application
+        /// </summary>
+        /// <param name="appId">A application ID for unpin</param>
         private void UnpinAppShortcutInfo(string appId)
         {
             RemovePinnedApp(appId);
         }
 
+        /// <summary>
+        /// A method for updating pinned applications
+        /// </summary>
+        /// <param name="pinnedApps">A list of pinned application</param>
         private void UpdatePinnedApps(Dictionary<string, string> pinnedApps)
         {
             List<AppShortcutInfo> pinnedAppList = new List<AppShortcutInfo>();
@@ -618,6 +651,10 @@ namespace TVHome.ViewModels
             TVHomeImpl.GetInstance.AppShortcutControllerInstance.UpdatePinnedApps(pinnedAppList);
         }
 
+        /// <summary>
+        /// A method for remove pinned application
+        /// </summary>
+        /// <param name="appID">A ID of application for removing from pinned application list</param>
         private async void RemovePinnedApp(string appID)
         {
             Dictionary<string, string> PinnedApps = await TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPinnedAppsAppIDs();
@@ -629,6 +666,10 @@ namespace TVHome.ViewModels
             }
         }
 
+        /// <summary>
+        /// A method for updating reordered list
+        /// </summary>
+        /// <param name="moveList">A list of reordered views</param>
         private void MoveAppShortcutInfo(List<View> moveList)
         {
             List<AppShortcutInfo> pinnedAppList = new List<AppShortcutInfo>();

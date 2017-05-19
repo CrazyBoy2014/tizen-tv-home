@@ -87,11 +87,6 @@ namespace TVHome.Controls
         }
         */
 
-
-        private void AnimationInitialize(object sender, EventArgs e)
-        {
-        }
-
         /// <summary>
         /// Handles Button Clicked event
         /// </summary>
@@ -199,6 +194,10 @@ namespace TVHome.Controls
             isPopupShowing = true;
         }
 
+        /// <summary>
+        /// A method for changing context popup mode
+        /// </summary>
+        /// <param name="showOptions">Options for change context popup mode</param>
         public override void ChangeShowOptionsMode(bool showOptions)
         {
         }
