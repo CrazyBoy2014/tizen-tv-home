@@ -13,6 +13,7 @@
                     RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0}">
 
         <StackLayout x:Name="AppUpperList"
+                     IsVisible="False"
                      RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.541}"
                      RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0}"
                      RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0}"
@@ -20,11 +21,23 @@
                      HorizontalOptions="Start"/>
 
         <StackLayout x:Name="AppLowerList"
+                     IsVisible="False"
                      RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.541}"
                      RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.459}"
                      RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0}"
                      Orientation="Horizontal"
                      HorizontalOptions="Start"/>
+        <StackLayout x:Name="NoContentsView"
+                     IsVisible="True"
+                     RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
+                     HorizontalOptions="Center"
+                     Orientation="Vertical" >
+            <Image Source="img_apps_no_contents.png"/>
+            <Label x:Name="LabelNoContents"
+                   Text="No content"
+                   TextColor="#33FFFFFF"
+                   FontFamily="BreezeSans"/>
+        </StackLayout>
 
     </RelativeLayout>
 </ScrollView>

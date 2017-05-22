@@ -122,7 +122,8 @@ namespace TVApps.Views
             {
                 Orientation = StackOrientation.Horizontal,
                 Spacing = SizeUtils.GetWidthSize(8),
-                HorizontalOptions = LayoutOptions.Start
+                HorizontalOptions = LayoutOptions.Start,
+                Opacity = 0.0
             };
 
             this.Children.Add(additionalInfo,
@@ -203,10 +204,13 @@ namespace TVApps.Views
                     pinnedAppCount = SumOfCheckedApp;
                     return;
                 }
-
+                additionalInfo.Opacity = 0;
                 additionalInfo.Children.Add(AppNameLabel);
                 additionalInfo.Children.Add(AfterLabel);
                 additionalInfo.IsVisible = true;
+                var animation = new Animation();
+
+                additionalInfo.FadeTo(1, 334);
                 pinnedAppCount = SumOfCheckedApp;
             }
         }

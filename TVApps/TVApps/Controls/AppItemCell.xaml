@@ -18,8 +18,7 @@
     <Image x:Name="DimImage"
            VerticalOptions="Start"
            Source="img_apps_list_dimmed_75.png"
-           Opacity="0"
-           Scale="0" />
+           Opacity="0"/>
     <Image x:Name="StrokeImage"
            VerticalOptions="Start"
            Source="img_apps_list_stroke.png"
@@ -43,13 +42,13 @@
             <Image x:Name="PinnedIcon"
                    Grid.Row="1"
                    Grid.Column="1"
-                   Source="ic_apps_launcher_checkmark.png"
+                   Source="ic_apps_pinmark.png"
                    Opacity="0"/>
             <Label x:Name="ButtonTitle"
                    Grid.Row="0"
                    Grid.RowSpan="3"
                    Grid.Column="2"
-                   Opacity="1"
+                   Opacity="0.6"
                    TextColor="White"
                    LineBreakMode="TailTruncation"
                    HorizontalTextAlignment="Center"

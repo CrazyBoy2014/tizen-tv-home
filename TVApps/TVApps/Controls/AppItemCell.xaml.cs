@@ -185,6 +185,7 @@ namespace TVApps.Controls
 
             ButtonTitle.PropertyChanged += ButtonTitlePropertyChanged;
             PropertyChanged += AppItemCellPropertyChanged;
+            ButtonTitle.On<Tizen>().SetFontWeight(FontWeight.Normal);
 
         }
 
@@ -245,23 +246,35 @@ namespace TVApps.Controls
                         var translationY = height300 - height16 * v;
                         ButtonImage.Scale = scale;
                         TextArea.TranslationY = translationY;
+                        if (!IsChecked)
+                        {
+                            var imgOpacity = 0.99 - 0.99 * v;
+                            StrokeImage.Opacity = imgOpacity;
+                            DimImage.Opacity = imgOpacity;
+                            StrokeImage.Scale = scale;
+                            DimImage.Scale = scale;
+                        }
                     },
-                    length: 150,
+                    length: 167,
                     finished: (a, b) =>
                     {
-                        ButtonImage.ScaleTo(1.195, 150);
-                        TextArea.TranslateTo(0.0, height300, 150);
-                        StrokeImage.FadeTo((IsChecked) ? 0.99 : 0.0, 150);
-                        DimImage.FadeTo((IsChecked) ? 0.99 : 0.0, 150);
-                        StrokeImage.ScaleTo((IsChecked) ? 1.195 : 0.0, 300);
-                        DimImage.ScaleTo((IsChecked) ? 1.195 : 0.0, 300);
+                        if (IsChecked) {
+                            StrokeImage.FadeTo(0.99, 167);
+                            DimImage.FadeTo(0.99, 167);
+                            StrokeImage.ScaleTo(1.195, 167);
+                            DimImage.ScaleTo(1.195, 167);
+                        }
+                        ButtonImage.ScaleTo(1.195, 167);
+                        TextArea.TranslateTo(0.0, height300, 167);
                     });
+
+
                 }
                 else
                 {
                     StrokeImage.FadeTo((IsChecked) ? 0.99 : 0.0, 300);
                     DimImage.FadeTo((IsChecked) ? 0.99 : 0.0, 300);
-                    DimImage.ScaleTo((IsChecked) ? 1.195 : 0.0, 300);
+                    DimImage.ScaleTo((IsChecked) ? 1.195 : 1.0, 300);
                     TextArea.TranslateTo(0.0, height284, 300);
                 }
 
@@ -410,8 +423,8 @@ namespace TVApps.Controls
             OnPropertyChanged("IsFocused");
 
             OnFocusedCommand?.Execute("");
-            ButtonTitle.On<Tizen>().SetFontWeight(FontWeight.Medium);
 
+            ButtonTitle.FadeTo(1.0, 167);
             if (IsChecked)
             {
                 DimImage.ScaleTo(1.195, 167);
@@ -433,7 +446,7 @@ namespace TVApps.Controls
         {
             IsItemFocused = false;
             OnPropertyChanged("IsFocused");
-            ButtonTitle.On<Tizen>().SetFontWeight(FontWeight.Normal);
+            ButtonTitle.FadeTo(0.6, 167);
 
             if (!IsShowOptions)
             {

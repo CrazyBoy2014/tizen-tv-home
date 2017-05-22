@@ -125,6 +125,10 @@ namespace TVApps.Controls
             AppLowerList.Padding = padding;
             AppLowerList.Spacing = spacing;
 
+            NoContentsView.Padding = new Thickness(0.0, SizeUtils.GetHeightSize(242), 0.0, 0.0);
+            LabelNoContents.Margin = new Thickness(0.0, SizeUtils.GetHeightSize(28), 0.0, 0.0);
+            LabelNoContents.FontSize = SizeUtils.GetFontSize(28);
+
             AppCount = 0;
             PropertyChanged += AppListViewPropertyChanged;
         }
@@ -199,6 +203,18 @@ namespace TVApps.Controls
                 AppCount = AppCount + 1;
             }
 
+            if (AppCount > 0)
+            {
+                AppUpperList.IsVisible = true;
+                AppLowerList.IsVisible = true;
+                NoContentsView.IsVisible = false;
+            }
+            else
+            {
+                AppUpperList.IsVisible = false;
+                AppLowerList.IsVisible = false;
+                NoContentsView.IsVisible = true;
+            }
             if (OnChangeFocusChainingCommand != null)
             {
                 OnChangeFocusChainingCommand.Execute("");

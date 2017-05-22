@@ -113,7 +113,7 @@ namespace TVApps.Views
         /// </summary>
         private void CreateSortButton()
         {
-            List<string> SortList = new List<string> { "Newest", "A - Z", "Z - A" };
+            List<string> SortList = new List<string> { "NEWEST", "A - Z", "Z - A" };
 
             SortButton = new DropdownList();
             SortButton.ItemsSource = SortList;
