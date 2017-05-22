@@ -30,12 +30,12 @@ namespace LibTVRefCommonPortable.Utils
     public class TVHomeImpl : ITVHome
     {
         /// <summary>
-        /// A instance of the TVHomeImpl
+        /// An instance of the TVHomeImpl
         /// </summary>
         private static readonly TVHomeImpl instance = new TVHomeImpl();
 
         /// <summary>
-        /// A instance of the TVHomeImpl
+        /// An instance of the TVHomeImpl
         /// </summary>
         public static ITVHome GetInstance
         {
@@ -55,7 +55,7 @@ namespace LibTVRefCommonPortable.Utils
         }
 
         /// <summary>
-        /// A instance of the AppShortcutController
+        /// An instance of the AppShortcutController
         /// </summary>
         private static readonly AppShortcutController appShortcutController = new AppShortcutController();
         public AppShortcutController AppShortcutControllerInstance
@@ -67,7 +67,7 @@ namespace LibTVRefCommonPortable.Utils
         }
 
         /// <summary>
-        /// A instance of the RecentShortcutController
+        /// An instance of the RecentShortcutController
         /// </summary>
         private static readonly RecentShortcutController recentShortcutController = new RecentShortcutController();
         public RecentShortcutController RecentShortcutControllerInstance

@@ -66,8 +66,14 @@ namespace TVHome.Controls
         /// </summary>
         public ICommand OnClearAllCommand { get; set; }
 
+        /// <summary>
+        /// A Command changes Panel Button to default mode.
+        /// </summary>
         public ICommand OnDefaultModeCommand { get; set; }
 
+        /// <summary>
+        /// A Command will be executed the option menus are showed.
+        /// </summary>
         public ICommand OnShowOptionsCommand { get; set; }
 
         /// <summary>

@@ -119,7 +119,7 @@ namespace TVHome.Views
         /// <summary>
         /// A Event Handler invoker method.
         /// </summary>
-        /// <param name="e">A event argument. But this is always EventArgs.Empty</param>
+        /// <param name="e">An event argument. But this is always EventArgs.Empty</param>
         protected virtual void OnItemSourceChanged(EventArgs e)
         {
             EventHandler handler = ItemSourceChanged;
@@ -144,11 +144,15 @@ namespace TVHome.Views
         /// A flag indicates whether the panel is focused or not
         /// </summary>
         public bool isFocused;
+
         /// <summary>
         /// A flag indicates whether the panel is move mode or not
         /// </summary>
         public bool isMoveMode;
 
+        /// <summary>
+        /// A flag indicates wheter the ContextPopup Menu is shown or not
+        /// </summary>
         public bool isShowOptions;
 
         /// <summary>

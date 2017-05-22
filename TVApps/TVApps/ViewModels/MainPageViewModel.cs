@@ -26,7 +26,7 @@ using System.Runtime.CompilerServices;
 namespace TVApps.ViewModels
 {
     /// <summary>
-    /// A enumeration for status of TV Apps
+    /// An enumeration for status of TV Apps
     /// </summary>
     public enum AppsStatus
     {
@@ -37,7 +37,7 @@ namespace TVApps.ViewModels
     };
 
     /// <summary>
-    /// A enumeration for flag how to sort
+    /// An enumeration for flag how to sort
     /// </summary>
     public enum SortingOptions
     {
@@ -52,7 +52,7 @@ namespace TVApps.ViewModels
     class MainPageViewModel : INotifyPropertyChanged, IAppsViewModel
     {
         /// <summary>
-        /// A instance of AppsHolder for getting application list
+        /// An instance of AppsHolder for getting application list
         /// </summary>
         AppsHolder appsHolder;
 
@@ -232,7 +232,7 @@ namespace TVApps.ViewModels
         public ShortcutInfo FocusedItem { get; set; }
 
         /// <summary>
-        /// A event that is occurred when property of MainPageViewModel is changed
+        /// An event that is occurred when property of MainPageViewModel is changed
         /// </summary>
         public event PropertyChangedEventHandler PropertyChanged;
 

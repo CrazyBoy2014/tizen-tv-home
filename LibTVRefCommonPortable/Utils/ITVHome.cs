@@ -19,7 +19,7 @@ using LibTVRefCommonPortable.Models;
 namespace LibTVRefCommonPortable.Utils
 {
     /// <summary>
-    /// A interface for the TVHomeImpl class
+    /// An interface for the TVHomeImpl class
     /// The Models' instances in the TVHomeImpl class,
     /// so to use the Models from other files, it should access the instance of the TVHomeImpl.
     /// To reduce dependency between the TVHome and any other file,
@@ -28,7 +28,7 @@ namespace LibTVRefCommonPortable.Utils
     public interface ITVHome
     {
         /// <summary>
-        /// A instance of the AppShortcutController
+        /// An instance of the AppShortcutController
         /// </summary>
         /// <see cref="AppShortcutController"/>
         AppShortcutController AppShortcutControllerInstance
@@ -37,7 +37,7 @@ namespace LibTVRefCommonPortable.Utils
         }
 
         /// <summary>
-        /// A instance of the RecentShortcutController
+        /// An instance of the RecentShortcutController
         /// </summary>
         /// <see cref="RecentShortcutController"/>
         RecentShortcutController RecentShortcutControllerInstance

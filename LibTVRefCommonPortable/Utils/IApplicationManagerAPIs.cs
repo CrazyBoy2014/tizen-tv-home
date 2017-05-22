@@ -36,17 +36,17 @@ namespace LibTVRefCommonPortable.Utils
         public String InstanceLabel;
 
         /// <summary>
-        /// A app ID
+        /// An app ID
         /// </summary>
         public String AppID;
 
         /// <summary>
-        /// A app label
+        /// An app label
         /// </summary>
         public String Applabel;
 
         /// <summary>
-        /// A app icon path
+        /// An app icon path
         /// </summary>
         public String IconPath;
 
@@ -67,14 +67,14 @@ namespace LibTVRefCommonPortable.Utils
     }
 
     /// <summary>
-    /// A interface for Application Manager feature
+    /// An interface for Application Manager feature
     /// </summary>
     public interface IApplicationManagerAPIs
     {
         /// <summary>
         /// A method provides installed application list.
         /// </summary>
-        /// <returns>A installed application list</returns>
+        /// <returns>An installed application list</returns>
         Task<Dictionary<string, string[]>> GetAllInstalledApplication();
 
         /// <summary>
@@ -86,8 +86,8 @@ namespace LibTVRefCommonPortable.Utils
         /// <summary>
         /// A method provides application information which is matched with the given app ID.
         /// </summary>
-        /// <param name="applicationId">A application ID</param>
-        /// <returns>A installed application information</returns>
+        /// <param name="applicationId">An application ID</param>
+        /// <returns>An installed application information</returns>
         Dictionary<string, string> GetInstalledApplication(string applicationId);
 
         /// <summary>
@@ -98,7 +98,7 @@ namespace LibTVRefCommonPortable.Utils
         /// <summary>
         /// A method for removing the specified recent application
         /// </summary>
-        /// <param name="appId">A application ID</param>
+        /// <param name="appId">An application ID</param>
         void DeleteRecentApplication(string appId);
 
         /// <summary>

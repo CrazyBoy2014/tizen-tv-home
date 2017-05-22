@@ -32,7 +32,7 @@ namespace TVApps.TizenTV.Renderer
         /// <summary>
         /// Updates border when Element is changed
         /// </summary>
-        /// <param name="args">A image element changed event's argument </param>
+        /// <param name="args">An image element changed event's argument </param>
         protected override void OnElementChanged(ElementChangedEventArgs<Xamarin.Forms.Image> args)
         {
             base.OnElementChanged(args);
@@ -43,7 +43,7 @@ namespace TVApps.TizenTV.Renderer
         /// Updates border when ElementProperty is changed
         /// </summary>
         /// <param name="sender">The source of the event</param>
-        /// <param name="args">A image element property changed event's argument </param>
+        /// <param name="args">An image element property changed event's argument </param>
         protected override void OnElementPropertyChanged(object sender, PropertyChangedEventArgs args)
         {
             if ((args.PropertyName == NinePatchImage.BorderBottomProperty.PropertyName)

@@ -17,7 +17,7 @@
 namespace LibTVRefCommonPortable.Utils
 {
     /// <summary>
-    /// A interface for the Window management.
+    /// An interface for the Window management.
     /// </summary>
     public interface IWindowAPIs
     {

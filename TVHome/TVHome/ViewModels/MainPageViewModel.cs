@@ -129,7 +129,7 @@ namespace TVHome.ViewModels
         public bool IsShowNoRecentContents { get; set; }
 
         /// <summary>
-        /// A event that is occurred when property of MainPageViewModel is changed
+        /// An event that is occurred when property of MainPageViewModel is changed
         /// </summary>
         public event PropertyChangedEventHandler PropertyChanged;
 
@@ -500,7 +500,7 @@ namespace TVHome.ViewModels
         /// <summary>
         /// Removes specified recent application and updates the list to Recent SubPanel
         /// </summary>
-        /// <param name="appId">A application ID</param>
+        /// <param name="appId">An application ID</param>
         private void RemoveRecentApplication(string appId)
         {
             TVHomeImpl.GetInstance.RecentShortcutControllerInstance.Remove(appId);
@@ -627,7 +627,7 @@ namespace TVHome.ViewModels
         /// <summary>
         /// A method for unpin application
         /// </summary>
-        /// <param name="appId">A application ID for unpin</param>
+        /// <param name="appId">An application ID for unpin</param>
         private void UnpinAppShortcutInfo(string appId)
         {
             RemovePinnedApp(appId);
@@ -654,7 +654,7 @@ namespace TVHome.ViewModels
         /// <summary>
         /// A method for remove pinned application
         /// </summary>
-        /// <param name="appID">A ID of application for removing from pinned application list</param>
+        /// <param name="appID">An ID of application for removing from pinned application list</param>
         private async void RemovePinnedApp(string appID)
         {
             Dictionary<string, string> PinnedApps = await TVHomeImpl.GetInstance.AppShortcutControllerInstance.GetPinnedAppsAppIDs();

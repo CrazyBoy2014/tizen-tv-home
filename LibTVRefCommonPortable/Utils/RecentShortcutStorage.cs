@@ -70,7 +70,7 @@ namespace LibTVRefCommonPortable.Utils
         /// <summary>
         /// A method deletes a Recent Shortcut.
         /// </summary>
-        /// <param name="appId">A application ID</param>
+        /// <param name="appId">An application ID</param>
         public static void Delete(string appId)
         {
             IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();

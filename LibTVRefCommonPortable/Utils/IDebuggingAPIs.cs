@@ -19,11 +19,11 @@ using System;
 namespace LibTVRefCommonPortable.Utils
 {
     /// <summary>
-    /// A interface contains debugging methods which are using platform subsystems.
+    /// An interface contains debugging methods which are using platform subsystems.
     /// </summary>
     /// <remarks>
     /// Implementing this class should be occurred in platform project.
-    /// Also the implementation should be registered to the DependencyService in a app initialization.
+    /// Also the implementation should be registered to the DependencyService in an app initialization.
     /// Please refer to Xamarin Dependency Service
     /// https://developer.xamarin.com/guides/xamarin-forms/dependency-service/introduction/
     /// </remarks>
@@ -35,8 +35,8 @@ namespace LibTVRefCommonPortable.Utils
         void Popup(string message);
 
         /// <summary>
-        /// A method displays a error log. </summary>
-        /// <param name="message"> A error message.</param>
+        /// A method displays an error log. </summary>
+        /// <param name="message"> An error message.</param>
         /// <param name="file"> A file name.</param>
         /// <param name="func"> A function name.</param>
         /// <param name="line"> A line number.</param>

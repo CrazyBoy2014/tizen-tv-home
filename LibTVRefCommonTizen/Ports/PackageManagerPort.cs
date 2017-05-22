@@ -28,7 +28,7 @@ namespace LibTVRefCommonTizen.Ports
     public class PackageManagerPort : IPackageManager
     {
         /// <summary>
-        /// A interface for platform notification
+        /// An interface for platform notification
         /// </summary>
         private static IPlatformNotification Notification
         {

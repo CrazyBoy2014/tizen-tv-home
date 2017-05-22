@@ -17,12 +17,12 @@
 namespace LibTVRefCommonPortable.DataModels
 {
     /// <summary>
-    /// A interface defines behaviors that will be exported by inherited classes.
+    /// An interface defines behaviors that will be exported by inherited classes.
     /// </summary>
     public interface IAction
     {
         /// <summary>
-        /// A method execute a action.
+        /// A method execute an action.
         /// </summary>
         /// <returns>A next statue of a Shortcut.</returns>
         string Execute();

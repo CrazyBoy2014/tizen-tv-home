@@ -42,12 +42,12 @@ namespace LibTVRefCommonPortable.Utils
         private static IFileSystemWatcherAPIs fileSystemWatcher = DependencyService.Get<IFileSystemWatcherAPIs>();
 
         /// <summary>
-        /// A instance of AppShortcutStorage.
+        /// An instance of AppShortcutStorage.
         /// </summary>
         private static AppShortcutStorage instance = new AppShortcutStorage();
 
         /// <summary>
-        /// A instance of AppShortcutStorage.
+        /// An instance of AppShortcutStorage.
         /// </summary>
         public static AppShortcutStorage Instance
         {
@@ -59,7 +59,7 @@ namespace LibTVRefCommonPortable.Utils
         /// </summary>
         private AppShortcutStorage()
         {
-            // TODO : Make this working properly, a accessing below directory is not permitted.
+            // TODO : Make this working properly, an accessing below directory is not permitted.
             //return DependencyService.Get<IFileSystemAPIs>()?.AppDataStorage + "pinned_apps_info.xml";
             StoragePath = DependencyService.Get<IFileSystemAPIs>()?.PlatformShareStorage + "pinned_apps_info.xml";
 
@@ -67,9 +67,9 @@ namespace LibTVRefCommonPortable.Utils
         }
 
         /// <summary>
-        /// A method provides a App Shortcut list.
+        /// A method provides an app Shortcut list.
         /// </summary>
-        /// <returns>A App Shortcut list.</returns>
+        /// <returns>An app Shortcut list.</returns>
         public static async Task<IEnumerable<AppShortcutInfo>> Read()
         {
             IFileSystemAPIs fileSystem = DependencyService.Get<IFileSystemAPIs>();
@@ -113,7 +113,7 @@ namespace LibTVRefCommonPortable.Utils
         /// <summary>
         /// A method updates App Shortcuts of the storage
         /// </summary>
-        /// <param name="pinnedAppInfo">A App Shortcuts that pinned by a user.</param>
+        /// <param name="pinnedAppInfo">An app Shortcuts that pinned by a user.</param>
         /// <returns>A status of storage update.</returns>
         public static bool Write(IEnumerable<AppShortcutInfo> pinnedAppInfo)
         {
@@ -133,9 +133,9 @@ namespace LibTVRefCommonPortable.Utils
         }
 
         /// <summary>
-        /// A method sets a event listener for the storage watcher
+        /// A method sets an event listener for the storage watcher
         /// </summary>
-        /// <param name="eventListener">A event handler for the storage event </param>
+        /// <param name="eventListener">An event handler for the storage event </param>
         public void AddStorageChangedListener(EventHandler<EventArgs> eventListener)
         {
             fileSystemWatcher.CustomChanged += eventListener;

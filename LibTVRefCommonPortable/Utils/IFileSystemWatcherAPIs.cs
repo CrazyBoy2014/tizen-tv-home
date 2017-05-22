@@ -19,7 +19,7 @@ using System;
 namespace LibTVRefCommonPortable.Utils
 {
     /// <summary>
-    /// A interface for the file system watcher.
+    /// An interface for the file system watcher.
     /// </summary>
     public interface IFileSystemWatcherAPIs
     {

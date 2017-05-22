@@ -31,7 +31,7 @@ namespace LibTVRefCommonPortable.Utils
         private static IDebuggingAPIs ism;
 
         /// <summary>
-        /// A instance of DebuggingUtils
+        /// An instance of DebuggingUtils
         /// </summary>
         private static readonly DebuggingUtils instance = new DebuggingUtils();
 
@@ -49,9 +49,9 @@ namespace LibTVRefCommonPortable.Utils
         private class DefaultSM : IDebuggingAPIs
         {
             /// <summary>
-            /// A method displays a error log.
+            /// A method displays an error log.
             /// </summary>
-            /// <param name="message"> A error message.</param>
+            /// <param name="message"> An error message.</param>
             /// <param name="file"> A file name.</param>
             /// <param name="func"> A function name.</param>
             /// <param name="line"> A line number.</param>
@@ -107,7 +107,7 @@ namespace LibTVRefCommonPortable.Utils
         }
 
         /// <summary>
-        /// A method displays a error message
+        /// A method displays an error message
         /// </summary>
         /// <param name="message"> A list of command line arguments.</param>
         /// <param name="file"> A file name.</param>

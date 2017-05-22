@@ -81,8 +81,8 @@ namespace CoreApp
         /// <summary>
         /// A method for handling launched application
         /// </summary>
-        /// <param name="appId">A ID of launched application</param>
-        /// <param name="instanceId">A instance ID of launched application</param>
+        /// <param name="appId">An ID of launched application</param>
+        /// <param name="instanceId">An instance ID of launched application</param>
         private void AddedCallback(string appId, string instanceId)
         {
             EventHandler<Event> handler = AddRemoveEvent;
@@ -115,8 +115,8 @@ namespace CoreApp
         /// <summary>
         /// A method for handling terminated application
         /// </summary>
-        /// <param name="appId">A ID of terminated application</param>
-        /// <param name="instanceId">A instance ID of terminated application</param>
+        /// <param name="appId">An ID of terminated application</param>
+        /// <param name="instanceId">An instance ID of terminated application</param>
         private void RemovedCallback(string appId, string instanceId)
         {
             EventHandler<Event> handler = AddRemoveEvent;
@@ -149,8 +149,8 @@ namespace CoreApp
         /// <summary>
         /// A method for handling application screen is updated
         /// </summary>
-        /// <param name="appId">A ID of application that screen is updated</param>
-        /// <param name="instanceId">A instance ID of application that screen is updated</param>
+        /// <param name="appId">An ID of application that screen is updated</param>
+        /// <param name="instanceId">An instance ID of application that screen is updated</param>
         /// <param name="Filename">A path of application screen shot</param>
         private void UpdatedCallback(string appId, string instanceId, string Filename)
         {
@@ -184,8 +184,8 @@ namespace CoreApp
         /// <summary>
         /// A method for handling screen update is skipped
         /// </summary>
-        /// <param name="appId">A ID of application that screen update is skipped</param>
-        /// <param name="instanceId">A instance ID of application that screen update is skipped</param>
+        /// <param name="appId">An ID of application that screen update is skipped</param>
+        /// <param name="instanceId">An instance ID of application that screen update is skipped</param>
         /// <param name="Filename">A path of application screen shot</param>
         /// <returns>Returns finish code</returns>
         private int SkipUpdateCallback(string appId, string instanceId, string Filename)
@@ -293,7 +293,7 @@ namespace CoreApp
         /// <summary>
         /// A method requests updating application screen shot
         /// </summary>
-        /// <param name="instanceId">A instance ID of application</param>
+        /// <param name="instanceId">An instance ID of application</param>
         public void RequestUpdate(string instanceId)
         {
             try

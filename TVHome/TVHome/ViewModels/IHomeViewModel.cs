@@ -17,7 +17,7 @@
 namespace TVHome.ViewModels
 {
     /// <summary>
-    /// A interface for TV Home MainPageViewModel
+    /// An interface for TV Home MainPageViewModel
     /// </summary>
     interface IHomeViewModel
     {

@@ -19,7 +19,7 @@ using System.Collections.Generic;
 namespace LibTVRefCommonPortable.Utils
 {
     /// <summary>
-    /// A interface for package manager subsystem.
+    /// An interface for package manager subsystem.
     /// </summary>
     public interface IPackageManager
     {
@@ -51,9 +51,9 @@ namespace LibTVRefCommonPortable.Utils
         bool UninstallPackage(string pkgID);
 
         /// <summary>
-        /// A method remove the package by using a app ID.
+        /// A method remove the package by using an app ID.
         /// </summary>
-        /// <param name="appID">A app ID</param>
+        /// <param name="appID">an app ID</param>
         /// <returns>A status of uninstall</returns>
         bool UninstallPackageByAppID(string appID);
 

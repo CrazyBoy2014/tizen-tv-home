@@ -29,7 +29,7 @@ namespace TVHome.TizenTV
     class Program : global::Xamarin.Forms.Platform.Tizen.FormsApplication
     {
         /// <summary>
-        /// A interface for the  platform notification
+        /// An interface for the  platform notification
         /// </summary>
         IPlatformNotification notification;
         /// <summary>

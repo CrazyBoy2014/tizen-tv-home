@@ -17,7 +17,7 @@
 namespace TVApps.ViewModels
 {
     /// <summary>
-    /// A interface for TV Apps MainPageViewModel feature
+    /// An interface for TV Apps MainPageViewModel feature
     /// </summary>
     interface IAppsViewModel
     {

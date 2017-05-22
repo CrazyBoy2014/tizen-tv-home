@@ -25,7 +25,7 @@ namespace LibTVRefCommonPortable.Models
 {
     /// <summary>
     /// A class provides Recent Shortcut information to the ViewModel
-    /// The Recent Shortcut can be a app which is recently used and
+    /// The Recent Shortcut can be an app which is recently used and
     /// a content which is recently consumed in the TV.
     /// </summary>
     public class RecentShortcutController

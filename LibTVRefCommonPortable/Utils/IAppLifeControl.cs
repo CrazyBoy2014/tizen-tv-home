@@ -17,7 +17,7 @@
 namespace LibTVRefCommonPortable.Utils
 {
     /// <summary>
-    /// A Interface for app life management.
+    /// An interface for app life management.
     /// </summary>
     public interface IAppLifeControl
     {

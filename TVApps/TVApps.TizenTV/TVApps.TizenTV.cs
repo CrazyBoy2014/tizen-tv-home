@@ -32,7 +32,7 @@ namespace TVApps.TizenTV
         private static Program instance;
 
         /// <summary>
-        /// A interface for the platform notification
+        /// An interface for the platform notification
         /// </summary>
         private IPlatformNotification notification;
 

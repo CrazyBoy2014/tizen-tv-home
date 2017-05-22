@@ -57,7 +57,7 @@ namespace LibTVRefCommonTizen.Ports
         }
 
         /// <summary>
-        /// Clear all recent applications
+        /// Clears all recent applications
         /// </summary>
         public void DeleteAllRecentApplication()
         {
@@ -67,7 +67,7 @@ namespace LibTVRefCommonTizen.Ports
         /// <summary>
         /// Removes the specified application with the app ID
         /// </summary>
-        /// <param name="appId">A application ID that is removed</param>
+        /// <param name="appId">An alication ID that is removed</param>
         public void DeleteRecentApplication(string appId)
         {
             IEnumerable<RecentApplicationInfo> recentApps = ApplicationManager.GetRecentApplications();

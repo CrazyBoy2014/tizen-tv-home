@@ -51,6 +51,10 @@ namespace TVHome.Views
         /// </summary>
         private int selectTransitionHeight = SizeUtils.GetHeightSize(146);
 
+        /// <summary>
+        /// A method for getting Panel Buttons
+        /// </summary>
+        /// <returns>A list of panel button views</returns>
         public IList<View> GetSubPanelButtons()
         {
             return PanelButtonStack.Children;
@@ -71,7 +75,9 @@ namespace TVHome.Views
             PropertyChanged += OnItemsSourcePropertyChanged;
         }
 
-
+        /// <summary>
+        /// A method for handling when menu key is pressed
+        /// </summary>
         public override void MenuKeyPressed()
         {
             isShowOptions = true;
@@ -93,8 +99,9 @@ namespace TVHome.Views
                 }
             }
         }
+
         /// <summary>
-        /// A event handler for handling property changed event
+        /// An event handler for handling property changed event
         /// </summary>
         /// <param name="sender">A source of event</param>
         /// <param name="e">The event that is occurred when property is changed</param>
@@ -372,7 +379,7 @@ namespace TVHome.Views
         /// <summary>
         /// A method for moving the selected item to right
         /// </summary>
-        /// <param name="index">A index of item to be moved</param>
+        /// <param name="index">An index of item to be moved</param>
         /// <param name="button">TODO : Comment this</param>
         private void MoveItemToRight(int index, PanelButton button)
         {
@@ -419,7 +426,7 @@ namespace TVHome.Views
         /// <summary>
         /// A method for moving the selected item to left
         /// </summary>
-        /// <param name="index">A index of item to be moved</param>
+        /// <param name="index">An index of item to be moved</param>
         /// <param name="button">TODO : Comment this</param>
         private void MoveItemToLeft(int index, PanelButton button)
         {

@@ -21,12 +21,12 @@ using System.Collections.Generic;
 namespace LibTVRefCommonPortable.Utils
 {
     /// <summary>
-    /// A information of recently played media content
+    /// An information of recently played media content
     /// </summary>
     public struct RecentlyPlayedMedia
     {
         /// <summary>
-        /// A id of media content
+        /// An ID of media content
         /// </summary>
         public string MediaId;
 
@@ -52,7 +52,7 @@ namespace LibTVRefCommonPortable.Utils
     }
 
     /// <summary>
-    /// A interface for getting recently played media contents.
+    /// An interface for getting recently played media contents.
     /// </summary>
     public interface IMediaContentAPIs
     {

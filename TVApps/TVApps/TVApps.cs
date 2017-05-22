@@ -35,22 +35,22 @@ namespace TVApps
     public class App : Application, IPlatformNotification
     {
         /// <summary>
-        /// A event handler for handling MenuKey event
+        /// An event handler for handling MenuKey event
         /// </summary>
         private static EventHandler<TVAppsEventArgs> MenuKeyListener;
 
         /// <summary>
-        /// A event handler for handling AppInstalled event
+        /// An event handler for handling AppInstalled event
         /// </summary>
         private static EventHandler<TVAppsEventArgs> AppInstalledListener;
 
         /// <summary>
-        /// A event handler for handling AppUninstalled event
+        /// An event handler for handling AppUninstalled event
         /// </summary>
         private static EventHandler<TVAppsEventArgs> AppUninstalledListener;
 
         /// <summary>
-        /// A event handler for handling PinApp request for TV Home
+        /// An event handler for handling PinApp request for TV Home
         /// </summary>
         private static EventHandler<TVAppsEventArgs> PinAppRequestListener;
 
@@ -148,7 +148,7 @@ namespace TVApps
         }
 
         /// <summary>
-        /// A method will be called if a app is installed.
+        /// A method will be called if an app is installed.
         /// </summary>
         /// <param name="pkgID">A package ID of newly installed.</param>
         public void OnAppInstalled(string pkgID)
@@ -161,7 +161,7 @@ namespace TVApps
         }
 
         /// <summary>
-        /// A method will be called if a app is uninstalled.
+        /// A method will be called if an app is uninstalled.
         /// </summary>
         /// <param name="pkgID">A package ID of uninstalled.</param>
         public void OnAppUninstalled(string pkgID)
@@ -183,7 +183,7 @@ namespace TVApps
         }
 
         /// <summary>
-        /// A method will be called if the app gets a app pinned notification App Control request.
+        /// A method will be called if the app gets an app pinned notification App Control request.
         /// </summary>
         /// <param name="appID">A pinned app ID</param>/// <summary>
         public void OnAppPinnedNotificationReceived(string appID)

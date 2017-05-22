@@ -52,7 +52,7 @@ namespace LibTVRefCommonPortable.DataModels
         }
 
         /// <summary>
-        /// A method which invoke a App Control to the application of the AppID
+        /// A method which invoke an App Control to the application of the AppID
         /// </summary>
         /// <returns>a next state after App Control invocation</returns>
         public string Execute()

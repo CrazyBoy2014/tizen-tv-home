@@ -20,7 +20,7 @@ using System.Collections.Generic;
 namespace LibTVRefCommonPortable.Utils
 {
     /// <summary>
-    /// A interface for App Control feature
+    /// An interface for App Control feature
     /// </summary>
     public interface IAppControl
     {
@@ -33,14 +33,14 @@ namespace LibTVRefCommonPortable.Utils
         void SendLaunchRequest(string appId, IDictionary<string, string> extraData, string fileUri);
 
         /// <summary>
-        /// A method sends a add pin request App Control to TVApps app.
+        /// A method sends add pin request App Control to TVApps app.
         /// </summary>
         void SendAddAppRequestToApps();
 
         /// <summary>
         /// A method sends a pin added notification App control to TVHome app.
         /// </summary>
-        /// <param name="addedAddID">A app ID of newly added.</param>
+        /// <param name="addedAddID">An app ID of newly added.</param>
         void SendAppAddedNotificationToHome(string addedAddID);
     }
 }

@@ -52,7 +52,7 @@ namespace TVHome.Views
         }
 
         /// <summary>
-        /// A event handler for handling property changed event
+        /// An event handler for handling property changed event
         /// </summary>
         /// <param name="sender">The source of the event</param>
         /// <param name="e">The event that is occurred when property is changed</param>
@@ -103,7 +103,7 @@ namespace TVHome.Views
         /// <summary>
         /// A method for getting focusable element of Panel Button
         /// </summary>
-        /// <param name="index">A index of panel button to get</param>
+        /// <param name="index">An index of panel button to get</param>
         /// <returns>A Button element of Panel Button</returns>
         public Button GetButtonToFocusing(int index)
         {
@@ -147,18 +147,23 @@ namespace TVHome.Views
         /// <summary>
         /// A method for setting focus to Panel Button
         /// </summary>
-        /// <param name="index">A index of Panel Button to set focus</param>
+        /// <param name="index">An index of Panel Button to set focus</param>
         public void SetButtonFocus(int index)
         {
             var button = PanelButtonGrid.Children[index];
             button.FindByName<Button>("ButtonFocusArea").Focus();
         }
 
-
+        /// <summary>
+        /// A method for handling when menu key is pressed
+        /// </summary>
         public override void MenuKeyPressed()
         {
         }
 
+        /// <summary>
+        ///  A method for handling to hide panel without animation
+        /// </summary>
         public override void ForceHidePanel()
         {
         }

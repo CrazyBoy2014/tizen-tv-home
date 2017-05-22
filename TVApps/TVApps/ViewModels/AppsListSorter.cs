@@ -29,8 +29,8 @@ namespace TVApps.ViewModels
         /// A method compares two labels of AppShortcutInfo
         /// Sorts AppShortcutInfo by label in ascending
         /// </summary>
-        /// <param name="left">A AppShortcutInfo to be compared with right</param>
-        /// <param name="right">A AppShortcutInfo to be compared with left</param>
+        /// <param name="left">An AppShortcutInfo to be compared with right</param>
+        /// <param name="right">An AppShortcutInfo to be compared with left</param>
         /// <returns>
         /// left precedes right, return lesser than 0.
         /// left follows right, return greater than 0.
@@ -45,8 +45,8 @@ namespace TVApps.ViewModels
         /// A method compares two labels of AppShortcutInfo
         /// Sorts AppShortcutInfo by label in descending
         /// </summary>
-        /// <param name="left">A AppShortcutInfo to be compared with right</param>
-        /// <param name="right">A AppShortcutInfo to be compared with left</param>
+        /// <param name="left">An AppShortcutInfo to be compared with right</param>
+        /// <param name="right">An AppShortcutInfo to be compared with left</param>
         /// <returns>
         /// If left precedes right, return greater than 0.
         /// If left follows right, return lesser than 0.
@@ -61,8 +61,8 @@ namespace TVApps.ViewModels
         /// A method compares two installed dates of AppShortcutInfo
         /// Sorts AppShortcutInfo by installed date in descending
         /// </summary>
-        /// <param name="left">A AppShortcutInfo to be compared with right</param>
-        /// <param name="right">A AppShortcutInfo to be compared with left</param>
+        /// <param name="left">An AppShortcutInfo to be compared with right</param>
+        /// <param name="right">An AppShortcutInfo to be compared with left</param>
         /// <returns>
         /// If left precedes right, return greater than 0.
         /// If left follows right, return lesser than 0.

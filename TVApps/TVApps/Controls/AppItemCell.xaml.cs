@@ -27,7 +27,7 @@ namespace TVApps.Controls
     using LibTVRefCommonPortable.DataModels;
     using Tizen = Xamarin.Forms.PlatformConfiguration.Tizen;
     /// <summary>
-    /// A enumeration for AppItemCell icon size
+    /// An enumeration for AppItemCell icon size
     /// </summary>
     public enum IconSize
     {
@@ -120,33 +120,56 @@ namespace TVApps.Controls
             set { SetValue(IsItemFocusedProperty, value); }
         }
 
+        /// <summary>
+        /// Identifies the PinCommand bindable property
+        /// </summary>
         public static readonly BindableProperty PinCommandProperty = BindableProperty.Create("PinCommand", typeof(ICommand), typeof(AppItemCell));
 
+        /// <summary>
+        /// A command will be executed if pin item in context popup is clicked
+        /// </summary>
         public ICommand PinCommand
         {
             get { return (ICommand)GetValue(PinCommandProperty); }
             set { SetValue(PinCommandProperty, value); }
         }
 
+        /// <summary>
+        /// Identifies the DeleteCommand bindable property
+        /// </summary>
         public static readonly BindableProperty DeleteCommandProperty = BindableProperty.Create("DeleteCommand", typeof(ICommand), typeof(AppItemCell));
 
+        /// <summary>
+        /// A command will be executed if delete item in context popup is clicked
+        /// </summary>
         public ICommand DeleteCommand
         {
             get { return (ICommand)GetValue(DeleteCommandProperty); }
             set { SetValue(DeleteCommandProperty, value); }
         }
 
+        /// <summary>
+        /// Identifies the ToDefaultCommand bindable property
+        /// </summary>
         public static readonly BindableProperty ToDefaultCommandProperty = BindableProperty.Create("ToDefaultCommand", typeof(ICommand), typeof(AppItemCell));
 
+        /// <summary>
+        /// A command will be executed if context popup is dismissed
+        /// </summary>
         public ICommand ToDefaultCommand
         {
             get { return (ICommand)GetValue(ToDefaultCommandProperty); }
             set { SetValue(ToDefaultCommandProperty, value); }
         }
 
-
+        /// <summary>
+        /// Identifies the AppDescription bindable property
+        /// </summary>
         public static readonly BindableProperty AppDescriptionProperty = BindableProperty.Create("AppDescription", typeof(StateDescription), typeof(AppItemCell));
 
+        /// <summary>
+        /// Gets or sets current StateDescription
+        /// </summary>
         public StateDescription AppDescription
         {
             get { return (StateDescription)GetValue(AppDescriptionProperty); }
@@ -154,24 +177,17 @@ namespace TVApps.Controls
         }
 
         private int height16 = SizeUtils.GetHeightSize(16);
-
         private int height32 = SizeUtils.GetHeightSize(32);
-
         private int height84 = SizeUtils.GetHeightSize(84);
-
         private int height100 = SizeUtils.GetHeightSize(100);
-
-        /// <summary>
-        /// 144 px height size
-        /// </summary>
         private int height144 = SizeUtils.GetHeightSize(144);
-
         private int height271 = SizeUtils.GetHeightSize(271);
-
         private int height284 = SizeUtils.GetHeightSize(284);
-
         private int height300 = SizeUtils.GetHeightSize(300);
 
+        /// <summary>
+        /// A flag indicates whether the context popup is showing or not
+        /// </summary>
         private bool isPopupShowing = false;
 
         /// <summary>
@@ -189,6 +205,9 @@ namespace TVApps.Controls
 
         }
 
+        /// <summary>
+        /// Initializes Layout width and height
+        /// </summary>
         private void InitializeSize()
         {
             int Width240 = SizeUtils.GetWidthSize(240);
@@ -258,12 +277,14 @@ namespace TVApps.Controls
                     length: 167,
                     finished: (a, b) =>
                     {
-                        if (IsChecked) {
+                        if (IsChecked)
+                        {
                             StrokeImage.FadeTo(0.99, 167);
                             DimImage.FadeTo(0.99, 167);
                             StrokeImage.ScaleTo(1.195, 167);
                             DimImage.ScaleTo(1.195, 167);
                         }
+
                         ButtonImage.ScaleTo(1.195, 167);
                         TextArea.TranslateTo(0.0, height300, 167);
                     });
@@ -323,6 +344,9 @@ namespace TVApps.Controls
             }
         }
 
+        /// <summary>
+        /// Initializes and shows context popup
+        /// </summary>
         private void ShowContextPopup()
         {
             if (isPopupShowing)

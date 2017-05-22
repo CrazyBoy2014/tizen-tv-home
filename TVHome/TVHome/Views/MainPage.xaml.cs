@@ -79,7 +79,7 @@ namespace TVHome.Views
         }
 
         /// <summary>
-        /// Uniconifies the Home screen(Maximize the Home screen)
+        /// Uniconifies the Home screen(Maximizes the Home screen)
         /// </summary>
         private async void Uniconified()
         {

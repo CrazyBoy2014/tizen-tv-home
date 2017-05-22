@@ -29,7 +29,7 @@ namespace LibTVRefCommonPortable.Models
     /// The TVHome shows the Pinned app list when the App Home Menu is pressed,
     /// by invoking AppShortcutController's API to retrieve the pinned app list.
     /// The TVApps shows the installed the Tizen UI apps in the main screen.
-    /// To provides the installed apps, the TVApps invokes a AppShortcutController's API.
+    /// To provides the installed apps, the TVApps invokes an AppShortcutController's API.
     /// </summary>
     public class AppShortcutController
     {
@@ -42,7 +42,7 @@ namespace LibTVRefCommonPortable.Models
         /// A method provides installed app list.
         /// The returned app list has only Tizen UI apps not the system app or no display apps.
         /// </summary>
-        /// <returns>A installed app list.</returns>
+        /// <returns>An installed app list.</returns>
         public async Task<IEnumerable<AppShortcutInfo>> GetInstalledApps()
         {
             List<AppShortcutInfo> appShortcutInfoList = new List<AppShortcutInfo>();
@@ -88,12 +88,12 @@ namespace LibTVRefCommonPortable.Models
         }
 
         /// <summary>
-        /// A method appends a All Apps Shortcut and a MediaHub Shortcut at first in the given App Shortcut list.
+        /// A method appends an All Apps Shortcut and a MediaHub Shortcut at first in the given App Shortcut list.
         /// Actually this method is used for making the Pinned App Shortcut panel of the TVHome
         /// </summary>
         /// <seealso cref="GetDefaultShortcuts"/>
         /// <seealso cref="GetPinnedAppsWithDefaultShortcuts"/>
-        /// <param name="returnPinnedAppsInfo">A App Shortcut list contains the additional Shortcuts.</param>
+        /// <param name="returnPinnedAppsInfo">An App Shortcut list contains the additional Shortcuts.</param>
         private void AddAllAppsAndMediaHubShortcut(ref List<ShortcutInfo> returnPinnedAppsInfo)
         {
             var allAppsShortcutInfo = new AppShortcutInfo()
@@ -166,11 +166,11 @@ namespace LibTVRefCommonPortable.Models
         }
 
         /// <summary>
-        /// A method appends a Add Pin Shortcut in the given App Shortcut list.
+        /// A method appends an Add Pin Shortcut in the given App Shortcut list.
         /// </summary>
         /// <seealso cref="GetDefaultShortcuts"/>
         /// <seealso cref="GetPinnedAppsWithDefaultShortcuts"/>
-        /// <param name="returnPinnedAppsInfo">A App Shortcut list contains the additional Shortcuts.</param>
+        /// <param name="returnPinnedAppsInfo">An App Shortcut list contains the additional Shortcuts.</param>
         private void AppendAddPinShortcut(ref List<ShortcutInfo> returnPinnedAppsInfo)
         {
             var addPinShortcutInfo = new AppShortcutInfo()
@@ -274,7 +274,7 @@ namespace LibTVRefCommonPortable.Models
         }
 
         /// <summary>
-        /// A method provides a App Shortcut list which contains default App Shortcuts
+        /// A method provides an App Shortcut list which contains default App Shortcuts
         /// such as the All Apps, the Media Hub, and the Add Pin.
         /// </summary>
         /// <returns>A default App Shortcut list.</returns>

@@ -27,8 +27,8 @@ namespace LibTVRefCommonPortable.Utils
         /// <summary>
         /// A method makes the app to be launched.
         /// </summary>
-        /// <param name="appID">A application ID of the targeted application.</param>
-        /// <param name="extraData">A extra data for App Control invoking.</param>
+        /// <param name="appID">An application ID of the targeted application.</param>
+        /// <param name="extraData">An extra data for App Control invoking.</param>
         /// <param name="fileUri">A file Uri to be opened.</param>
         public static void SendLaunchRequest(string appID, IDictionary<string, string> extraData = null, string fileUri = null)
         {
@@ -56,7 +56,7 @@ namespace LibTVRefCommonPortable.Utils
         /// <summary>
         /// A method sends a pin added notification App control to TVHome app.
         /// </summary>
-        /// <param name="addedAddID">A app ID of newly added.</param>
+        /// <param name="addedAddID">An app ID of newly added.</param>
         public static void SendAppAddedNotificationToHome(string addedAddID)
         {
             if (DependencyService.Get<IAppControl>() == null)

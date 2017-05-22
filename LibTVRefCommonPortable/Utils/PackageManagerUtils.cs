@@ -84,9 +84,9 @@ namespace LibTVRefCommonPortable.Utils
         }
 
         /// <summary>
-        /// A method remove the package by using a app ID.
+        /// A method remove the package by using an app ID.
         /// </summary>
-        /// <param name="appID">A app ID</param>
+        /// <param name="appID">An app ID</param>
         /// <returns>A status of uninstall</returns>
         public static bool UninstallPackageByAppID(string appID)
         {

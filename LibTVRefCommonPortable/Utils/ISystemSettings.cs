@@ -17,7 +17,7 @@
 namespace LibTVRefCommonPortable.Utils
 {
     /// <summary>
-    /// A interface for getting system setting informations.
+    /// An interface for getting system setting informations.
     /// </summary>
     public interface ISystemSettings
     {

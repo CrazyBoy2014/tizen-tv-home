@@ -24,7 +24,7 @@ using System.IO;
 namespace LibTVRefCommonPortable.Utils
 {
     /// <summary>
-    /// A enumeration for the file open mode.
+    /// An enumeration for the file open mode.
     /// </summary>
     public enum UtilFileMode
     {
@@ -37,7 +37,7 @@ namespace LibTVRefCommonPortable.Utils
     }
 
     /// <summary>
-    /// A interface for the file operations
+    /// An interface for the file operations
     /// </summary>
     public interface IFileSystemAPIs
     {
@@ -69,7 +69,7 @@ namespace LibTVRefCommonPortable.Utils
         /// A method opens a file on the given mode.
         /// </summary>
         /// <param name="filePath">A file path</param>
-        /// <param name="mode">A opening mode</param>
+        /// <param name="mode">An opening mode</param>
         /// <returns>A file descriptor</returns>
         Stream OpenFile(string filePath, UtilFileMode mode);
 
@@ -89,7 +89,7 @@ namespace LibTVRefCommonPortable.Utils
         /// A method checks if a file existence in the file system.
         /// </summary>
         /// <param name="filePath">A file path</param>
-        /// <returns>A existence of the file</returns>
+        /// <returns>An existence of the file</returns>
         bool IsFileExist(String filePath);
 
         /// <summary>

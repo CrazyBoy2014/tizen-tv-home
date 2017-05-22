@@ -122,7 +122,7 @@ namespace LibTVRefCommonTizen.Ports
         }
 
         /// <summary>
-        /// Displays a error log message
+        /// Displays an error log message
         /// </summary>
         /// <param name="message"> A debugging message </param>
         /// <param name="file"> A file name that debugging message is exist </param>

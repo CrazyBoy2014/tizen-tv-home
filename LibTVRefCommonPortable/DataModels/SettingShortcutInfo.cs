@@ -18,8 +18,14 @@ using System;
 
 namespace LibTVRefCommonPortable.DataModels
 {
+    /// <summary>
+    /// A Setting Shortcut information
+    /// </summary>
     public class SettingShortcutInfo : ShortcutInfo
     {
+        /// <summary>
+        /// Initialize State of a shortcut.
+        /// </summary>
         public override void UpdateState()
         {
             SetCurrentState("default");

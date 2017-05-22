@@ -27,12 +27,12 @@ namespace LibTVRefCommonPortable.DataModels
     public class AppShortcutInfo : ShortcutInfo
     {
         /// <summary>
-        /// A application ID of the App Shortcut.
+        /// An application ID of the App Shortcut.
         /// </summary>
         public string AppID { get; set; }
 
         /// <summary>
-        /// A App Shortcut status.
+        /// An App Shortcut status.
         /// </summary>
         [XmlIgnore]
         public string Status { get; set; }
@@ -179,7 +179,7 @@ namespace LibTVRefCommonPortable.DataModels
         }
 
         /// <summary>
-        /// A app installed time.
+        /// An app installed time.
         /// </summary>
         [XmlIgnore]
         public DateTime Installed { get; set; }

@@ -18,7 +18,7 @@
 namespace LibTVRefCommonPortable.Utils
 {
     /// <summary>
-    /// A interface for the platform notification.
+    /// An interface for the platform notification.
     /// </summary>
     public interface IPlatformNotification
     {
@@ -33,13 +33,13 @@ namespace LibTVRefCommonPortable.Utils
         void OnMenuKeyPressed();
 
         /// <summary>
-        /// A method will be called if a app is installed.
+        /// A method will be called if an app is installed.
         /// </summary>
         /// <param name="pkgID">A package ID of newly installed.</param>
         void OnAppInstalled(string pkgID);
 
         /// <summary>
-        /// A method will be called if a app is uninstalled.
+        /// A method will be called if an app is uninstalled.
         /// </summary>
         /// <param name="pkgID">A package ID of uninstalled.</param>
         void OnAppUninstalled(string pkgID);
@@ -50,7 +50,7 @@ namespace LibTVRefCommonPortable.Utils
         void OnPinAppRequestReceived();
 
         /// <summary>
-        /// A method will be called if the app gets a app pinned notification App Control request.
+        /// A method will be called if the app gets an app pinned notification App Control request.
         /// </summary>
         /// <param name="appID">A pinned app ID</param>
         void OnAppPinnedNotificationReceived(string appID);

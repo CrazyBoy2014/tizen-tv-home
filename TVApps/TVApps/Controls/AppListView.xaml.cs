@@ -215,6 +215,7 @@ namespace TVApps.Controls
                 AppLowerList.IsVisible = false;
                 NoContentsView.IsVisible = true;
             }
+
             if (OnChangeFocusChainingCommand != null)
             {
                 OnChangeFocusChainingCommand.Execute("");
@@ -224,7 +225,7 @@ namespace TVApps.Controls
         /// <summary>
         /// A method scrolls the list with spacing
         /// </summary>
-        /// <param name="index">A index of focused item cell</param>
+        /// <param name="index">An index of focused item cell</param>
         private async void ScrollToIndex(int index)
         {
             if (AppUpperList.Children.Count > index)

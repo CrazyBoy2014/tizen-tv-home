@@ -29,7 +29,7 @@ namespace LibTVRefCommonPortable.DataModels
     public abstract class ShortcutInfo : INotifyPropertyChanged
     {
         /// <summary>
-        /// A event handler for handing property changed. </summary>
+        /// An event handler for handing property changed. </summary>
         public event PropertyChangedEventHandler PropertyChanged;
 
         /// <summary>

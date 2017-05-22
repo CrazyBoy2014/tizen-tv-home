@@ -72,7 +72,7 @@ namespace TVHome.Views
         }
 
         /// <summary>
-        ///
+        /// A method for handling when menu key is pressed
         /// </summary>
         public override void MenuKeyPressed()
         {
@@ -89,7 +89,7 @@ namespace TVHome.Views
         }
 
         /// <summary>
-        /// A event handler for handling property changed event
+        /// An event handler for handling property changed event
         /// </summary>
         /// <param name="sender">A source of event</param>
         /// <param name="e">The event that is occurred when property is changed</param>

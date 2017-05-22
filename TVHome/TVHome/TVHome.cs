@@ -50,27 +50,27 @@ namespace TVHome
         public static readonly string AppStatus = "appstatus";
 
         /// <summary>
-        /// A event handler for handling Home key pressed event
+        /// An event handler for handling Home key pressed event
         /// </summary>
         private static EventHandler<TVHomeEventArgs> HomeKeyListener;
 
         /// <summary>
-        /// A event handler for handling Menu key pressed event
+        /// An event handler for handling Menu key pressed event
         /// </summary>
         private static EventHandler<TVHomeEventArgs> MenuKeyListener;
 
         /// <summary>
-        /// A event handler for handling application installed event
+        /// An event handler for handling application installed event
         /// </summary>
         private static EventHandler<TVHomeEventArgs> AppInstalledListener;
 
         /// <summary>
-        /// A event handler for handling application uninstalled event
+        /// An event handler for handling application uninstalled event
         /// </summary>
         private static EventHandler<TVHomeEventArgs> AppUninstalledListener;
 
         /// <summary>
-        /// A event handler for handling application pinned event
+        /// An event handler for handling application pinned event
         /// </summary>
         private static EventHandler<TVHomeEventArgs> AppPinnedNotificationListener;
 
@@ -206,7 +206,7 @@ namespace TVHome
         /// <summary>
         /// A method for handling application installed event
         /// </summary>
-        /// <param name="pkgID">A installed package ID</param>
+        /// <param name="pkgID">An installed package ID</param>
         public void OnAppInstalled(string pkgID)
         {
             DebuggingUtils.Dbg("[[[ App Installed ]]] " + pkgID);
