@@ -62,6 +62,8 @@ namespace TVApps.ViewModels
         /// </summary>
         public string UnpinnedAppName;
 
+        public bool IsSelectedExceeds;
+
         /// <summary>
         /// A constructor
         /// Initializes installed and pinned app list
@@ -197,6 +199,12 @@ namespace TVApps.ViewModels
             }
             else
             {
+                if(PinnedApps.Count >= 10)
+                {
+                    IsSelectedExceeds = true;
+                    ViewModel.OnPropertyChanged("IsSelectedExceeds");
+                    return;
+                }
                 DebuggingUtils.Dbg("Pin! : " + selectedApp);
                 selectedApp.IsChecked = true;
                 selectedApp.IsPinned = true;

@@ -118,6 +118,14 @@ namespace TVApps.ViewModels
             }
         }
 
+        public bool IsSelectedExceeds
+        {
+            get
+            {
+                return appsHolder.IsSelectedExceeds;
+            }
+        }
+
         /// <summary>
         /// A command will be executed if the cancel button in FooterDeleteStatus is clicked
         /// </summary>
@@ -439,5 +447,6 @@ namespace TVApps.ViewModels
                 handler(this, new PropertyChangedEventArgs(propertyName));
             }
         }
+
     }
 }

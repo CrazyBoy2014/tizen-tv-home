@@ -111,6 +111,14 @@ namespace TVApps.Views
             set { SetValue(DeletePopupCommandProperty, value); }
         }
 
+        public static readonly BindableProperty IsSelectedExceedsProperty = BindableProperty.Create("IsSelectedExceeds", typeof(bool), typeof(FooterPinStatus), false, BindingMode.TwoWay);
+
+        public bool IsSelectedExceeds
+        {
+            get { return (bool)GetValue(IsSelectedExceedsProperty); }
+            set { SetValue(IsSelectedExceedsProperty, value); }
+        }
+
         /// <summary>
         /// A method for animation when application is terminated
         /// </summary>
@@ -435,6 +443,14 @@ namespace TVApps.Views
                 else
                 {
                     AppList.InitializeFocus();
+                }
+            }
+            else if (e.PropertyName.Equals("IsSelectedExceeds"))
+            {
+                if (IsSelectedExceeds)
+                {
+                    Toast.DisplayText("Number of selected apps exceeds 10.");
+                    IsSelectedExceeds = false;
                 }
             }
         }
