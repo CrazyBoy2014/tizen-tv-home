@@ -35,7 +35,7 @@ namespace TVHome.Controls
         /// <summary>
         /// SubPanel icon's transition height value when it focused.
         /// </summary>
-        private int moveTransitionHeight = SizeUtils.GetHeightSize(130);
+        private int moveTransitionHeight = SizeUtils.GetHeightSize(128);
 
         /// <summary>
         /// Constructor
@@ -239,8 +239,8 @@ namespace TVHome.Controls
             ButtonTitle.FadeTo(0.8, 300);
             ButtonTitle.TranslateTo(0, selectTransitionHeight, 300);
 #pragma warning restore CS4014
-            await ButtonImage.ScaleTo(1.3, 300);
-            ButtonDimmedImage.Scale = 1.3;
+            await ButtonImage.ScaleTo(1.235, 300);
+            ButtonDimmedImage.Scale = 1.235;
         }
 
         /// <summary>

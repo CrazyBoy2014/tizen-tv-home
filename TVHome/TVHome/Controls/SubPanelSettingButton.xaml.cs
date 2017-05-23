@@ -76,8 +76,8 @@ namespace TVHome.Controls
             ButtonTitle.FadeTo(0.99, 300);
             ButtonTitle.TranslateTo(0, selectTransitionHeight, 300);
 #pragma warning restore CS4014
-            await ButtonImage.ScaleTo(1.3, 300);
-            ButtonDimmedImage.Scale = 1.3;
+            await ButtonImage.ScaleTo(1.235, 300);
+            ButtonDimmedImage.Scale = 1.235;
         }
 
         /// <summary>

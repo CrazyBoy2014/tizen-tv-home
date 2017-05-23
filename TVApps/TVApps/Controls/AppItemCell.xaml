@@ -8,7 +8,7 @@
       IsChecked="{Binding IsChecked}"
       IsShowOptions="{Binding IsShowOptions}"
       IsDim="{Binding IsDim}"
-      IsFocused="{Binding IsFocused}"
+      IsItemFocused="{Binding IsFocused}"
       PinCommand="{Binding OptionMenuPinToggleCommand}"
       DeleteCommand="{Binding OptionMenuDeleteCommand}"
       ToDefaultCommand="{Binding ToDefaultCommand}">

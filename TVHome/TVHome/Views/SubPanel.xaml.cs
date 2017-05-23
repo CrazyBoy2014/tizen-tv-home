@@ -49,7 +49,7 @@ namespace TVHome.Views
         /// <summary>
         /// SubPanel icon's transition height value when it focused.
         /// </summary>
-        private int selectTransitionHeight = SizeUtils.GetHeightSize(146);
+        private int selectTransitionHeight = SizeUtils.GetHeightSize(122);
 
         /// <summary>
         /// A method for getting Panel Buttons
