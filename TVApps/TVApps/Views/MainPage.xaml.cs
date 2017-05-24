@@ -400,6 +400,7 @@ namespace TVApps.Views
                     FooterPin.IsVisible = true;
                     FooterDelete.IsVisible = false;
                     BackKeyInfo.Text = "Front";
+                    AppList.InitializeFocus();
                     break;
                 case AppsStatus.Delete:
                     FooterNormal.IsVisible = false;

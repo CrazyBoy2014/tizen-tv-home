@@ -336,7 +336,7 @@ namespace TVApps.Controls
             ButtonImage.ScaleTo((isShow) ? 1 : 1.195, 167);
             ButtonImage.TranslateTo(0, (isShow) ? 0 : height100, 334);
             TextArea.TranslateTo(0, (isShow) ? height271 : height300, 167);
-            TextArea.FadeTo((isShow) ? 0.0 : 0.99, 50);
+            TextArea.FadeTo((isShow) ? 0.0 : 0.99, 100);
 
             if (isShow)
             {
