@@ -126,6 +126,12 @@ namespace TVApps.ViewModels
             }
         }
 
+        public bool SetFocusOptionButton
+        {
+            get;
+            set;
+        }
+
         /// <summary>
         /// A command will be executed if the cancel button in FooterDeleteStatus is clicked
         /// </summary>
@@ -290,6 +296,9 @@ namespace TVApps.ViewModels
                     AppControlUtils.SendAppAddedNotificationToHome("org.tizen.settings");
                     AppControlUtils.SelfTerminate();
                 }
+                SetFocusOptionButton = true;
+                OnPropertyChanged("SetFocusOptionButton");
+
             });
 
             SortOptionIndexCommand = new Command<int>((sortingOption) =>

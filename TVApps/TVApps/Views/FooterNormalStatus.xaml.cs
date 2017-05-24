@@ -64,6 +64,13 @@ namespace TVApps.Views
             set { SetValue(SortOptionIndexCommandProperty, value); }
         }
 
+        public static readonly BindableProperty SetFocusOptionButtonProperty = BindableProperty.Create("SetFocusOptionButton", typeof(bool), typeof(FooterNormalStatus), false, BindingMode.TwoWay);
+        public bool SetFocusOptionButton
+        {
+            get { return (bool)GetValue(SetFocusOptionButtonProperty); }
+            set { SetValue(SetFocusOptionButtonProperty, value); }
+        }
+
         /// <summary>
         /// A command will be executed if the Context Popup is showed or dismissed
         /// </summary>
@@ -78,6 +85,8 @@ namespace TVApps.Views
 
             CreateSortButton();
             CreateOptionButton();
+
+            PropertyChanged += FooterNormalStatusPropertyChanged;
         }
 
         /// <summary>
@@ -190,6 +199,19 @@ namespace TVApps.Views
             popup.Show(anchor, anchor.Width / 2, 0);
             isPopupShowing = true;
             ChangeBackKeyInfoCommand?.Execute(isPopupShowing);
+        }
+
+
+        private void FooterNormalStatusPropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName.Equals("SetFocusOptionButton"))
+            {
+                if (SetFocusOptionButton)
+                {
+                    OptionButton.Focus();
+                    SetFocusOptionButton = false;
+                }
+            }
         }
     }
 }

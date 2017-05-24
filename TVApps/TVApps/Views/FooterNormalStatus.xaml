@@ -5,6 +5,7 @@
       x:Class="TVApps.Views.FooterNormalStatus"
       PinAppCommand="{Binding ButtonPinAppCommand}"
       DeleteAppCommand="{Binding ButtonDeleteAppCommand}"
-      SortOptionIndexCommand="{Binding SortOptionIndexCommand}">
+      SortOptionIndexCommand="{Binding SortOptionIndexCommand}"
+      SetFocusOptionButton ="{Binding SetFocusOptionButton}">
 
 </RelativeLayout>
