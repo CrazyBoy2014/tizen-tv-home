@@ -30,11 +30,11 @@ namespace TVHome.ViewModels
     /// </summary>
     public enum HomeStatus
     {
-        Default = 0,
-        MainPanelFocused,
+        MainPanelFocused = 0,
         SubPanelFocused,
-        UnPin,
+        ShowOptions,
         Move,
+        Iconified
     };
 
     /// <summary>
@@ -53,6 +53,31 @@ namespace TVHome.ViewModels
     /// </summary>
     public class MainPageViewModel : INotifyPropertyChanged, IHomeViewModel
     {
+        /// <summary>
+        /// Gets or set CurrentStatus of HomeStatus
+        /// </summary>
+        public HomeStatus CurrentStatus { get; private set; }
+
+        private HomeMenuItem selectedMenuName = HomeMenuItem.Apps;
+        /// <summary>
+        /// Gets or set SelectedMenuName of HomeMenuItem
+        /// </summary>
+        public HomeMenuItem SelectedMenuName
+        {
+            get
+            {
+                return selectedMenuName;
+            }
+            set
+            {
+                if(selectedMenuName != value)
+                {
+                    selectedMenuName = value;
+                    ChangeSelectedPanelName(value, true);
+                }
+            }
+        }
+
         /// <summary>
         /// Gets or set MainList for MainPanel
         /// </summary>
@@ -76,7 +101,7 @@ namespace TVHome.ViewModels
         /// <summary>
         /// A command for executing when MainPanel is focused.
         /// </summary>
-        public Command MainPanelFocusedCommand { get; set; }
+        public Command ChangeStatusCommand { get; set; }
 
         /// <summary>
         /// A command for executing when SubPanel is focused.
@@ -114,16 +139,6 @@ namespace TVHome.ViewModels
         public Command OnClearAllCommand { get; set; }
 
         /// <summary>
-        /// Gets or set CurrentStatus of HomeStatus
-        /// </summary>
-        public HomeStatus CurrentStatus { get; private set; }
-
-        /// <summary>
-        /// Gets or set SelectedMenuName of HomeMenuItem
-        /// </summary>
-        public HomeMenuItem SelectedMenuName { get; private set; }
-
-        /// <summary>
         /// A flag indicates whether "No recent info" in Recent SubPanel to be displayed or not
         /// </summary>
         public bool IsShowNoRecentContents { get; set; }
@@ -133,74 +148,6 @@ namespace TVHome.ViewModels
         /// </summary>
         public event PropertyChangedEventHandler PropertyChanged;
 
-        /// <summary>
-        /// Main panel icon's width
-        /// </summary>
-        public int MainPanelIconWidth
-        {
-            get
-            {
-                return SizeUtils.GetWidthSize(236);
-            }
-        }
-
-        /// <summary>
-        /// Sub panel's padding size
-        /// </summary>
-        public Thickness SubPanelPadding
-        {
-            get
-            {
-                int lr = SizeUtils.GetWidthSize(74);
-                return new Thickness(lr, 0, lr, SizeUtils.GetWidthSize(26));
-            }
-        }
-
-        /// <summary>
-        /// Apps, Settings sub panel's spacing size
-        /// </summary>
-        public int SubPanelSpacing
-        {
-            get
-            {
-                // TODO : set proper size
-                return SizeUtils.GetWidthSize(34);
-            }
-        }
-
-        /// <summary>
-        /// Recent sub panel's spacing size
-        /// </summary>
-        public double SubThumbPanelSpacing
-        {
-            get
-            {
-                // TODO : set proper size
-                return SizeUtils.GetWidthSizeDouble(27.5);
-            }
-        }
-
-        /// <summary>
-        /// Information text font size.
-        /// </summary>
-        public int NoContentInformationFontSize
-        {
-            get
-            {
-                return SizeUtils.GetFontSize(28);
-            }
-        }
-
-        /// <summary>
-        /// Sub thumbnail panel's padding size
-        /// </summary>
-        public Thickness SubThumbNailPanelPadding
-        {
-            get
-            {
-                return new Thickness(SizeUtils.GetWidthSize(96), SizeUtils.GetWidthSize(32));
-            }
-        }
 
         /// <summary>
         /// Constructor
@@ -241,10 +188,16 @@ namespace TVHome.ViewModels
                         MakeRecentButtons();
                         break;
                     case TVHomeStatus.OnSleep:
-                        ChangeCurrentStatus(HomeStatus.Default, true);
+                        ChangeCurrentStatus(HomeStatus.MainPanelFocused, true);
                         break;
                 }
             });
+            PropertyChanged += MainPageViewModelPropertyChanged;
+        }
+
+        private void MainPageViewModelPropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            DebuggingUtils.Dbg(e.PropertyName);
         }
 
         /// <summary>
@@ -252,7 +205,8 @@ namespace TVHome.ViewModels
         /// </summary>
         private void InitStatus()
         {
-            ChangeCurrentStatus(HomeStatus.Default, true);
+            ChangeSelectedPanelName(HomeMenuItem.Apps, true);
+            ChangeCurrentStatus(HomeStatus.MainPanelFocused, true);
         }
 
         /// <summary>
@@ -260,26 +214,9 @@ namespace TVHome.ViewModels
         /// </summary>
         private void InitCommands()
         {
-            MainPanelFocusedCommand = new Command<HomeMenuItem>((key) =>
+            ChangeStatusCommand = new Command<HomeStatus>((status) =>
             {
-                DebuggingUtils.Dbg(key.ToString());
-                ChangeCurrentStatus(HomeStatus.MainPanelFocused);
-                ChangeSelectedPanelName(key);
-            });
-
-            SubPanelFocusedCommand = new Command(() =>
-            {
-                ChangeCurrentStatus(HomeStatus.SubPanelFocused);
-            });
-
-            SetMoveStatusCommand = new Command(() =>
-            {
-                ChangeCurrentStatus(HomeStatus.Move);
-            });
-
-            SetUnpinStatusCommand = new Command(() =>
-            {
-                ChangeCurrentStatus(HomeStatus.UnPin);
+                ChangeCurrentStatus(status);
             });
 
             OnMoveCommand = new Command<List<View>>((moveList) =>
@@ -531,25 +468,7 @@ namespace TVHome.ViewModels
                 CurrentStatus.CompareTo(newStatus) != 0)
             {
                 CurrentStatus = newStatus;
-                if (CurrentStatus.CompareTo(HomeStatus.Default) == 0)
-                {
-                    foreach (HomeMenuAppShortcutInfo item in MainList)
-                    {
-                        if (item.CurrentStateDescription.Label.CompareTo("Apps") == 0)
-                        {
-                            DebuggingUtils.Dbg(item.CurrentStateDescription.Label + " To Focused");
-                            item.ChangeStatus("focused");
-                        }
-                        else
-                        {
-                            DebuggingUtils.Dbg(item.CurrentStateDescription.Label + " To Default");
-                            item.ChangeStatus("default");
-                        }
-                    }
-
-                    ChangeSelectedPanelName(HomeMenuItem.Apps, isForceUpdate);
-                }
-                else if (CurrentStatus.CompareTo(HomeStatus.MainPanelFocused) == 0)
+                if (CurrentStatus.CompareTo(HomeStatus.MainPanelFocused) == 0)
                 {
                     HomeMenuItem index = HomeMenuItem.Recent;
                     foreach (HomeMenuAppShortcutInfo item in MainList)

@@ -23,6 +23,7 @@ using System.Windows.Input;
 using System.Collections.Generic;
 using LibTVRefCommonPortable.Utils;
 using System;
+using TVHome.ViewModels;
 
 namespace TVHome.Views
 {
@@ -72,7 +73,15 @@ namespace TVHome.Views
 
             ButtonList = new List<PanelButton>();
             ButtonViewList = new List<View>();
+
+            InitializeSize();
             PropertyChanged += OnItemsSourcePropertyChanged;
+        }
+
+        private void InitializeSize()
+        {
+            PanelButtonStack.Spacing = SizeUtils.GetWidthSize(34);
+            PanelButtonStack.Padding = new Thickness(SizeUtils.GetWidthSize(74), 0, SizeUtils.GetWidthSize(74), SizeUtils.GetWidthSize(26));
         }
 
         /// <summary>
@@ -176,8 +185,8 @@ namespace TVHome.Views
                 button.BindingContext = item;
                 button.OnFocusedCommand = new Command(() =>
                 {
+                    ChangeStatusCommand?.Execute(HomeStatus.SubPanelFocused);
                     FocusPanel();
-
                     if (SizeUtils.GetWidthSize((int)button.X) - SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) < 0)
                     {
                         ScrollToLeft();
@@ -265,7 +274,7 @@ namespace TVHome.Views
         /// <summary>
         /// A method for hiding the panel
         /// </summary>
-        public override async void HidePanel()
+        public override void HidePanel()
         {
             isFocused = false;
             foreach (var item in PanelButtonStack.Children)
@@ -273,19 +282,24 @@ namespace TVHome.Views
                 item.IsEnabled = false;
             }
 
-#pragma warning disable CS4014
             PanelScrollView.ScrollToAsync(0, 0, true);
-            this.TranslateTo(0, selectTransitionHeight, 300);
-#pragma warning restore CS4014
-            await this.FadeTo(0, 300);
+            AnimationExtensions.AbortAnimation(this, "PanelAnimation");
+            var currentTranslationY = TranslationY;
+            var diff = selectTransitionHeight - currentTranslationY;
+            var currentOpacity = Opacity;
+            Animation animation = new Animation();
+            Animation translateAnimation = new Animation(v => TranslationY = (currentTranslationY + diff * v));
+            Animation fadeAnimation = new Animation(v => Opacity = currentOpacity * (1 - v));
+            animation.Add(0, 1, translateAnimation);
+            animation.Add(0, 1, fadeAnimation);
+            animation.Commit(this, "PanelAnimation", length: 300);
         }
 
         /// <summary>
         /// A method for showing the panel
         /// </summary>
-        public override async void ShowPanel()
+        public override void ShowPanel()
         {
-#pragma warning disable CS4014
             isFocused = false;
             foreach (var item in PanelButtonStack.Children)
             {
@@ -294,27 +308,27 @@ namespace TVHome.Views
                 //item.FindByName<Image>("ButtonDimmedImage").ScaleTo(1.0, 300);
             }
 
-            this.TranslateTo(0, 0, 300);
-#pragma warning restore CS4014
-            await this.FadeTo(1, 300);
+            AnimationExtensions.AbortAnimation(this, "PanelAnimation");
+            var currentTranslationY = TranslationY;
+            var currentOpacity = Opacity;
+            var diff = 1 - currentOpacity;
+            Animation animation = new Animation();
+            Animation translateAnimation = new Animation(v => TranslationY = (currentTranslationY * (1 - v)));
+            Animation fadeAnimation = new Animation(v => Opacity = currentOpacity + diff * v);
+            animation.Add(0, 1, translateAnimation);
+            animation.Add(0, 1, fadeAnimation);
+            animation.Commit(this, "PanelAnimation", length: 300);
         }
 
         /// <summary>
         /// A method for handling panel focused event
         /// </summary>
-        public override async void FocusPanel()
+        public override void FocusPanel()
         {
             if (isFocused)
             {
-                if (!isMoveMode)
-                {
-                    OnFocusedCommand.Execute("");
-                }
-
                 return;
             }
-
-            OnFocusedCommand.Execute("");
 
             isFocused = true;
             var button = PanelButtonStack.Children[1];
@@ -326,10 +340,15 @@ namespace TVHome.Views
                 item.FindByName<Image>("ButtonDimmedImage").Opacity = 0;
             }
 
-            await Task.Delay(300);
-#pragma warning disable CS4014
-            this.TranslateTo(0, -selectTransitionHeight, 300);
-#pragma warning restore CS4014
+            AnimationExtensions.AbortAnimation(this, "PanelAnimation");
+            var currentTranslationY = TranslationY;
+            var diff = -selectTransitionHeight - currentTranslationY;
+            DebuggingUtils.Dbg("" + currentTranslationY);
+            DebuggingUtils.Dbg("" + (currentTranslationY + diff));
+            Animation animation = new Animation();
+            Animation translateAnimation = new Animation(v => TranslationY = (currentTranslationY + diff * v));
+            animation.Add(0.5, 1, translateAnimation);
+            animation.Commit(this, "PanelAnimation", length: 600);
         }
 
         /// <summary>

@@ -19,15 +19,13 @@ using TVHome.Controls;
 using LibTVRefCommonPortable.DataModels;
 using Xamarin.Forms;
 using System.Threading.Tasks;
-using Tizen.Xamarin.Forms.Extension;
 using LibTVRefCommonPortable.Utils;
 using System.Collections.Generic;
 using Xamarin.Forms.PlatformConfiguration.TizenSpecific;
 
 namespace TVHome.Views
 {
-    using System;
-    using System.Threading;
+    using TVHome.ViewModels;
     using Tizen = Xamarin.Forms.PlatformConfiguration.Tizen;
     /// <summary>
     /// SubThumnailPanel in Main Page for Recent
@@ -64,11 +62,20 @@ namespace TVHome.Views
         public SubThumbnailPanel()
         {
             InitializeComponent();
+            InitializeSize();
             isFocused = false;
             PropertyChanged += OnItemsSourcePropertyChanged;
             NoContentInfoText.On<Tizen>().SetFontWeight(FontWeight.Light);
 
             ButtonList = new List<PanelButton>();
+        }
+
+        private void InitializeSize()
+        {
+            PanelButtonStack.Spacing = SizeUtils.GetWidthSizeDouble(27.5);
+            PanelButtonStack.Padding = new Thickness(SizeUtils.GetWidthSize(96), SizeUtils.GetWidthSize(32));
+
+            NoContentInfoText.FontSize = SizeUtils.GetFontSize(28);
         }
 
         /// <summary>
@@ -120,6 +127,7 @@ namespace TVHome.Views
                     button.BindingContext = item;
                     button.OnFocusedCommand = new Command(() =>
                     {
+                        ChangeStatusCommand?.Execute(HomeStatus.SubPanelFocused);
                         FocusPanel();
                         if (SizeUtils.GetWidthSize((int)button.X) - SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) < 0)
                         {
@@ -190,14 +198,12 @@ namespace TVHome.Views
         /// <summary>
         /// A method for hiding the panel
         /// </summary>
-        public override async void HidePanel()
+        public override void HidePanel()
         {
             if (NoContentInfo.IsVisible)
             {
-#pragma warning disable CS4014
-                this.TranslateTo(0, 1, 0);
-#pragma warning restore CS4014
-                await this.FadeTo(0, 0);
+                TranslationY = 0;
+                Opacity = 0;
             }
             else
             {
@@ -206,23 +212,30 @@ namespace TVHome.Views
                 {
                     item.IsEnabled = false;
                 }
-#pragma warning disable CS4014
+
                 PanelScrollView.ScrollToAsync(0, 0, true);
-                this.TranslateTo(0, selectTransitionHeight, 300);
-#pragma warning restore CS4014
-                await this.FadeTo(0, 300);
+                AnimationExtensions.AbortAnimation(this, "PanelAnimation");
+                var currentTranslationY = TranslationY;
+                var diff = selectTransitionHeight - currentTranslationY;
+                var currentOpacity = Opacity;
+                Animation animation = new Animation();
+                Animation translateAnimation = new Animation(v => TranslationY = (currentTranslationY + diff * v));
+                Animation fadeAnimation = new Animation(v => Opacity = currentOpacity * (1 - v));
+                animation.Add(0, 1, translateAnimation);
+                animation.Add(0, 1, fadeAnimation);
+                animation.Commit(this, "PanelAnimation", length: 300);
             }
         }
 
         /// <summary>
         /// A method for showing the panel
         /// </summary>
-        public override async void ShowPanel()
+        public override void ShowPanel()
         {
             if (NoContentInfo.IsVisible)
             {
                 NoContentInfo.IsEnabled = false;
-                await this.FadeTo(1, 0);
+                Opacity = 1;
             }
             else
             {
@@ -232,37 +245,47 @@ namespace TVHome.Views
                     item.IsEnabled = true;
                     item.FindByName<Xamarin.Forms.Image>("ThumnailDimLayer").Opacity = 1;
                 }
-#pragma warning disable CS4014
-                this.TranslateTo(0, 0, 300);
-#pragma warning restore CS4014
-                await this.FadeTo(1, 300);
+
+                AnimationExtensions.AbortAnimation(this, "PanelAnimation");
+                var currentTranslationY = TranslationY;
+                var currentOpacity = Opacity;
+                var diff = 1 - currentOpacity;
+                Animation animation = new Animation();
+                Animation translateAnimation = new Animation(v => TranslationY = (currentTranslationY * (1 - v)));
+                Animation fadeAnimation = new Animation(v => Opacity = currentOpacity + diff * v);
+                animation.Add(0, 1, translateAnimation);
+                animation.Add(0, 1, fadeAnimation);
+                animation.Commit(this, "PanelAnimation", length: 300);
             }
         }
 
         /// <summary>
         /// A method for handling panel focused event
         /// </summary>
-        public override async void FocusPanel()
+        public override void FocusPanel()
         {
             if (isFocused || ShowNoContentsInfo)
             {
                 return;
             }
 
-            OnFocusedCommand.Execute("");
+            isFocused = true;
+
             foreach (var item in PanelButtonStack.Children)
             {
                 item.FindByName<Xamarin.Forms.Image>("ThumnailDimLayer").Opacity = 0;
             }
 
-            isFocused = true;
             var button = PanelButtonStack.Children[0];
             button.FindByName<Button>("ButtonFocusArea").Focus();
 
-            await Task.Delay(300);
-#pragma warning disable CS4014
-            this.TranslateTo(0, -selectTransitionHeight, 300);
-#pragma warning restore CS4014
+            AnimationExtensions.AbortAnimation(this, "PanelAnimation");
+            var currentTranslationY = TranslationY;
+            var diff = -selectTransitionHeight - currentTranslationY;
+            Animation animation = new Animation();
+            Animation translateAnimation = new Animation(v => TranslationY = (currentTranslationY + diff * v));
+            animation.Add(0.5, 1, translateAnimation);
+            animation.Commit(this, "PanelAnimation", length: 600);
         }
 
         /// <summary>

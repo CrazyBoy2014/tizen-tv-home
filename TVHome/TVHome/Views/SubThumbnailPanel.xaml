@@ -14,11 +14,8 @@
                     RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0}"
                     RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0}" >
             <StackLayout x:Name="PanelButtonStack"
-                        Orientation="Horizontal"
-                        Padding="{Binding SubThumbNailPanelPadding}"
-                        Spacing="{Binding SubThumbPanelSpacing}"
-                        IsVisible="true">
-            </StackLayout>
+                         Orientation="Horizontal"
+                         IsVisible="true" />
         </ScrollView>
         <RelativeLayout x:Name="NoContentInfo"
                         IsVisible="false"
@@ -34,7 +31,7 @@
                     BorderTop="2"
                     BorderBottom="2"
                     BorderLeft="2"
-                    BorderRight="2"/>
+                    BorderRight="2" />
             <Label x:Name="NoContentInfoText"
                   RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToView, ElementName=NoContentInfo ,Property=Height, Factor=0.3}"
                   RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToView, ElementName=NoContentInfo ,Property=Width, Factor=0.354167}"
@@ -44,7 +41,6 @@
                   VerticalTextAlignment="Center"
                   Text="No Content to display"
                   FontFamily="BreezeSans"
-                  FontSize="{Binding NoContentInformationFontSize}"
                   TextColor="White" />
         </RelativeLayout>
     </RelativeLayout>

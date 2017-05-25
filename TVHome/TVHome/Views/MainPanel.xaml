@@ -3,14 +3,5 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:Views="clr-namespace:TVHome.Views"
              x:Class="TVHome.Views.MainPanel">
-    <Grid x:Name="PanelButtonGrid">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="{Binding MainPanelIconWidth}" />
-            <ColumnDefinition Width="{Binding MainPanelIconWidth}" />
-            <ColumnDefinition Width="{Binding MainPanelIconWidth}" />
-            <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
-        <Grid.ColumnSpacing>-94</Grid.ColumnSpacing>
-    </Grid>
+    <Grid x:Name="PanelButtonGrid" />
 </Views:Panel>

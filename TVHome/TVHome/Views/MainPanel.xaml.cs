@@ -19,9 +19,7 @@ using TVHome.Controls;
 using LibTVRefCommonPortable.DataModels;
 using TVHome.ViewModels;
 using Xamarin.Forms;
-using System.Threading.Tasks;
 using LibTVRefCommonPortable.Utils;
-using System;
 
 namespace TVHome.Views
 {
@@ -30,12 +28,28 @@ namespace TVHome.Views
     /// </summary>
     public partial class MainPanel : Panel
     {
+        public delegate void FocusEventHandler(HomeMenuItem item);
         public delegate void SelectEventHandler(HomeMenuItem item);
+
+        /// <summary>
+        /// A EventHandler for Item focused event
+        /// </summary>
+        public FocusEventHandler OnItemFocusedHandler;
 
         /// <summary>
         /// A EventHandler for Item selected event
         /// </summary>
         public SelectEventHandler OnItemSelectedHandler;
+
+        /// <summary>
+        /// Main panel icon's width
+        /// </summary>
+        private int mainPanelIconWidth = SizeUtils.GetWidthSize(236);
+
+        /// <summary>
+        /// Main panel icon's width
+        /// </summary>
+        private int mainPanelColumnSpacing = SizeUtils.GetWidthSize(-94);
 
         /// <summary>
         /// MainPanel icon's transition height value when it focused.
@@ -48,7 +62,21 @@ namespace TVHome.Views
         public MainPanel()
         {
             InitializeComponent();
+            InitializeSize();
             PropertyChanged += OnItemsSourcePropertyChanged;
+        }
+
+        private void InitializeSize()
+        {
+            PanelButtonGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            PanelButtonGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(mainPanelIconWidth) });
+            PanelButtonGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(mainPanelIconWidth) });
+            PanelButtonGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(mainPanelIconWidth) });
+            PanelButtonGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+
+            PanelButtonGrid.ColumnSpacing = mainPanelColumnSpacing;
+
+            PanelButtonGrid.ForceLayout();
         }
 
         /// <summary>
@@ -73,8 +101,9 @@ namespace TVHome.Views
                 HomeMenuItem ItemName = menuIndex;
                 button.OnFocusedCommand = new Command(() =>
                 {
+                    ChangeStatusCommand?.Execute(HomeStatus.MainPanelFocused);
+                    OnItemFocusedHandler?.Invoke(ItemName);
                     FocusPanel();
-                    OnFocusedCommand.Execute(ItemName);
                 });
                 button.OnClickedCommand = new Command(() =>
                 {
@@ -113,9 +142,14 @@ namespace TVHome.Views
         /// <summary>
         /// A method for translating when panel is focused
         /// </summary>
-        public override async void FocusPanel()
+        public override void FocusPanel()
         {
-            await this.TranslateTo(0, 0, 300);
+            AnimationExtensions.AbortAnimation(this, "PanelAnimation");
+            var currentTranslationY = TranslationY;
+            Animation animation = new Animation();
+            Animation translateAnimation = new Animation(v => TranslationY = (currentTranslationY * (1 - v)));
+            animation.Add(0, 1, translateAnimation);
+            animation.Commit(this, "PanelAnimation", length: 300);
         }
 
         /// <summary>
@@ -131,7 +165,7 @@ namespace TVHome.Views
         /// </summary>
         public void SelectPanel()
         {
-            AnimationExtensions.AbortAnimation(this,"PanelAnimation");
+            AnimationExtensions.AbortAnimation(this, "PanelAnimation");
             var currentTranslationY = TranslationY;
             var diff = selectTransitionHeight - currentTranslationY;
             Animation animation = new Animation();

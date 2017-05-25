@@ -28,17 +28,17 @@ namespace TVHome.Views
     public abstract class Panel : ContentView
     {
         /// <summary>
-        /// Identifies the OnFocusedCommand bindable property
+        /// Identifies the ChangeStatusCommand bindable property
         /// </summary>
-        public static readonly BindableProperty OnFocusedCommandProperty = BindableProperty.Create("OnFocusedCommand", typeof(ICommand), typeof(MainPanel));
+        public static readonly BindableProperty ChangeStatusCommandProperty = BindableProperty.Create("ChangeStatusCommand", typeof(ICommand), typeof(MainPanel));
 
         /// <summary>
         /// A command is executed when panel is focused
         /// </summary>
-        public ICommand OnFocusedCommand
+        public ICommand ChangeStatusCommand
         {
-            get { return (ICommand)GetValue(OnFocusedCommandProperty); }
-            set { SetValue(OnFocusedCommandProperty, value); }
+            get { return (ICommand)GetValue(ChangeStatusCommandProperty); }
+            set { SetValue(ChangeStatusCommandProperty, value); }
         }
 
         /// <summary>
