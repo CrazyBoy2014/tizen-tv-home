@@ -25,13 +25,13 @@ namespace CoreApp
         }
 
         [DllImport("sniper", CharSet = CharSet.Ansi)]
-        internal static extern int Sniper_init(IntPtr win, SniperCallback callbacks, string path, int w, int h);
+        internal static extern int sniper_init(IntPtr win, SniperCallback callbacks, string path, int w, int h);
 
         [DllImport("sniper", CharSet = CharSet.Ansi)]
-        internal static extern int Sniper_request_update(string instanceId);
+        internal static extern int sniper_request_update(string instanceId);
 
         [DllImport("sniper", CharSet = CharSet.Ansi)]
-        internal static extern int Sniper_fini();
+        internal static extern int sniper_fini();
     }
 }
 

@@ -263,7 +263,7 @@ namespace CoreApp
 
             try
             {
-                InterOp.Sniper_init(nativeWindow, callbacks, storagePath, imageWidth, imageHeight);
+                InterOp.sniper_init(nativeWindow, callbacks, storagePath, imageWidth, imageHeight);
             }
             catch (DllNotFoundException e)
             {
@@ -280,7 +280,7 @@ namespace CoreApp
         {
             try
             {
-                InterOp.Sniper_fini();
+                InterOp.sniper_fini();
             }
             catch (DllNotFoundException e)
             {
@@ -298,7 +298,7 @@ namespace CoreApp
         {
             try
             {
-                InterOp.Sniper_request_update(instanceId);
+                InterOp.sniper_request_update(instanceId);
             }
             catch (DllNotFoundException e)
             {
