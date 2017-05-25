@@ -93,7 +93,7 @@ namespace TVHome.Views
                             OnShowOptionsCommand?.Execute(isShowOptions);
                             item.ShowContextPopup();
                             item.ChangeShowOptionsMode(isShowOptions);
-                            ChangeIsEnabledProperty(item.View, false);
+                            ChangeIsEnabledProperty(item, false);
                         }
                     }
                 }
@@ -138,7 +138,7 @@ namespace TVHome.Views
                                 return;
                             }
 
-                            int index = ButtonViewList.IndexOf(button.View);
+                            int index = ButtonViewList.IndexOf(button);
                             if (direction.Equals("Right"))
                             {
                                 button.rightMoving = true;
@@ -156,7 +156,7 @@ namespace TVHome.Views
                             isMoveMode = !isMoveMode;
                             isShowOptions = false;
 
-                            ChangeIsEnabledProperty(button.View, false);
+                            ChangeIsEnabledProperty(button, false);
                             button.ChangeMoveMode(isMoveMode, false);
 
                             if (!isMoveMode)
@@ -173,16 +173,16 @@ namespace TVHome.Views
                     button = new SubPanelSettingButton();
                 }
 
-                button.View.BindingContext = item;
+                button.BindingContext = item;
                 button.OnFocusedCommand = new Command(() =>
                 {
                     FocusPanel();
 
-                    if (SizeUtils.GetWidthSize((int)button.View.X) - SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) < 0)
+                    if (SizeUtils.GetWidthSize((int)button.X) - SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) < 0)
                     {
                         ScrollToLeft();
                     }
-                    else if (SizeUtils.GetWidthSize((int)button.View.X) + SizeUtils.GetWidthSize(216) > SizeUtils.GetWidthSize(1920))
+                    else if (SizeUtils.GetWidthSize((int)button.X) + SizeUtils.GetWidthSize(216) > SizeUtils.GetWidthSize(1920))
                     {
                         ScrollToRight();
                     }
@@ -197,7 +197,7 @@ namespace TVHome.Views
                 });
                 button.OnUnpinCommand = new Command(() =>
                 {
-                    AppShortcutInfo shortcut = (AppShortcutInfo)button.View.BindingContext;
+                    AppShortcutInfo shortcut = (AppShortcutInfo)button.BindingContext;
                     OnUnpinVMCommand?.Execute(shortcut.AppID);
                 });
                 button.OnDefaultModeCommand = new Command(() =>
@@ -209,8 +209,8 @@ namespace TVHome.Views
                     OnShowOptionsCommand?.Execute(param);
                 });
 
-                PanelButtonStack.Children.Add(button.View);
-                ButtonViewList.Add(button.View);
+                PanelButtonStack.Children.Add(button);
+                ButtonViewList.Add(button);
             }
 
             OnItemSourceChanged(EventArgs.Empty);
@@ -346,12 +346,12 @@ namespace TVHome.Views
                 {
                     if (item.isMoveMode)
                     {
-                        ChangeIsEnabledProperty(item.View, true);
+                        ChangeIsEnabledProperty(item, true);
                         item.ChangeMoveMode(isMoveMode, true);
                     }
                     else
                     {
-                        item.View.TranslateTo(0, 0, 0);
+                        item.TranslateTo(0, 0, 0);
                     }
                 }
 
@@ -370,7 +370,7 @@ namespace TVHome.Views
                     if (item.isFocused)
                     {
                         item.ChangeShowOptionsMode(isShowOptions);
-                        ChangeIsEnabledProperty(item.View, true);
+                        ChangeIsEnabledProperty(item, true);
                     }
                 }
             }

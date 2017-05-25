@@ -127,20 +127,6 @@ namespace TVHome.Views
         }
 
         /// <summary>
-        /// Identifies the ItemTemplate bindable property
-        /// </summary>
-        public static readonly BindableProperty ItemTemplateProperty = BindableProperty.Create("ItemTemplate", typeof(DataTemplate), typeof(SubPanel));
-
-        /// <summary>
-        /// Gets or set DataTemplate to display item
-        /// </summary>
-        public DataTemplate ItemTemplate
-        {
-            get { return (DataTemplate)GetValue(ItemTemplateProperty); }
-            set { SetValue(ItemTemplateProperty, value); }
-        }
-
-        /// <summary>
         /// A flag indicates whether the panel is focused or not
         /// </summary>
         public bool isFocused;

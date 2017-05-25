@@ -38,8 +38,8 @@ namespace TVHome.Controls
         {
             InitializeComponent();
 
-            ButtonBox.WidthRequest = SizeUtils.GetWidthSize(182);
-            ButtonBox.HeightRequest = SizeUtils.GetHeightSize(230);
+            WidthRequest = SizeUtils.GetWidthSize(182);
+            HeightRequest = SizeUtils.GetHeightSize(230);
             ButtonTitle.FontSize = SizeUtils.GetFontSize(26);
             ButtonTitle.On<Xamarin.Forms.PlatformConfiguration.Tizen>().SetFontWeight(FontWeight.Normal);
         }
@@ -56,7 +56,7 @@ namespace TVHome.Controls
                 OnClickedCommand.Execute("");
             }
 
-            await View.FadeTo(0.99, 300);
+            await this.FadeTo(0.99, 300);
         }
 
         /// <summary>

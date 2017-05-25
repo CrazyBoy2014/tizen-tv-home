@@ -2,10 +2,9 @@
 <Controls:PanelButton xmlns="http://xamarin.com/schemas/2014/forms"
                       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
                       xmlns:Controls="clr-namespace:TVHome.Controls"
-                      x:Class="TVHome.Controls.MainPanelButton">
-    <RelativeLayout x:Name="ButtonBox"
-                    HorizontalOptions="Center"
-                    VerticalOptions="Center">
+                      x:Class="TVHome.Controls.MainPanelButton"
+                      HorizontalOptions="Center"
+                      VerticalOptions="Center">
         <Image x:Name="ButtonBgImage"
                RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1}"
                RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
@@ -42,5 +41,4 @@
                 Unfocused="OnUnfocused"
                 Clicked="OnClicked"
                 Opacity="0" />
-    </RelativeLayout>
 </Controls:PanelButton>

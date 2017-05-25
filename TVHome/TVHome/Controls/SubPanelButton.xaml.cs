@@ -44,8 +44,8 @@ namespace TVHome.Controls
         {
             InitializeComponent();
 
-            ButtonBox.WidthRequest = SizeUtils.GetWidthSize(182);
-            ButtonBox.HeightRequest = SizeUtils.GetHeightSize(230);
+            WidthRequest = SizeUtils.GetWidthSize(182);
+            HeightRequest = SizeUtils.GetHeightSize(230);
             ButtonTitle.FontSize = SizeUtils.GetFontSize(26);
             ButtonTitle.On<Xamarin.Forms.PlatformConfiguration.Tizen>().SetFontWeight(FontWeight.Normal);
 
@@ -125,7 +125,7 @@ namespace TVHome.Controls
                 }
             };
 
-            popup.Show(View, View.Width / 2, View.Height - (moveTransitionHeight + selectTransitionHeight));
+            popup.Show(this, Width / 2, Height - (moveTransitionHeight + selectTransitionHeight));
             ButtonTitle.FadeTo(0, 300);
             isShowOptions = true;
         }
@@ -145,7 +145,7 @@ namespace TVHome.Controls
                     OnClickedCommand.Execute("");
                 }
 
-                await View.FadeTo(0.99, 300);
+                await this.FadeTo(0.99, 300);
             }
             else
             {
@@ -179,12 +179,12 @@ namespace TVHome.Controls
             {
                 if (!isDefault)
                 {
-                    await View.TranslateTo(SizeUtils.GetWidthSize((int)View.TranslationX), 0, 300);
+                    await this.TranslateTo(SizeUtils.GetWidthSize((int)TranslationX), 0, 300);
                 }
                 else
                 {
-                    await View.TranslateTo(0, SizeUtils.GetHeightSize((int)View.TranslationY), 0);
-                    await View.TranslateTo(0, 0, 300);
+                    await this.TranslateTo(0, SizeUtils.GetHeightSize((int)TranslationY), 0);
+                    await this.TranslateTo(0, 0, 300);
                 }
 
                 OnFocused(null, null);
@@ -203,13 +203,13 @@ namespace TVHome.Controls
             if (showOptions)
             {
 #pragma warning disable CS4014
-                View.TranslateTo(0, -moveTransitionHeight, 300);
+                this.TranslateTo(0, -moveTransitionHeight, 300);
                 ButtonImage.ScaleTo(1, 300);
 #pragma warning restore CS4014
             }
             else
             {
-                await View.TranslateTo(0, 0, 300);
+                await this.TranslateTo(0, 0, 300);
                 OnFocused(null, null);
             }
 

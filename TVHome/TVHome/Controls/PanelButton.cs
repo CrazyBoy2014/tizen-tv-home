@@ -24,7 +24,7 @@ namespace TVHome.Controls
     /// TVHome has two panels, MainPanel and SubPanel. The panels have several panel buttons.
     /// The class for handling panel button's events
     /// </summary>
-    public abstract class PanelButton : ViewCell
+    public abstract class PanelButton : RelativeLayout
     {
         public bool isMoveMode;
         public bool isFocused;

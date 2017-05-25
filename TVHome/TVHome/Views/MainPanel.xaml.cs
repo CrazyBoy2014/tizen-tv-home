@@ -69,8 +69,7 @@ namespace TVHome.Views
             foreach (ShortcutInfo item in ItemsSource)
             {
                 var button = new MainPanelButton();
-                button.View.BindingContext = item;
-                button.SetBinding(MainPanelButton.StatusProperty, new Binding("BindingContext.Status", source: button.View));
+                button.BindingContext = item;
                 HomeMenuItem ItemName = menuIndex;
                 button.OnFocusedCommand = new Command(() =>
                 {
@@ -82,7 +81,7 @@ namespace TVHome.Views
                     OnItemSelectedHandler?.Invoke(ItemName);
                     //item.DoAction();
                 });
-                PanelButtonGrid.Children.Add(button.View, index, 0);
+                PanelButtonGrid.Children.Add(button, index, 0);
 
                 index++;
                 menuIndex++;
@@ -130,18 +129,23 @@ namespace TVHome.Views
         /// <summary>
         /// A method for translating when panel is selected
         /// </summary>
-        public async void SelectPanel()
+        public void SelectPanel()
         {
-            await Task.Delay(300);
-            await this.TranslateTo(0, selectTransitionHeight, 300);
+            AnimationExtensions.AbortAnimation(this,"PanelAnimation");
+            var currentTranslationY = TranslationY;
+            var diff = selectTransitionHeight - currentTranslationY;
+            Animation animation = new Animation();
+            Animation translateAnimation = new Animation(v => TranslationY = (currentTranslationY + diff * v));
+            animation.Add(0.5, 1, translateAnimation);
+            animation.Commit(this, "PanelAnimation", length: 600);
         }
 
         /// <summary>
         /// A method for scaling the panel when the panel is showed
         /// </summary>
-        public override async void ShowPanel()
+        public override void ShowPanel()
         {
-            await this.ScaleTo(1, 0);
+            Scale = 1;
         }
 
         /// <summary>

@@ -7,63 +7,54 @@
              xmlns:Controls="clr-namespace:TVHome.Controls"
              CurrentStatus="{Binding CurrentStatus}"
              SelectedMenuName="{Binding SelectedMenuName}">
-    <ContentPage.BindingContext>
-        <ViewModels:MainPageViewModel />
-    </ContentPage.BindingContext>
-    <ContentPage.Content>
-        <RelativeLayout>
-            <Controls:NinePatchImage x:Name="DimmedBgImage"
-                  RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1}"
-                  RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
-                  RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0}"
-                  RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0}"
-                  Source="bg_home_gradient_dimmed.9.png"
-                  Aspect="Fill"
-                  BorderTop="2"
-                  BorderBottom="2"
-                  BorderLeft="2"
-                  BorderRight="2"/>
-            <Views:MainPanel x:Name="PageMainPanel"
-                             RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.22}"
-                             RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
-                             RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.6537}"
-                             OnFocusedCommand="{Binding MainPanelFocusedCommand}"
-                             ItemsSource="{Binding MainList}"/>
+  <ContentPage.BindingContext>
+    <ViewModels:MainPageViewModel />
+  </ContentPage.BindingContext>
+  <ContentPage.Content>
+    <RelativeLayout>
+      <Controls:NinePatchImage x:Name="DimmedBgImage"
+            RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1}"
+            RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
+            RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0}"
+            RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0}"
+            Source="bg_home_gradient_dimmed.9.png"
+            Aspect="Fill"
+            BorderTop="2"
+            BorderBottom="2"
+            BorderLeft="2"
+            BorderRight="2"/>
+      <Views:MainPanel x:Name="PageMainPanel"
+                       RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.22}"
+                       RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
+                       RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.6537}"
+                       OnFocusedCommand="{Binding MainPanelFocusedCommand}"
+                       ItemsSource="{Binding MainList}"/>
 
-            <Views:SubThumbnailPanel x:Name="RecentSubPanel"
-                            RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.224}"
-                            RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
-                            RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.89}"
-                            OnFocusedCommand="{Binding SubPanelFocusedCommand}"
-                            OnClearVMCommand="{Binding OnClearCommand}"
-                            OnClearAllVMCommand="{Binding OnClearAllCommand}"
-                            ItemsSource="{Binding RecentList}"
-                            ShowNoContentsInfo="{Binding IsShowNoRecentContents}">
-            </Views:SubThumbnailPanel>
+      <Views:SubThumbnailPanel x:Name="RecentSubPanel"
+                      RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.224}"
+                      RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
+                      RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.89}"
+                      OnFocusedCommand="{Binding SubPanelFocusedCommand}"
+                      OnClearVMCommand="{Binding OnClearCommand}"
+                      OnClearAllVMCommand="{Binding OnClearAllCommand}"
+                      ItemsSource="{Binding RecentList}"
+                      ShowNoContentsInfo="{Binding IsShowNoRecentContents}" />
 
-            <Views:SubPanel x:Name="AppsSubPanel"
-                            RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.2370}"
-                            RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
-                            RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.8833}"
-                            OnFocusedCommand="{Binding SubPanelFocusedCommand}"
-                            OnMoveVMCommand="{Binding OnMoveCommand}"
-                            OnUnpinVMCommand="{Binding OnUnpinCommand}"
-                            ItemsSource="{Binding AppList}" >
-            </Views:SubPanel>
+      <Views:SubPanel x:Name="AppsSubPanel"
+                      RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.2370}"
+                      RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
+                      RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.8833}"
+                      OnFocusedCommand="{Binding SubPanelFocusedCommand}"
+                      OnMoveVMCommand="{Binding OnMoveCommand}"
+                      OnUnpinVMCommand="{Binding OnUnpinCommand}"
+                      ItemsSource="{Binding AppList}" />
 
-            <Views:SubPanel x:Name="SettingsSubPanel"
-                            RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.2370}"
-                            RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
-                            RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.8833}"
-                            OnFocusedCommand="{Binding SubPanelFocusedCommand}"
-                            ItemsSource="{Binding SettingsList}">
-                <Views:SubPanel.ItemTemplate>
-                    <DataTemplate>
-                        <Controls:SubPanelButton/>
-                    </DataTemplate>
-                </Views:SubPanel.ItemTemplate>
-            </Views:SubPanel>
-
-        </RelativeLayout>
-    </ContentPage.Content>
+      <Views:SubPanel x:Name="SettingsSubPanel"
+                      RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.2370}"
+                      RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
+                      RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.8833}"
+                      OnFocusedCommand="{Binding SubPanelFocusedCommand}"
+                      ItemsSource="{Binding SettingsList}" />
+    </RelativeLayout>
+  </ContentPage.Content>
 </ContentPage>

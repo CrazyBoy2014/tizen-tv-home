@@ -117,15 +117,15 @@ namespace TVHome.Views
                 foreach (RecentShortcutInfo item in ItemsSource)
                 {
                     PanelButton button = new SubPanelThumbnailButton();
-                    button.View.BindingContext = item;
+                    button.BindingContext = item;
                     button.OnFocusedCommand = new Command(() =>
                     {
                         FocusPanel();
-                        if (SizeUtils.GetWidthSize((int)button.View.X) - SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) < 0)
+                        if (SizeUtils.GetWidthSize((int)button.X) - SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) < 0)
                         {
                             ScrollToLeft();
                         }
-                        else if (SizeUtils.GetWidthSize((int)button.View.X) + SizeUtils.GetWidthSize(320) > SizeUtils.GetWidthSize(1920))
+                        else if (SizeUtils.GetWidthSize((int)button.X) + SizeUtils.GetWidthSize(320) > SizeUtils.GetWidthSize(1920))
                         {
                             ScrollToRight();
                         }
@@ -142,7 +142,7 @@ namespace TVHome.Views
                     {
                         OnClearAllVMCommand.Execute("");
                     });
-                    PanelButtonStack.Children.Add(button.View);
+                    PanelButtonStack.Children.Add(button);
                     ButtonList.Add(button);
                 }
 

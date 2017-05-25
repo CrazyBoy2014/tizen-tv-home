@@ -38,8 +38,8 @@ namespace TVHome.Controls
         {
             InitializeComponent();
 
-            ButtonBox.WidthRequest = SizeUtils.GetWidthSize(320);
-            ButtonBox.HeightRequest = SizeUtils.GetHeightSize(180);
+            WidthRequest = SizeUtils.GetWidthSize(320);
+            HeightRequest = SizeUtils.GetHeightSize(180);
             ThumbnailTitle.FontSize = SizeUtils.GetFontSize(26);
             ThumbnailTitle.On<Xamarin.Forms.PlatformConfiguration.Tizen>().SetFontWeight(FontWeight.Normal);
 
@@ -99,7 +99,7 @@ namespace TVHome.Controls
                 OnClickedCommand.Execute("");
             }
 
-            await View.FadeTo(0.9, 300);
+            await this.FadeTo(0.9, 300);
         }
 
         /// <summary>
@@ -121,7 +121,7 @@ namespace TVHome.Controls
             ThumbnailTitle.On<Xamarin.Forms.PlatformConfiguration.Tizen>().SetFontWeight(FontWeight.Medium);
             //ThumbnailTitle.FadeTo(0.8, 300);
 #pragma warning restore CS4014
-            await View.ScaleTo(1.2, 300);
+            await this.ScaleTo(1.2, 300);
         }
 
         /// <summary>
@@ -137,7 +137,7 @@ namespace TVHome.Controls
             ThumbnailGradient.Source = "ic_list_thumbnail_gradient_normal.9.png";
             ThumbnailTitle.On<Xamarin.Forms.PlatformConfiguration.Tizen>().SetFontWeight(FontWeight.Normal);
 #pragma warning restore CS4014
-            await View.ScaleTo(1.0, 300);
+            await this.ScaleTo(1.0, 300);
         }
 
         /// <summary>
@@ -190,7 +190,7 @@ namespace TVHome.Controls
                 isPopupShowing = false;
             };
 
-            popup.Show(View);
+            popup.Show(this);
             isPopupShowing = true;
         }
 
