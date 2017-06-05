@@ -114,9 +114,7 @@ namespace TVApps.Controls
         {
             InitializeComponent();
 
-            // TODO : set proper size
             Thickness padding = new Thickness(SizeUtils.GetHeightSize(58), 0, SizeUtils.GetHeightSize(58), 0);
-            // TODO : set proper size
             int spacing = SizeUtils.GetWidthSize(16);
 
             AppUpperList.Padding = padding;

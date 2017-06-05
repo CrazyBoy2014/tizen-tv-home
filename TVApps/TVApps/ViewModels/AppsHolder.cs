@@ -118,53 +118,59 @@ namespace TVApps.ViewModels
 
                 item.IsPinned = PinnedApps.ContainsKey(item.AppID);
 
+                CommandAction pinAction = new CommandAction()
+                {
+                    NextStateDescription = AppsStatus.Pin.ToString().ToLower(),
+                    CommandParameter = item.AppID
+                };
+                pinAction.Command += new System.EventHandler<string>((s, arg) =>
+                {
+                    PinToggle(arg);
+                });
+
                 var pinStateDescription = new StateDescription()
                 {
                     Label = item.CurrentStateDescription.Label,
                     IconPath = item.CurrentStateDescription.IconPath,
-                    Action = new CommandAction()
-                    {
-                        NextStateDescription = AppsStatus.Pin.ToString().ToLower(),
-                        Command = new Command<string>((key) =>
-                        {
-                            PinToggle(key);
-                        }),
-                        CommandParameter = item.AppID
-                    }
+                    Action = pinAction,
                 };
 
                 item.StateDescriptions.Add(AppsStatus.Pin.ToString().ToLower(), pinStateDescription);
+
+                CommandAction checkDeleteAction = new CommandAction()
+                {
+                    NextStateDescription = AppsStatus.Delete.ToString().ToLower(),
+                    CommandParameter = item.AppID
+                };
+                checkDeleteAction.Command += new System.EventHandler<string>((s, arg) =>
+                {
+                    CheckDeleteApp(arg);
+                });
 
                 var deleteStateDescription = new StateDescription()
                 {
                     Label = item.CurrentStateDescription.Label,
                     IconPath = item.CurrentStateDescription.IconPath,
-                    Action = new CommandAction()
-                    {
-                        NextStateDescription = AppsStatus.Delete.ToString().ToLower(),
-                        Command = new Command<string>((key) =>
-                        {
-                            CheckDeleteApp(key);
-                        }),
-                        CommandParameter = item.AppID
-                    }
+                    Action = checkDeleteAction,
                 };
 
                 item.StateDescriptions.Add(AppsStatus.Delete.ToString().ToLower(), deleteStateDescription);
+
+                CommandAction longPressAction = new CommandAction()
+                {
+                    NextStateDescription = AppsStatus.LongPress.ToString().ToLower(),
+                    CommandParameter = item.AppID
+                };
+                pinAction.Command += new System.EventHandler<string>((s, arg) =>
+                {
+                    LongPressApp(arg);
+                });
 
                 var longPressStateDescription = new StateDescription()
                 {
                     Label = item.CurrentStateDescription.Label,
                     IconPath = item.CurrentStateDescription.IconPath,
-                    Action = new CommandAction()
-                    {
-                        NextStateDescription = AppsStatus.LongPress.ToString().ToLower(),
-                        Command = new Command<string>((key) =>
-                        {
-                            LongPressApp(key);
-                        }),
-                        CommandParameter = item.AppID
-                    }
+                    Action = longPressAction,
                 };
                 item.StateDescriptions.Add(AppsStatus.LongPress.ToString().ToLower(), longPressStateDescription);
             }
@@ -199,12 +205,13 @@ namespace TVApps.ViewModels
             }
             else
             {
-                if(PinnedApps.Count >= 10)
+                if (PinnedApps.Count >= 10)
                 {
                     IsSelectedExceeds = true;
                     ViewModel.OnPropertyChanged("IsSelectedExceeds");
                     return;
                 }
+
                 DebuggingUtils.Dbg("Pin! : " + selectedApp);
                 selectedApp.IsChecked = true;
                 selectedApp.IsPinned = true;
@@ -286,14 +293,14 @@ namespace TVApps.ViewModels
         {
             DebuggingUtils.Dbg("check that the app( " + appID + ") can be deleted");
 
-            if (!ApplicationManagerUtils.GetAppInfoRemovable(appID))
+            if (!ApplicationManagerUtils.Instance.GetAppInfoRemovable(appID))
             {
                 DebuggingUtils.Dbg("This app is not removable : " + appID);
                 return;
             }
 
             string appLabel = null;
-            if (ApplicationManagerUtils.GetInstalledApplication(appID).TryGetValue("Label", out appLabel))
+            if (ApplicationManagerUtils.Instance.GetInstalledApplication(appID).TryGetValue("Label", out appLabel))
             {
                 ViewModel.ShowDeletePopup(appLabel);
             }
@@ -351,7 +358,6 @@ namespace TVApps.ViewModels
         /// <param name="AppID">The ID of application for showing option menu</param>
         private void LongPressApp(string AppID)
         {
-            // TODO:
             DebuggingUtils.Dbg(" +++++ long press app : " + AppID);
         }
 
@@ -363,7 +369,6 @@ namespace TVApps.ViewModels
         {
             string tag = status.ToString().ToLower();
 
-            // TODO : remove this code. this code is temporary.
             if (status == AppsStatus.LongPress)
             {
                 AppShortcutInfo focuesedApp = InstalledApps.Find(a => a.IsFocused);

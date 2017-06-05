@@ -30,7 +30,6 @@ namespace LibTVRefCommonPortable.Models
         /// <summary>
         /// The app ID of TV reference home application
         /// </summary>
-        // TODO : change application later
         public static string TVHomeAppID
         {
             get
@@ -101,14 +100,6 @@ namespace LibTVRefCommonPortable.Models
                   appID.CompareTo(TVAppsAppID) == 0 ||
                   appID.CompareTo(MediaHubAppID) == 0 ||
                   appID.CompareTo(SettingsAppID) == 0)
-            {
-                return true;
-            }
-
-            // TODO : remove this, only for TDC
-            if (appID.Contains("etflix") ||
-                  appID.StartsWith("org.volt") ||
-                    appID.StartsWith("org.tizen.emanual"))
             {
                 return true;
             }

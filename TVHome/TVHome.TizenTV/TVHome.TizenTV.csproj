@@ -51,7 +51,9 @@
   <ItemGroup>
     <Compile Include="Sniper.cs" />
     <Compile Include="SniperException.cs" />
-    <Compile Include="SniperInterOp.cs" />
+    <Compile Include="SniperInterOp.cs">
+		<ExcludeFromStyleCop>true</ExcludeFromStyleCop>
+	</Compile>
     <Compile Include="TVHome.TizenTV.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -163,23 +165,6 @@
     <Content Include="res\img_tizen_home_list_bg_white_focused.png" />
     <Content Include="res\img_tizen_home_list_bg_white_normal.png" />
     <Content Include="res\img_tizen_home_list_dimmed_recent.png" />
-    <Content Include="res\org.tizen.example.Amazon.Tizen.png" />
-    <Content Include="res\org.tizen.example.Bawee.Tizen.png" />
-    <Content Include="res\org.tizen.example.Be183.Tizen.png" />
-    <Content Include="res\org.tizen.example.Butterfly.Tizen.png" />
-    <Content Include="res\org.tizen.example.Calculator.Tizen.png" />
-    <Content Include="res\org.tizen.example.HomeFitness.Tizen.png" />
-    <Content Include="res\org.tizen.example.Hulu.Tizen.png" />
-    <Content Include="res\org.tizen.example.Mustache.Tizen.png" />
-    <Content Include="res\org.tizen.example.Netflix.Tizen.png" />
-    <Content Include="res\org.tizen.example.Radio.Tizen.png" />
-    <Content Include="res\org.tizen.example.Sports.Tizen.png" />
-    <Content Include="res\org.tizen.example.Switcho.Tizen.png" />
-    <Content Include="res\org.tizen.example.TocToc.Tizen.png" />
-    <Content Include="res\org.tizen.example.Toda.Tizen.png" />
-    <Content Include="res\org.tizen.example.Vimeo.Tizen.png" />
-    <Content Include="res\org.tizen.example.XBox.Tizen.png" />
-    <Content Include="res\org.tizen.example.YouTube.Tizen.png" />
     <Content Include="res\screenshot.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

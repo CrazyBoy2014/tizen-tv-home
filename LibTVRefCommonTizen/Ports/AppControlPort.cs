@@ -23,14 +23,13 @@ using System.Collections.Generic;
 namespace LibTVRefCommonTizen.Ports
 {
     /// <summary>
-    /// Handles the Appcontrol APIs
+    /// Handles the AppControl APIs
     /// </summary>
     public class AppControlPort : IAppControl
     {
         /// <summary>
         /// The app ID of TV reference home application
         /// </summary>
-        // TODO : change application later
         public static string TVHomeAppID = "org.tizen.xahome";
 
         /// <summary>
@@ -40,13 +39,13 @@ namespace LibTVRefCommonTizen.Ports
 
         /// <summary>
         /// Represents the operation to be performed between TVHome and TVApps
-        /// This operation is sended from TVHomes to TVApps
+        /// This operation is sent from TVHomes to TVApps
         /// </summary>
         public static string AddAppOperation = "http://xahome.tizen.org/appcontrol/operation/add_app";
 
         /// <summary>
         /// Represents the operation to be performed between TVHome and TVApps
-        /// This operation is sended from TVApps to TVHome
+        /// This operation is sent from TVApps to TVHome
         /// </summary>
         public static string AppAddedNotifyOperation = "http://xahome.tizen.org/appcontrol/operation/app_added";
 
@@ -66,7 +65,7 @@ namespace LibTVRefCommonTizen.Ports
 
                 if (appId == null || appId.Length <= 0)
                 {
-                    DebuggingUtils.Err("The AppID is null or blank");
+                    DbgPort.E("The AppID is null or blank");
                     return;
                 }
 
@@ -97,7 +96,7 @@ namespace LibTVRefCommonTizen.Ports
             }
             catch (InvalidOperationException)
             {
-                DebuggingUtils.Err("Failed to create AppControl");
+                DbgPort.E("Failed to create AppControl");
             }
         }
 

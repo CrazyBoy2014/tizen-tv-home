@@ -6,11 +6,11 @@
     "preserveCompilationContext": true
   },
   "dependencies": {
-    "ElmSharp": "1.1.0-beta-021",
-    "Microsoft.NETCore.App": "1.1.0",
-    "Tizen.Xamarin.Forms.Extension": "2.3.5-r233-002",
-    "Xamarin.Forms": "2.3.5-r233-003",
-    "Xamarin.Forms.Platform.Tizen": "2.3.5-r233-003"
+    "ElmSharp": "1.2.0-beta-001",
+    "Microsoft.NETCore.App": "1.1.2",
+    "Tizen.Xamarin.Forms.Extension": "2.3.5-r233-003",
+    "Xamarin.Forms": "2.3.5-r233-008",
+    "Xamarin.Forms.Platform.Tizen": "2.3.5-r233-008"
   },
   "runtimes": {
     "win": {},

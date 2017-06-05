@@ -160,7 +160,6 @@ namespace TVApps.Views
             PropertyChanged += MainPagePropertyChanged;
             SetCurrentStatus(AppsStatus.Default);
 
-            // TODO: This code is temporary for menu option test
             App.SetMenuKeyListener((e, arg) =>
             {
                 DebuggingUtils.Dbg("[Apps] Menu key is pressed");

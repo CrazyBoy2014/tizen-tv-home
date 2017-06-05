@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 namespace CoreApp
 {
     /// <summary>
-    /// TODO : Comment this
+    /// Sniper InterOp class for getting application's screen-shot.
     /// </summary>
     internal static partial class InterOp
     {

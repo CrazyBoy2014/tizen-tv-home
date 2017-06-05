@@ -84,13 +84,18 @@ namespace LibTVRefCommonPortable.Utils
         /// </summary>
         private DebuggingUtils()
         {
-            if (DependencyService.Get<IDebuggingAPIs>() != null)
+            ism = new DefaultSM();
+
+            try
             {
-                ism = DependencyService.Get<IDebuggingAPIs>();
+                if (DependencyService.Get<IDebuggingAPIs>() != null)
+                {
+                    ism = DependencyService.Get<IDebuggingAPIs>();
+                }
             }
-            else
+            catch (InvalidOperationException e)
             {
-                ism = new DefaultSM();
+                Err(e.Message);
             }
         }
 

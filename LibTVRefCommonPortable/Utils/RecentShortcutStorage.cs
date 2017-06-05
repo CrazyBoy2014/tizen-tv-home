@@ -16,35 +16,20 @@
 
 using System.Collections.Generic;
 using LibTVRefCommonPortable.DataModels;
-using Xamarin.Forms;
+using System;
+using LibTVRefCommonPortable.Models;
 
 namespace LibTVRefCommonPortable.Utils
 {
     /// <summary>
     /// A class to manage the Recent Shortcuts.
     /// </summary>
-    public class RecentShortcutStorage
+    public sealed class RecentShortcutStorage
     {
         /// <summary>
-        /// A method creates the Recent Shortcut.
+        /// A maximum number of recent apps and contents
         /// </summary>
-        /// <returns>A status of Recent Shortcut creation.</returns>
-        public static bool Create()
-        {
-            // TODO : make a recent content
-            return false;
-        }
-
-        /// <summary>
-        /// A method provides a Recent Shortcut information which is matched with the given key.
-        /// </summary>
-        /// <param name="key">A recent shortcut's ID</param>
-        /// <returns>A Recent Shortcut Infomation</returns>
-        public static RecentShortcutInfo Read(string key)
-        {
-            RecentShortcutInfo recentShortcutInfo = new RecentShortcutInfo();
-            return recentShortcutInfo;
-        }
+        private static readonly int MaxRecents = 10;
 
         /// <summary>
         /// A method provides all Recent Shortcuts' information list.
@@ -52,19 +37,129 @@ namespace LibTVRefCommonPortable.Utils
         /// <returns>a Recent Shortcut information list.</returns>
         public static IEnumerable<RecentShortcutInfo> Read()
         {
-            List<RecentShortcutInfo> list = new List<RecentShortcutInfo>();
+            List<RecentShortcutInfo> recentShortcutInfoList = new List<RecentShortcutInfo>();
+            IEnumerable<RecentApp> recentApps = null;
 
-            return list;
-        }
+            try
+            {
+                recentApps = ApplicationManagerUtils.Instance.GetRecentApplications();
+            }
+            catch (Exception e)
+            {
+                DebuggingUtils.Err("GetRecentApplications failed. " + e.Message);
+            }
 
-        /// <summary>
-        /// A method updates a Recent Shortcut.
-        /// </summary>
-        /// <param name="shortcut">A recent Shortcut</param>
-        /// <returns>A status of update.</returns>
-        public static bool Update(ShortcutInfo shortcut)
-        {
-            return false;
+            if (recentApps != null)
+            {
+                foreach (var item in recentApps)
+                {
+                    if (ManagedApps.IsHiddenRecentApp(item.AppID))
+                    {
+                        continue;
+                    }
+
+                    if (item.Applabel == null || item.Applabel.Length == 0 ||
+                        item.LaunchedTime.CompareTo(new DateTime()) == 0 ||
+                        item.Uri == null || item.Uri.Length == 0)
+                    {
+                        continue;
+                    }
+
+                    var defaultStateDescription = new StateDescription()
+                    {
+                        Label = item.Applabel,
+                        IconPath = item.IconPath,
+                        Action = new AppControlAction()
+                        {
+                            AppID = item.AppID,
+                        }
+                    };
+                    var recentShortcutInfo = new RecentShortcutInfo();
+
+                    if (item.ScreenShot == null)
+                    {
+                        recentShortcutInfo.ScreenshotPath = "screenshot.png";
+
+                        string capturedAppScreen = FileSystemUtils.Instance.PlatformShareStorage + item.AppID + ".jpg";
+                        if (FileSystemUtils.Instance.IsFileExist(capturedAppScreen))
+                        {
+                            recentShortcutInfo.ScreenshotPath = capturedAppScreen;
+                        }
+                        else
+                        {
+                            string testScreenShot = FileSystemUtils.Instance.AppResourceStorage + item.AppID + ".png";
+                            if (FileSystemUtils.Instance.IsFileExist(testScreenShot))
+                            {
+                                recentShortcutInfo.ScreenshotPath = testScreenShot;
+                            }
+                        }
+                    }
+                    else
+                    {
+                        recentShortcutInfo.ScreenshotPath = item.ScreenShot;
+                    }
+
+                    recentShortcutInfo.Type = RecentShortcutType.Application;
+                    recentShortcutInfo.StateDescriptions.Add("default", defaultStateDescription);
+                    recentShortcutInfo.CurrentStateDescription = defaultStateDescription;
+                    recentShortcutInfo.Id = item.AppID;
+                    recentShortcutInfo.Date = item.LaunchedTime;
+                    recentShortcutInfoList.Add(recentShortcutInfo);
+                }
+            }
+
+            IEnumerable<RecentlyPlayedMedia> recentMedias = MediaContentUtils.Instance.GetRecentlyPlayedMedia(MaxRecents);
+            foreach (var item in recentMedias)
+            {
+                if (item.FilePath == null || item.FilePath.Length == 0)
+                {
+                    continue;
+                }
+
+                // DebuggingUtils.Dbg("media :" + item.DisplayName + ", PlayedAt : " + item.PlayedAt.ToString());
+                var defaultStateDescription = new StateDescription()
+                {
+                    Label = item.DisplayName,
+                    IconPath = "ic_launcher_mediahub_138.png",
+                    Action = new MediaControlAction()
+                    {
+                        AppID = "org.tizen.xamediahub",
+                        FileUri = "file://" + item.FilePath,
+                    }
+                };
+                var mediaControlAction = defaultStateDescription.Action as MediaControlAction;
+
+                mediaControlAction.ExtraData.Add("View By", "All");
+                mediaControlAction.ExtraData.Add("Media type", "Video");
+                mediaControlAction.ExtraData.Add("Media Id", item.MediaId);
+
+                var recentShortcutInfo = new RecentShortcutInfo();
+
+                recentShortcutInfo.ScreenshotPath = item.FilePath + ".tn";
+
+                if (item.ThumbnailPath != null)
+                {
+                    if (FileSystemUtils.Instance.IsFileExist(item.ThumbnailPath))
+                    {
+                        recentShortcutInfo.ScreenshotPath = item.ThumbnailPath;
+                    }
+                }
+
+                recentShortcutInfo.Type = RecentShortcutType.Media;
+                recentShortcutInfo.StateDescriptions.Add("default", defaultStateDescription);
+                recentShortcutInfo.CurrentStateDescription = defaultStateDescription;
+                recentShortcutInfo.Id = "org.tizen.xamediahub";
+                recentShortcutInfo.Date = item.PlayedAt.ToUniversalTime();
+                recentShortcutInfoList.Add(recentShortcutInfo);
+            }
+
+            recentShortcutInfoList.Sort();
+            if (recentShortcutInfoList.Count > MaxRecents)
+            {
+                recentShortcutInfoList.RemoveRange(MaxRecents, recentShortcutInfoList.Count - MaxRecents);
+            }
+
+            return recentShortcutInfoList;
         }
 
         /// <summary>
@@ -73,8 +168,7 @@ namespace LibTVRefCommonPortable.Utils
         /// <param name="appId">An application ID</param>
         public static void Delete(string appId)
         {
-            IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
-            applicationManagerPort.DeleteRecentApplication(appId);
+            ApplicationManagerUtils.Instance.DeleteRecentApplication(appId);
         }
 
         /// <summary>
@@ -82,8 +176,7 @@ namespace LibTVRefCommonPortable.Utils
         /// </summary>
         public static void DeleteAll()
         {
-            IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
-            applicationManagerPort.DeleteAllRecentApplication();
+            ApplicationManagerUtils.Instance.DeleteAllRecentApplication();
         }
     }
 }

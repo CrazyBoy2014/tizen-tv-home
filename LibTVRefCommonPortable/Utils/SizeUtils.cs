@@ -120,7 +120,7 @@ namespace LibTVRefCommonPortable.Utils
         /// A method provides a converted height size.
         /// </summary>
         /// <param name="heightBaseSize">A height value in BaseScreen ratio</param>
-        /// <returns>A date</returns>
+        /// <returns>A converted height size</returns>
         public static int GetHeightSize(int heightBaseSize)
         {
             return Convert.ToInt32((double)((double)heightBaseSize / (double)BaseScreenHeight) * (double)(ScreenHeight));
@@ -130,12 +130,17 @@ namespace LibTVRefCommonPortable.Utils
         /// A method provides a converted width size.
         /// </summary>
         /// <param name="widthBaseSize">A width value in BaseScreen ratio</param>
-        /// <returns>A date</returns>
+        /// <returns>A converted width size</returns>
         public static int GetWidthSize(int widthBaseSize)
         {
             return Convert.ToInt32((double)((double)widthBaseSize / (double)BaseScreenWidth) * (double)(ScreenWidth));
         }
 
+        /// <summary>
+        /// A method provides a converted width size by double type.
+        /// </summary>
+        /// <param name="widthBaseSize">A width value in BaseScreen ratio</param>
+        /// <returns>A converted width size</returns>
         public static double GetWidthSizeDouble(double widthBaseSize)
         {
             return (double)(widthBaseSize / (double)BaseScreenWidth) * (double)(ScreenWidth);
@@ -145,7 +150,7 @@ namespace LibTVRefCommonPortable.Utils
         /// A method provides a converted font size.
         /// </summary>
         /// <param name="fontBaseSize">A base font size value in BaseScreen ratio</param>
-        /// <returns>A date</returns>
+        /// <returns>A converted font size</returns>
         public static int GetFontSize(int fontBaseSize)
         {
             switch (ModelName)
@@ -157,7 +162,6 @@ namespace LibTVRefCommonPortable.Utils
                 default:
                 case PlatformModel.Other:
                 case PlatformModel.TV:
-                    // TODO : Remove this if the TV/Other device's dpi is correctly changed.
                     //DebuggingUtils.Dbg(String.Format("TV/Other, fontBaseSize = {0}, BaseScreenHeight = {1}, ScreenHeight = {2}, ScaleRatio = {3}", fontBaseSize, BaseScreenHeight, ScreenHeight, ScaleRatio));
                     double tempAdjustmentRatio = 1D;
                     return Convert.ToInt32(((double)((double)fontBaseSize / (double)BaseScreenHeight) * (double)ScreenHeight) * ScaleRatio * tempAdjustmentRatio);

@@ -45,7 +45,7 @@ namespace LibTVRefCommonPortable.Utils
         void OnAppUninstalled(string pkgID);
 
         /// <summary>
-        /// A method will be called if the app gets a pin app App Control request.
+        /// A method will be called if the app gets a App Control request for pinning a app.
         /// </summary>
         void OnPinAppRequestReceived();
 
@@ -56,7 +56,7 @@ namespace LibTVRefCommonPortable.Utils
         void OnAppPinnedNotificationReceived(string appID);
 
         /// <summary>
-        /// A method will be called when the Nativation remote control key is pressed.
+        /// A method will be called when the Navigation remote control key is pressed.
         /// </summary>
         /// <param name="keyName">A pressed remote control key name</param>
         void OnNavigationKeyPressed(string keyName);

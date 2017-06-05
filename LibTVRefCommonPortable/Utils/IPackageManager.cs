@@ -37,10 +37,10 @@ namespace LibTVRefCommonPortable.Utils
         string GetPackageLabel(string pkgID);
 
         /// <summary>
-        /// Gets the pacakge ID by the app ID
+        /// Gets the package ID by the app ID
         /// </summary>
         /// <param name="appID">The app ID to get</param>
-        /// <returns>The pacakge ID that contains given app ID</returns>
+        /// <returns>The package ID that contains given app ID</returns>
         string GetPackageIDByAppID(string appID);
 
         /// <summary>

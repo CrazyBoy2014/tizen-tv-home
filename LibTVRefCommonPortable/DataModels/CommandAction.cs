@@ -14,7 +14,9 @@
  * limitations under the License.
  */
 
+using System;
 using System.Windows.Input;
+using Xamarin.Forms;
 
 namespace LibTVRefCommonPortable.DataModels
 {
@@ -29,9 +31,9 @@ namespace LibTVRefCommonPortable.DataModels
         public string NextStateDescription { get; set; }
 
         /// <summary>
-        /// A Command.
+        /// A Command to be executed
         /// </summary>
-        public ICommand Command { get; set; }
+        public event EventHandler<String> Command;
 
         /// <summary>
         /// A Command parameter.
@@ -44,7 +46,7 @@ namespace LibTVRefCommonPortable.DataModels
         /// <returns>A next statue of a Shortcut.</returns>
         public string Execute()
         {
-            Command.Execute(CommandParameter);
+            Command?.Invoke(this, CommandParameter);
             return NextStateDescription;
         }
     }

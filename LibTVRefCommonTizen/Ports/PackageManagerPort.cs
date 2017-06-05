@@ -150,7 +150,7 @@ namespace LibTVRefCommonTizen.Ports
             }
             catch (Exception e)
             {
-                DebuggingUtils.Err("Failed to get package information(" + pkgID + ") : " + e.Message);
+                DbgPort.E("Failed to get package information(" + pkgID + ") : " + e.Message);
 
                 return null;
             }
@@ -169,7 +169,7 @@ namespace LibTVRefCommonTizen.Ports
             }
             catch (Exception e)
             {
-                DebuggingUtils.Err("Failed to get the package ID by app ID(" + appID + ") : " + e.Message);
+                DbgPort.E("Failed to get the package ID by app ID(" + appID + ") : " + e.Message);
 
                 return null;
             }
@@ -190,7 +190,7 @@ namespace LibTVRefCommonTizen.Ports
             }
             catch (Exception e)
             {
-                DebuggingUtils.Err("Failed to get package information(" + pkgID + ") : " + e.Message);
+                DbgPort.E("Failed to get package information(" + pkgID + ") : " + e.Message);
 
                 return false;
             }
@@ -212,7 +212,7 @@ namespace LibTVRefCommonTizen.Ports
             }
             catch (Exception e)
             {
-                DebuggingUtils.Err("Failed to uninstall by AppID(" + appID + ") : " + e.Message);
+                DbgPort.E("Failed to uninstall by AppID(" + appID + ") : " + e.Message);
 
                 return false;
             }
@@ -233,7 +233,7 @@ namespace LibTVRefCommonTizen.Ports
                 IEnumerable<ApplicationInfo> appsList = pkg.GetApplications();
                 if (appsList == null)
                 {
-                    DebuggingUtils.Err("Failed to get apps list(" + pkgID + ")");
+                    DbgPort.E("Failed to get apps list(" + pkgID + ")");
 
                     return null;
                 }
@@ -241,7 +241,7 @@ namespace LibTVRefCommonTizen.Ports
                 foreach (var app in appsList)
                 {
                     apps.Add(app.ApplicationId);
-                    DebuggingUtils.Dbg("[" + index + "] " + app.ApplicationId);
+                    DbgPort.D("[" + index + "] " + app.ApplicationId);
                     index++;
                 }
 
@@ -249,7 +249,7 @@ namespace LibTVRefCommonTizen.Ports
             }
             catch (Exception e)
             {
-                DebuggingUtils.Err("Failed to get the package information(" + pkgID + ") : " + e.Message);
+                DbgPort.E("Failed to get the package information(" + pkgID + ") : " + e.Message);
 
                 return new List<string>();
             }

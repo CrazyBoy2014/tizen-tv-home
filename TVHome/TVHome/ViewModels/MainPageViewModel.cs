@@ -68,9 +68,10 @@ namespace TVHome.ViewModels
             {
                 return selectedMenuName;
             }
+
             set
             {
-                if(selectedMenuName != value)
+                if (selectedMenuName != value)
                 {
                     selectedMenuName = value;
                     ChangeSelectedPanelName(value, true);
@@ -241,7 +242,7 @@ namespace TVHome.ViewModels
         }
 
         /// <summary>
-        /// A method for makeing MainMenu items and display in MainPanel
+        /// A method for making MainMenu items and display in MainPanel
         /// </summary>
         private void MakeMainMenuItems()
         {

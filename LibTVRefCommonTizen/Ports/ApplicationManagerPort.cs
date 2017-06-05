@@ -53,7 +53,7 @@ namespace LibTVRefCommonTizen.Ports
         void OnApplicationLaunched(object sender, EventArgs args)
         {
             ApplicationLaunchedEventArgs launchedEventArgs = args as ApplicationLaunchedEventArgs;
-            DebuggingUtils.Dbg(launchedEventArgs.ApplicationRunningContext.ApplicationId + " launched");
+            DbgPort.D(launchedEventArgs.ApplicationRunningContext.ApplicationId + " launched");
         }
 
         /// <summary>
@@ -67,7 +67,7 @@ namespace LibTVRefCommonTizen.Ports
         /// <summary>
         /// Removes the specified application with the app ID
         /// </summary>
-        /// <param name="appId">An alication ID that is removed</param>
+        /// <param name="appId">An application ID that is removed</param>
         public void DeleteRecentApplication(string appId)
         {
             IEnumerable<RecentApplicationInfo> recentApps = ApplicationManager.GetRecentApplications();
@@ -117,7 +117,7 @@ namespace LibTVRefCommonTizen.Ports
             }
             catch (InvalidOperationException)
             {
-                DebuggingUtils.Err("Failed to get the information of the recent applications");
+                DbgPort.E("Failed to get the information of the recent applications");
                 return null;
             }
 

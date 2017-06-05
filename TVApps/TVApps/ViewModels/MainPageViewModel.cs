@@ -296,6 +296,7 @@ namespace TVApps.ViewModels
                     AppControlUtils.SendAppAddedNotificationToHome("org.tizen.settings");
                     AppControlUtils.SelfTerminate();
                 }
+
                 SetFocusOptionButton = true;
                 OnPropertyChanged("SetFocusOptionButton");
 
@@ -339,7 +340,7 @@ namespace TVApps.ViewModels
                     return;
                 }
 
-                string appId = await ApplicationManagerUtils.GetAppIDbyAppLabel(appLabel);
+                string appId = await ApplicationManagerUtils.Instance.GetAppIDbyAppLabel(appLabel);
                 if (appId == null)
                 {
                     DebuggingUtils.Err("Failed to get the app ID by app label : " + appLabel);

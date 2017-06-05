@@ -371,7 +371,6 @@ namespace TVApps.Controls
 
             popup.Items.Add(new ContextPopupItem("DELETE"));
 
-            //TODO: need to change the event callback
             popup.SelectedIndexChanged += (s, args) =>
             {
                 var ctxPopup = s as ContextPopup;

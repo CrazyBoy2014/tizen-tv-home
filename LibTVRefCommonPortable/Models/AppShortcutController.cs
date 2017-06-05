@@ -16,7 +16,6 @@
 
 using System;
 using System.Collections.Generic;
-using Xamarin.Forms;
 
 using LibTVRefCommonPortable.DataModels;
 using LibTVRefCommonPortable.Utils;
@@ -47,7 +46,7 @@ namespace LibTVRefCommonPortable.Models
         {
             List<AppShortcutInfo> appShortcutInfoList = new List<AppShortcutInfo>();
 
-            var installedAppList = await ApplicationManagerUtils.GetAllInstalledApplication();
+            var installedAppList = await ApplicationManagerUtils.Instance.GetAllInstalledApplication();
 
             foreach (KeyValuePair<string, string[]> item in installedAppList)
             {
@@ -74,7 +73,7 @@ namespace LibTVRefCommonPortable.Models
 
                 var appShortcutInfo = new AppShortcutInfo()
                 {
-                    IsRemovable = ApplicationManagerUtils.GetAppInfoRemovable(item.Key),
+                    IsRemovable = ApplicationManagerUtils.Instance.GetAppInfoRemovable(item.Key),
                     Installed = new DateTime(longDate),
                 };
 
@@ -173,6 +172,17 @@ namespace LibTVRefCommonPortable.Models
         /// <param name="returnPinnedAppsInfo">An App Shortcut list contains the additional Shortcuts.</param>
         private void AppendAddPinShortcut(ref List<ShortcutInfo> returnPinnedAppsInfo)
         {
+            var addPinCommandAction = new CommandAction()
+            {
+                NextStateDescription = "default",
+                CommandParameter = "",
+            };
+
+            addPinCommandAction.Command += new EventHandler<string>((s, e) =>
+            {
+                AppControlUtils.SendAddAppRequestToApps();
+            });
+
             var addPinShortcutInfo = new AppShortcutInfo()
             {
                 StateDescriptions =
@@ -183,15 +193,7 @@ namespace LibTVRefCommonPortable.Models
                         {
                             Label = "Add pin",
                             IconPath = "ic_home_menu_addpin_138.png",
-                            Action = new CommandAction()
-                            {
-                                NextStateDescription = "default",
-                                Command = new Command<string>((key) =>
-                                {
-                                    AppControlUtils.SendAddAppRequestToApps();
-                                }),
-                                CommandParameter = "",
-                            }
+                            Action = addPinCommandAction,
                         }
                     },
                     {
@@ -200,15 +202,7 @@ namespace LibTVRefCommonPortable.Models
                         {
                             Label = "Add pin",
                             IconPath = "ic_home_menu_addpin_182.png",
-                            Action = new CommandAction()
-                            {
-                                NextStateDescription = "default",
-                                Command = new Command<string>((key) =>
-                                {
-                                    AppControlUtils.SendAddAppRequestToApps();
-                                }),
-                                CommandParameter = "",
-                            }
+                            Action = addPinCommandAction,
                         }
                     },
                 }
@@ -237,7 +231,7 @@ namespace LibTVRefCommonPortable.Models
                     continue;
                 }
 
-                Dictionary<string, string> appInfo = ApplicationManagerUtils.GetInstalledApplication(appShortcutInfo.AppID);
+                Dictionary<string, string> appInfo = ApplicationManagerUtils.Instance.GetInstalledApplication(appShortcutInfo.AppID);
 
                 if (appInfo == null)
                 {
@@ -309,9 +303,7 @@ namespace LibTVRefCommonPortable.Models
         /// <returns>A hash table includes pinned app's app ID.</returns>
         public async Task<Dictionary<string, string>> GetPinnedAppsAppIDs()
         {
-            IApplicationManagerAPIs applicationManagerPort = DependencyService.Get<IApplicationManagerAPIs>();
             IEnumerable<AppShortcutInfo> pinned_apps_info = await AppShortcutStorage.Read();
-
             Dictionary<string, string> pinnedAppsDictionary = new Dictionary<string, string>();
 
             foreach (AppShortcutInfo appShortcutInfo in pinned_apps_info)
