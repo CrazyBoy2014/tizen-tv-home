@@ -22,22 +22,31 @@ using System.Linq;
 
 namespace HomeUnitTest
 {
+    /// <summary>
+    /// A test cases for RecentShortcutController
+    /// </summary>
     [TestClass]
-    public class RecentTesting
+    public class RecentTestCases
     {
-        public RecentTesting()
-        {
+        /// <summary>
+        /// A instance of RecentShortcutController
+        /// </summary>
+        private RecentShortcutController controller;
 
+        /// <summary>
+        /// A constructor that initializes RecentShortcutController instance.
+        /// </summary>
+        public RecentTestCases()
+        {
+            controller = new RecentShortcutController();
         }
 
         [TestMethod]
-        public void GetListTest()
+        public void RecentGetListTest()
         {
-            RecentShortcutController recentShortcutController = new RecentShortcutController();
+            var recents = controller.GetList();
 
-            var recents = recentShortcutController.GetList();
-
-            // MAX number of recent = 10
+            // R : MAX number of recent = 10
             if (recents.Count() > 10)
             {
                 Assert.Fail("Too many Recent!!!, Returned = " + recents.Count());
@@ -64,7 +73,7 @@ namespace HomeUnitTest
                         break;
                 }
 
-                // Invalid Recent(id, label has 'invalid') should not included!!!
+                // R : Invalid Recent(id, label has 'invalid') should not included!!!
                 if (recent.CurrentStateDescription == null ||
                     recent.CurrentStateDescription.Label.ToLower().Contains("invalid"))
                 {
@@ -72,7 +81,7 @@ namespace HomeUnitTest
                 }
             }
 
-            // Test Sample Recent is consist of App and Media types.
+            // R : Test Sample Recent is consist of App and Media types.
             if (isAllMedias || isAllApps)
             {
                 Assert.Fail("Invalid Recent list, All Media({0}), All Apps({1})", isAllMedias, isAllApps);

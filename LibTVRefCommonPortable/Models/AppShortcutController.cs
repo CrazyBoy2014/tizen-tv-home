@@ -16,7 +16,6 @@
 
 using System;
 using System.Collections.Generic;
-
 using LibTVRefCommonPortable.DataModels;
 using LibTVRefCommonPortable.Utils;
 using System.Threading.Tasks;
@@ -48,38 +47,32 @@ namespace LibTVRefCommonPortable.Models
 
             var installedAppList = await ApplicationManagerUtils.Instance.GetAllInstalledApplication();
 
-            foreach (KeyValuePair<string, string[]> item in installedAppList)
+            foreach (var item in installedAppList)
             {
-                if (ManagedApps.IsNonPinnableApps(item.Key))
+                if (ManagedApps.IsNonPinnableApps(item.AppID))
                 {
                     continue;
                 }
 
                 var defaultStateDescription = new StateDescription()
                 {
-                    Label = item.Value[0],
-                    IconPath = item.Value[2],
+                    Label = item.Applabel,
+                    IconPath = item.IconPath,
                     Action = new AppControlAction()
                     {
-                        AppID = item.Key,
+                        AppID = item.AppID,
                     }
                 };
 
-                long longDate;
-                if (long.TryParse(item.Value[3], out longDate) == false)
-                {
-                    longDate = long.MinValue;
-                }
-
                 var appShortcutInfo = new AppShortcutInfo()
                 {
-                    IsRemovable = ApplicationManagerUtils.Instance.GetAppInfoRemovable(item.Key),
-                    Installed = new DateTime(longDate),
+                    IsRemovable = ApplicationManagerUtils.Instance.GetAppInfoRemovable(item.AppID),
+                    Installed = item.InstalledTime,
                 };
 
                 appShortcutInfo.StateDescriptions.Add("default", defaultStateDescription);
                 appShortcutInfo.CurrentStateDescription = defaultStateDescription;
-                appShortcutInfo.AppID = item.Key;
+                appShortcutInfo.AppID = item.AppID;
                 appShortcutInfoList.Add(appShortcutInfo);
             }
 
@@ -224,34 +217,38 @@ namespace LibTVRefCommonPortable.Models
 
             List<ShortcutInfo> returnPinnedAppsInfo = new List<ShortcutInfo>();
 
+            int numberOfPinnedApp = 0;
             foreach (AppShortcutInfo appShortcutInfo in pinned_apps_info)
             {
+                if (numberOfPinnedApp >= 10)
+                {
+                    break;
+                }
+
+                if (appShortcutInfo.AppID == null ||
+                    appShortcutInfo.AppID.Length < 1)
+                {
+                    continue;
+                }
+
                 if (ManagedApps.IsNonPinnableApps(appShortcutInfo.AppID))
                 {
                     continue;
                 }
 
-                Dictionary<string, string> appInfo = ApplicationManagerUtils.Instance.GetInstalledApplication(appShortcutInfo.AppID);
-
+                InstalledApp appInfo = ApplicationManagerUtils.Instance.GetInstalledApplication(appShortcutInfo.AppID);
                 if (appInfo == null)
                 {
                     continue;
                 }
 
-                string appLabel;
-                string appIconPath;
-
-                if (appInfo.TryGetValue("Label", out appLabel) == false)
-                {
-                    appLabel = "No Name";
-                }
-
-                appInfo.TryGetValue("IconPath", out appIconPath);
+                string appLabel = appInfo.Applabel ?? "No Name";
+                string appIconPath = appInfo.IconPath ?? DefaultAppIcon;
 
                 var defaultStateDescription = new StateDescription()
                 {
                     Label = appLabel,
-                    IconPath = appIconPath ?? DefaultAppIcon,
+                    IconPath = appIconPath,
                     Action = new AppControlAction
                     {
                         AppID = appShortcutInfo.AppID,
@@ -262,6 +259,8 @@ namespace LibTVRefCommonPortable.Models
                 appShortcutInfo.CurrentStateDescription = defaultStateDescription;
                 appShortcutInfo.IsPinned = true;
                 returnPinnedAppsInfo.Add(appShortcutInfo);
+
+                numberOfPinnedApp += 1;
             }
 
             return returnPinnedAppsInfo;
@@ -306,14 +305,21 @@ namespace LibTVRefCommonPortable.Models
             IEnumerable<AppShortcutInfo> pinned_apps_info = await AppShortcutStorage.Read();
             Dictionary<string, string> pinnedAppsDictionary = new Dictionary<string, string>();
 
+            int numberOfPinnedApp = 0;
             foreach (AppShortcutInfo appShortcutInfo in pinned_apps_info)
             {
+                if (numberOfPinnedApp >= 10)
+                {
+                    break;
+                }
+
                 if (ManagedApps.IsNonPinnableApps(appShortcutInfo.AppID))
                 {
                     continue;
                 }
 
                 pinnedAppsDictionary.Add(appShortcutInfo.AppID, appShortcutInfo.AppID);
+                numberOfPinnedApp += 1;
             }
 
             return pinnedAppsDictionary;

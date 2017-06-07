@@ -51,7 +51,7 @@ namespace LibTVRefCommonPortable.Utils
         public String IconPath;
 
         /// <summary>
-        /// A last launched data
+        /// A last launched date
         /// </summary>
         public DateTime LaunchedTime;
 
@@ -67,6 +67,32 @@ namespace LibTVRefCommonPortable.Utils
     }
 
     /// <summary>
+    /// A class to store installed app information.
+    /// </summary>
+    public class InstalledApp
+    {
+        /// <summary>
+        /// An app ID
+        /// </summary>
+        public String AppID;
+
+        /// <summary>
+        /// An app label
+        /// </summary>
+        public String Applabel;
+
+        /// <summary>
+        /// An app icon path
+        /// </summary>
+        public String IconPath;
+
+        /// <summary>
+        /// A installed date
+        /// </summary>
+        public DateTime InstalledTime;
+    }
+
+    /// <summary>
     /// An interface for Application Manager feature
     /// </summary>
     public interface IApplicationManagerAPIs
@@ -75,7 +101,7 @@ namespace LibTVRefCommonPortable.Utils
         /// A method provides installed application list.
         /// </summary>
         /// <returns>An installed application list</returns>
-        Task<Dictionary<string, string[]>> GetAllInstalledApplication();
+        Task<IEnumerable<InstalledApp>> GetAllInstalledApplication();
 
         /// <summary>
         /// A method provides a recent application list.
@@ -88,7 +114,7 @@ namespace LibTVRefCommonPortable.Utils
         /// </summary>
         /// <param name="applicationId">An application ID</param>
         /// <returns>An installed application information</returns>
-        Dictionary<string, string> GetInstalledApplication(string applicationId);
+        InstalledApp GetInstalledApplication(string applicationId);
 
         /// <summary>
         /// A method for removing all recent applications

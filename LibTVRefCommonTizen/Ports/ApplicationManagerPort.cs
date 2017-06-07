@@ -129,9 +129,9 @@ namespace LibTVRefCommonTizen.Ports
         /// </summary>
         /// <param name="appID">The app Id to get</param>
         /// <returns>The information of the installed application</returns>
-        public Dictionary<string, string> GetInstalledApplication(string appID)
+        public InstalledApp GetInstalledApplication(string appID)
         {
-            Dictionary<string, string> result = null;
+            InstalledApp result = null;
             ApplicationInfo appInfo = null;
 
             try
@@ -143,10 +143,12 @@ namespace LibTVRefCommonTizen.Ports
                     return null;
                 }
 
-                result = new Dictionary<string, string>();
-                result.Add("Label", appInfo.Label);
-                result.Add("ApplicationId", appInfo.ApplicationId);
-                result.Add("IconPath", (System.IO.File.Exists(appInfo.IconPath)) ? appInfo.IconPath : DefaultAppIcon);
+                result = new InstalledApp()
+                {
+                    AppID = appInfo.ApplicationId,
+                    Applabel = appInfo.Label,
+                    IconPath = (System.IO.File.Exists(appInfo.IconPath)) ? appInfo.IconPath : DefaultAppIcon,
+                };
             }
             catch (Exception exception)
             {
@@ -161,13 +163,12 @@ namespace LibTVRefCommonTizen.Ports
         /// Gets the information of the installed applications asynchronously
         /// </summary>
         /// <returns>The list of the installed applications</returns>
-        public async Task<Dictionary<string, string[]>> GetAllInstalledApplication()
+        public async Task<IEnumerable<InstalledApp>> GetAllInstalledApplication()
         {
             try
             {
-                Dictionary<string, string[]> resultList = new Dictionary<string, string[]>();
+                IList<InstalledApp> resultList = new List<InstalledApp>();
                 Task<IEnumerable<ApplicationInfo>> task = ApplicationManager.GetInstalledApplicationsAsync();
-                string[] result;
 
                 IEnumerable<ApplicationInfo> installedList = await task;
 
@@ -191,13 +192,13 @@ namespace LibTVRefCommonTizen.Ports
                         continue;
                     }
 
-                    result = new string[4];
-
-                    result[0] = appInfo.Label;
-                    result[1] = appInfo.ApplicationId;
-                    result[2] = (System.IO.File.Exists(appInfo.IconPath)) ? appInfo.IconPath : DefaultAppIcon;
-                    result[3] = "" + pkgInfo.InstalledTime;
-                    resultList.Add(appInfo.ApplicationId, result);
+                    resultList.Add(new InstalledApp
+                    {
+                        AppID = appInfo.ApplicationId,
+                        Applabel = appInfo.Label,
+                        IconPath = (System.IO.File.Exists(appInfo.IconPath)) ? appInfo.IconPath : DefaultAppIcon,
+                        InstalledTime = new DateTime(pkgInfo.InstalledTime),
+                    });
                 }
 
                 return resultList;

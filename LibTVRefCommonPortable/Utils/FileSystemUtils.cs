@@ -14,12 +14,9 @@
  * limitations under the License.
  */
 
+using LibTVRefCommonPortable.Stubs;
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Xamarin.Forms;
 
 namespace LibTVRefCommonPortable.Utils
@@ -33,6 +30,11 @@ namespace LibTVRefCommonPortable.Utils
         /// A instance of file system port layer
         /// </summary>
         private static IFileSystemAPIs fileSystemAPIs;
+
+        /// <summary>
+        /// A instance of file system watcher port layer
+        /// </summary>
+        private static IFileSystemWatcherAPIs fileSystemWatcherAPIs;
 
         /// <summary>
         /// A instance of FileSystemUtils
@@ -51,88 +53,13 @@ namespace LibTVRefCommonPortable.Utils
         }
 
         /// <summary>
-        /// A unit test stub for FileSystemUtils
+        /// A property of file system watcher instance
         /// </summary>
-        private class TestStub : IFileSystemAPIs
+        public IFileSystemWatcherAPIs FileSysteamWatcherInstance
         {
-            /// <summary>
-            /// A directory path which should be used for app data storing.
-            /// </summary>
-            public string AppDataStorage
+            get
             {
-                get
-                {
-                    return "test_app_data_path/";
-                }
-            }
-
-            /// <summary>
-            /// A directory path which should be used for app resource storing.
-            /// </summary>
-            public string AppResourceStorage
-            {
-                get
-                {
-                    return "test_app_resource_path/";
-                }
-            }
-
-            /// <summary>
-            /// A directory path which should be used for sharing between apps.
-            /// </summary>
-            public string PlatformShareStorage
-            {
-                get
-                {
-                    return "test_platform_share_path/";
-                }
-            }
-
-            /// <summary>
-            /// A method closes the file.
-            /// </summary>
-            /// <param name="stream">A file descriptor</param>
-            public void CloseFile(Stream stream)
-            {
-            }
-
-            /// <summary>
-            /// A method flushing the stream to write remains.
-            /// </summary>
-            /// <param name="stream">A file descriptor</param>
-            public void Flush(Stream stream)
-            {
-            }
-
-            /// <summary>
-            /// A method checks if a file existence in the file system.
-            /// </summary>
-            /// <param name="filePath">A file path</param>
-            /// <returns>An existence of the file</returns>
-            public bool IsFileExist(string filePath)
-            {
-                return true;
-            }
-
-            /// <summary>
-            /// A method checks if file is read to use.
-            /// </summary>
-            /// <param name="filePath">A file path</param>
-            /// <returns>A status of ready</returns>
-            public bool IsFileReady(string filePath)
-            {
-                return true;
-            }
-
-            /// <summary>
-            /// A method opens a file on the given mode.
-            /// </summary>
-            /// <param name="filePath">A file path</param>
-            /// <param name="mode">An opening mode</param>
-            /// <returns>A file descriptor</returns>
-            public Stream OpenFile(string filePath, UtilFileMode mode)
-            {
-                throw new NotImplementedException();
+                return fileSystemWatcherAPIs;
             }
         }
 
@@ -141,13 +68,19 @@ namespace LibTVRefCommonPortable.Utils
         /// </summary>
         private FileSystemUtils()
         {
-            fileSystemAPIs = new TestStub();
+            fileSystemAPIs = new FileSystemAPITestStub();
+            fileSystemWatcherAPIs = new FileWatcherAPITestStub();
 
             try
             {
                 if (DependencyService.Get<IFileSystemAPIs>() != null)
                 {
                     fileSystemAPIs = DependencyService.Get<IFileSystemAPIs>();
+                }
+
+                if (DependencyService.Get<IFileSystemWatcherAPIs>() != null)
+                {
+                    fileSystemWatcherAPIs = DependencyService.Get<IFileSystemWatcherAPIs>();
                 }
             }
             catch (InvalidOperationException e)
