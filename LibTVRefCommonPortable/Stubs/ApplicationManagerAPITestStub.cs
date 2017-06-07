@@ -71,6 +71,28 @@ namespace LibTVRefCommonPortable.Stubs
 
                 installedApps.Add(new InstalledApp
                 {
+                    Applabel = "invalid.app3.noid",
+                    IconPath = "path/app3",
+                    InstalledTime = new DateTime(2017, 05, 02),
+                });
+
+                installedApps.Add(new InstalledApp
+                {
+                    Applabel = "app4.noicon",
+                    AppID = "app4.noicon",
+                    InstalledTime = new DateTime(2017, 05, 02),
+                });
+
+                installedApps.Add(new InstalledApp
+                {
+                    Applabel = "app5.nolabel",
+                    AppID = "app5.nolabel",
+                    IconPath = "path/app5",
+                    InstalledTime = new DateTime(2017, 05, 02),
+                });
+
+                installedApps.Add(new InstalledApp
+                {
                     Applabel = "invalid.org.tizen.xahome",
                     AppID = "org.tizen.xahome",
                     IconPath = "path/app3",

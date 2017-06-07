@@ -90,15 +90,34 @@ namespace HomeUnitTest
                 Console.Out.WriteLine("App ID : " + app.AppID);
                 Console.Out.WriteLine("Installed Date : " + app.Installed);
 
+                Assert.AreNotEqual(app.AppID, null,
+                    "AppID is required!!!");
+
                 // Err : CurrentStateDescription should not be null
                 Assert.AreNotEqual(app.CurrentStateDescription, null,
-                    "StateDescription CurrentStateDescription is null!!!");
+                    "CurrentStateDescription is null!!!");
+
+                // Err : type of Action should be the AppControlAction
+                Assert.IsTrue(app.CurrentStateDescription.Action is AppControlAction,
+                    "AppShortcut's action should be AppControlAction!!!");
+
+                // Err : Action in CurrentStateDescription should not be null
+                Assert.AreNotEqual(app.CurrentStateDescription.Action, null,
+                    "StateDescription should have Action!!!");
+
+                // Err : Label in CurrentStateDescription should not be null
+                Assert.AreNotEqual(app.CurrentStateDescription.Label, null,
+                    "StateDescription should have Label!!!");
+
+                // Err : IconPath in CurrentStateDescription should not be null
+                Assert.AreNotEqual(app.CurrentStateDescription.IconPath, null,
+                    "StateDescription should have App Icon!!!");
 
                 // Err : removable app property check
                 if (app.CurrentStateDescription.Label.Contains("removable") &&
                     app.IsRemovable == false)
                 {
-                    Assert.Fail("Removable is failed");
+                    Assert.Fail("Setting Removable flag is wrong");
                 }
 
                 // Err : Invalid state description removing.

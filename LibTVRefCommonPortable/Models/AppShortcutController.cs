@@ -56,8 +56,8 @@ namespace LibTVRefCommonPortable.Models
 
                 var defaultStateDescription = new StateDescription()
                 {
-                    Label = item.Applabel,
-                    IconPath = item.IconPath,
+                    Label = item.Applabel ?? "No Name",
+                    IconPath = item.IconPath ?? DefaultAppIcon,
                     Action = new AppControlAction()
                     {
                         AppID = item.AppID,
