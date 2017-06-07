@@ -17,7 +17,7 @@
 namespace LibTVRefCommonPortable.DataModels
 {
     /// <summary>
-    /// A class represents a state of a Shortcut.
+    /// A class represnts a state of a Shortcut.
     /// </summary>
     public class StateDescription
     {

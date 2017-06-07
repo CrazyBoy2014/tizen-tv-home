@@ -246,13 +246,6 @@ namespace TVApps.ViewModels
             }
             else
             {
-                if (PinnedApps.Count >= 10)
-                {
-                    IsSelectedExceeds = true;
-                    ViewModel.OnPropertyChanged("IsSelectedExceeds");
-                    return;
-                }
-
                 DebuggingUtils.Dbg("Pin : " + appID);
                 SelectedApp.IsPinned = true;
                 PinnedApps.Add(appID, appID);
@@ -293,7 +286,7 @@ namespace TVApps.ViewModels
 
         /// <summary>
         /// A method for checking the application is removable
-        /// If the application is removable, show Delete Pop-up
+        /// If the application is removable, show Delete Popup
         /// </summary>
         /// <param name="appID">The ID of application for checking</param>
         public void CheckDeleteApp(string appID)
@@ -306,8 +299,11 @@ namespace TVApps.ViewModels
                 return;
             }
 
-            string appLabel = ApplicationManagerUtils.Instance.GetInstalledApplication(appID).Applabel;
-            ViewModel.ShowDeletePopup(appLabel);
+            string appLabel = null;
+            if (ApplicationManagerUtils.Instance.GetInstalledApplication(appID).TryGetValue("Label", out appLabel))
+            {
+                ViewModel.ShowDeletePopup(appLabel);
+            }
         }
 
         /// <summary>

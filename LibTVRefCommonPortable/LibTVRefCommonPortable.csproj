@@ -51,10 +51,6 @@
     <Compile Include="Models\ManagedApps.cs" />
     <Compile Include="Models\RecentShortcutController.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Stubs\ApplicationManagerAPITestStub.cs" />
-    <Compile Include="Stubs\FileSystemAPITestStub.cs" />
-    <Compile Include="Stubs\FileWatcherAPITestStub.cs" />
-    <Compile Include="Stubs\MediaContentAPITestStub.cs" />
     <Compile Include="Utils\AppControlUtils.cs" />
     <Compile Include="Utils\ApplicationManagerUtils.cs" />
     <Compile Include="Utils\AppShortcutStorage.cs" />
