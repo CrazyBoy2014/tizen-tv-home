@@ -1,12 +1,12 @@
 ﻿{
   "dependencies": {
-    "ElmSharp": "1.2.0-beta-001",
+    "ElmSharp": "1.2.0-beta-002",
     "Microsoft.NETCore.App": "1.1.2",
     "Tizen": "1.0.5",
     "Tizen.Applications": "1.5.8",
     "Tizen.Content.MediaContent": "1.0.20",
-    "Xamarin.Forms": "2.3.5-r233-008",
-    "Xamarin.Forms.Platform.Tizen": "2.3.5-r233-008"
+    "Xamarin.Forms": "2.3.5-r233-004",
+    "Xamarin.Forms.Platform.Tizen": "2.3.5-r233-004"
   },
   "frameworks": {
     "netcoreapp1.0": {

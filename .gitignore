@@ -46,6 +46,7 @@ warnings.txt
 # VS
 *.user
 *.project.lock.json
+*.nuget.targets
 
 *.db
 *.opendb
