@@ -59,8 +59,7 @@ namespace LibTVRefCommonPortable.Utils
                     }
 
                     if (item.Applabel == null || item.Applabel.Length == 0 ||
-                        item.LaunchedTime.CompareTo(new DateTime()) == 0 ||
-                        item.Uri == null || item.Uri.Length == 0)
+                        item.LaunchedTime.CompareTo(new DateTime()) == 0)
                     {
                         continue;
                     }

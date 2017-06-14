@@ -4,7 +4,7 @@
     "Tizen.NET": "3.0.0-pre2",
     "Tizen.Xamarin.Forms.Extension": "2.3.5-r233-004",
     "Xamarin.Forms": "2.3.5-r233-004",
-    "Xamarin.Forms.Platform.Tizen": "2.3.5-r233-004"
+    "Xamarin.Forms.Platform.Tizen": "2.3.5-r233-008"
   },
   "frameworks": {
     "netcoreapp1.0": {

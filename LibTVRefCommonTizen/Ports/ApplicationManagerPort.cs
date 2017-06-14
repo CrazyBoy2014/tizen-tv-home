@@ -89,7 +89,9 @@ namespace LibTVRefCommonTizen.Ports
         /// <returns>The list of the recent applications</returns>
         public IEnumerable<RecentApp> GetRecentApplications()
         {
+            bool isNoRecentApps = true;
             List<RecentApp> resultList = new List<RecentApp>();
+
             try
             {
                 IEnumerable<RecentApplicationInfo> recentApps = ApplicationManager.GetRecentApplications();
@@ -103,6 +105,8 @@ namespace LibTVRefCommonTizen.Ports
                         continue;
                     }
 
+                    DbgPort.D("Recent App (" + app.Label + "): " + app.ApplicationId);
+
                     resultList.Add(new RecentApp()
                     {
                         InstanceID = app.InstanceId,
@@ -113,12 +117,18 @@ namespace LibTVRefCommonTizen.Ports
                         LaunchedTime = app.LaunchTime,
                         Uri = app.Uri,
                     });
+                    isNoRecentApps = false;
                 }
             }
             catch (InvalidOperationException)
             {
                 DbgPort.E("Failed to get the information of the recent applications");
                 return null;
+            }
+
+            if (isNoRecentApps)
+            {
+                DbgPort.E("No Recent Apps!!!");
             }
 
             return resultList;
