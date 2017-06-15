@@ -238,7 +238,7 @@ namespace TVHome
         }
 
         /// <summary>
-        /// A method for receiving application pinned noficiation and invoke pinned event
+        /// A method for receiving application pinned notification and invoke pinned event
         /// </summary>
         /// <param name="appID">A pinned app ID</param>
         public void OnAppPinnedNotificationReceived(String appID)

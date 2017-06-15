@@ -35,15 +35,22 @@ namespace LibTVRefCommonTizen.Ports
         /// Listens to the file system change notifications and raises events when a directory, or file in a directory, changes
         /// If the 'pinned_apps_info.xml' is created, changed, or deleted, invokes event handler method
         /// </summary>
+        /// <param name="path">A file path which has the target file</param>
+        /// <param name="fileName">A file name to be watching</param>
         /// <remarks>
         /// https://msdn.microsoft.com/en-us/library/system.io.filesystemwatcher(v=vs.110).aspx
         /// </remarks>
-        public void Run()
+        public void Run(String path, String fileName)
         {
+            if (File.Exists(path + fileName) == false)
+            {
+                DbgPort.E("Watching File is not exist!!!" + path + fileName);
+            }
+
             watcher = new FileSystemWatcher();
-            watcher.Path = "/opt/usr/home/owner/share/";
+            watcher.Path = path;
             watcher.NotifyFilter = NotifyFilters.LastWrite;
-            watcher.Filter = "pinned_apps_info.xml";
+            watcher.Filter = fileName;
 
             watcher.Created += new FileSystemEventHandler(WatcherChanged);
             watcher.Changed += new FileSystemEventHandler(WatcherChanged);
