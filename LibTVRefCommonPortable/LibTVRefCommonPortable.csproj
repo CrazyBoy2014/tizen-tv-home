@@ -60,6 +60,8 @@
     <Compile Include="Utils\AppShortcutStorage.cs" />
     <Compile Include="Utils\FileSystemUtils.cs" />
     <Compile Include="Utils\IMediaContentAPIs.cs" />
+    <Compile Include="Utils\IStatePublisher.cs" />
+    <Compile Include="Utils\IStateSubscriber.cs" />
     <Compile Include="Utils\ISystemSettings.cs" />
     <Compile Include="Utils\MediaContentUtils.cs" />
     <Compile Include="Utils\SizeUtils.cs" />
