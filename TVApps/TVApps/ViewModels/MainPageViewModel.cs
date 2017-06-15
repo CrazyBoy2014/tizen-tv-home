@@ -49,7 +49,7 @@ namespace TVApps.ViewModels
     /// <summary>
     /// A class for ViewModel of TV Apps
     /// </summary>
-    class MainPageViewModel : INotifyPropertyChanged, IAppsViewModel
+    class MainPageViewModel : INotifyPropertyChanged, IAppsViewModel, IStatePublisher
     {
         /// <summary>
         /// An instance of AppsHolder for getting application list
@@ -262,6 +262,8 @@ namespace TVApps.ViewModels
             }
         }
 
+        public AppState CurrentState { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+
         /// <summary>
         /// Constructor
         /// Initialize Commands and EventListeners
@@ -458,5 +460,9 @@ namespace TVApps.ViewModels
             }
         }
 
+        public void SetState(AppState state)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
