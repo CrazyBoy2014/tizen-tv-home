@@ -38,12 +38,17 @@ namespace LibTVRefCommonTizen.Ports
         /// <remarks>
         /// https://msdn.microsoft.com/en-us/library/system.io.filesystemwatcher(v=vs.110).aspx
         /// </remarks>
-        public void Run()
+        public void Run(String path, String targetFileName)
         {
+            if (File.Exists(path + targetFileName) == false)
+            {
+                DbgPort.E("Watching File is not exist!!!" + path + targetFileName);
+            }
+
             watcher = new FileSystemWatcher();
-            watcher.Path = "/opt/usr/home/owner/share/";
+            watcher.Path = path;
             watcher.NotifyFilter = NotifyFilters.LastWrite;
-            watcher.Filter = "pinned_apps_info.xml";
+            watcher.Filter = targetFileName;
 
             watcher.Created += new FileSystemEventHandler(WatcherChanged);
             watcher.Changed += new FileSystemEventHandler(WatcherChanged);

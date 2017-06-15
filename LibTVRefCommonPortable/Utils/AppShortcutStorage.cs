@@ -58,7 +58,22 @@ namespace LibTVRefCommonPortable.Utils
         {
             StoragePath = FileSystemUtils.Instance.PlatformShareStorage + "pinned_apps_info.xml";
 
-            fileSystemWatcher.Run();
+            CheckStorage();
+
+            fileSystemWatcher.Run(FileSystemUtils.Instance.PlatformShareStorage, "pinned_apps_info.xml");
+        }
+
+        /// <summary>
+        /// Check if the storage is exist
+        /// </summary>
+        private static void CheckStorage()
+        {
+            if (FileSystemUtils.Instance.IsFileExist(StoragePath) == false)
+            {
+                DebuggingUtils.Err("Set Default Pinned Apps" + StoragePath);
+                List<AppShortcutInfo> result = new List<AppShortcutInfo>();
+                Write(result);
+            }
         }
 
         /// <summary>
@@ -67,28 +82,22 @@ namespace LibTVRefCommonPortable.Utils
         /// <returns>An app Shortcut list.</returns>
         public static async Task<IEnumerable<AppShortcutInfo>> Read()
         {
-            if (FileSystemUtils.Instance.IsFileExist(StoragePath) == false)
-            {
-                DebuggingUtils.Err("Set Default Pinned Apps" + StoragePath);
-                List<AppShortcutInfo> result = new List<AppShortcutInfo>();
-                Write(result);
-                return result;
-            }
+            CheckStorage();
 
-            for (int i = 0; i < 5; i++)
+            for (int i = 0; i <= 6; i++)
             {
                 if (FileSystemUtils.Instance.IsFileReady(StoragePath))
                 {
                     break;
                 }
-                else if (i >= 4)
+                else if (i == 6)
                 {
                     DebuggingUtils.Err("Can't open storage" + StoragePath);
                     return new List<AppShortcutInfo>();
                 }
 
                 await Task.Delay(100);
-                DebuggingUtils.Dbg("[" + i + "/5] Waiting for Writing" + StoragePath);
+                DebuggingUtils.Dbg("[" + i + "] Waiting for Writing" + StoragePath);
             }
 
             using (Stream fileStream = FileSystemUtils.Instance.OpenFile(StoragePath, UtilFileMode.Open))

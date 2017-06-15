@@ -31,6 +31,8 @@ namespace LibTVRefCommonPortable.Utils
         /// <summary>
         /// A method starts the file system watcher.
         /// </summary>
-        void Run();
+        /// <param name="path">Target file path</param>
+        /// <param name="targetFileName">Target file name</param>
+        void Run(String path, String targetFileName);
     }
 }

@@ -32,7 +32,9 @@ namespace LibTVRefCommonPortable.Stubs
         /// <summary>
         /// A method starts the file system watcher.
         /// </summary>
-        public void Run()
+        /// <param name="path">Target file path</param>
+        /// <param name="targetFileName">Target file name</param>
+        public void Run(String path, String targetFileName)
         {
             CustomChanged?.Invoke(this, EventArgs.Empty);
 
