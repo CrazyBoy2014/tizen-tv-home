@@ -14,23 +14,98 @@
  * limitations under the License.
  */
 
+using LibTVRefCommonPortable.Utils;
 using System;
+using System.ComponentModel;
 using System.Windows.Input;
+using Tizen.Xamarin.Forms.Extension;
 using Xamarin.Forms;
 
 namespace TVHome.Controls
 {
+    /// <summary>
+    /// Definition of enumerations which to use for recognizing a state of the PanelButton.
+    /// </summary>
+    public enum PanelButtonState
+    {
+        /// <summary>
+        /// Panel button is showing. But not focused.
+        /// </summary>
+        Show,
+        /// <summary>
+        /// Panel button is focusing.
+        /// </summary>
+        Focused,
+        /// <summary>
+        /// Panel button is now showing.
+        /// </summary>
+        Hide,
+        /// <summary>
+        /// Panel button is ready to move.
+        /// </summary>
+        Move,
+        /// <summary>
+        /// Panel button is moving with a animation.
+        /// </summary>
+        Moving,
+        /// <summary>
+        /// Panel button moving is canceled.
+        /// </summary>
+        MoveCanceled,
+        /// <summary>
+        /// Panel button is showing a option menu.
+        /// </summary>
+        ShowingOption,
+    }
+
+
     /// <summary>
     /// TVHome has two panels, MainPanel and SubPanel. The panels have several panel buttons.
     /// The class for handling panel button's events
     /// </summary>
     public abstract class PanelButton : RelativeLayout
     {
-        public bool isMoveMode;
-        public bool isFocused;
-        public bool isShowOptions;
-        public bool rightMoving;
-        public bool leftMoving;
+        protected ContextPopup popup;
+
+        private PanelButtonState previousPanelState = PanelButtonState.Hide;
+
+        public static readonly BindableProperty PanelButtonStateProperty = BindableProperty.Create("PanelButtonState",
+            typeof(PanelButtonState), typeof(PanelButton), PanelButtonState.Hide, BindingMode.TwoWay);
+
+        public PanelButtonState PanelButtonState
+        {
+            get { return (PanelButtonState)GetValue(PanelButtonStateProperty); }
+            set { SetValue(PanelButtonStateProperty, value); }
+        }
+
+
+        public bool IsButtonFocused
+        {
+            get
+            {
+                return PanelButtonState == PanelButtonState.Focused;
+            }
+        }
+
+        public bool IsButtonMoving
+        {
+            get
+            {
+                return (PanelButtonState == PanelButtonState.Move ||
+                    PanelButtonState == PanelButtonState.Moving);
+            }
+        }
+
+        public bool IsOptionsShowing
+        {
+            get
+            {
+                return PanelButtonState == PanelButtonState.ShowingOption;
+            }
+        }
+
+        public EventHandler<PanelButtonState> OnPanelButtonStateChanged;
+
         /// <summary>
         /// A Command will be executed the button is focused.
         /// </summary>
@@ -49,7 +124,7 @@ namespace TVHome.Controls
         /// <summary>
         /// A Command will be executed when the button moving is finished
         /// </summary>
-        public ICommand OnMoveFinishedCommand { get; set; }
+        public ICommand OnMoveToggleCommand { get; set; }
 
         /// <summary>
         /// A Command will be executed the button is unpinned.
@@ -71,10 +146,6 @@ namespace TVHome.Controls
         /// </summary>
         public ICommand OnDefaultModeCommand { get; set; }
 
-        /// <summary>
-        /// A Command will be executed the option menus are showed.
-        /// </summary>
-        public ICommand OnShowOptionsCommand { get; set; }
 
         /// <summary>
         /// Handles Button Focused event
@@ -97,22 +168,87 @@ namespace TVHome.Controls
         /// <param name="e">The event that is occurred when button is clicked</param>
         public abstract void OnClicked(object sender, EventArgs e);
 
+        public abstract void OnMoveStarting();
+
         /// <summary>
         /// A method for handling the button when button is changed to move mode
         /// </summary>
-        /// <param name="isMoveMode">A flag indicates whether the button is move mode or not</param>
-        /// <param name="isDefault">A flag indicates whether this method is called by ChangeToDefaultMode method</param>
-        public abstract void ChangeMoveMode(bool isMoveMode, bool isDefault);
+        /// <param name="isMoveCanceled">A flag indicates whether moving is canceled or not</param>
+        public abstract void OnMoveFinishing(bool isMoveCanceled = false);
 
         /// <summary>
-        /// A method for showing context popup
+        /// A method for showing context pop-up
         /// </summary>
         public abstract void ShowContextPopup();
 
         /// <summary>
-        /// A method for changing context popup mode
+        /// A method for changing context pop-up mode
         /// </summary>
-        /// <param name="showOptions">Options for change context popup mode</param>
+        /// <param name="showOptions">Options for change context pop-up mode</param>
         public abstract void ChangeShowOptionsMode(bool showOptions);
+
+
+        public PanelButton()
+        {
+            PropertyChanged += OnPropertyChanged;
+        }
+
+        /// <summary>
+        /// An event handler for handling property changed event
+        /// </summary>
+        /// <param name="sender">A source of event</param>
+        /// <param name="e">The event that is occurred when property is changed</param>
+        private void OnPropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == "PanelButtonState")
+            {
+                if (PanelButtonState == previousPanelState)
+                {
+                    DebuggingUtils.Dbg("[PanelButtonState] " + previousPanelState + " => " + PanelButtonState);
+                    return;
+                }
+
+                DebuggingUtils.Dbg("[PanelButtonState] " + previousPanelState + " => " + PanelButtonState);
+                switch (PanelButtonState)
+                {
+                    case PanelButtonState.Move:
+                        if (previousPanelState != PanelButtonState.Moving)
+                        {
+                            OnMoveStarting();
+                        }
+
+                        break;
+
+                    case PanelButtonState.ShowingOption:
+                        ShowContextPopup();
+                        ChangeShowOptionsMode(true);
+                        break;
+                }
+
+                OnPanelButtonStateChanged?.Invoke(this, PanelButtonState);
+
+
+                switch (previousPanelState)
+                {
+                    case PanelButtonState.ShowingOption:
+                        popup?.Dismiss();
+                        break;
+
+                    case PanelButtonState.Move:
+                        if (PanelButtonState != PanelButtonState.Moving)
+                        {
+                            OnMoveFinishing();
+                        }
+
+                        break;
+
+                    case PanelButtonState.MoveCanceled:
+                        OnMoveFinishing(true);
+                        break;
+                }
+
+                previousPanelState = PanelButtonState;
+            }
+        }
     }
 }

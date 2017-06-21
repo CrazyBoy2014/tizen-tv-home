@@ -214,10 +214,7 @@ namespace TVApps.Controls
                 NoContentsView.IsVisible = true;
             }
 
-            if (OnChangeFocusChainingCommand != null)
-            {
-                OnChangeFocusChainingCommand.Execute("");
-            }
+            OnChangeFocusChainingCommand?.Execute("");
         }
 
         /// <summary>

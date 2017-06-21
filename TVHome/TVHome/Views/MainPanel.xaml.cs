@@ -20,6 +20,7 @@ using LibTVRefCommonPortable.DataModels;
 using TVHome.ViewModels;
 using Xamarin.Forms;
 using LibTVRefCommonPortable.Utils;
+using System;
 
 namespace TVHome.Views
 {
@@ -28,18 +29,13 @@ namespace TVHome.Views
     /// </summary>
     public partial class MainPanel : Panel
     {
-        public delegate void FocusEventHandler(HomeMenuItem item);
-        public delegate void SelectEventHandler(HomeMenuItem item);
+        public static readonly BindableProperty FocusedItemIndexProperty = BindableProperty.Create("FocusedItemIndex", typeof(int), typeof(MainPanel), default(int), BindingMode.TwoWay);
 
-        /// <summary>
-        /// A EventHandler for Item focused event
-        /// </summary>
-        public FocusEventHandler OnItemFocusedHandler;
-
-        /// <summary>
-        /// A EventHandler for Item selected event
-        /// </summary>
-        public SelectEventHandler OnItemSelectedHandler;
+        public int FocusedItemIndex
+        {
+            get { return (int)GetValue(FocusedItemIndexProperty); }
+            set { SetValue(FocusedItemIndexProperty, value); }
+        }
 
         /// <summary>
         /// Main panel icon's width
@@ -61,9 +57,10 @@ namespace TVHome.Views
         /// </summary>
         public MainPanel()
         {
+            BindingContext = MainPanelViewModel.Instance;
             InitializeComponent();
             InitializeSize();
-            PropertyChanged += OnItemsSourcePropertyChanged;
+            PropertyChanged += OnPropertyChanged;
         }
 
         private void InitializeSize()
@@ -84,39 +81,61 @@ namespace TVHome.Views
         /// </summary>
         /// <param name="sender">The source of the event</param>
         /// <param name="e">The event that is occurred when property is changed</param>
-        private void OnItemsSourcePropertyChanged(object sender, PropertyChangedEventArgs e)
+        private void OnPropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName != "ItemsSource")
+            if (e.PropertyName == "ItemsSource")
             {
-                return;
-            }
 
-            HomeMenuItem menuIndex = HomeMenuItem.Recent;
-            var index = 1;
-            PanelButtonGrid.Children.Clear();
-            foreach (ShortcutInfo item in ItemsSource)
-            {
-                var button = new MainPanelButton();
-                button.BindingContext = item;
-                HomeMenuItem ItemName = menuIndex;
-                button.OnFocusedCommand = new Command(() =>
+                HomeMenuItem menuIndex = HomeMenuItem.Recent;
+                var index = 0;
+                PanelButtonGrid.Children.Clear();
+
+                foreach (ShortcutInfo item in ItemsSource)
                 {
-                    ChangeStatusCommand?.Execute(HomeStatus.MainPanelFocused);
-                    OnItemFocusedHandler?.Invoke(ItemName);
-                    FocusPanel();
-                });
-                button.OnClickedCommand = new Command(() =>
-                {
-                    OnItemSelectedHandler?.Invoke(ItemName);
-                    //item.DoAction();
-                });
-                PanelButtonGrid.Children.Add(button, index, 0);
+                    int buttonIndex = index;
+                    var button = new MainPanelButton();
 
-                index++;
-                menuIndex++;
+                    button.BindingContext = item;
+                    HomeMenuItem ItemName = menuIndex;
+                    var thisButtonInfo = item as HomeMenuAppShortcutInfo;
+                    button.OnFocusedCommand = new Command(() =>
+                    {
+                        DebuggingUtils.Dbg("FocusedItemIndex = " + FocusedItemIndex);
+                        DebuggingUtils.Dbg("New FocusedItemIndex = " + buttonIndex);
+                        // TODO : fix
+                        if (FocusedItemIndex == buttonIndex)
+                        {
+                            FocusedItemIndex = 999;
+                        }
+
+                        SelectedItem = item;
+                        FocusedItemIndex = buttonIndex;
+
+                        DebuggingUtils.Dbg(ItemName + " focused");
+
+                        foreach (var info in ItemsSource)
+                        {
+                            var homeButtonInfo = info as HomeMenuAppShortcutInfo;
+                            homeButtonInfo.ChangeStatus("default");
+                        }
+
+                        thisButtonInfo.ChangeStatus("focused");
+                        PanelState = PanelState.Focused;
+                        DebuggingUtils.Dbg("End callback.........");
+                    });
+                    button.OnClickedCommand = new Command(() =>
+                    {
+                        DebuggingUtils.Dbg(ItemName + " clicked");
+                        thisButtonInfo.ChangeStatus("selected");
+                    });
+                    PanelButtonGrid.Children.Add(button, index + 1, 0);
+
+                    index++;
+                    menuIndex++;
+                }
+
+                PanelButtonGrid.ForceLayout();
             }
-
-            PanelButtonGrid.ForceLayout();
         }
 
         /// <summary>
@@ -124,6 +143,13 @@ namespace TVHome.Views
         /// </summary>
         public void InitialFocusing()
         {
+            DebuggingUtils.Dbg("InitialFocusing");
+            if (PanelButtonGrid.Children.Count < 2)
+            {
+                DebuggingUtils.Dbg("InitialFocusing, ignored");
+                return;
+            }
+
             var button = PanelButtonGrid.Children[1];
             button.FindByName<Button>("ButtonFocusArea").Focus();
         }
@@ -142,8 +168,10 @@ namespace TVHome.Views
         /// <summary>
         /// A method for translating when panel is focused
         /// </summary>
-        public override void FocusPanel()
+        /// <param name="shouldBeFirstItemFocused">If this flag is true, the first item should be focused.</param>
+        public override void OnPanelFocusing(bool shouldBeFirstItemFocused = true)
         {
+            Scale = 1;
             AnimationExtensions.AbortAnimation(this, "PanelAnimation");
             var currentTranslationY = TranslationY;
             Animation animation = new Animation();
@@ -155,16 +183,18 @@ namespace TVHome.Views
         /// <summary>
         /// A method for scaling panel when panel is hided
         /// </summary>
-        public override async void HidePanel()
+        public override async void OnPanelHiding()
         {
             await this.ScaleTo(0, 0);
         }
 
         /// <summary>
-        /// A method for translating when panel is selected
+        /// A method for scaling the panel when the panel is showed
         /// </summary>
-        public void SelectPanel()
+        public override void OnPanelShowing()
         {
+            Scale = 1;
+            DebuggingUtils.Dbg("SelectPanel!!!");
             AnimationExtensions.AbortAnimation(this, "PanelAnimation");
             var currentTranslationY = TranslationY;
             var diff = selectTransitionHeight - currentTranslationY;
@@ -174,12 +204,26 @@ namespace TVHome.Views
             animation.Commit(this, "PanelAnimation", length: 600);
         }
 
-        /// <summary>
-        /// A method for scaling the panel when the panel is showed
-        /// </summary>
-        public override void ShowPanel()
+        public override void OnOptionMenuShowing()
         {
-            Scale = 1;
+            this.FadeTo(0, 300);
+            IsVisible = false;
+        }
+
+        public override void OnOptionMenuHiding()
+        {
+            this.FadeTo(1, 300);
+            IsVisible = true;
+        }
+
+        public override void OnMoveStarting()
+        {
+            IsVisible = false;
+        }
+
+        public override void OnMoveFinishing()
+        {
+            IsVisible = true;
         }
 
         /// <summary>
@@ -202,7 +246,7 @@ namespace TVHome.Views
         /// <summary>
         ///  A method for handling to hide panel without animation
         /// </summary>
-        public override void ForceHidePanel()
+        public override void OnPanelForcelyHiding()
         {
         }
     }

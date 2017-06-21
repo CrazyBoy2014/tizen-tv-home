@@ -107,10 +107,7 @@ namespace TVHome.Controls
         /// <param name="e">The event that is occurred when button is focused</param>
         public override void OnFocused(object sender, FocusEventArgs e)
         {
-            if (OnFocusedCommand != null)
-            {
-                OnFocusedCommand.Execute("");
-            }
+            OnFocusedCommand?.Execute("");
         }
 
         /// <summary>
@@ -129,18 +126,18 @@ namespace TVHome.Controls
         /// <param name="e">The event that is occurred when button is clicked</param>
         public override void OnClicked(object sender, EventArgs e)
         {
-            if (OnClickedCommand != null)
-            {
-                OnClickedCommand.Execute("");
-            }
+            OnClickedCommand?.Execute("");
+        }
+
+        public override void OnMoveStarting()
+        {
         }
 
         /// <summary>
         /// A method for handling the button when button is changed to move mode
         /// </summary>
-        /// <param name="isMoveMode">A flag indicates whether the button is move mode or not</param>
-        /// <param name="isDefault">A flag indicates whether this method is called by ChangeToDefaultMode method</param>
-        public override void ChangeMoveMode(bool isMoveMode, bool isDefault)
+        /// <param name="isMoveCanceled">A flag indicates whether moving is canceled or not</param>
+        public override void OnMoveFinishing(bool isMoveCanceled)
         {
 
         }

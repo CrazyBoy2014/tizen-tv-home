@@ -24,8 +24,17 @@ namespace LibTVRefCommonPortable.Utils
 {
     public enum AppState
     {
-
+        HomeMainPanelRecentFocused,
+        HomeMainPanelAppsFocused,
+        HomeMainPanelSettingsFocused,
+        HomeSubPanelRecentFocused,
+        HomeSubPanelAppsFocused,
+        HomeSubPanelSettingsFocused,
+        HomeShowOptions,
+        HomeMove,
+        HomeIconified,
     }
+
     public interface IStatePublisher
     {
         AppState CurrentState
