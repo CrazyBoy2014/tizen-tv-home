@@ -38,23 +38,26 @@ namespace TVHome.Views
         private List<PanelButton> ButtonList;
 
         /// <summary>
-        /// Identifies the ShowNoContentsInfo bindable property
-        /// </summary>
-        public static readonly BindableProperty ShowNoContentsInfoProperty = BindableProperty.Create("ShowNoContentsInfo", typeof(bool), typeof(SubThumbnailPanel), default(bool));
-
-        /// <summary>
         /// A flag indicates whether displaying "no content info" is needed or not
         /// </summary>
-        public bool ShowNoContentsInfo
-        {
-            get { return (bool)GetValue(ShowNoContentsInfoProperty); }
-            set { SetValue(ShowNoContentsInfoProperty, value); }
-        }
+        private bool isShowNoContentsInfo = true;
 
         /// <summary>
         /// SubPanel icon's transition height value when it focused.
         /// </summary>
         private int selectTransitionHeight = SizeUtils.GetHeightSize(140);
+
+        /// <summary>
+        /// A method for getting Panel Buttons
+        /// </summary>
+        /// <returns>A list of panel button views</returns>
+        public IList<View> GetSubPanelButtons
+        {
+            get
+            {
+                return PanelButtonStack.Children;
+            }
+        }
 
         /// <summary>
         /// Constructor
@@ -63,11 +66,29 @@ namespace TVHome.Views
         {
             InitializeComponent();
             InitializeSize();
-            isFocused = false;
-            PropertyChanged += OnItemsSourcePropertyChanged;
+
+            SetPanelDisplay();
+
+            PropertyChanged += OnPropertyChanged;
             NoContentInfoText.On<Tizen>().SetFontWeight(FontWeight.Light);
 
             ButtonList = new List<PanelButton>();
+        }
+
+        private void SetPanelDisplay()
+        {
+            if (isShowNoContentsInfo)
+            {
+                DebuggingUtils.Dbg("SetPanelDisplay - TRUE");
+                PanelScrollView.IsVisible = false;
+                NoContentInfo.IsVisible = true;
+            }
+            else
+            {
+                DebuggingUtils.Dbg("SetPanelDisplay - FALSE");
+                PanelScrollView.IsVisible = true;
+                NoContentInfo.IsVisible = false;
+            }
         }
 
         private void InitializeSize()
@@ -83,15 +104,31 @@ namespace TVHome.Views
         /// </summary>
         public override void MenuKeyPressed()
         {
-            if (isFocused)
+            foreach (var item in ButtonList)
             {
-                foreach (var item in ButtonList)
+                if (item.IsButtonFocused)
                 {
-                    if (item.isFocused)
-                    {
-                        item.ShowContextPopup();
-                    }
+                    item.PanelButtonState = PanelButtonState.ShowingOption;
                 }
+            }
+        }
+
+        public void PanelButtonStateEventHandler(object sender, PanelButtonState panelButtonStateArg)
+        {
+            DebuggingUtils.Dbg("PanelButtonStateEventHandler, " + panelButtonStateArg);
+            switch (panelButtonStateArg)
+            {
+                case PanelButtonState.Focused:
+                    if (PanelState != PanelState.Moving)
+                    {
+                        PanelState = PanelState.Focused;
+                    }
+
+                    break;
+
+                case PanelButtonState.ShowingOption:
+                    PanelState = PanelState.ShowingOption;
+                    break;
             }
         }
 
@@ -100,35 +137,29 @@ namespace TVHome.Views
         /// </summary>
         /// <param name="sender">A source of event</param>
         /// <param name="e">The event that is occurred when property is changed</param>
-        private void OnItemsSourcePropertyChanged(object sender, PropertyChangedEventArgs e)
+        private void OnPropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == "ShowNoContentsInfo")
+            if (e.PropertyName[0] == 'I' &&
+                e.PropertyName == "ItemsSource")
             {
-                if (ShowNoContentsInfo)
-                {
-                    PanelScrollView.IsVisible = false;
-                    NoContentInfo.IsVisible = true;
-                    HidePanel();
-                    return;
-                }
-                else
-                {
-                    PanelScrollView.IsVisible = true;
-                    NoContentInfo.IsVisible = false;
-                }
-            }
-            else if (e.PropertyName == "ItemsSource")
-            {
+                DebuggingUtils.Dbg("SubThumbnailPanel view OnPropertyChanged, ItemSource ");
+
+                isShowNoContentsInfo = true;
                 PanelButtonStack.Children.Clear();
                 ButtonList.Clear();
+
                 foreach (RecentShortcutInfo item in ItemsSource)
                 {
                     PanelButton button = new SubPanelThumbnailButton();
                     button.BindingContext = item;
+
+                    button.OnPanelButtonStateChanged += PanelButtonStateEventHandler;
                     button.OnFocusedCommand = new Command(() =>
                     {
-                        ChangeStatusCommand?.Execute(HomeStatus.SubPanelFocused);
-                        FocusPanel();
+                        DebuggingUtils.Dbg("SubThumbnailPanel Focused");
+                        PanelState = PanelState.Focused;
+                        SelectedItem = item;
+
                         if (SizeUtils.GetWidthSize((int)button.X) - SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) < 0)
                         {
                             ScrollToLeft();
@@ -152,16 +183,20 @@ namespace TVHome.Views
                     });
                     PanelButtonStack.Children.Add(button);
                     ButtonList.Add(button);
+
+                    isShowNoContentsInfo = false;
                 }
 
-                if (!isFocused)
+                SetPanelDisplay();
+
+                if (PanelState == PanelState.Hide ||
+                    PanelState == PanelState.Iconified)
                 {
-                    HidePanel();
+                    OnPanelHiding();
                 }
                 else
                 {
-                    isFocused = false;
-                    FocusPanel();
+                    OnPanelFocusing();
                 }
             }
         }
@@ -187,97 +222,89 @@ namespace TVHome.Views
         }
 
         /// <summary>
-        /// A method for getting Panel Buttons
-        /// </summary>
-        /// <returns>A list of panel button views</returns>
-        public IList<View> GetSubPanelButtons()
-        {
-            return PanelButtonStack.Children;
-        }
-
-        /// <summary>
         /// A method for hiding the panel
         /// </summary>
-        public override void HidePanel()
+        public override void OnPanelHiding()
         {
-            if (NoContentInfo.IsVisible)
+            if (isShowNoContentsInfo)
             {
                 TranslationY = 0;
                 Opacity = 0;
+                return;
             }
-            else
-            {
-                isFocused = false;
-                foreach (var item in PanelButtonStack.Children)
-                {
-                    item.IsEnabled = false;
-                }
 
-                PanelScrollView.ScrollToAsync(0, 0, true);
-                AnimationExtensions.AbortAnimation(this, "PanelAnimation");
-                var currentTranslationY = TranslationY;
-                var diff = selectTransitionHeight - currentTranslationY;
-                var currentOpacity = Opacity;
-                Animation animation = new Animation();
-                Animation translateAnimation = new Animation(v => TranslationY = (currentTranslationY + diff * v));
-                Animation fadeAnimation = new Animation(v => Opacity = currentOpacity * (1 - v));
-                animation.Add(0, 1, translateAnimation);
-                animation.Add(0, 1, fadeAnimation);
-                animation.Commit(this, "PanelAnimation", length: 300);
+            foreach (var item in PanelButtonStack.Children)
+            {
+                item.IsEnabled = false;
             }
+
+            AnimationExtensions.AbortAnimation(this, "PanelAnimation");
+            var currentTranslationY = TranslationY;
+            var diff = selectTransitionHeight - currentTranslationY;
+            var currentOpacity = Opacity;
+            Animation animation = new Animation();
+            Animation translateAnimation = new Animation(v => TranslationY = (currentTranslationY + diff * v));
+            Animation fadeAnimation = new Animation(v => Opacity = currentOpacity * (1 - v));
+            animation.Add(0, 1, translateAnimation);
+            animation.Add(0, 1, fadeAnimation);
+            animation.Commit(this, "PanelAnimation", length: 300, finished: (percentage, cancel) =>
+             {
+                 PanelScrollView.ScrollToAsync(0, 0, true);
+             });
         }
 
         /// <summary>
         /// A method for showing the panel
         /// </summary>
-        public override void ShowPanel()
+        public override void OnPanelShowing()
         {
-            if (NoContentInfo.IsVisible)
+            if (isShowNoContentsInfo)
             {
-                NoContentInfo.IsEnabled = false;
+                TranslationY = 0;
                 Opacity = 1;
+                return;
             }
-            else
-            {
-                isFocused = false;
-                foreach (var item in PanelButtonStack.Children)
-                {
-                    item.IsEnabled = true;
-                    item.FindByName<Xamarin.Forms.Image>("ThumnailDimLayer").Opacity = 1;
-                }
 
-                AnimationExtensions.AbortAnimation(this, "PanelAnimation");
-                var currentTranslationY = TranslationY;
-                var currentOpacity = Opacity;
-                var diff = 1 - currentOpacity;
-                Animation animation = new Animation();
-                Animation translateAnimation = new Animation(v => TranslationY = (currentTranslationY * (1 - v)));
-                Animation fadeAnimation = new Animation(v => Opacity = currentOpacity + diff * v);
-                animation.Add(0, 1, translateAnimation);
-                animation.Add(0, 1, fadeAnimation);
-                animation.Commit(this, "PanelAnimation", length: 300);
+            foreach (var item in PanelButtonStack.Children)
+            {
+                item.IsEnabled = true;
+                item.FindByName<Xamarin.Forms.Image>("ThumnailDimLayer").Opacity = 1;
             }
+
+            AnimationExtensions.AbortAnimation(this, "PanelAnimation");
+            var currentTranslationY = TranslationY;
+            var currentOpacity = Opacity;
+            var diff = 1 - currentOpacity;
+            Animation animation = new Animation();
+            Animation translateAnimation = new Animation(v => TranslationY = (currentTranslationY * (1 - v)));
+            Animation fadeAnimation = new Animation(v => Opacity = currentOpacity + diff * v);
+            animation.Add(0, 1, translateAnimation);
+            animation.Add(0, 1, fadeAnimation);
+            animation.Commit(this, "PanelAnimation", length: 300);
+
         }
 
         /// <summary>
         /// A method for handling panel focused event
         /// </summary>
-        public override void FocusPanel()
+        /// <param name="shouldBeFirstItemFocused">If this flag is true, the first item should be focused.</param>
+        public override void OnPanelFocusing(bool shouldBeFirstItemFocused = true)
         {
-            if (isFocused || ShowNoContentsInfo)
+            if (isShowNoContentsInfo)
             {
                 return;
             }
-
-            isFocused = true;
 
             foreach (var item in PanelButtonStack.Children)
             {
                 item.FindByName<Xamarin.Forms.Image>("ThumnailDimLayer").Opacity = 0;
             }
 
-            var button = PanelButtonStack.Children[0];
-            button.FindByName<Button>("ButtonFocusArea").Focus();
+            if (shouldBeFirstItemFocused)
+            {
+                var button = PanelButtonStack.Children[0];
+                button.FindByName<Button>("ButtonFocusArea").Focus();
+            }
 
             AnimationExtensions.AbortAnimation(this, "PanelAnimation");
             var currentTranslationY = TranslationY;
@@ -288,11 +315,40 @@ namespace TVHome.Views
             animation.Commit(this, "PanelAnimation", length: 600);
         }
 
+
+        public override void OnOptionMenuShowing()
+        {
+            DebuggingUtils.Dbg("OnShowingOptiongMenu - SubThumbnailPanel");
+            var bounds = Bounds;
+            bounds.Height += 300;
+            bounds.Y -= 300;
+            this.LayoutTo(bounds, 0);
+        }
+
+        public override void OnOptionMenuHiding()
+        {
+            DebuggingUtils.Dbg("OnHidingOptiongMenu - SubThumbnailPanel");
+            var bounds = Bounds;
+            bounds.Height -= 300;
+            bounds.Y += 300;
+            this.LayoutTo(bounds, 0);
+        }
+
+
+        public override void OnMoveStarting()
+        {
+        }
+
+        public override void OnMoveFinishing()
+        {
+        }
+
         /// <summary>
         ///  A method for handling to hide panel without animation
         /// </summary>
-        public override void ForceHidePanel()
+        public override void OnPanelForcelyHiding()
         {
+            /*
             foreach (var item in PanelButtonStack.Children)
             {
                 item.IsEnabled = true;
@@ -301,6 +357,8 @@ namespace TVHome.Views
 
             this.TranslationY = selectTransitionHeight;
             Opacity = 1;
+            */
+            OnPanelHiding();
         }
     }
 }

@@ -200,6 +200,7 @@ namespace TVHome
 
         public void OnNavigationKeyPressed(string keyName)
         {
+            DebuggingUtils.Dbg("OnNavigationKeyPressed, " + keyName);
             MessagingCenter.Send<App, string>(this, "NavigationKeyPressed", keyName);
         }
 
@@ -244,7 +245,7 @@ namespace TVHome
         public void OnAppPinnedNotificationReceived(String appID)
         {
             DebuggingUtils.Dbg("[[[ App Pinned ]]] " + appID);
-            AppPinnedNotificationListener.Invoke(this, new TVHomeEventArgs()
+            AppPinnedNotificationListener?.Invoke(this, new TVHomeEventArgs()
             {
                 arg = appID,
             });

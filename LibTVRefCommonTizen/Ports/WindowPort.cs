@@ -97,10 +97,7 @@ namespace LibTVRefCommonTizen.Ports
         /// </remarks>
         public void Active()
         {
-            if (mainWindow != null)
-            {
-                mainWindow.Active();
-            }
+            mainWindow?.Active();
         }
     }
 }

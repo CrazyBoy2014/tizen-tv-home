@@ -120,25 +120,16 @@ namespace TVHome.TizenTV
             DbgPort.D("Key Pressed :" + e.KeyName);
             if (e.KeyName.CompareTo(ElmSharp.EvasKeyEventArgs.PlatformHomeButtonName) == 0)
             {
-                if (notification != null)
-                {
-                    notification.OnHomeKeyPressed();
-                }
+                notification?.OnHomeKeyPressed();
             }
             else if (e.KeyName.CompareTo(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName) == 0 ||
                 e.KeyName.CompareTo("XF86Info") == 0)
             {
-                if (notification != null)
-                {
-                    notification.OnMenuKeyPressed();
-                }
+                notification?.OnMenuKeyPressed();
             }
             else if (e.KeyName.Equals("Up") || e.KeyName.Equals("Down") || e.KeyName.Equals("Left") || e.KeyName.Equals("Right"))
             {
-                if (notification != null)
-                {
-                    notification.OnNavigationKeyPressed(e.KeyName);
-                }
+                notification?.OnNavigationKeyPressed(e.KeyName);
             }
         }
 
@@ -172,11 +163,11 @@ namespace TVHome.TizenTV
                 string pinnedApp;
                 if (e.ReceivedAppControl.ExtraData.TryGet(AppControlPort.KeyAddedAppID, out pinnedApp))
                 {
-                    notification.OnAppPinnedNotificationReceived(pinnedApp);
+                    notification?.OnAppPinnedNotificationReceived(pinnedApp);
                 }
                 else
                 {
-                    notification.OnAppPinnedNotificationReceived("");
+                    notification?.OnAppPinnedNotificationReceived("");
                 }
             }
         }

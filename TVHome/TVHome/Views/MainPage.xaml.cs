@@ -29,17 +29,18 @@ namespace TVHome.Views
     public partial class MainPage : ContentPage
     {
         /// <summary>
-        /// Identifies the CurrentStatus bindable property
+        /// Identifies the CurrentState bindable property
         /// </summary>
-        public static readonly BindableProperty CurrentStatusProperty = BindableProperty.Create("CurrentStatus", typeof(HomeStatus), typeof(MainPage), default(HomeStatus));
+        public static readonly BindableProperty CurrentStateProperty = BindableProperty.Create("CurrentState", typeof(AppState), typeof(MainPage), default(AppState), BindingMode.TwoWay);
 
         /// <summary>
         /// Gets or sets current status of MainPage
         /// </summary>
-        public HomeStatus CurrentStatus
+        // TODO : modify name to CurrentState
+        public AppState CurrentState
         {
-            get { return (HomeStatus)GetValue(CurrentStatusProperty); }
-            set { SetValue(CurrentStatusProperty, value); }
+            get { return (AppState)GetValue(CurrentStateProperty); }
+            set { SetValue(CurrentStateProperty, value); }
         }
 
         /// <summary>
@@ -66,7 +67,7 @@ namespace TVHome.Views
         /// </summary>
         private async void Iconified()
         {
-            SubPanelDictionary[SelectedMenuName]?.ForceHidePanel();
+            //SubPanelDictionary[SelectedMenuName]?.ForceHidePanel();
 #pragma warning disable CS4014
             SubPanelDictionary[SelectedMenuName]?.TranslateTo(0.0, SizeUtils.GetHeightSize(100), 150);
             SubPanelDictionary[SelectedMenuName]?.FadeTo(0, 150);
@@ -101,10 +102,13 @@ namespace TVHome.Views
             {
                 PageMainPanel.InitialFocusing();
                 Uniconified();
+                PageMainPanel.InitialFocusing();
             }
             else
             {
+                CurrentState = AppState.HomeIconified;
                 Iconified();
+                //CurrentState = AppState.HomeMainPanelAppsFocused;
             }
         }
 
@@ -117,20 +121,28 @@ namespace TVHome.Views
         public MainPage()
         {
             InitializeComponent();
+
+            BindingContext = MainPageViewModel.Instance;
+
             SubPanelDictionary = new Dictionary<HomeMenuItem, Panel>();
             SubPanelDictionary.Add(HomeMenuItem.Recent, RecentSubPanel);
             SubPanelDictionary.Add(HomeMenuItem.Apps, AppsSubPanel);
             SubPanelDictionary.Add(HomeMenuItem.Settings, SettingsSubPanel);
 
-            RecentSubPanel.HidePanel();
-            AppsSubPanel.ShowPanel();
-            SettingsSubPanel.HidePanel();
+            RecentSubPanel.OnPanelHiding();
+            RecentSubPanel.BindingContext = RecentListViewModel.Instance;
+
+            AppsSubPanel.OnPanelShowing();
+            AppsSubPanel.BindingContext = AppListViewModel.Instance;
+
+            SettingsSubPanel.OnPanelHiding();
+            SettingsSubPanel.BindingContext = SettingsViewModel.Instance;
 
             PropertyChanged += MainPage_PropertyChanged;
 
             App.SetHomeKeyListener((e, arg) =>
             {
-                if (AppsSubPanel.isMoveMode)
+                if (AppsSubPanel.PanelState == PanelState.Moving)
                 {
                     AppsSubPanel.ChangeToDefaultMode();
                 }
@@ -140,36 +152,16 @@ namespace TVHome.Views
 
             App.SetMenuKeyListener((e, arg) =>
             {
-                if (AppsSubPanel.isFocused)
+                foreach (var subPanel in SubPanelDictionary.Values)
                 {
-                    AppsSubPanel.MenuKeyPressed();
-                }
-                else if (RecentSubPanel.isFocused)
-                {
-                    RecentSubPanel.MenuKeyPressed();
+                    if (subPanel.PanelState == PanelState.Focused)
+                    {
+                        subPanel.MenuKeyPressed();
+                        break;
+                    }
                 }
             });
 
-            AppsSubPanel.OnShowOptionsCommand = new Command<bool>((isShowOptions) =>
-            {
-                var bounds = AppsSubPanel.Bounds;
-                if (isShowOptions)
-                {
-                    PageMainPanel.FadeTo(0, 300);
-                    PageMainPanel.IsVisible = false;
-                    bounds.Height += 300;
-                    bounds.Y -= 300;
-                }
-                else
-                {
-                    PageMainPanel.FadeTo(1, 300);
-                    bounds.Height -= 300;
-                    bounds.Y += 300;
-                    PageMainPanel.IsVisible = true;
-                }
-
-                AppsSubPanel.LayoutTo(bounds, 0);
-            });
 
             MessagingCenter.Subscribe<App, TVHomeStatus>(this, App.AppStatus, (sender, arg) =>
             {
@@ -183,45 +175,6 @@ namespace TVHome.Views
                         break;
                 }
             });
-            PageMainPanel.OnItemFocusedHandler += (selectedItem) =>
-            {
-                SelectedMenuName = selectedItem;
-                DebuggingUtils.Dbg("test" + SelectedMenuName);
-            };
-
-            PageMainPanel.OnItemSelectedHandler += (selectedItem) =>
-            {
-                switch (selectedItem)
-                {
-                    case HomeMenuItem.Recent:
-                        RecentSubPanel.FocusPanel();
-                        AppsSubPanel.HidePanel();
-                        SettingsSubPanel.HidePanel();
-                        break;
-                    case HomeMenuItem.Apps:
-                        RecentSubPanel.HidePanel();
-                        AppsSubPanel.FocusPanel();
-                        SettingsSubPanel.HidePanel();
-                        break;
-                    case HomeMenuItem.Settings:
-                        RecentSubPanel.HidePanel();
-                        AppsSubPanel.HidePanel();
-                        SettingsSubPanel.FocusPanel();
-                        break;
-                }
-            };
-            AppsSubPanel.OnItemClickEventHandler += () =>
-            {
-                ToggleIconified();
-            };
-            RecentSubPanel.OnItemClickEventHandler += () =>
-            {
-                ToggleIconified();
-            };
-            SettingsSubPanel.OnItemClickEventHandler += () =>
-            {
-                ToggleIconified();
-            };
         }
 
         /// <summary>
@@ -234,7 +187,10 @@ namespace TVHome.Views
 
             AppsSubPanel.ItemSourceChanged += (s, e) =>
             {
-                InitializeAppsSubPanelButtonFocusChain();
+                if (CurrentState != AppState.HomeMove)
+                {
+                    InitializeAppsSubPanelButtonFocusChain();
+                }
             };
 
             InitializeMainPanelButtonFocusChain();
@@ -265,7 +221,7 @@ namespace TVHome.Views
         /// </summary>
         private void InitializeRecentSubPanelButtonFocusChain()
         {
-            List<View> recentSubPanelButtons = new List<View>(RecentSubPanel.GetSubPanelButtons());
+            List<View> recentSubPanelButtons = new List<View>(RecentSubPanel.GetSubPanelButtons);
             Button recentMainPanelButton = PageMainPanel.GetButtonToFocusing(0);
 
             if (recentSubPanelButtons.Count > 1)
@@ -297,8 +253,8 @@ namespace TVHome.Views
         /// </summary>
         private void InitializeAppsSubPanelButtonFocusChain()
         {
-            List<View> appsSubPanelButtons = new List<View>(AppsSubPanel.GetSubPanelButtons());
-            DebuggingUtils.Dbg("test" + appsSubPanelButtons.Count);
+            List<View> appsSubPanelButtons = new List<View>(AppsSubPanel.SubPanelButtons);
+            DebuggingUtils.Dbg("InitializeAppsSubPanelButtonFocusChain, buttons = " + appsSubPanelButtons.Count);
             Button appsMainPanelButton = PageMainPanel.GetButtonToFocusing(1);
 
             if (appsSubPanelButtons.Count > 2)
@@ -330,7 +286,7 @@ namespace TVHome.Views
         /// </summary>
         private void InitializeSettingsSubPanelButtonFocusChain()
         {
-            List<View> settingSubPanelButtons = new List<View>(SettingsSubPanel.GetSubPanelButtons());
+            List<View> settingSubPanelButtons = new List<View>(SettingsSubPanel.SubPanelButtons);
             Button settingMainPanelButton = PageMainPanel.GetButtonToFocusing(2);
 
             if (settingSubPanelButtons.Count > 2)
@@ -351,77 +307,52 @@ namespace TVHome.Views
         /// <param name="e">The event that is occurred when property is changed</param>
         private void MainPage_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
-            if (e.PropertyName.CompareTo("CurrentStatus") == 0)
+            DebuggingUtils.Dbg("MainPage_PropertyChanged, status = " + CurrentState + ", - " + e.PropertyName);
+            if (e.PropertyName.CompareTo("CurrentState") == 0)
             {
-                SetCurrentStatus(CurrentStatus);
-            }
-            else if (e.PropertyName.CompareTo("SelectedMenuName") == 0)
-            {
-                SelectMenu(SelectedMenuName);
-            }
-        }
-
-        /// <summary>
-        /// A method sets current status according to parameter
-        /// </summary>
-        /// <param name="status">The next status name</param>
-        private void SetCurrentStatus(HomeStatus status)
-        {
-            switch (status)
-            {
-                case HomeStatus.MainPanelFocused:
-                    PageMainPanel.FocusPanel();
-                    SelectMenu(SelectedMenuName);
-                    break;
-                case HomeStatus.SubPanelFocused:
-                    PageMainPanel.SelectPanel();
-                    break;
+                switch (CurrentState)
+                {
+                    case AppState.HomeIconified:
+                        ToggleIconified();
+                        break;
+                }
             }
         }
 
-        /// <summary>
-        /// A method sets selected HomeMenuItem according to parameter
-        /// </summary>
-        /// <param name="panelName">Selected HomeMenuItem</param>
-        private void SelectMenu(HomeMenuItem panelName)
-        {
-            foreach (var panelItem in SubPanelDictionary)
-            {
-                panelItem.Value.HidePanel();
-            }
-
-            if (panelName == HomeMenuItem.NotSelected)
-            {
-                return;
-            }
-
-            SubPanelDictionary[panelName].ShowPanel();
-        }
         /// <summary>
         /// A task for handling BackKey event
         /// </summary>
         /// <returns>Always returns true</returns>
         protected override bool OnBackButtonPressed()
         {
-            if (AppsSubPanel.isMoveMode || AppsSubPanel.isShowOptions)
+            DebuggingUtils.Dbg("OnBackButtonPressed");
+
+            switch (CurrentState)
             {
-                AppsSubPanel.ChangeToDefaultMode();
-            }
-            else if (AppsSubPanel.isFocused)
-            {
-                PageMainPanel.SetButtonFocus(1);
-            }
-            else if (RecentSubPanel.isFocused)
-            {
-                PageMainPanel.SetButtonFocus(0);
-            }
-            else if (SettingsSubPanel.isFocused)
-            {
-                PageMainPanel.SetButtonFocus(2);
-            }
-            else
-            {
-                ToggleIconified();
+                case AppState.HomeMove:
+                case AppState.HomeShowOptions:
+                    AppsSubPanel.ChangeToDefaultMode();
+                    // TODO : set panel focused for focused panel.
+                    break;
+
+                case AppState.HomeMainPanelAppsFocused:
+                    // TODO : remove dependency of MainPanel
+                    PageMainPanel.SetButtonFocus(1);
+                    break;
+
+                case AppState.HomeMainPanelRecentFocused:
+                    // TODO :
+                    PageMainPanel.SetButtonFocus(0);
+                    break;
+
+                case AppState.HomeMainPanelSettingsFocused:
+                    // TODO :
+                    PageMainPanel.SetButtonFocus(2);
+                    break;
+
+                default:
+                    ToggleIconified();
+                    break;
             }
 
             return true;

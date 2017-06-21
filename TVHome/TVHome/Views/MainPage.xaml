@@ -5,11 +5,8 @@
              xmlns:Views="clr-namespace:TVHome.Views"
              xmlns:ViewModels="clr-namespace:TVHome.ViewModels"
              xmlns:Controls="clr-namespace:TVHome.Controls"
-             CurrentStatus="{Binding CurrentStatus}"
+             CurrentState="{Binding CurrentState}"
              SelectedMenuName="{Binding SelectedMenuName}">
-  <ContentPage.BindingContext>
-    <ViewModels:MainPageViewModel />
-  </ContentPage.BindingContext>
   <ContentPage.Content>
     <RelativeLayout>
       <Controls:NinePatchImage x:Name="DimmedBgImage"
@@ -27,24 +24,24 @@
                        RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.22}"
                        RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
                        RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.6537}"
-                       ChangeStatusCommand="{Binding ChangeStatusCommand}"
+                       PanelState="{Binding MainPanelState}"
+                       FocusedItemIndex="{Binding FocusedItemIndex}"
                        ItemsSource="{Binding MainList}"/>
 
       <Views:SubThumbnailPanel x:Name="RecentSubPanel"
                       RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.224}"
                       RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
                       RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.89}"
-                      ChangeStatusCommand="{Binding ChangeStatusCommand}"
+                      PanelState="{Binding RecentSubPanelState}"
                       OnClearVMCommand="{Binding OnClearCommand}"
                       OnClearAllVMCommand="{Binding OnClearAllCommand}"
-                      ItemsSource="{Binding RecentList}"
-                      ShowNoContentsInfo="{Binding IsShowNoRecentContents}" />
+                      ItemsSource="{Binding RecentList}" />
 
       <Views:SubPanel x:Name="AppsSubPanel"
                       RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.2370}"
                       RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
                       RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.8833}"
-                      ChangeStatusCommand="{Binding ChangeStatusCommand}"
+                      PanelState="{Binding AppsSubPanelState}"
                       OnMoveVMCommand="{Binding OnMoveCommand}"
                       OnUnpinVMCommand="{Binding OnUnpinCommand}"
                       ItemsSource="{Binding AppList}" />
@@ -53,7 +50,7 @@
                       RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.2370}"
                       RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
                       RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.8833}"
-                      ChangeStatusCommand="{Binding ChangeStatusCommand}"
+                      PanelState="{Binding SettingsSubPanelState}"
                       ItemsSource="{Binding SettingsList}" />
     </RelativeLayout>
   </ContentPage.Content>

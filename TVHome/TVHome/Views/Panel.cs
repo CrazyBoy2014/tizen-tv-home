@@ -19,26 +19,64 @@ using System.Windows.Input;
 using LibTVRefCommonPortable.DataModels;
 using Xamarin.Forms;
 using System;
+using LibTVRefCommonPortable.Utils;
+using System.ComponentModel;
 
 namespace TVHome.Views
 {
+    /// <summary>
+    /// A enumerations which is realizing Panel status.
+    /// </summary>
+    public enum PanelState
+    {
+        /// <summary>
+        /// Panel is iconified.
+        /// </summary>
+        Iconified,
+        /// <summary>
+        /// Panel is showing.
+        /// </summary>
+        Show,
+        /// <summary>
+        /// Panel is focused.
+        /// </summary>
+        Focused,
+        /// <summary>
+        /// Panel is hidden.
+        /// </summary>
+        Hide,
+        /// <summary>
+        /// Panel's button is pinning.
+        /// </summary>
+        Pining,
+        /// <summary>
+        /// One of panel button is moving.
+        /// </summary>
+        Moving,
+        /// <summary>
+        /// A option menu of a panel button is showing.
+        /// </summary>
+        ShowingOption,
+    }
     /// <summary>
     /// The Panel is a view for MainPanel and SubPanel of TV Home
     /// </summary>
     public abstract class Panel : ContentView
     {
-        /// <summary>
-        /// Identifies the ChangeStatusCommand bindable property
-        /// </summary>
-        public static readonly BindableProperty ChangeStatusCommandProperty = BindableProperty.Create("ChangeStatusCommand", typeof(ICommand), typeof(MainPanel));
 
-        /// <summary>
-        /// A command is executed when panel is focused
-        /// </summary>
-        public ICommand ChangeStatusCommand
+        public static readonly BindableProperty PanelStateProperty = BindableProperty.Create("PanelState",
+            typeof(PanelState), typeof(Panel), PanelState.Iconified, BindingMode.TwoWay);
+
+        public PanelState PanelState
         {
-            get { return (ICommand)GetValue(ChangeStatusCommandProperty); }
-            set { SetValue(ChangeStatusCommandProperty, value); }
+            get { return (PanelState)GetValue(PanelStateProperty); }
+            set { SetValue(PanelStateProperty, value); }
+        }
+
+        public PanelState PreviousPanelState
+        {
+            get;
+            private set;
         }
 
         /// <summary>
@@ -97,6 +135,8 @@ namespace TVHome.Views
             set { SetValue(OnClearAllVMCommandProperty, value); }
         }
 
+
+
         /// <summary>
         /// Identifies the ItemsSource bindable property
         /// </summary>
@@ -126,51 +166,139 @@ namespace TVHome.Views
             handler?.Invoke(this, e);
         }
 
-        /// <summary>
-        /// A flag indicates whether the panel is focused or not
-        /// </summary>
-        public bool isFocused;
+        public ShortcutInfo SelectedItem { get; set; }
+
+        //public event EventHandler<ShortcutInfo> ItemSelected;
 
         /// <summary>
-        /// A flag indicates whether the panel is move mode or not
+        /// A method to make panel focused.
         /// </summary>
-        public bool isMoveMode;
+        /// <param name="shouldBeFirstItemFocused">A flag that make the first item focused if true.</param>
+        /// <seealso cref="OnPanelHiding"/>
+        /// <seealso cref="OnPanelShowing"/>
+        /// <seealso cref="OnPanelForcelyHiding"/>
+        public abstract void OnPanelFocusing(bool shouldBeFirstItemFocused = true);
 
         /// <summary>
-        /// A flag indicates wheter the ContextPopup Menu is shown or not
+        /// A method to make panel hide.
         /// </summary>
-        public bool isShowOptions;
-
-        /// <summary>
-        /// A method for handling panel focused event
-        /// </summary>
-        public abstract void FocusPanel();
-
-        /// <summary>
-        /// A method for handling to hide panel
-        /// </summary>
-        public abstract void HidePanel();
+        /// <seealso cref="OnPanelFocusing"/>
+        /// <seealso cref="OnPanelShowing"/>
+        /// <seealso cref="OnPanelForcelyHiding"/>
+        public abstract void OnPanelHiding();
 
         /// <summary>
         ///  A method for handling to hide panel without animation
         /// </summary>
-        public abstract void ForceHidePanel();
+        /// <seealso cref="OnPanelFocusing"/>
+        /// <seealso cref="OnPanelHiding"/>
+        /// <seealso cref="OnPanelShowing"/>
+        public abstract void OnPanelForcelyHiding();
 
         /// <summary>
-        /// A method for handling to show panel
+        /// A method to make panel show which is a state not focused.
         /// </summary>
-        public abstract void ShowPanel();
+        /// <seealso cref="OnPanelFocusing"/>
+        /// <seealso cref="OnPanelShowing"/>
+        /// <seealso cref="OnPanelForcelyHiding"/>
+        public abstract void OnPanelShowing();
 
-        public delegate void ItemClickEventHandler();
+        public abstract void OnOptionMenuShowing();
+
+        public abstract void OnOptionMenuHiding();
+
+        public abstract void OnMoveStarting();
+
+        public abstract void OnMoveFinishing();
 
         /// <summary>
-        /// A EventHandler for handling Item is clicked
+        /// Constructor
         /// </summary>
-        public ItemClickEventHandler OnItemClickEventHandler;
+        public Panel()
+        {
+            PanelState = PanelState.Iconified;
+            PreviousPanelState = PanelState.Iconified;
+            PropertyChanged += OnPropertyChanged;
+        }
+
+        /// <summary>
+        /// An event handler for handling property changed event
+        /// </summary>
+        /// <param name="sender">A source of event</param>
+        /// <param name="e">The event that is occurred when property is changed</param>
+        private void OnPropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName[0] == 'P' &&
+                e.PropertyName == "PanelState")
+            {
+                DebuggingUtils.Dbg("[PanelState] " + PreviousPanelState + " => " + PanelState);
+
+                if (PreviousPanelState == PanelState)
+                {
+                    DebuggingUtils.Dbg("[PanelState] IGNORE");
+                    return;
+                }
+
+                switch (PreviousPanelState)
+                {
+                    case PanelState.ShowingOption:
+                        OnOptionMenuHiding();
+                        break;
+                    case PanelState.Moving:
+                        OnMoveFinishing();
+                        break;
+                }
+
+
+                switch (PanelState)
+                {
+                    case PanelState.Show:
+                        OnPanelShowing();
+                        break;
+
+                    case PanelState.Focused:
+                        if (PreviousPanelState == PanelState.ShowingOption ||
+                            PreviousPanelState == PanelState.Moving)
+                        {
+                            OnPanelFocusing(false);
+                        }
+                        else
+                        {
+                            OnPanelFocusing();
+                        }
+
+                        break;
+
+                    case PanelState.Iconified:
+                        OnPanelForcelyHiding();
+                        break;
+
+                    case PanelState.ShowingOption:
+                        OnOptionMenuShowing();
+                        break;
+
+                    case PanelState.Moving:
+                        OnMoveStarting();
+                        break;
+
+                    case PanelState.Hide:
+                        if (PreviousPanelState == PanelState.Show ||
+                            PreviousPanelState == PanelState.Focused)
+                        {
+                            OnPanelHiding();
+                        }
+
+                        break;
+                }
+
+                PreviousPanelState = PanelState;
+            }
+        }
 
         /// <summary>
         /// A method for handling when menu key is pressed
         /// </summary>
         public abstract void MenuKeyPressed();
+
     }
 }
