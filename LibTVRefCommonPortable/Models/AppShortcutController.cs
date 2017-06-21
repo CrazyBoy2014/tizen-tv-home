@@ -346,7 +346,7 @@ namespace LibTVRefCommonPortable.Models
             }
             else
             {
-                DebuggingUtils.Dbg("AppShortcutStorage Instance is NULL");
+                DebuggingUtils.Err("AppShortcutStorage Instance is NULL");
             }
         }
     }

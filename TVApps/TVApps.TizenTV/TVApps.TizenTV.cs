@@ -77,10 +77,7 @@ namespace TVApps.TizenTV
             if (args.KeyName.CompareTo(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName) == 0 ||
                 args.KeyName.CompareTo("XF86Info") == 0)
             {
-                if (notification != null)
-                {
-                    notification.OnMenuKeyPressed();
-                }
+                notification?.OnMenuKeyPressed();
             }
         }
 

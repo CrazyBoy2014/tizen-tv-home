@@ -35,17 +35,13 @@ namespace TVHome.Views
         /// <summary>
         /// A list of PanelButtons.
         /// </summary>
-        private List<PanelButton> ButtonList;
+        private List<PanelButton> ButtonList = new List<PanelButton>();
 
         /// <summary>
         /// A list of Button's Views.
         /// </summary>
-        private List<View> ButtonViewList;
+        private List<View> ButtonViewList = new List<View>();
 
-        /// <summary>
-        /// A Command will be executed the option menus are showed.
-        /// </summary>
-        public ICommand OnShowOptionsCommand { get; set; }
 
         /// <summary>
         /// SubPanel icon's transition height value when it focused.
@@ -56,9 +52,12 @@ namespace TVHome.Views
         /// A method for getting Panel Buttons
         /// </summary>
         /// <returns>A list of panel button views</returns>
-        public IList<View> GetSubPanelButtons()
+        public IList<View> SubPanelButtons
         {
-            return PanelButtonStack.Children;
+            get
+            {
+                return PanelButtonStack.Children;
+            }
         }
 
         /// <summary>
@@ -67,15 +66,9 @@ namespace TVHome.Views
         public SubPanel()
         {
             InitializeComponent();
-            isFocused = false;
-            isMoveMode = false;
-            isShowOptions = false;
-
-            ButtonList = new List<PanelButton>();
-            ButtonViewList = new List<View>();
 
             InitializeSize();
-            PropertyChanged += OnItemsSourcePropertyChanged;
+            PropertyChanged += OnPropertyChanged;
         }
 
         private void InitializeSize()
@@ -89,23 +82,47 @@ namespace TVHome.Views
         /// </summary>
         public override void MenuKeyPressed()
         {
-            isShowOptions = true;
+            DebuggingUtils.Dbg("SubPanel MenuKeyPressed");
 
-            if (isFocused)
+            foreach (var item in ButtonList)
             {
-                foreach (var item in ButtonList)
+                if (item is SubPanelButton)
                 {
-                    if (item is SubPanelButton)
+                    if (item.IsButtonFocused)
                     {
-                        if (item.isFocused)
-                        {
-                            OnShowOptionsCommand?.Execute(isShowOptions);
-                            item.ShowContextPopup();
-                            item.ChangeShowOptionsMode(isShowOptions);
-                            ChangeIsEnabledProperty(item, false);
-                        }
+                        item.PanelButtonState = PanelButtonState.ShowingOption;
+                        ChangeIsEnabledProperty(item, false);
                     }
                 }
+            }
+        }
+
+        public void PanelButtonStateEventHandler(object sender, PanelButtonState panelButtonStateArg)
+        {
+            DebuggingUtils.Dbg("PanelButtonStateEventHandler, " + panelButtonStateArg);
+            switch (panelButtonStateArg)
+            {
+                case PanelButtonState.Focused:
+                    if (PanelState != PanelState.Moving &&
+                        PanelState != PanelState.Iconified)
+                    {
+                        PanelState = PanelState.Focused;
+                    }
+                    else
+                    {
+                        DebuggingUtils.Dbg("PanelButtonStateEventHandler, Focus ignored");
+                    }
+
+                    break;
+
+                case PanelButtonState.Move:
+                case PanelButtonState.Moving:
+                    PanelState = PanelState.Moving;
+                    break;
+
+                case PanelButtonState.ShowingOption:
+                    PanelState = PanelState.ShowingOption;
+                    break;
             }
         }
 
@@ -114,125 +131,138 @@ namespace TVHome.Views
         /// </summary>
         /// <param name="sender">A source of event</param>
         /// <param name="e">The event that is occurred when property is changed</param>
-        private void OnItemsSourcePropertyChanged(object sender, PropertyChangedEventArgs e)
+        private void OnPropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName != "ItemsSource")
+            if (e.PropertyName == "ItemsSource")
             {
-                return;
-            }
 
-            PanelButtonStack.Children.Clear();
-            ButtonViewList.Clear();
-            ButtonList.Clear();
-            foreach (ShortcutInfo item in ItemsSource)
-            {
-                PanelButton button;
+                PanelButtonStack.Children.Clear();
+                ButtonViewList.Clear();
+                ButtonList.Clear();
 
-                if (item is AppShortcutInfo)
+                foreach (ShortcutInfo item in ItemsSource)
                 {
-                    if (item.StateDescriptions["default"].Label.Equals("All apps")
-                        || item.StateDescriptions["default"].Label.Equals("Add pin")
-                        || item.StateDescriptions["default"].Label.Equals("Media Hub"))
+                    PanelButton button;
+                    button = MakeSubPanelButton(item);
+
+                    button.BindingContext = item;
+                    button.OnPanelButtonStateChanged += PanelButtonStateEventHandler;
+                    button.OnFocusedCommand = new Command(() =>
                     {
-                        button = new SubPanelAllAppsButton();
-                        ButtonList.Add(button);
-                    }
-                    else
+                        PanelState = PanelState.Focused;
+
+                        SelectedItem = item;
+
+                        if (SizeUtils.GetWidthSize((int)button.X) - SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) < 0)
+                        {
+                            ScrollToLeft();
+                        }
+                        else if (SizeUtils.GetWidthSize((int)button.X) + SizeUtils.GetWidthSize(216) > SizeUtils.GetWidthSize(1920))
+                        {
+                            ScrollToRight();
+                        }
+                    });
+                    button.OnClickedCommand = new Command(() =>
                     {
-                        button = new SubPanelButton();
-                        button.OnMoveCommand = new Command<string>((direction) =>
+                        item.DoAction();
+                        if (!item.StateDescriptions["default"].Label.Equals("Add pin"))
                         {
-                            if (button.rightMoving || button.leftMoving)
-                            {
-                                return;
-                            }
+                            PanelState = PanelState.Iconified;
+                        }
+                    });
+                    button.OnUnpinCommand = new Command(() =>
+                    {
+                        AppShortcutInfo shortcut = (AppShortcutInfo)button.BindingContext;
+                        OnUnpinVMCommand?.Execute(shortcut.AppID);
+                    });
+                    // TODO : remove
+                    button.OnDefaultModeCommand = new Command(() =>
+                    {
+                        ChangeToDefaultMode();
+                    });
 
-                            int index = ButtonViewList.IndexOf(button);
-                            if (direction.Equals("Right"))
-                            {
-                                button.rightMoving = true;
-                                MoveItemToRight(index, button);
-                            }
-                            else if (direction.Equals("Left"))
-                            {
-                                button.leftMoving = true;
-                                MoveItemToLeft(index, button);
-                            }
-                        });
+                    PanelButtonStack.Children.Add(button);
+                    ButtonViewList.Add(button);
+                }
 
-                        button.OnMoveFinishedCommand = new Command(() =>
-                        {
-                            isMoveMode = !isMoveMode;
-                            isShowOptions = false;
+                OnItemSourceChanged(EventArgs.Empty);
 
-                            ChangeIsEnabledProperty(button, false);
-                            button.ChangeMoveMode(isMoveMode, false);
-
-                            if (!isMoveMode)
-                            {
-                                OnMoveVMCommand.Execute(ButtonViewList);
-                            }
-                        });
-                    }
-
-                    ButtonList.Add(button);
+                if (PanelState == PanelState.Hide ||
+                    PanelState == PanelState.Iconified)
+                {
+                    OnPanelHiding();
                 }
                 else
                 {
-                    button = new SubPanelSettingButton();
+                    OnPanelFocusing();
                 }
+            }
+        }
 
-                button.BindingContext = item;
-                button.OnFocusedCommand = new Command(() =>
-                {
-                    ChangeStatusCommand?.Execute(HomeStatus.SubPanelFocused);
-                    FocusPanel();
-                    if (SizeUtils.GetWidthSize((int)button.X) - SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) < 0)
-                    {
-                        ScrollToLeft();
-                    }
-                    else if (SizeUtils.GetWidthSize((int)button.X) + SizeUtils.GetWidthSize(216) > SizeUtils.GetWidthSize(1920))
-                    {
-                        ScrollToRight();
-                    }
-                });
-                button.OnClickedCommand = new Command(() =>
-                {
-                    item.DoAction();
-                    if (!item.StateDescriptions["default"].Label.Equals("Add pin"))
-                    {
-                        OnItemClickEventHandler?.Invoke();
-                    }
-                });
-                button.OnUnpinCommand = new Command(() =>
-                {
-                    AppShortcutInfo shortcut = (AppShortcutInfo)button.BindingContext;
-                    OnUnpinVMCommand?.Execute(shortcut.AppID);
-                });
-                button.OnDefaultModeCommand = new Command(() =>
-                {
-                    ChangeToDefaultMode();
-                });
-                button.OnShowOptionsCommand = new Command<bool>((param) =>
-                {
-                    OnShowOptionsCommand?.Execute(param);
-                });
+        private PanelButton MakeSubPanelButton(ShortcutInfo item)
+        {
+            PanelButton button;
 
-                PanelButtonStack.Children.Add(button);
-                ButtonViewList.Add(button);
+            if (!(item is AppShortcutInfo))
+            {
+                return new SubPanelSettingButton();
             }
 
-            OnItemSourceChanged(EventArgs.Empty);
-
-            if (!isFocused)
+            if (item.StateDescriptions["default"].Label.Equals("All apps")
+                || item.StateDescriptions["default"].Label.Equals("Add pin")
+                || item.StateDescriptions["default"].Label.Equals("Media Hub"))
             {
-                ShowPanel();
+                button = new SubPanelAllAppsButton();
+                ButtonList.Add(button);
             }
             else
             {
-                isFocused = false;
-                FocusPanel();
+                button = new SubPanelButton();
+                button.OnMoveCommand = new Command<string>((direction) =>
+                {
+                    DebuggingUtils.Dbg("OnMoveCommand, " + direction);
+
+                    if (button.PanelButtonState != PanelButtonState.Move)
+                    {
+                        DebuggingUtils.Dbg("OnMoveCommand - ignore");
+                        return;
+                    }
+
+                    int index = ButtonViewList.IndexOf(button);
+                    if (direction.Equals("Right"))
+                    {
+                        button.PanelButtonState = PanelButtonState.Moving;
+                        MoveItemToRight(index, button);
+                    }
+                    else if (direction.Equals("Left"))
+                    {
+                        button.PanelButtonState = PanelButtonState.Moving;
+                        MoveItemToLeft(index, button);
+                    }
+                });
+
+                button.OnMoveToggleCommand = new Command(() =>
+                {
+                    DebuggingUtils.Dbg("OnMoveCommand , " + button.IsButtonMoving);
+
+                    ChangeIsEnabledProperty(button, false);
+                    if (button.PanelButtonState == PanelButtonState.Move)
+                    {
+                        // TODO : unregiste messaging center
+                        button.PanelButtonState = PanelButtonState.Show;
+                        OnMoveVMCommand.Execute(ButtonViewList);
+                    }
+                    else
+                    {
+                        // TODO : subscribe messaging sender
+                        button.PanelButtonState = PanelButtonState.Move;
+                    }
+                });
             }
+
+            ButtonList.Add(button);
+
+            return button;
         }
 
         /// <summary>
@@ -258,10 +288,11 @@ namespace TVHome.Views
         /// <summary>
         /// A method is called when apps subpanel is changed to move mode and change item's IsEnabled property.
         /// </summary>
-        /// <param name="selectedBtn">A selected button view to move</param>
-        /// <param name="isEnabled">TODO : Comment this</param>
+        /// <param name="selectedBtn">A selected button view to move.</param>
+        /// <param name="isEnabled">A button's status to be changed.</param>
         private void ChangeIsEnabledProperty(View selectedBtn, bool isEnabled)
         {
+            DebuggingUtils.Dbg("SubPanel ChangeIsEnabledProperty");
             foreach (var item in PanelButtonStack.Children)
             {
                 if (item != selectedBtn)
@@ -274,15 +305,14 @@ namespace TVHome.Views
         /// <summary>
         /// A method for hiding the panel
         /// </summary>
-        public override void HidePanel()
+        public override void OnPanelHiding()
         {
-            isFocused = false;
+            DebuggingUtils.Dbg("SubPanel HidePanel");
             foreach (var item in PanelButtonStack.Children)
             {
                 item.IsEnabled = false;
             }
 
-            PanelScrollView.ScrollToAsync(0, 0, true);
             AnimationExtensions.AbortAnimation(this, "PanelAnimation");
             var currentTranslationY = TranslationY;
             var diff = selectTransitionHeight - currentTranslationY;
@@ -292,15 +322,19 @@ namespace TVHome.Views
             Animation fadeAnimation = new Animation(v => Opacity = currentOpacity * (1 - v));
             animation.Add(0, 1, translateAnimation);
             animation.Add(0, 1, fadeAnimation);
-            animation.Commit(this, "PanelAnimation", length: 300);
+            animation.Commit(this, "PanelAnimation", length: 300, finished: (percentage, cancel) =>
+              {
+                  PanelScrollView.ScrollToAsync(0, 0, true);
+              });
+
         }
 
         /// <summary>
         /// A method for showing the panel
         /// </summary>
-        public override void ShowPanel()
+        public override void OnPanelShowing()
         {
-            isFocused = false;
+            DebuggingUtils.Dbg("SubPanel ShowPanel");
             foreach (var item in PanelButtonStack.Children)
             {
                 item.IsEnabled = true;
@@ -323,16 +357,16 @@ namespace TVHome.Views
         /// <summary>
         /// A method for handling panel focused event
         /// </summary>
-        public override void FocusPanel()
+        /// <param name="shouldBeFirstItemFocused">If this flag is true, the first item should be focused.</param>
+        public override void OnPanelFocusing(bool shouldBeFirstItemFocused = true)
         {
-            if (isFocused)
-            {
-                return;
-            }
+            DebuggingUtils.Dbg("SubPanel FocusPanel, " + TranslationY);
 
-            isFocused = true;
-            var button = PanelButtonStack.Children[1];
-            button.FindByName<Button>("ButtonFocusArea").Focus();
+            if (shouldBeFirstItemFocused)
+            {
+                var button = PanelButtonStack.Children[1];
+                button.FindByName<Button>("ButtonFocusArea").Focus();
+            }
 
             foreach (var item in PanelButtonStack.Children)
             {
@@ -351,22 +385,57 @@ namespace TVHome.Views
             animation.Commit(this, "PanelAnimation", length: 600);
         }
 
+        public override void OnOptionMenuShowing()
+        {
+            DebuggingUtils.Dbg("OnShowingOptiongMenu - SubPanel");
+            var bounds = Bounds;
+            bounds.Height += 300;
+            bounds.Y -= 300;
+            this.LayoutTo(bounds, 0);
+        }
+
+        public override void OnOptionMenuHiding()
+        {
+            DebuggingUtils.Dbg("OnHidingOptiongMenu - SubPanel");
+            var bounds = Bounds;
+            bounds.Height -= 300;
+            bounds.Y += 300;
+            this.LayoutTo(bounds, 0);
+        }
+
+        public override void OnMoveStarting()
+        {
+            DebuggingUtils.Dbg("OnShowingMoving - SubPanel");
+            var bounds = Bounds;
+            bounds.Height += 300;
+            bounds.Y -= 300;
+            this.LayoutTo(bounds, 0);
+        }
+
+        public override void OnMoveFinishing()
+        {
+            DebuggingUtils.Dbg("OnHidingMoving - SubPanel");
+            var bounds = Bounds;
+            bounds.Height -= 300;
+            bounds.Y += 300;
+            this.LayoutTo(bounds, 0);
+        }
+
+
         /// <summary>
         /// A method is called when back button is pressed in move mode
         /// </summary>
         public void ChangeToDefaultMode()
         {
-            if (isMoveMode)
+            DebuggingUtils.Dbg("SubPanel ChangeToDefaultMode");
+            if (PanelState == PanelState.Moving)
             {
-                isMoveMode = !isMoveMode;
-                isShowOptions = false;
-
                 foreach (var item in ButtonList)
                 {
-                    if (item.isMoveMode)
+                    if (item.IsButtonMoving)
                     {
                         ChangeIsEnabledProperty(item, true);
-                        item.ChangeMoveMode(isMoveMode, true);
+                        item.PanelButtonState = PanelButtonState.MoveCanceled;
                     }
                     else
                     {
@@ -380,15 +449,15 @@ namespace TVHome.Views
                     ButtonViewList.Add(stackItem);
                 }
             }
-            else if (isShowOptions)
+            else if (PanelState == PanelState.ShowingOption)
             {
-                isShowOptions = !isShowOptions;
+                //PanelState = PanelState.Show;
 
                 foreach (var item in ButtonList)
                 {
-                    if (item.isFocused)
+                    if (item.IsOptionsShowing)
                     {
-                        item.ChangeShowOptionsMode(isShowOptions);
+                        item.ChangeShowOptionsMode(false);
                         ChangeIsEnabledProperty(item, true);
                     }
                 }
@@ -407,6 +476,7 @@ namespace TVHome.Views
             int nextIndex = index + 1;
             if (nextIndex >= PanelButtonStack.Children.Count - 1)
             {
+                btn.PanelButtonState = PanelButtonState.Move;
                 return;
             }
 
@@ -431,7 +501,7 @@ namespace TVHome.Views
             animation.Add(0.5, 1, nextScaleUp);
             animation.Add(0, 1, nextTranslate);
 
-            animation.Commit(this, "MoveRightAnimation", 16, 334, null, (v, c) => btn.rightMoving = false);
+            animation.Commit(this, "MoveRightAnimation", 16, 334, null, (v, c) => btn.PanelButtonState = PanelButtonState.Move);
 
             if (SizeUtils.GetWidthSize((int)(originItemView.X + translateX + 216)) - SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) > SizeUtils.GetWidthSize(1920))
             {
@@ -455,6 +525,7 @@ namespace TVHome.Views
 
             if (prevIndex < 2)
             {
+                btn.PanelButtonState = PanelButtonState.Move;
                 return;
             }
 
@@ -479,7 +550,7 @@ namespace TVHome.Views
             animation.Add(0.5, 1, prevScaleUp);
             animation.Add(0, 1, prevTranslate);
 
-            animation.Commit(this, "MoveLeftAnimation", 16, 334, null, (v, c) => btn.leftMoving = false);
+            animation.Commit(this, "MoveLeftAnimation", 16, 334, null, (v, c) => btn.PanelButtonState = PanelButtonState.Move);
 
             if (SizeUtils.GetWidthSize((int)(originItemView.X + translateX)) - SizeUtils.GetWidthSize((int)PanelScrollView.ScrollX) < 0)
             {
@@ -493,15 +564,19 @@ namespace TVHome.Views
         /// <summary>
         ///  A method for handling to hide panel without animation
         /// </summary>
-        public override void ForceHidePanel()
+        public override void OnPanelForcelyHiding()
         {
+            DebuggingUtils.Dbg("ForceHidePanel");
+            /*
             foreach (var item in PanelButtonStack.Children)
             {
                 item.FindByName<Image>("ButtonDimmedImage").Opacity = 0.99;
             }
-
-            TranslationY = selectTransitionHeight;
-            Opacity = 1;
+            Opacity = 0;
+            */
+            OnPanelHiding();
         }
     }
+
+
 }

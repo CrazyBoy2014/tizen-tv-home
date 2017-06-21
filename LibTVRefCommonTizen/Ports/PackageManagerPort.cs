@@ -92,10 +92,7 @@ namespace LibTVRefCommonTizen.Ports
         {
             if (e.State == PackageEventState.Completed)
             {
-                if (Notification != null)
-                {
-                    Notification.OnAppInstalled(e.PackageId);
-                }
+                Notification?.OnAppInstalled(e.PackageId);
             }
         }
 
@@ -120,7 +117,7 @@ namespace LibTVRefCommonTizen.Ports
                 result = new string[3];
                 var itemLabel = "No Name";
 
-                if (item.Label != null && item.Label.Length > 0)
+                if (!string.IsNullOrEmpty(item.Label))
                 {
                     itemLabel = item.Label;
                 }

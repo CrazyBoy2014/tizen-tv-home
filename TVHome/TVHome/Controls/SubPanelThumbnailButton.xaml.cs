@@ -27,11 +27,6 @@ namespace TVHome.Controls
     public partial class SubPanelThumbnailButton : PanelButton
     {
         /// <summary>
-        /// A flag which will enable showing a popup.
-        /// </summary>
-        private bool isPopupShowing = false;
-
-        /// <summary>
         /// Constructor
         /// </summary>
         public SubPanelThumbnailButton()
@@ -43,49 +38,7 @@ namespace TVHome.Controls
             ThumbnailTitle.FontSize = SizeUtils.GetFontSize(26);
             ThumbnailTitle.On<Xamarin.Forms.PlatformConfiguration.Tizen>().SetFontWeight(FontWeight.Normal);
 
-            //InitializeLongTapGesture();
         }
-
-        /*
-        private void InitializeLongTapGesture()
-        {
-            var longTapGesture = new LongTapGestureRecognizer
-            {
-                Timeout = 0.5
-            };
-
-            var tapGesture = new TapGestureRecognizer
-            {
-                NumberOfTapsRequired = 1
-            };
-
-            tapGesture.Tapped += (sender, args) =>
-            {
-                if (!isMoveMode)
-                {
-                    if (OnClickedCommand != null)
-                    {
-                        OnClickedCommand.Execute("");
-                    }
-
-                    View.FadeTo(0.99, 300);
-                }
-                else
-                {
-                    OnMoveFinishedCommand.Execute("");
-                }
-            };
-
-            longTapGesture.TapCompleted += (sender, args) =>
-            {
-                ShowContextPopup();
-                //OnMoveFinishedCommand.Execute("");
-            };
-
-            View.GestureRecognizers.Add(longTapGesture);
-            //View.GestureRecognizers.Add(tapGesture);
-        }
-        */
 
         /// <summary>
         /// Handles Button Clicked event
@@ -94,10 +47,7 @@ namespace TVHome.Controls
         /// <param name="e">The event that is occurred when button is clicked</param>
         public override async void OnClicked(object sender, EventArgs e)
         {
-            if (OnClickedCommand != null)
-            {
-                OnClickedCommand.Execute("");
-            }
+            OnClickedCommand?.Execute("");
 
             await this.FadeTo(0.9, 300);
         }
@@ -109,12 +59,11 @@ namespace TVHome.Controls
         /// <param name="e">The event that is occurred when button is focused</param>
         public override async void OnFocused(object sender, FocusEventArgs e)
         {
-            isFocused = true;
+            DebuggingUtils.Dbg("SubPanelThumbnailButton " + ThumbnailTitle.Text + " - OnFocused");
 
-            if (OnFocusedCommand != null)
-            {
-                OnFocusedCommand.Execute("");
-            }
+            PanelButtonState = PanelButtonState.Focused;
+
+            OnFocusedCommand?.Execute("");
 
 #pragma warning disable CS4014
             ThumbnailGradient.Source = "ic_list_thumbnail_gradient_focused.9.png";
@@ -131,7 +80,13 @@ namespace TVHome.Controls
         /// <param name="e">The event that is occurred when button is unfocused</param>
         public override async void OnUnfocused(object sender, FocusEventArgs e)
         {
-            isFocused = false;
+            DebuggingUtils.Dbg("SubPanelThumbnailButton " + ThumbnailTitle.Text + " - OnUnfocused");
+
+            if (!IsOptionsShowing)
+            {
+                PanelButtonState = PanelButtonState.Show;
+            }
+
 #pragma warning disable CS4014
             //ThumbnailTitle.FadeTo(0.3, 300);
             ThumbnailGradient.Source = "ic_list_thumbnail_gradient_normal.9.png";
@@ -140,12 +95,16 @@ namespace TVHome.Controls
             await this.ScaleTo(1.0, 300);
         }
 
+        public override void OnMoveStarting()
+        {
+
+        }
+
         /// <summary>
         /// A method for handling the button when button is changed to move mode
         /// </summary>
-        /// <param name="isMoveMode">A flag indicates whether the button is move mode or not</param>
-        /// <param name="isDefault">A flag indicates whether this method is called by ChangeToDefaultMode method</param>
-        public override void ChangeMoveMode(bool isMoveMode, bool isDefault)
+        /// <param name="isMoveCanceled">A flag indicates whether moving is canceled or not</param>
+        public override void OnMoveFinishing(bool isMoveCanceled)
         {
 
         }
@@ -155,17 +114,19 @@ namespace TVHome.Controls
         /// </summary>
         public override void ShowContextPopup()
         {
-            if (isPopupShowing)
+            if (popup != null)
             {
                 return;
             }
 
-            ContextPopup popup = new ContextPopup
+            popup = new ContextPopup
             {
                 IsAutoHidingEnabled = true,
                 Orientation = ContextPopupOrientation.Vertical,
                 DirectionPriorities = new ContextPopupDirectionPriorities(ContextPopupDirection.Down, ContextPopupDirection.Up, ContextPopupDirection.Right, ContextPopupDirection.Left)
             };
+
+            PanelButtonState = PanelButtonState.ShowingOption;
 
             popup.Items.Add(new ContextPopupItem("REMOVE"));
             popup.Items.Add(new ContextPopupItem("CLEAR ALL"));
@@ -173,25 +134,28 @@ namespace TVHome.Controls
             popup.SelectedIndexChanged += (sender, args) =>
             {
                 var ctxPopup = sender as ContextPopup;
-                if (ctxPopup.SelectedIndex == 0)
+                switch (ctxPopup.SelectedIndex)
                 {
-                    OnClearCommand.Execute("");
-                    ctxPopup.Dismiss();
-                }
-                else if (ctxPopup.SelectedIndex == 1)
-                {
-                    OnClearAllCommand.Execute("");
-                    ctxPopup.Dismiss();
+                    case 0:
+                        OnClearCommand.Execute("");
+                        ctxPopup.Dismiss();
+                        break;
+
+                    case 1:
+                        OnClearAllCommand.Execute("");
+                        ctxPopup.Dismiss();
+                        break;
                 }
             };
 
             popup.Dismissed += (sender, args) =>
             {
-                isPopupShowing = false;
+                popup = null;
             };
 
+            DebuggingUtils.Dbg("auto hiding = " + popup.IsAutoHidingEnabled);
+
             popup.Show(this);
-            isPopupShowing = true;
         }
 
         /// <summary>
