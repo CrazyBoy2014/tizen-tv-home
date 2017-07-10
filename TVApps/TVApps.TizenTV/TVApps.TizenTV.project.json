@@ -6,11 +6,11 @@
     "preserveCompilationContext": true
   },
   "dependencies": {
-    "Microsoft.NETCore.App": "1.1.2",
-    "Tizen.NET": "3.0.0-pre2",
-    "Tizen.Xamarin.Forms.Extension": "2.3.5-r233-004",
-    "Xamarin.Forms": "2.3.5-r233-004",
-    "Xamarin.Forms.Platform.Tizen": "2.3.5-r233-008"
+    "Microsoft.NETCore.App": "2.0.0-preview2-25407-01",
+    "Tizen.NET": "4.0.0-alpha1",
+    "Tizen.Xamarin.Forms.Extension": "2.3.5-v00010",
+    "Xamarin.Forms": "2.3.5-r233-013",
+    "Xamarin.Forms.Platform.Tizen": "2.3.5-r233-013"
   },
   "runtimes": {
     "win": {},

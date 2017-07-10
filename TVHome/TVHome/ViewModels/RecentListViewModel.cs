@@ -103,17 +103,28 @@ namespace TVHome.ViewModels
 
             MakeRecentButtons();
 
+            DebuggingUtils.Dbg("RecentListViewModel");
+
             MainPageViewModel.Instance.RegisterStateSubscriber(this);
+
+            DebuggingUtils.Dbg("RecentListViewModel");
+
 
             OnClearCommand = new Command<string>((appId) =>
             {
                 RemoveRecentApplication(appId);
             });
 
+            DebuggingUtils.Dbg("RecentListViewModel");
+
+
             OnClearAllCommand = new Command(() =>
             {
                 ClearAllRecentApplications();
             });
+
+            DebuggingUtils.Dbg("RecentListViewModel");
+
 
             MessagingCenter.Subscribe<App, TVHomeStatus>(this, App.AppStatus, (sender, arg) =>
             {
@@ -131,7 +142,7 @@ namespace TVHome.ViewModels
         /// </summary>
         private void MakeRecentButtons()
         {
-            RecentList = TVHomeImpl.GetInstance.RecentShortcutControllerInstance.GetList();
+            RecentList = TVHomeImpl.GetInstance?.RecentShortcutControllerInstance?.GetList();
             OnPropertyChanged("RecentList");
         }
 
