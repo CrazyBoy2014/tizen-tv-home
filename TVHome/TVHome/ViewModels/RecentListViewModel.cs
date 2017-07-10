@@ -105,15 +105,18 @@ namespace TVHome.ViewModels
 
             MainPageViewModel.Instance.RegisterStateSubscriber(this);
 
+
             OnClearCommand = new Command<string>((appId) =>
             {
                 RemoveRecentApplication(appId);
             });
 
+
             OnClearAllCommand = new Command(() =>
             {
                 ClearAllRecentApplications();
             });
+
 
             MessagingCenter.Subscribe<App, TVHomeStatus>(this, App.AppStatus, (sender, arg) =>
             {
@@ -131,7 +134,7 @@ namespace TVHome.ViewModels
         /// </summary>
         private void MakeRecentButtons()
         {
-            RecentList = TVHomeImpl.GetInstance.RecentShortcutControllerInstance.GetList();
+            RecentList = TVHomeImpl.GetInstance?.RecentShortcutControllerInstance?.GetList();
             OnPropertyChanged("RecentList");
         }
 

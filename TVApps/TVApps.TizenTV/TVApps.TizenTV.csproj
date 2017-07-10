@@ -59,14 +59,17 @@
     <ProjectReference Include="..\..\LibTVRefCommonPortable\LibTVRefCommonPortable.csproj">
       <Project>{67F9D3A8-F71E-4428-913F-C37AE82CDB24}</Project>
       <Name>LibTVRefCommonPortable</Name>
+      <Private>True</Private>
     </ProjectReference>
     <ProjectReference Include="..\..\LibTVRefCommonTizen\LibTVRefCommonTizen.csproj">
       <Project>{C558D279-897E-45E1-A10A-DECD788770F4}</Project>
       <Name>LibTVRefCommonTizen</Name>
+      <Private>True</Private>
     </ProjectReference>
     <ProjectReference Include="..\TVApps\TVApps.csproj">
       <Project>{fd8c0ef4-6cea-4421-85b7-7ac8592738c6}</Project>
       <Name>TVApps</Name>
+      <Private>True</Private>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
