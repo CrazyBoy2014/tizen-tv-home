@@ -25,6 +25,9 @@ namespace TVApps.Views
     /// </summary>
     public partial class FooterPinStatus : RelativeLayout
     {
+        /// <summary>
+        /// The Done button object
+        /// </summary>
         private Button DoneButton;
         /// <summary>
         /// Gets Done Button

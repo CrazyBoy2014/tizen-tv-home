@@ -25,7 +25,6 @@ using System.Windows.Input;
 using System.Collections.Generic;
 using System.Linq;
 using Xamarin.Forms.PlatformConfiguration.TizenSpecific;
-using TVApps.Controls;
 using Tizen.Xamarin.Forms.Extension;
 
 namespace TVApps.Views
@@ -111,8 +110,13 @@ namespace TVApps.Views
             set { SetValue(DeletePopupCommandProperty, value); }
         }
 
+        /// <summary>
+        /// Identifies the IsSelectedExceeds bindable property
+        /// </summary>
         public static readonly BindableProperty IsSelectedExceedsProperty = BindableProperty.Create("IsSelectedExceeds", typeof(bool), typeof(FooterPinStatus), false, BindingMode.TwoWay);
-
+        /// <summary>
+        /// Gets or sets a flag indicates whether the number of pinned applications is over 10 or not
+        /// </summary>
         public bool IsSelectedExceeds
         {
             get { return (bool)GetValue(IsSelectedExceedsProperty); }

@@ -62,6 +62,9 @@ namespace TVApps.ViewModels
         /// </summary>
         public string UnpinnedAppName;
 
+        /// <summary>
+        /// A flag indicates whether the number of pinned apps is over 10 or not
+        /// </summary>
         public bool IsSelectedExceeds;
 
         /// <summary>

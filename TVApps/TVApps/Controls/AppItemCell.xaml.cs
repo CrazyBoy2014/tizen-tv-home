@@ -176,6 +176,9 @@ namespace TVApps.Controls
             set { SetValue(AppDescriptionProperty, value); }
         }
 
+        /// <summary>
+        /// A value group of height that are used in this class
+        /// </summary>
         private int height16 = SizeUtils.GetHeightSize(16);
         private int height32 = SizeUtils.GetHeightSize(32);
         private int height84 = SizeUtils.GetHeightSize(84);

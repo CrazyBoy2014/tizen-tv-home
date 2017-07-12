@@ -19,7 +19,6 @@ using Tizen.Xamarin.Forms.Extension;
 using LibTVRefCommonPortable.Utils;
 using System.Windows.Input;
 using System;
-using TVApps.Controls;
 using System.Collections.Generic;
 
 namespace TVApps.Views
@@ -29,15 +28,28 @@ namespace TVApps.Views
     /// </summary>
     public partial class FooterNormalStatus : RelativeLayout
     {
+        /// <summary>
+        /// A flag indicates whether the popup is showing or not
+        /// </summary>
         private bool isPopupShowing = false;
 
+        /// <summary>
+        /// The drop down list of sort options
+        /// </summary>
         private DropdownList SortButton;
+
+        /// <summary>
+        /// The Option button object
+        /// </summary>
         private Button OptionButton;
 
         /// <summary>
-        /// A command will be executed if the Pin option is selected
+        /// Identifies the PinAppCommand bindable property
         /// </summary>
         public static readonly BindableProperty PinAppCommandProperty = BindableProperty.Create("PinAppCommand", typeof(Command), typeof(FooterNormalStatus), null);
+        /// <summary>
+        /// A command will be executed if the Pin option is selected
+        /// </summary>
         public ICommand PinAppCommand
         {
             get { return (ICommand)GetValue(PinAppCommandProperty); }
@@ -45,9 +57,12 @@ namespace TVApps.Views
         }
 
         /// <summary>
-        /// A command will be executed if the Delete option is selected
+        /// Identifies the DeleteAppCommand bindable property
         /// </summary>
         public static readonly BindableProperty DeleteAppCommandProperty = BindableProperty.Create("DeleteAppCommand", typeof(Command), typeof(FooterNormalStatus), null);
+        /// <summary>
+        /// A command will be executed if the Delete option is selected
+        /// </summary>
         public ICommand DeleteAppCommand
         {
             get { return (ICommand)GetValue(DeleteAppCommandProperty); }
@@ -55,16 +70,25 @@ namespace TVApps.Views
         }
 
         /// <summary>
-        /// A command will be executed if the Sort DropdownList item is selected
+        /// Identifies the SortOptionIndexCommand bindable property
         /// </summary>
         public static readonly BindableProperty SortOptionIndexCommandProperty = BindableProperty.Create("SortOptionIndexCommand", typeof(Command), typeof(FooterNormalStatus), null);
+        /// <summary>
+        /// A command will be executed if the Sort DropdownList item is selected
+        /// </summary>
         public ICommand SortOptionIndexCommand
         {
             get { return (ICommand)GetValue(SortOptionIndexCommandProperty); }
             set { SetValue(SortOptionIndexCommandProperty, value); }
         }
 
+        /// <summary>
+        /// Identifies the SetFocusOptionButton bindable property
+        /// </summary>
         public static readonly BindableProperty SetFocusOptionButtonProperty = BindableProperty.Create("SetFocusOptionButton", typeof(bool), typeof(FooterNormalStatus), false, BindingMode.TwoWay);
+        /// <summary>
+        /// Gets or sets a flag indicates whether the option button is needed to focus or not
+        /// </summary>
         public bool SetFocusOptionButton
         {
             get { return (bool)GetValue(SetFocusOptionButtonProperty); }
@@ -200,7 +224,11 @@ namespace TVApps.Views
             ChangeBackKeyInfoCommand?.Execute(isPopupShowing);
         }
 
-
+        /// <summary>
+        /// This method is called when the properties of FooterNormalStatus is changed
+        /// </summary>
+        /// <param name="sender">The source of the event</param>
+        /// <param name="e">The event that is occurred when Property is changed</param>
         private void FooterNormalStatusPropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
             if (e.PropertyName.Equals("SetFocusOptionButton"))

@@ -26,6 +26,9 @@ namespace TVApps.Views
     /// </summary>
     public partial class FooterDeleteStatus : RelativeLayout
     {
+        /// <summary>
+        /// The cancel button object
+        /// </summary>
         private Button CancelButton;
 
         /// <summary>
