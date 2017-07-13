@@ -209,6 +209,10 @@ namespace TVApps
             });
         }
 
+        /// <summary>
+        /// A method will be called when the Navigation remote control key is pressed.
+        /// </summary>
+        /// <param name="keyName">A pressed remote control key name</param>
         public void OnNavigationKeyPressed(string keyName)
         {
 

@@ -118,6 +118,9 @@ namespace TVApps.ViewModels
             }
         }
 
+        /// <summary>
+        /// Gets or sets a flag indicates whether the number of pinned applications is over 10 or not
+        /// </summary>
         public bool IsSelectedExceeds
         {
             get
@@ -126,6 +129,9 @@ namespace TVApps.ViewModels
             }
         }
 
+        /// <summary>
+        /// Gets or sets a flag indicates whether the option button is needed to focus or not
+        /// </summary>
         public bool SetFocusOptionButton
         {
             get;
@@ -167,6 +173,9 @@ namespace TVApps.ViewModels
         /// </summary>
         public Command DeletePopupCommand { get; set; }
 
+        /// <summary>
+        /// A command will be executed if the Sort DropdownList item is selected
+        /// </summary>
         public Command<int> SortOptionIndexCommand { get; set; }
 
         /// <summary>
@@ -242,10 +251,12 @@ namespace TVApps.ViewModels
         /// </summary>
         public event PropertyChangedEventHandler PropertyChanged;
 
+        /// <summary>
+        /// A flag indicates whether pin app is requested or not
+        /// </summary>
         private bool isPinAppRequested = false;
 
         /// <summary>
-        /// A flag indicates whether pin app is requested or not
         /// If TV Home requests pin app to TV Apps, IsPinAppRequested will be true
         /// </summary>
         public bool IsPinAppRequested
