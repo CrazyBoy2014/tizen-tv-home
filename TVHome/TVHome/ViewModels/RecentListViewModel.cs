@@ -131,7 +131,8 @@ namespace TVHome.ViewModels
         /// </summary>
         private void MakeRecentButtons()
         {
-            RecentList = TVHomeImpl.GetInstance.RecentShortcutControllerInstance.GetList();
+            // @TODO : Check ApplicationManager.GetRecentApplications() API
+            // RecentList = TVHomeImpl.GetInstance.RecentShortcutControllerInstance.GetList();
             OnPropertyChanged("RecentList");
         }
 

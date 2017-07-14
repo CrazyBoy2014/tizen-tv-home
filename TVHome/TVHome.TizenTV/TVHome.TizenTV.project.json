@@ -6,11 +6,15 @@
     "preserveCompilationContext": true
   },
   "dependencies": {
+    "ElmSharp": "1.2.2",
     "Microsoft.NETCore.App": "1.1.2",
-    "Tizen.NET": "3.0.0-pre2",
-    "Tizen.Xamarin.Forms.Extension": "2.3.5-r233-004",
-    "Xamarin.Forms": "2.3.5-r233-004",
-    "Xamarin.Forms.Platform.Tizen": "2.3.5-r233-008"
+    "Tizen.Applications": "1.5.8",
+    "Tizen.Content.MediaContent": "1.0.20",
+    "Tizen.Multimedia": "1.2.0",
+    "Tizen.Multimedia.MediaPlayer": "1.0.2",
+    "Tizen.Xamarin.Forms.Extension": "2.3.5-v00010",
+    "Xamarin.Forms": "2.3.5-r233-012",
+    "Xamarin.Forms.Platform.Tizen": "2.3.5-r233-013"
   },
   "runtimes": {
     "win": {},
