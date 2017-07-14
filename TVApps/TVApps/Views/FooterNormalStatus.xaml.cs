@@ -152,6 +152,16 @@ namespace TVApps.Views
             SortButton.ItemsSource = SortList;
             SortButton.SelectedItem = SortList[0];
 
+            SortButton.Expanded += (s, e) =>
+            {
+                ChangeBackKeyInfoCommand?.Execute(SortButton.IsExpanded);
+            };
+
+            SortButton.Collapsed += (s, e) =>
+            {
+                ChangeBackKeyInfoCommand?.Execute(SortButton.IsExpanded);
+            };
+
             SortButton.ItemSelected += (s, e) =>
             {
                 if (SortList.Contains(e.SelectedItem.ToString()))

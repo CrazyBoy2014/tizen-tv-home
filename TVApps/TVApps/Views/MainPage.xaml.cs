@@ -471,6 +471,14 @@ namespace TVApps.Views
                 return true;
             }
 
+            DropdownList sortList = FooterNormal.GetSortDropdownList();
+
+            if (sortList.IsExpanded)
+            {
+                sortList.Collapse();
+                return true;
+            }
+
             if (!AppList.IsFirstItemFocused)
             {
                 AppList.InitializeFocus();
