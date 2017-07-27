@@ -128,9 +128,9 @@ namespace LibTVRefCommonPortable.Utils
                 };
                 var mediaControlAction = defaultStateDescription.Action as MediaControlAction;
 
-                mediaControlAction.ExtraData.Add("View By", "All");
-                mediaControlAction.ExtraData.Add("Media type", "Video");
-                mediaControlAction.ExtraData.Add("Media Id", item.MediaId);
+                mediaControlAction?.ExtraData.Add("View By", "All");
+                mediaControlAction?.ExtraData.Add("Media type", "Video");
+                mediaControlAction?.ExtraData.Add("Media Id", item.MediaId);
 
                 var recentShortcutInfo = new RecentShortcutInfo();
 
