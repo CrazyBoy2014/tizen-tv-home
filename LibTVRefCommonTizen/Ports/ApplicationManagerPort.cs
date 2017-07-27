@@ -258,7 +258,7 @@ namespace LibTVRefCommonTizen.Ports
 
             foreach (var app in installedList)
             {
-                if (app.Label.Equals(appLabel))
+                if (app != null && app.Label.Equals(appLabel))
                 {
                     return app.ApplicationId;
                 }

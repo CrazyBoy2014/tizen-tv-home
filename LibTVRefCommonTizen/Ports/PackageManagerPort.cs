@@ -143,7 +143,14 @@ namespace LibTVRefCommonTizen.Ports
             {
                 Package tempItem = PackageManager.GetPackage(pkgID);
 
-                return tempItem.Label;
+                if(tempItem == null)
+                {
+                    return null;
+                }
+                else
+                {
+                    return tempItem.Label;
+                }
             }
             catch (Exception e)
             {
@@ -182,8 +189,14 @@ namespace LibTVRefCommonTizen.Ports
             try
             {
                 Package tempItem = PackageManager.GetPackage(pkgID);
-
-                return PackageManager.Uninstall(tempItem.Id, tempItem.PackageType);
+                if(tempItem == null)
+                {
+                    return false;
+                }
+                else
+                {
+                    return PackageManager.Uninstall(tempItem.Id, tempItem.PackageType);
+                }
             }
             catch (Exception e)
             {
@@ -227,6 +240,10 @@ namespace LibTVRefCommonTizen.Ports
                 int index = 0;
                 List<string> apps = new List<string>();
                 Package pkg = PackageManager.GetPackage(pkgID);
+                if(pkg == null)
+                {
+                    return null;
+                }
                 IEnumerable<ApplicationInfo> appsList = pkg.GetApplications();
                 if (appsList == null)
                 {
