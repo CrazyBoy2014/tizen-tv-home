@@ -74,7 +74,7 @@ namespace TVApps
             try
             {
                 string modelName;
-                if (DependencyService.Get<ISystemSettings>().GetSystemModelName(out modelName))
+                if (DependencyService.Get<ISystemSettings>() != null && DependencyService.Get<ISystemSettings>().GetSystemModelName(out modelName))
                 {
                     SizeUtils.SetModelName(modelName);
                 }

@@ -75,7 +75,7 @@ namespace TVHome.Views
             PageMainPanel.TranslateTo(0.0, 0.0, 150);
 #pragma warning restore CS4014
             await PageMainPanel.ScaleTo(0.0, 150);
-            DependencyService.Get<IWindowAPIs>().SetIconified(true);
+            DependencyService.Get<IWindowAPIs>()?.SetIconified(true);
         }
 
         /// <summary>
@@ -90,7 +90,7 @@ namespace TVHome.Views
             PageMainPanel.TranslateTo(0.0, 0.0, 150);
 #pragma warning restore CS4014
             await PageMainPanel.ScaleTo(1.0, 150);
-            DependencyService.Get<IWindowAPIs>().SetIconified(false);
+            DependencyService.Get<IWindowAPIs>()?.SetIconified(false);
         }
 
         /// <summary>
@@ -98,7 +98,7 @@ namespace TVHome.Views
         /// </summary>
         private void ToggleIconified()
         {
-            if (DependencyService.Get<IWindowAPIs>().GetIconified() == true)
+            if (DependencyService.Get<IWindowAPIs>()?.GetIconified() == true)
             {
                 PageMainPanel.InitialFocusing();
                 Uniconified();
