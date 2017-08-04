@@ -50,4 +50,6 @@ warnings.txt
 
 *.db
 *.opendb
-Debug/
+*.pdb
+*.dll
+*.exe
