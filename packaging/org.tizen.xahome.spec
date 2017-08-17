@@ -52,8 +52,6 @@ ln -sf ../%{name}.path %{buildroot}%{_prefix}/lib/%{_servicedir}
 chsmack %{_prefix}/lib/%{_sysuserdir}/%{name}.service -a "_"
 chsmack %{_prefix}/lib/%{_sysuserdir}/%{name}.path -a "_"
 chsmack %{_prefix}/lib/%{_servicedir}/%{name}.path -a "_"
-/usr/bin/tpk-backend -i %{preload_tpk_path}/TVHome.TizenTV.tpk --preload
-rm -rf %{preload_tpk_path}/TVHome.TizenTV.tpk
 
 %files
 %defattr(-,root,root,-)
