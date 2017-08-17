@@ -83,10 +83,10 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Tizen.Xamarin.Forms.Extension">
-        <Version>2.3.5-v00010</Version>
+      <Version>2.3.5-v00015</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.Forms">
-        <Version>2.3.5-r233-012</Version>
+      <Version>2.4.0-r266-001</Version>
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
