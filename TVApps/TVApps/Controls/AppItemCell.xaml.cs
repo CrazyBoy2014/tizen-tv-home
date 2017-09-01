@@ -19,7 +19,6 @@ using System;
 using System.ComponentModel;
 using System.Windows.Input;
 using Xamarin.Forms;
-using Xamarin.Forms.PlatformConfiguration.TizenSpecific;
 using Tizen.Xamarin.Forms.Extension;
 
 namespace TVApps.Controls
@@ -204,7 +203,7 @@ namespace TVApps.Controls
 
             ButtonTitle.PropertyChanged += ButtonTitlePropertyChanged;
             PropertyChanged += AppItemCellPropertyChanged;
-            ButtonTitle.On<Tizen>().SetFontWeight(FontWeight.Normal);
+            //ButtonTitle.On<Tizen>().SetFontWeight(FontWeight.Normal);
 
         }
 
@@ -359,7 +358,6 @@ namespace TVApps.Controls
             ContextPopup popup = new ContextPopup
             {
                 IsAutoHidingEnabled = true,
-                Orientation = ContextPopupOrientation.Vertical,
                 DirectionPriorities = new ContextPopupDirectionPriorities(ContextPopupDirection.Down, ContextPopupDirection.Right, ContextPopupDirection.Left, ContextPopupDirection.Up),
             };
 

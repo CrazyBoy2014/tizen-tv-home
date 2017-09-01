@@ -192,7 +192,6 @@ namespace TVApps.Views
             ContextPopup popup = new ContextPopup
             {
                 IsAutoHidingEnabled = true,
-                Orientation = ContextPopupOrientation.Vertical,
                 DirectionPriorities = new ContextPopupDirectionPriorities(ContextPopupDirection.Up, ContextPopupDirection.Right, ContextPopupDirection.Left, ContextPopupDirection.Down),
             };
 

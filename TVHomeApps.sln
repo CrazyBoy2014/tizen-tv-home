@@ -1,27 +1,19 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 15
-VisualStudioVersion = 15.0.26430.12
+VisualStudioVersion = 15.0.26730.10
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TVHome", "TVHome\TVHome\TVHome.csproj", "{54DD6673-7E64-48E6-A008-4D455E19E017}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TVHome.Tizen.TV", "TVHome\TVHome.Tizen.TV\TVHome.Tizen.TV.csproj", "{8838ED5F-7AEB-4449-ACE9-5DC57CA207FC}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TVHome.TizenTV", "TVHome\TVHome.TizenTV\TVHome.TizenTV.csproj", "{CE03A1DC-A3E0-41DD-B06C-92C19E8D2A8F}"
-	ProjectSection(ProjectDependencies) = postProject
-		{FD8C0EF4-6CEA-4421-85B7-7AC8592738C6} = {FD8C0EF4-6CEA-4421-85B7-7AC8592738C6}
-	EndProjectSection
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TVApps.Tizen.TV", "TVApps\TVApps.Tizen.TV\TVApps.Tizen.TV.csproj", "{81D115A5-7BD0-4697-B6FE-43AC31AE71A7}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TVApps", "TVApps\TVApps\TVApps.csproj", "{FD8C0EF4-6CEA-4421-85B7-7AC8592738C6}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibCommon.Shared", "LibCommon.Shared\LibCommon.Shared.csproj", "{32899AD0-BF4F-4C43-BD35-4A7B2DEC3ECE}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TVApps.TizenTV", "TVApps\TVApps.TizenTV\TVApps.TizenTV.csproj", "{7E341BF5-B7BD-4532-9D4A-AA89537B525E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibCommon.Tizen", "LibCommon.Tizen\LibCommon.Tizen.csproj", "{8D3E259E-CD93-4407-B8BF-EF20C1A2C146}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibTVRefCommonPortable", "LibTVRefCommonPortable\LibTVRefCommonPortable.csproj", "{67F9D3A8-F71E-4428-913F-C37AE82CDB24}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TVHome", "TVHome\TVHome\TVHome.csproj", "{B91BC6BD-192B-46C1-880D-D6A2B913BE7A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibTVRefCommonTizen", "LibTVRefCommonTizen\LibTVRefCommonTizen.csproj", "{C558D279-897E-45E1-A10A-DECD788770F4}"
-	ProjectSection(ProjectDependencies) = postProject
-		{67F9D3A8-F71E-4428-913F-C37AE82CDB24} = {67F9D3A8-F71E-4428-913F-C37AE82CDB24}
-	EndProjectSection
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HomeUnitTest", "HomeUnitTest\HomeUnitTest.csproj", "{1F2DB8A0-7D1E-4BA3-BF27-335D033C572C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TVApps", "TVApps\TVApps\TVApps.csproj", "{7785D009-F49A-4519-AEE7-6CF6A3237BCB}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -29,36 +21,35 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{54DD6673-7E64-48E6-A008-4D455E19E017}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{54DD6673-7E64-48E6-A008-4D455E19E017}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{54DD6673-7E64-48E6-A008-4D455E19E017}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{54DD6673-7E64-48E6-A008-4D455E19E017}.Release|Any CPU.Build.0 = Release|Any CPU
-		{CE03A1DC-A3E0-41DD-B06C-92C19E8D2A8F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{CE03A1DC-A3E0-41DD-B06C-92C19E8D2A8F}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{CE03A1DC-A3E0-41DD-B06C-92C19E8D2A8F}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{CE03A1DC-A3E0-41DD-B06C-92C19E8D2A8F}.Release|Any CPU.Build.0 = Release|Any CPU
-		{FD8C0EF4-6CEA-4421-85B7-7AC8592738C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{FD8C0EF4-6CEA-4421-85B7-7AC8592738C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{FD8C0EF4-6CEA-4421-85B7-7AC8592738C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{FD8C0EF4-6CEA-4421-85B7-7AC8592738C6}.Release|Any CPU.Build.0 = Release|Any CPU
-		{7E341BF5-B7BD-4532-9D4A-AA89537B525E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{7E341BF5-B7BD-4532-9D4A-AA89537B525E}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{7E341BF5-B7BD-4532-9D4A-AA89537B525E}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{7E341BF5-B7BD-4532-9D4A-AA89537B525E}.Release|Any CPU.Build.0 = Release|Any CPU
-		{67F9D3A8-F71E-4428-913F-C37AE82CDB24}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{67F9D3A8-F71E-4428-913F-C37AE82CDB24}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{67F9D3A8-F71E-4428-913F-C37AE82CDB24}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{67F9D3A8-F71E-4428-913F-C37AE82CDB24}.Release|Any CPU.Build.0 = Release|Any CPU
-		{C558D279-897E-45E1-A10A-DECD788770F4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{C558D279-897E-45E1-A10A-DECD788770F4}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{C558D279-897E-45E1-A10A-DECD788770F4}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{C558D279-897E-45E1-A10A-DECD788770F4}.Release|Any CPU.Build.0 = Release|Any CPU
-		{1F2DB8A0-7D1E-4BA3-BF27-335D033C572C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{1F2DB8A0-7D1E-4BA3-BF27-335D033C572C}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{1F2DB8A0-7D1E-4BA3-BF27-335D033C572C}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{1F2DB8A0-7D1E-4BA3-BF27-335D033C572C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8838ED5F-7AEB-4449-ACE9-5DC57CA207FC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8838ED5F-7AEB-4449-ACE9-5DC57CA207FC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8838ED5F-7AEB-4449-ACE9-5DC57CA207FC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8838ED5F-7AEB-4449-ACE9-5DC57CA207FC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{81D115A5-7BD0-4697-B6FE-43AC31AE71A7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{81D115A5-7BD0-4697-B6FE-43AC31AE71A7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{81D115A5-7BD0-4697-B6FE-43AC31AE71A7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{81D115A5-7BD0-4697-B6FE-43AC31AE71A7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{32899AD0-BF4F-4C43-BD35-4A7B2DEC3ECE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{32899AD0-BF4F-4C43-BD35-4A7B2DEC3ECE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{32899AD0-BF4F-4C43-BD35-4A7B2DEC3ECE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{32899AD0-BF4F-4C43-BD35-4A7B2DEC3ECE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8D3E259E-CD93-4407-B8BF-EF20C1A2C146}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8D3E259E-CD93-4407-B8BF-EF20C1A2C146}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8D3E259E-CD93-4407-B8BF-EF20C1A2C146}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8D3E259E-CD93-4407-B8BF-EF20C1A2C146}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B91BC6BD-192B-46C1-880D-D6A2B913BE7A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B91BC6BD-192B-46C1-880D-D6A2B913BE7A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B91BC6BD-192B-46C1-880D-D6A2B913BE7A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B91BC6BD-192B-46C1-880D-D6A2B913BE7A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7785D009-F49A-4519-AEE7-6CF6A3237BCB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7785D009-F49A-4519-AEE7-6CF6A3237BCB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7785D009-F49A-4519-AEE7-6CF6A3237BCB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7785D009-F49A-4519-AEE7-6CF6A3237BCB}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {14D6283D-9E94-4FCC-9E0F-FCE8F168C9B4}
 	EndGlobalSection
 EndGlobal

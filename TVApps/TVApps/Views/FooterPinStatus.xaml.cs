@@ -16,7 +16,6 @@
 
 using LibTVRefCommonPortable.Utils;
 using Xamarin.Forms;
-using Xamarin.Forms.PlatformConfiguration.TizenSpecific;
 
 namespace TVApps.Views
 {
@@ -146,7 +145,7 @@ namespace TVApps.Views
                 Opacity = 0.7,
                 HorizontalTextAlignment = TextAlignment.Start,
             };
-            AppNameLabel.On<Xamarin.Forms.PlatformConfiguration.Tizen>().SetFontWeight(FontWeight.Medium);
+            //AppNameLabel.On<Xamarin.Forms.PlatformConfiguration.Tizen>().SetFontWeight(FontWeight.Medium);
 
             AfterLabel = new Xamarin.Forms.Label()
             {
@@ -157,7 +156,7 @@ namespace TVApps.Views
                 Opacity = 0.7,
                 HorizontalTextAlignment = TextAlignment.Start
             };
-            AfterLabel.On<Xamarin.Forms.PlatformConfiguration.Tizen>().SetFontWeight(FontWeight.Light);
+            //AfterLabel.On<Xamarin.Forms.PlatformConfiguration.Tizen>().SetFontWeight(FontWeight.Light);
 
             PropertyChanged += FooterPinStatusPropertyChanged;
         }

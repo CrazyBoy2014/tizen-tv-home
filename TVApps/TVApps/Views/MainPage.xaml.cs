@@ -24,7 +24,6 @@ using System.Threading.Tasks;
 using System.Windows.Input;
 using System.Collections.Generic;
 using System.Linq;
-using Xamarin.Forms.PlatformConfiguration.TizenSpecific;
 using Tizen.Xamarin.Forms.Extension;
 
 namespace TVApps.Views
@@ -159,7 +158,7 @@ namespace TVApps.Views
             BackKeyInfoImage.HeightRequest = backKeyImageSize;
             BackKeyInfo.FontSize = SizeUtils.GetFontSize(28);
             BackKeyInfo.Margin = new Thickness(SizeUtils.GetWidthSize(6), 0, 0, 0);
-            BackKeyInfo.On<Tizen>().SetFontWeight(FontWeight.Normal);
+            //BackKeyInfo.On<Tizen>().SetFontWeight(FontWeight.Normal);
 
             PropertyChanged += MainPagePropertyChanged;
             SetCurrentStatus(AppsStatus.Default);
@@ -238,20 +237,20 @@ namespace TVApps.Views
 
                 if (i == 1)
                 {
-                    prevButton?.On<Tizen>()?.SetNextFocusDownView(
-                        lowerList[i - 1].FindByName<Button>("ButtonFocusArea"));
+                    //prevButton?.On<Tizen>()?.SetNextFocusDownView(
+                    //    lowerList[i - 1].FindByName<Button>("ButtonFocusArea"));
                 }
 
-                button?.On<Tizen>()?.SetNextFocusDownView(
-                    lowerList[i].FindByName<Button>("ButtonFocusArea"));
+                //button?.On<Tizen>()?.SetNextFocusDownView(
+                //    lowerList[i].FindByName<Button>("ButtonFocusArea"));
 
                 if (i == upperCount - 2)
                 {
-                    button?.On<Tizen>()?.SetNextFocusDownView(lowerList[i].FindByName<Button>("ButtonFocusArea"));
+                    //button?.On<Tizen>()?.SetNextFocusDownView(lowerList[i].FindByName<Button>("ButtonFocusArea"));
 
-                    nextButton?.On<Tizen>()?.SetNextFocusRightView(nextButton);
-                    nextButton?.On<Tizen>()?.SetNextFocusDownView(
-                        lowerList[lowerCount - 1].FindByName<Button>("ButtonFocusArea"));
+                    //nextButton?.On<Tizen>()?.SetNextFocusRightView(nextButton);
+                    //nextButton?.On<Tizen>()?.SetNextFocusDownView(
+                    //    lowerList[lowerCount - 1].FindByName<Button>("ButtonFocusArea"));
                 }
             }
 
@@ -266,24 +265,24 @@ namespace TVApps.Views
 
                 if (i == 1)
                 {
-                    prevButton?.On<Tizen>()?.SetNextFocusUpView(
-                        upperList[i - 1].FindByName<Button>("ButtonFocusArea"));
+                    //prevButton?.On<Tizen>()?.SetNextFocusUpView(
+                    //    upperList[i - 1].FindByName<Button>("ButtonFocusArea"));
                 }
 
-                button?.On<Tizen>()?.SetNextFocusUpView(
-                    upperList[i].FindByName<Button>("ButtonFocusArea"));
+                //button?.On<Tizen>()?.SetNextFocusUpView(
+                //    upperList[i].FindByName<Button>("ButtonFocusArea"));
 
                 if (i == lowerCount - 2)
                 {
-                    nextButton?.On<Tizen>()?.SetNextFocusUpView(upperList[i + 1].FindByName<Button>("ButtonFocusArea"));
+                    //nextButton?.On<Tizen>()?.SetNextFocusUpView(upperList[i + 1].FindByName<Button>("ButtonFocusArea"));
 
                     if (upperCount > lowerCount)
                     {
-                        nextButton?.On<Tizen>()?.SetNextFocusRightView(upperList[upperCount - 1].FindByName<Button>("ButtonFocusArea"));
+                        //nextButton?.On<Tizen>()?.SetNextFocusRightView(upperList[upperCount - 1].FindByName<Button>("ButtonFocusArea"));
                     }
                     else
                     {
-                        nextButton?.On<Tizen>()?.SetNextFocusRightView(nextButton);
+                        //nextButton?.On<Tizen>()?.SetNextFocusRightView(nextButton);
                     }
                 }
             }
@@ -298,8 +297,8 @@ namespace TVApps.Views
         /// <param name="right">A right App icon</param>
         private void SetFocusChainingLeftAndRight(Button left, Button right)
         {
-            left?.On<Tizen>()?.SetNextFocusRightView(right);
-            right?.On<Tizen>()?.SetNextFocusLeftView(left);
+            //left?.On<Tizen>()?.SetNextFocusRightView(right);
+            //right?.On<Tizen>()?.SetNextFocusLeftView(left);
         }
 
         /// <summary>
@@ -313,7 +312,7 @@ namespace TVApps.Views
             foreach (var item in lowerList)
             {
                 Button button = item.FindByName<Button>("ButtonFocusArea");
-                button?.On<Tizen>()?.SetNextFocusDownView(sortList);
+                //button?.On<Tizen>()?.SetNextFocusDownView(sortList);
             }
         }
 
@@ -328,15 +327,15 @@ namespace TVApps.Views
             foreach (var item in lowerList)
             {
                 Button button = item.FindByName<Button>("ButtonFocusArea");
-                button?.On<Tizen>()?.SetNextFocusDownView(cancelButton);
+                //button?.On<Tizen>()?.SetNextFocusDownView(cancelButton);
             }
 
             if (lowerList.Count > 0)
             {
-                cancelButton?.On<Tizen>()?.SetNextFocusUpView(lowerList[lowerList.Count - 1].FindByName<Button>("ButtonFocusArea"));
+                //cancelButton?.On<Tizen>()?.SetNextFocusUpView(lowerList[lowerList.Count - 1].FindByName<Button>("ButtonFocusArea"));
             }
 
-            cancelButton?.On<Tizen>()?.SetNextFocusLeftView(cancelButton);
+            //cancelButton?.On<Tizen>()?.SetNextFocusLeftView(cancelButton);
         }
 
         /// <summary>
@@ -350,15 +349,15 @@ namespace TVApps.Views
             foreach (var item in lowerList)
             {
                 Button button = item.FindByName<Button>("ButtonFocusArea");
-                button?.On<Tizen>()?.SetNextFocusDownView(doneButton);
+                //button?.On<Tizen>()?.SetNextFocusDownView(doneButton);
             }
 
             if (lowerList.Count > 0)
             {
-                doneButton?.On<Tizen>()?.SetNextFocusUpView(lowerList[lowerList.Count - 1].FindByName<Button>("ButtonFocusArea"));
+                //doneButton?.On<Tizen>()?.SetNextFocusUpView(lowerList[lowerList.Count - 1].FindByName<Button>("ButtonFocusArea"));
             }
 
-            doneButton?.On<Tizen>()?.SetNextFocusLeftView(doneButton);
+            //doneButton?.On<Tizen>()?.SetNextFocusLeftView(doneButton);
         }
 
         /// <summary>

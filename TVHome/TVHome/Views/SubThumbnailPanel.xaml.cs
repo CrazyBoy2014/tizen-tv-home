@@ -21,7 +21,6 @@ using Xamarin.Forms;
 using System.Threading.Tasks;
 using LibTVRefCommonPortable.Utils;
 using System.Collections.Generic;
-using Xamarin.Forms.PlatformConfiguration.TizenSpecific;
 
 namespace TVHome.Views
 {
@@ -70,7 +69,7 @@ namespace TVHome.Views
             SetPanelDisplay();
 
             PropertyChanged += OnPropertyChanged;
-            NoContentInfoText.On<Tizen>().SetFontWeight(FontWeight.Light);
+            //NoContentInfoText.On<Tizen>().SetFontWeight(FontWeight.Light);
 
             ButtonList = new List<PanelButton>();
         }
