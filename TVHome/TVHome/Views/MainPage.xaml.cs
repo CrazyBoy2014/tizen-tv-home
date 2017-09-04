@@ -43,20 +43,6 @@ namespace TVHome.Views
         }
 
         /// <summary>
-        /// Identifies the SelectedMenuName bindable property
-        /// </summary>
-        public static readonly BindableProperty SelectedMenuNameProperty = BindableProperty.Create("SelectedMenuName", typeof(HomeMenuItem), typeof(MainPage), default(HomeMenuItem), defaultBindingMode: BindingMode.TwoWay);
-
-        /// <summary>
-        /// Gets or sets selected HomeMenuItem
-        /// </summary>
-        public HomeMenuItem SelectedMenuName
-        {
-            get { return (HomeMenuItem)GetValue(SelectedMenuNameProperty); }
-            set { SetValue(SelectedMenuNameProperty, value); }
-        }
-
-        /// <summary>
         /// A list of SubPanels
         /// </summary>
         private Dictionary<HomeMenuItem, Panel> SubPanelDictionary;
@@ -66,10 +52,7 @@ namespace TVHome.Views
         /// </summary>
         private async void Iconified()
         {
-            //SubPanelDictionary[SelectedMenuName]?.ForceHidePanel();
 #pragma warning disable CS4014
-            SubPanelDictionary[SelectedMenuName]?.TranslateTo(0.0, SizeUtils.GetHeightSize(100), 150);
-            SubPanelDictionary[SelectedMenuName]?.FadeTo(0, 150);
             DimmedBgImage.FadeTo(0.0, 150);
             PageMainPanel.TranslateTo(0.0, 0.0, 150);
 #pragma warning restore CS4014
@@ -83,8 +66,6 @@ namespace TVHome.Views
         private async void Uniconified()
         {
 #pragma warning disable CS4014
-            SubPanelDictionary[SelectedMenuName]?.TranslateTo(0.0, 0.0, 150);
-            SubPanelDictionary[SelectedMenuName]?.FadeTo(1.0, 150);
             DimmedBgImage.FadeTo(1, 150);
             PageMainPanel.TranslateTo(0.0, 0.0, 150);
 #pragma warning restore CS4014

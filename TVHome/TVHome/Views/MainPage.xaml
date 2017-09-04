@@ -5,8 +5,7 @@
              xmlns:Views="clr-namespace:TVHome.Views"
              xmlns:ViewModels="clr-namespace:TVHome.ViewModels"
              xmlns:Controls="clr-namespace:TVHome.Controls"
-             CurrentState="{Binding CurrentState}"
-             SelectedMenuName="{Binding SelectedMenuName}">
+             CurrentState="{Binding CurrentState}">
   <ContentPage.Content>
     <RelativeLayout>
       <Controls:NinePatchImage x:Name="DimmedBgImage"
