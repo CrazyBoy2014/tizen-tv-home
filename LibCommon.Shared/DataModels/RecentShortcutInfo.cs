@@ -20,24 +20,10 @@ using System.Collections;
 namespace LibTVRefCommonPortable.DataModels
 {
     /// <summary>
-    /// Types for recent shortcut
-    /// </summary>
-    public enum RecentShortcutType
-    {
-        Application = 0,
-        Media = 1,
-    }
-
-    /// <summary>
     /// A Recent Shortcut information
     /// </summary>
     public class RecentShortcutInfo : ShortcutInfo, IComparable
     {
-        /// <summary>
-        /// A type for the content of the shortcut
-        /// </summary>
-        public RecentShortcutType Type { get; set; }
-
         /// <summary>
         /// An Id for the content of the shortcut
         /// </summary>

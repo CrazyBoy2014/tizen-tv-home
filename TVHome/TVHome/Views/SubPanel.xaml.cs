@@ -165,9 +165,9 @@ namespace TVHome.Views
                     button.OnClickedCommand = new Command(() =>
                     {
                         item.DoAction();
-                        if (!item.StateDescriptions["default"].Label.Equals("Add pin"))
+                        if (!item.StateDescriptions["default"].Label.Equals("Add pin") && item.ShortcutType != ShortcutType.Setting)
                         {
-                            PanelState = PanelState.Iconified;
+                            MainPageViewModel.Publisher.CurrentState = AppState.HomeIconified;
                         }
                     });
                     button.OnUnpinCommand = new Command(() =>
@@ -308,10 +308,6 @@ namespace TVHome.Views
         public override void OnPanelHiding()
         {
             DebuggingUtils.Dbg("SubPanel HidePanel");
-            foreach (var item in PanelButtonStack.Children)
-            {
-                item.IsEnabled = false;
-            }
 
             AnimationExtensions.AbortAnimation(this, "PanelAnimation");
             var currentTranslationY = TranslationY;
@@ -325,6 +321,10 @@ namespace TVHome.Views
             animation.Commit(this, "PanelAnimation", length: 300, finished: (percentage, cancel) =>
               {
                   PanelScrollView.ScrollToAsync(0, 0, true);
+                  foreach (var item in PanelButtonStack.Children)
+                  {
+                      item.IsEnabled = false;
+                  }
               });
 
         }

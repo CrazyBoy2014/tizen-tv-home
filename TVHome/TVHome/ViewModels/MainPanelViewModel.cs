@@ -145,6 +145,7 @@ namespace TVHome.ViewModels
 
                 ShortcutInfo shortcutInfo = new HomeMenuAppShortcutInfo()
                 {
+                    ShortcutType = ShortcutType.MainPanelItem,
                     StateDescriptions =
                     {
                         {

@@ -98,7 +98,7 @@ namespace LibTVRefCommonPortable.Utils
                         recentShortcutInfo.ScreenshotPath = item.ScreenShot;
                     }
 
-                    recentShortcutInfo.Type = RecentShortcutType.Application;
+                    recentShortcutInfo.ShortcutType = ShortcutType.Application;
                     recentShortcutInfo.StateDescriptions.Add("default", defaultStateDescription);
                     recentShortcutInfo.CurrentStateDescription = defaultStateDescription;
                     recentShortcutInfo.Id = item.AppID;
@@ -144,7 +144,7 @@ namespace LibTVRefCommonPortable.Utils
                     }
                 }
 
-                recentShortcutInfo.Type = RecentShortcutType.Media;
+                recentShortcutInfo.ShortcutType = ShortcutType.Media;
                 recentShortcutInfo.StateDescriptions.Add("default", defaultStateDescription);
                 recentShortcutInfo.CurrentStateDescription = defaultStateDescription;
                 recentShortcutInfo.Id = "org.tizen.xamediahub";

@@ -22,6 +22,14 @@ using LibTVRefCommonPortable.Utils;
 
 namespace LibTVRefCommonPortable.DataModels
 {
+    public enum ShortcutType
+    {
+        MainPanelItem,
+        Application,
+        Media,
+        Setting
+    }
+
     /// <summary>
     /// TVHome and TVApps has several buttons that represent Apps, Contents, Settings.
     /// The ShortcutInfo is a model for those buttons with detail information of the represented object.
@@ -64,6 +72,12 @@ namespace LibTVRefCommonPortable.DataModels
         /// A current state description of a Shortcut. </summary>
         [XmlIgnore]
         public StateDescription CurrentStateDescription
+        {
+            get;
+            set;
+        }
+
+        public ShortcutType ShortcutType
         {
             get;
             set;

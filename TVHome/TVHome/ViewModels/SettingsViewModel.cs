@@ -110,6 +110,7 @@ namespace TVHome.ViewModels
 
             ShortcutInfo Settings = new SettingShortcutInfo()
             {
+                ShortcutType = ShortcutType.Setting,
                 StateDescriptions =
                 {
                     {
@@ -151,6 +152,7 @@ namespace TVHome.ViewModels
 
                 ShortcutInfo shortcutInfo = new SettingShortcutInfo()
                 {
+                    ShortcutType = ShortcutType.Setting,
                     StateDescriptions =
                     {
                         {
