@@ -29,6 +29,7 @@ using Xamarin.Forms.PlatformConfiguration.TizenSpecific;
 
 namespace TVApps.Views
 {
+    using System;
     using Tizen = Xamarin.Forms.PlatformConfiguration.Tizen;
     /// <summary>
     /// A custom view for displaying main page of TV Apps
@@ -180,6 +181,8 @@ namespace TVApps.Views
                 AppList.InitializeFocus();
             });
 
+            AppList.ScrollPositionChanged += OnScrollPositionChanged;
+
             FooterNormal.ChangeBackKeyInfoCommand = new Command<bool>((isShowingPopup) =>
             {
                 if (isShowingPopup)
@@ -191,6 +194,11 @@ namespace TVApps.Views
                     BackKeyInfo.Text = "Quit";
                 }
             });
+        }
+
+        private void OnScrollPositionChanged(object sender, ScrolledEventArgs e)
+        {
+            SetFocusChainingWithCurrentStatus(CurrentStatus, e.ScrollX);
         }
 
         /// <summary>
@@ -289,7 +297,7 @@ namespace TVApps.Views
                 }
             }
 
-            SetFocusChainingWithCurrentStatus(CurrentStatus);
+            SetFocusChainingWithCurrentStatus(CurrentStatus, 0);
         }
 
         /// <summary>
@@ -306,22 +314,30 @@ namespace TVApps.Views
         /// <summary>
         /// A method for setting focus chain list with FooterNormalStatus
         /// </summary>
-        private void SetFocusChainingUpAndDownForDefaultMode()
+        private void SetFocusChainingUpAndDownForDefaultMode(double scrollX)
         {
-            List<View> lowerList = AppList.GetAppsLowerList().ToList();
-            DropdownList sortList = FooterNormal.GetSortDropdownList();
-
-            foreach (var item in lowerList)
+            var FocusableList = AppList.GetAppsLowerList().ToList().FindAll((item) =>
+            {
+                return scrollX <= item.X && (scrollX + 1920) >= item.X + item.Width;
+            });
+            DebuggingUtils.Dbg("FOCUSTEST" + FocusableList.Count + " // ");
+            foreach (var item in FocusableList)
             {
                 Button button = item.FindByName<Button>("ButtonFocusArea");
-                button?.On<Tizen>()?.SetNextFocusDownView(sortList);
+                button?.On<Tizen>()?.SetNextFocusDownView(FooterNormal.SortList);
+            }
+
+            if (FocusableList.Count == 7)
+            {
+                Button button = FocusableList.Last().FindByName<Button>("ButtonFocusArea");
+                button?.On<Tizen>()?.SetNextFocusDownView(FooterNormal.OptionButton);
             }
         }
 
         /// <summary>
         /// A method for setting focus chain list with FooterDeleteStatus
         /// </summary>
-        private void SetFocusChainingUpAndDownForDeleteMode()
+        private void SetFocusChainingUpAndDownForDeleteMode(double scrollX)
         {
             List<View> lowerList = AppList.GetAppsLowerList().ToList();
             Button cancelButton = FooterDelete.GetCancelButton();
@@ -343,7 +359,7 @@ namespace TVApps.Views
         /// <summary>
         /// A method for setting focus chain list with FooterPinStatus
         /// </summary>
-        private void SetFocusChainingUpAndDownForPinMode()
+        private void SetFocusChainingUpAndDownForPinMode(double scrollX)
         {
             List<View> lowerList = AppList.GetAppsLowerList().ToList();
             Button doneButton = FooterPin.GetDoneButton();
@@ -366,18 +382,18 @@ namespace TVApps.Views
         /// A method for changing focus chain list by Status
         /// </summary>
         /// <param name="status">The TVApps Application status</param>
-        private void SetFocusChainingWithCurrentStatus(AppsStatus status)
+        private void SetFocusChainingWithCurrentStatus(AppsStatus status, double scrollX)
         {
             switch (status)
             {
                 case AppsStatus.Pin:
-                    SetFocusChainingUpAndDownForPinMode();
+                    SetFocusChainingUpAndDownForPinMode(scrollX);
                     break;
                 case AppsStatus.Delete:
-                    SetFocusChainingUpAndDownForDeleteMode();
+                    SetFocusChainingUpAndDownForDeleteMode(scrollX);
                     break;
                 default:
-                    SetFocusChainingUpAndDownForDefaultMode();
+                    SetFocusChainingUpAndDownForDefaultMode(scrollX);
                     break;
             }
         }
@@ -472,7 +488,7 @@ namespace TVApps.Views
                 return true;
             }
 
-            DropdownList sortList = FooterNormal.GetSortDropdownList();
+            DropdownList sortList = FooterNormal.SortList;
 
             if (sortList.IsExpanded)
             {

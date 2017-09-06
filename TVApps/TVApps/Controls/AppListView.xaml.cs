@@ -46,20 +46,6 @@ namespace TVApps.Controls
         }
 
         /// <summary>
-        /// Identifies the ItemTemplate bindable property
-        /// </summary>
-        public static readonly BindableProperty ItemTemplateProperty = BindableProperty.Create("ItemTemplate", typeof(DataTemplate), typeof(AppListView), default(DataTemplate));
-
-        /// <summary>
-        /// Gets or sets template of list items
-        /// </summary>
-        public DataTemplate ItemTemplate
-        {
-            get { return (DataTemplate)GetValue(ItemTemplateProperty); }
-            set { SetValue(ItemTemplateProperty, value); }
-        }
-
-        /// <summary>
         /// A count of items in list
         /// </summary>
         private int AppCount;
@@ -105,6 +91,8 @@ namespace TVApps.Controls
         /// A command will be executed if focus chain is changed
         /// </summary>
         public ICommand OnChangeFocusChainingCommand { get; set; }
+
+        public EventHandler<ScrolledEventArgs> ScrollPositionChanged;
 
         /// <summary>
         /// A constructor
@@ -170,10 +158,6 @@ namespace TVApps.Controls
             AppCount = 0;
             AppUpperList.Children.Clear();
             AppLowerList.Children.Clear();
-            if (ItemTemplate == null || ItemsSource == null)
-            {
-                return;
-            }
 
             foreach (var item in ItemsSource)
             {
@@ -191,14 +175,41 @@ namespace TVApps.Controls
 
                 if (AppCount % 2 == 0)
                 {
-                    AppUpperList.Children.Add(viewCell);
+                    Device.BeginInvokeOnMainThread(() => AppUpperList.Children.Add(viewCell));
                 }
                 else
                 {
-                    AppLowerList.Children.Add(viewCell);
+                    Device.BeginInvokeOnMainThread(() => AppLowerList.Children.Add(viewCell));
                 }
 
                 AppCount = AppCount + 1;
+
+            }
+            foreach (var item in ItemsSource)
+            {
+                var viewCell = new AppItemCell();
+                viewCell.BindingContext = item;
+                viewCell.OnClickedCommand = new Command(() =>
+                {
+                    item.DoAction();
+                });
+                var index = AppCount / 2;
+                viewCell.OnFocusedCommand = new Command(() =>
+                {
+                    ScrollToIndex(index);
+                });
+
+                if (AppCount % 2 == 0)
+                {
+                    Device.BeginInvokeOnMainThread(() => AppUpperList.Children.Add(viewCell));
+                }
+                else
+                {
+                    Device.BeginInvokeOnMainThread(() => AppLowerList.Children.Add(viewCell));
+                }
+
+                AppCount = AppCount + 1;
+
             }
 
             if (AppCount > 0)
@@ -240,16 +251,11 @@ namespace TVApps.Controls
                 var lowerDistance = Math.Abs(ScrollX - lowerScrollX);
                 var upperDistance = Math.Abs(ScrollX - upperScrollX);
 
-                if (lowerDistance > upperDistance)
-                {
-                    await Task.Delay(1);
-                    await ScrollToAsync(upperScrollX, 0, true);
-                }
-                else
-                {
-                    await Task.Delay(1);
-                    await ScrollToAsync(lowerScrollX, 0, true);
-                }
+                var ScrollPositionX = lowerDistance > upperDistance ? upperScrollX : lowerScrollX;
+                ScrollPositionChanged?.Invoke(this, new ScrolledEventArgs(ScrollPositionX, 0));
+
+                await Task.Delay(1);
+                await ScrollToAsync(ScrollPositionX, 0, true);
             }
         }
 
