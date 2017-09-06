@@ -88,6 +88,7 @@ namespace TVHome.ViewModels
                     sub.OnStateChanged(currentState);
                 }
 
+                OnPropertyChanged("CurrentState");
             }
         }
 

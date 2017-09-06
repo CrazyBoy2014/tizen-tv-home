@@ -109,18 +109,13 @@
       </StackLayout>
     </Grid>
 
-    <Controls:AppListView x:Name="AppList"
+        <Controls:AppListView x:Name="AppList"
                           Grid.Row="1"
                           Grid.RowSpan="4"
-                          ItemsSource="{Binding InstalledAppList}">
-      <Controls:AppListView.ItemTemplate>
-        <DataTemplate>
-          <Controls:AppItemCell/>
-        </DataTemplate>
-      </Controls:AppListView.ItemTemplate>
-    </Controls:AppListView>
+                          ItemsSource="{Binding InstalledAppList}"/>
 
-    <BoxView x:Name="PageDimBox"
+
+        <BoxView x:Name="PageDimBox"
              Color="Black"
              Grid.Row="0"
              Grid.RowSpan="7"

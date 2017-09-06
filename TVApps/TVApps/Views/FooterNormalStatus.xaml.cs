@@ -36,12 +36,12 @@ namespace TVApps.Views
         /// <summary>
         /// The drop down list of sort options
         /// </summary>
-        private DropdownList SortButton;
+        public DropdownList SortList { get; private set; }
 
         /// <summary>
         /// The Option button object
         /// </summary>
-        private Button OptionButton;
+        public Button OptionButton { get; private set; }
 
         /// <summary>
         /// Identifies the PinAppCommand bindable property
@@ -114,15 +114,6 @@ namespace TVApps.Views
         }
 
         /// <summary>
-        /// Gets Sort DropdownList
-        /// </summary>
-        /// <returns>Returns Sort DropdownList</returns>
-        public DropdownList GetSortDropdownList()
-        {
-            return SortButton;
-        }
-
-        /// <summary>
         /// Creates Option Button
         /// </summary>
         private void CreateOptionButton()
@@ -148,21 +139,21 @@ namespace TVApps.Views
         {
             List<string> SortList = new List<string> { "NEWEST", "A - Z", "Z - A" };
 
-            SortButton = new DropdownList();
-            SortButton.ItemsSource = SortList;
-            SortButton.SelectedItem = SortList[0];
+            this.SortList = new DropdownList();
+            this.SortList.ItemsSource = SortList;
+            this.SortList.SelectedItem = SortList[0];
 
-            SortButton.Expanded += (s, e) =>
+            this.SortList.Expanded += (s, e) =>
             {
-                ChangeBackKeyInfoCommand?.Execute(SortButton.IsExpanded);
+                ChangeBackKeyInfoCommand?.Execute(this.SortList.IsExpanded);
             };
 
-            SortButton.Collapsed += (s, e) =>
+            this.SortList.Collapsed += (s, e) =>
             {
-                ChangeBackKeyInfoCommand?.Execute(SortButton.IsExpanded);
+                ChangeBackKeyInfoCommand?.Execute(this.SortList.IsExpanded);
             };
 
-            SortButton.ItemSelected += (s, e) =>
+            this.SortList.ItemSelected += (s, e) =>
             {
                 if (SortList.Contains(e.SelectedItem.ToString()))
                 {
@@ -170,7 +161,7 @@ namespace TVApps.Views
                 }
             };
 
-            this.Children.Add(SortButton,
+            this.Children.Add(this.SortList,
                 heightConstraint: Constraint.Constant(SizeUtils.GetHeightSize(80)),
                 widthConstraint: Constraint.Constant(SizeUtils.GetWidthSize(300)),
                 yConstraint: Constraint.Constant(SizeUtils.GetHeightSize(662)),
