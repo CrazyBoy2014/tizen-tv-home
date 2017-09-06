@@ -24,6 +24,7 @@ using Tizen.Xamarin.Forms.Extension;
 namespace TVApps.Controls
 {
     using LibTVRefCommonPortable.DataModels;
+    using Xamarin.Forms.PlatformConfiguration.TizenSpecific;
     using Tizen = Xamarin.Forms.PlatformConfiguration.Tizen;
     /// <summary>
     /// An enumeration for AppItemCell icon size
@@ -203,7 +204,7 @@ namespace TVApps.Controls
 
             ButtonTitle.PropertyChanged += ButtonTitlePropertyChanged;
             PropertyChanged += AppItemCellPropertyChanged;
-            //ButtonTitle.On<Tizen>().SetFontWeight(FontWeight.Normal);
+            ButtonTitle.On<Tizen>().SetFontWeight(FontWeight.Normal);
 
         }
 

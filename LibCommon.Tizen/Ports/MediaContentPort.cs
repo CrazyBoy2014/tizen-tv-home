@@ -51,7 +51,7 @@ namespace LibTVRefCommonTizen.Ports
             var selectArguments = new SelectArguments();
 
             selectArguments.SortOrder = "MEDIA_LAST_PLAYED_TIME";
-            //contentFilter.OrderKey = "MEDIA_LAST_PLAYED_TIME";           
+            //contentFilter.OrderKey = "MEDIA_LAST_PLAYED_TIME";
             //contentFilter.Order = ContentOrder.Desc;
             selectArguments.FilterExpression = "MEDIA_TYPE=1 AND MEDIA_LAST_PLAYED_TIME!=0";
             selectArguments.StartRowIndex = 0;
