@@ -15,6 +15,7 @@
  */
 
 using LibTVRefCommonPortable.Utils;
+using System.Windows.Input;
 using Xamarin.Forms;
 using Xamarin.Forms.PlatformConfiguration.TizenSpecific;
 
@@ -28,15 +29,7 @@ namespace TVApps.Views
         /// <summary>
         /// The Done button object
         /// </summary>
-        private Button DoneButton;
-        /// <summary>
-        /// Gets Done Button
-        /// </summary>
-        /// <returns>Returns Done Button object</returns>
-        public Button GetDoneButton()
-        {
-            return DoneButton;
-        }
+        public Button DoneButton { private set; get; }
 
         /// <summary>
         /// A Container for additional information labels
@@ -98,6 +91,20 @@ namespace TVApps.Views
         {
             get { return (string)GetValue(UnpinnedAppNameProperty); }
             set { SetValue(UnpinnedAppNameProperty, value); }
+        }
+
+        /// <summary>
+        /// Identifies the ButtonPinDoneCommand bindable property
+        /// </summary>
+        public static readonly BindableProperty ButtonPinDoneCommandProperty = BindableProperty.Create("ButtonPinDoneCommand", typeof(Command), typeof(FooterPinStatus), default(Command));
+
+        /// <summary>
+        /// Gets or sets ButtonPinDoneCommand
+        /// </summary>
+        public ICommand ButtonPinDoneCommand
+        {
+            get { return (ICommand)GetValue(ButtonPinDoneCommandProperty); }
+            set { SetValue(ButtonPinDoneCommandProperty, value); }
         }
 
         /// <summary>
@@ -171,15 +178,25 @@ namespace TVApps.Views
             {
                 Text = "Done",
                 FontSize = SizeUtils.GetFontSize(28),
+                IsEnabled = false
             };
 
-            DoneButton.SetBinding(Button.CommandProperty, new Binding("ButtonPinDoneCommand"));
+            DoneButton.Clicked += DoneButtonClicked;
+            if (SumOfCheckedApp > 0)
+            {
+                IsEnabled = true;
+            }
 
             this.Children.Add(DoneButton,
                 heightConstraint: Constraint.Constant(SizeUtils.GetHeightSize(80)),
                 widthConstraint: Constraint.Constant(SizeUtils.GetWidthSize(300)),
                 yConstraint: Constraint.Constant(SizeUtils.GetHeightSize(662)),
                 xConstraint: Constraint.Constant(SizeUtils.GetWidthSize(96 + 1332 + 96)));
+        }
+
+        private void DoneButtonClicked(object sender, System.EventArgs e)
+        {
+            ButtonPinDoneCommand?.Execute("");
         }
 
         /// <summary>
@@ -191,6 +208,15 @@ namespace TVApps.Views
         {
             if (e.PropertyName.Equals("SumOfCheckedApp"))
             {
+                if (SumOfCheckedApp > 0)
+                {
+                    DoneButton.IsEnabled = true;
+                }
+                else
+                {
+                    DoneButton.IsEnabled = false;
+                }
+
                 if (pinnedAppCount > SumOfCheckedApp)
                 {
                     AppNameLabel.Text = UnpinnedAppName;

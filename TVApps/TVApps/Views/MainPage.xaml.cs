@@ -340,20 +340,19 @@ namespace TVApps.Views
         private void SetFocusChainingUpAndDownForDeleteMode(double scrollX)
         {
             List<View> lowerList = AppList.GetAppsLowerList().ToList();
-            Button cancelButton = FooterDelete.GetCancelButton();
 
             foreach (var item in lowerList)
             {
                 Button button = item.FindByName<Button>("ButtonFocusArea");
-                button?.On<Tizen>()?.SetNextFocusDownView(cancelButton);
+                button?.On<Tizen>()?.SetNextFocusDownView(FooterDelete.CancelButton);
             }
 
             if (lowerList.Count > 0)
             {
-                cancelButton?.On<Tizen>()?.SetNextFocusUpView(lowerList[lowerList.Count - 1].FindByName<Button>("ButtonFocusArea"));
+                FooterDelete.CancelButton?.On<Tizen>()?.SetNextFocusUpView(lowerList[lowerList.Count - 1].FindByName<Button>("ButtonFocusArea"));
             }
 
-            cancelButton?.On<Tizen>()?.SetNextFocusLeftView(cancelButton);
+            FooterDelete.CancelButton?.On<Tizen>()?.SetNextFocusLeftView(FooterDelete.CancelButton);
         }
 
         /// <summary>
@@ -362,20 +361,19 @@ namespace TVApps.Views
         private void SetFocusChainingUpAndDownForPinMode(double scrollX)
         {
             List<View> lowerList = AppList.GetAppsLowerList().ToList();
-            Button doneButton = FooterPin.GetDoneButton();
 
             foreach (var item in lowerList)
             {
                 Button button = item.FindByName<Button>("ButtonFocusArea");
-                button?.On<Tizen>()?.SetNextFocusDownView(doneButton);
+                button?.On<Tizen>()?.SetNextFocusDownView(FooterPin.DoneButton);
             }
 
             if (lowerList.Count > 0)
             {
-                doneButton?.On<Tizen>()?.SetNextFocusUpView(lowerList[lowerList.Count - 1].FindByName<Button>("ButtonFocusArea"));
+                FooterPin.DoneButton?.On<Tizen>()?.SetNextFocusUpView(lowerList[lowerList.Count - 1].FindByName<Button>("ButtonFocusArea"));
             }
 
-            doneButton?.On<Tizen>()?.SetNextFocusLeftView(doneButton);
+            FooterPin.DoneButton?.On<Tizen>()?.SetNextFocusLeftView(FooterPin.DoneButton);
         }
 
         /// <summary>
