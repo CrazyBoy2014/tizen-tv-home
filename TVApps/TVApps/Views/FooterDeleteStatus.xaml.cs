@@ -29,16 +29,7 @@ namespace TVApps.Views
         /// <summary>
         /// The cancel button object
         /// </summary>
-        private Button CancelButton;
-
-        /// <summary>
-        /// Gets Cancel Button
-        /// </summary>
-        /// <returns>Returns Cancel Button</returns>
-        public Button GetCancelButton()
-        {
-            return CancelButton;
-        }
+        public Button CancelButton { private set; get; }
 
         /// <summary>
         /// A constructor
