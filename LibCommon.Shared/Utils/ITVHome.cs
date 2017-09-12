@@ -35,14 +35,5 @@ namespace LibTVRefCommonPortable.Utils
         {
             get;
         }
-
-        /// <summary>
-        /// An instance of the RecentShortcutController
-        /// </summary>
-        /// <see cref="RecentShortcutController"/>
-        RecentShortcutController RecentShortcutControllerInstance
-        {
-            get;
-        }
     }
 }

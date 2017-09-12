@@ -21,11 +21,10 @@ namespace LibTVRefCommonPortable.Utils
     /// <summary>
     /// A main instance class of the TVHome, TVApps to providing the Model functions.
     /// This class is a kind of the Singleton class and includes major Model classes
-    /// such as the AppShortcutController, the RecentShortcutController, and the SettingShortcutcontroller
+    /// such as the AppShortcutController and the SettingShortcutcontroller
     /// that are providing major functions related with TVHome, TVApps using scenarios.
     /// </summary>
     /// <see cref="AppShortcutController"/>
-    /// <see cref="RecentShortcutController"/>
     /// <see cref="SettingShortcutController"/>
     public class TVHomeImpl : ITVHome
     {
@@ -63,18 +62,6 @@ namespace LibTVRefCommonPortable.Utils
             get
             {
                 return appShortcutController;
-            }
-        }
-
-        /// <summary>
-        /// An instance of the RecentShortcutController
-        /// </summary>
-        private static readonly RecentShortcutController recentShortcutController = new RecentShortcutController();
-        public RecentShortcutController RecentShortcutControllerInstance
-        {
-            get
-            {
-                return recentShortcutController;
             }
         }
     }

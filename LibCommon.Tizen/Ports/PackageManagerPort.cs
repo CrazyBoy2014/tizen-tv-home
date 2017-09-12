@@ -51,8 +51,8 @@ namespace LibTVRefCommonTizen.Ports
         public static void RegisterCallbacks(IPlatformNotification app)
         {
             Notification = app;
-            PackageManager.InstallProgressChanged += PackageManager_InstallProgressChanged;
-            PackageManager.UninstallProgressChanged += PackageManager_UninstallProgressChanged;
+            PackageManager.InstallProgressChanged += PackageManagerInstallProgressChanged;
+            PackageManager.UninstallProgressChanged += PackageManagerUninstallProgressChanged;
         }
 
         /// <summary>
@@ -61,8 +61,8 @@ namespace LibTVRefCommonTizen.Ports
         public static void UnregisterCallbacks()
         {
             Notification = null;
-            PackageManager.InstallProgressChanged -= PackageManager_InstallProgressChanged;
-            PackageManager.UninstallProgressChanged -= PackageManager_UninstallProgressChanged;
+            PackageManager.InstallProgressChanged -= PackageManagerInstallProgressChanged;
+            PackageManager.UninstallProgressChanged -= PackageManagerUninstallProgressChanged;
         }
 
         /// <summary>
@@ -71,7 +71,7 @@ namespace LibTVRefCommonTizen.Ports
         /// </summary>
         /// <param name="sender">The source of the event</param>
         /// <param name="e">An object that contains no event data</param>
-        private static void PackageManager_UninstallProgressChanged(object sender, PackageManagerEventArgs e)
+        private static void PackageManagerUninstallProgressChanged(object sender, PackageManagerEventArgs e)
         {
             if (e.State == PackageEventState.Completed)
             {
@@ -88,7 +88,7 @@ namespace LibTVRefCommonTizen.Ports
         /// </summary>
         /// <param name="sender">The source of the event</param>
         /// <param name="e">An object that contains no event data</param>
-        private static void PackageManager_InstallProgressChanged(object sender, PackageManagerEventArgs e)
+        private static void PackageManagerInstallProgressChanged(object sender, PackageManagerEventArgs e)
         {
             if (e.State == PackageEventState.Completed)
             {

@@ -14,7 +14,6 @@
  * limitations under the License.
  */
 
-using LibTVRefCommonPortable.Utils;
 using System;
 using System.Xml.Serialization;
 using Xamarin.Forms;

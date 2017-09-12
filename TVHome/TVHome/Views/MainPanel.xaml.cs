@@ -68,7 +68,6 @@ namespace TVHome.Views
             PanelButtonGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             PanelButtonGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(mainPanelIconWidth) });
             PanelButtonGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(mainPanelIconWidth) });
-            PanelButtonGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(mainPanelIconWidth) });
             PanelButtonGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 
             PanelButtonGrid.ColumnSpacing = mainPanelColumnSpacing;
@@ -85,8 +84,7 @@ namespace TVHome.Views
         {
             if (e.PropertyName == "ItemsSource")
             {
-
-                HomeMenuItem menuIndex = HomeMenuItem.Recent;
+                HomeMenuItem menuIndex = HomeMenuItem.Apps;
                 var index = 0;
                 PanelButtonGrid.Children.Clear();
 
@@ -150,7 +148,7 @@ namespace TVHome.Views
                 return;
             }
 
-            var button = PanelButtonGrid.Children[1];
+            var button = PanelButtonGrid.Children[0];
             button.FindByName<Button>("ButtonFocusArea").Focus();
         }
 

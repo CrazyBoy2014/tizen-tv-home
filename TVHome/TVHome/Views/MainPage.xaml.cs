@@ -106,12 +106,8 @@ namespace TVHome.Views
             BindingContext = MainPageViewModel.Instance;
 
             SubPanelDictionary = new Dictionary<HomeMenuItem, Panel>();
-            SubPanelDictionary.Add(HomeMenuItem.Recent, RecentSubPanel);
             SubPanelDictionary.Add(HomeMenuItem.Apps, AppsSubPanel);
             SubPanelDictionary.Add(HomeMenuItem.Settings, SettingsSubPanel);
-
-            RecentSubPanel.OnPanelHiding();
-            RecentSubPanel.BindingContext = RecentListViewModel.Instance;
 
             AppsSubPanel.OnPanelShowing();
             AppsSubPanel.BindingContext = AppListViewModel.Instance;
@@ -148,9 +144,6 @@ namespace TVHome.Views
             {
                 switch (arg)
                 {
-                    case TVHomeStatus.OnResume:
-                        InitializeRecentSubPanelButtonFocusChain();
-                        break;
                     case TVHomeStatus.OnSleep:
                         PageMainPanel.InitialFocusing();
                         break;
@@ -185,48 +178,13 @@ namespace TVHome.Views
         /// </summary>
         private void InitializeMainPanelButtonFocusChain()
         {
-            Button recentMainPanelButton = PageMainPanel.GetButtonToFocusing(0);
-            Button appsMainPanelButton = PageMainPanel.GetButtonToFocusing(1);
-            Button settingMainPanelButton = PageMainPanel.GetButtonToFocusing(2);
+            Button appsMainPanelButton = PageMainPanel.GetButtonToFocusing(0);
+            Button settingMainPanelButton = PageMainPanel.GetButtonToFocusing(1);
 
-            recentMainPanelButton.On<Tizen>().SetNextFocusLeftView(recentMainPanelButton);
-            recentMainPanelButton.On<Tizen>().SetNextFocusRightView(appsMainPanelButton);
-            appsMainPanelButton.On<Tizen>().SetNextFocusLeftView(recentMainPanelButton);
+            appsMainPanelButton.On<Tizen>().SetNextFocusLeftView(appsMainPanelButton);
             appsMainPanelButton.On<Tizen>().SetNextFocusRightView(settingMainPanelButton);
             settingMainPanelButton.On<Tizen>().SetNextFocusLeftView(appsMainPanelButton);
             settingMainPanelButton.On<Tizen>().SetNextFocusRightView(settingMainPanelButton);
-        }
-
-        /// <summary>
-        /// A method for setting focus chain in Recent Sub Panel
-        /// </summary>
-        private void InitializeRecentSubPanelButtonFocusChain()
-        {
-            List<View> recentSubPanelButtons = new List<View>(RecentSubPanel.GetSubPanelButtons);
-            Button recentMainPanelButton = PageMainPanel.GetButtonToFocusing(0);
-
-            if (recentSubPanelButtons.Count > 1)
-            {
-                recentMainPanelButton.On<Tizen>().SetNextFocusDownView(recentSubPanelButtons[0].FindByName<Button>("ButtonFocusArea"));
-            }
-
-            foreach (var item in recentSubPanelButtons)
-            {
-                item.FindByName<Button>("ButtonFocusArea").On<Tizen>().SetNextFocusUpView(recentMainPanelButton);
-            }
-
-            for (var i = 0; i < recentSubPanelButtons.Count; i++)
-            {
-                if (i != 0)
-                {
-                    recentSubPanelButtons[i].FindByName<Button>("ButtonFocusArea").On<Tizen>().SetNextFocusLeftView(recentSubPanelButtons[i - 1].FindByName<Button>("ButtonFocusArea"));
-                }
-
-                if (i != recentSubPanelButtons.Count - 1)
-                {
-                    recentSubPanelButtons[i].FindByName<Button>("ButtonFocusArea").On<Tizen>().SetNextFocusRightView(recentSubPanelButtons[i + 1].FindByName<Button>("ButtonFocusArea"));
-                }
-            }
         }
 
         /// <summary>
@@ -235,8 +193,7 @@ namespace TVHome.Views
         private void InitializeAppsSubPanelButtonFocusChain()
         {
             List<View> appsSubPanelButtons = new List<View>(AppsSubPanel.SubPanelButtons);
-            DebuggingUtils.Dbg("InitializeAppsSubPanelButtonFocusChain, buttons = " + appsSubPanelButtons.Count);
-            Button appsMainPanelButton = PageMainPanel.GetButtonToFocusing(1);
+            Button appsMainPanelButton = PageMainPanel.GetButtonToFocusing(0);
 
             if (appsSubPanelButtons.Count > 2)
             {
@@ -268,7 +225,7 @@ namespace TVHome.Views
         private void InitializeSettingsSubPanelButtonFocusChain()
         {
             List<View> settingSubPanelButtons = new List<View>(SettingsSubPanel.SubPanelButtons);
-            Button settingMainPanelButton = PageMainPanel.GetButtonToFocusing(2);
+            Button settingMainPanelButton = PageMainPanel.GetButtonToFocusing(1);
 
             if (settingSubPanelButtons.Count > 2)
             {
@@ -288,10 +245,8 @@ namespace TVHome.Views
         /// <param name="e">The event that is occurred when property is changed</param>
         private void MainPage_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
-            DebuggingUtils.Dbg("MainPage_PropertyChanged, status = " + CurrentState + ", - " + e.PropertyName);
             if (e.PropertyName.CompareTo("CurrentState") == 0)
             {
-                DebuggingUtils.Dbg("MyTest" + CurrentState);
                 switch (CurrentState)
                 {
                     case AppState.HomeIconified:
@@ -319,17 +274,12 @@ namespace TVHome.Views
 
                 case AppState.HomeMainPanelAppsFocused:
                     // TODO : remove dependency of MainPanel
-                    PageMainPanel.SetButtonFocus(1);
-                    break;
-
-                case AppState.HomeMainPanelRecentFocused:
-                    // TODO :
                     PageMainPanel.SetButtonFocus(0);
                     break;
 
                 case AppState.HomeMainPanelSettingsFocused:
                     // TODO :
-                    PageMainPanel.SetButtonFocus(2);
+                    PageMainPanel.SetButtonFocus(1);
                     break;
 
                 default:

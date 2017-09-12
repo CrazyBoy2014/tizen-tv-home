@@ -14,11 +14,6 @@
  * limitations under the License.
  */
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace LibTVRefCommonPortable.Models
 {
@@ -77,29 +72,6 @@ namespace LibTVRefCommonPortable.Models
         /// <param name="appID">Application id for checking</param>
         /// <returns>If the application isn't pinnable return 'true'</returns>
         public static bool IsNonPinnableApps(string appID)
-        {
-            if (appID == null)
-            {
-                return true;
-            }
-
-            if (appID.CompareTo(TVHomeAppID) == 0 ||
-                  appID.CompareTo(TVAppsAppID) == 0 ||
-                  appID.CompareTo(MediaHubAppID) == 0 ||
-                  appID.CompareTo(SettingsAppID) == 0)
-            {
-                return true;
-            }
-
-            return false;
-        }
-
-        /// <summary>
-        /// Checks application have to be hidden at recently used application
-        /// </summary>
-        /// <param name="appID">Application id for checking</param>
-        /// <returns>If the application have to be hidden, return 'true'</returns>
-        public static bool IsHiddenRecentApp(string appID)
         {
             if (appID == null)
             {

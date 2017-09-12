@@ -17,18 +17,16 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
 using LibTVRefCommonPortable.DataModels;
 using LibTVRefCommonPortable.Utils;
 using Xamarin.Forms;
-using LibTVRefCommonPortable.Models;
 using TVHome.Views;
 
 namespace TVHome.ViewModels
 {
 
     /// <summary>
-    /// A class for ViewModel of TV Home Recent Menu List
+    /// A class for ViewModel of TV Home Menu List
     /// </summary>
     public class AppListViewModel : INotifyPropertyChanged, IStateSubscriber
     {
@@ -120,8 +118,6 @@ namespace TVHome.ViewModels
                 DebuggingUtils.Dbg("OnUnpinCommand ");
                 UnpinAppShortcutInfo(appId);
             });
-
-
         }
 
         /// <summary>
@@ -170,7 +166,6 @@ namespace TVHome.ViewModels
         {
             RemovePinnedApp(appId);
         }
-
 
 
         /// <summary>
@@ -227,8 +222,6 @@ namespace TVHome.ViewModels
 
         public void OnStateChanged(AppState state)
         {
-            //DebuggingUtils.Dbg("AppPanel OnStateChanged " + state);
-
             switch (state)
             {
                 case AppState.HomeMainPanelAppsFocused:
@@ -253,7 +246,5 @@ namespace TVHome.ViewModels
 
             }
         }
-
-
     }
 }

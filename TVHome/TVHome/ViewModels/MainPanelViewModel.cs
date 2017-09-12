@@ -20,7 +20,6 @@ using System.ComponentModel;
 using System.Linq;
 using LibTVRefCommonPortable.DataModels;
 using LibTVRefCommonPortable.Utils;
-using Xamarin.Forms;
 using LibTVRefCommonPortable.Models;
 using TVHome.Views;
 
@@ -28,7 +27,7 @@ namespace TVHome.ViewModels
 {
 
     /// <summary>
-    /// A class for ViewModel of TV Home Recent Menu List
+    /// A class for ViewModel of TV Home Menu List
     /// </summary>
     public class MainPanelViewModel : INotifyPropertyChanged, IStateSubscriber
     {
@@ -74,24 +73,15 @@ namespace TVHome.ViewModels
 
             set
             {
-                /*
-                if (focusedItemIndex == value)
-                {
-                    return;
-                }
-                */
                 focusedItemIndex = value;
                 DebuggingUtils.Dbg("FocusedItemIndex => " + value);
 
                 switch (focusedItemIndex)
                 {
                     case 0:
-                        MainPageViewModel.Publisher.CurrentState = AppState.HomeMainPanelRecentFocused;
-                        return;
-                    case 1:
                         MainPageViewModel.Publisher.CurrentState = AppState.HomeMainPanelAppsFocused;
                         return;
-                    case 2:
+                    case 1:
                         MainPageViewModel.Publisher.CurrentState = AppState.HomeMainPanelSettingsFocused;
                         return;
                 }
@@ -114,8 +104,6 @@ namespace TVHome.ViewModels
 
             MakeMainMenuItems();
 
-            //FocusedItemIndex = 1;
-
             MainPageViewModel.Instance.RegisterStateSubscriber(this);
         }
 
@@ -125,8 +113,8 @@ namespace TVHome.ViewModels
         /// </summary>
         private void MakeMainMenuItems()
         {
-            string[] AppName = { "Recent", "Apps", "Settings" };
-            string[] AppControlID = { ManagedApps.TVAppsAppID, ManagedApps.TVAppsAppID, ManagedApps.SettingsAppID };
+            string[] AppName = { "Apps", "Settings" };
+            string[] AppControlID = { ManagedApps.TVAppsAppID, ManagedApps.SettingsAppID };
             string[] AppIconPath =
                 {
                 "ic_home_menu_{0}_normal.png",
@@ -215,12 +203,9 @@ namespace TVHome.ViewModels
 
         public void OnStateChanged(AppState state)
         {
-            //DebuggingUtils.Dbg("MainPanel OnStateChanged " + state);
-
             switch (state)
             {
                 case AppState.HomeMainPanelAppsFocused:
-                case AppState.HomeMainPanelRecentFocused:
                 case AppState.HomeMainPanelSettingsFocused:
                     MainPanelState = PanelState.Focused;
 
@@ -234,7 +219,6 @@ namespace TVHome.ViewModels
                     OnPropertyChanged("MainList");
                     break;
 
-                case AppState.HomeSubPanelRecentFocused:
                 case AppState.HomeSubPanelAppsFocused:
                 case AppState.HomeSubPanelSettingsFocused:
                     foreach (var menuItem in MainList)
@@ -246,8 +230,6 @@ namespace TVHome.ViewModels
                     (MainList.ElementAt(FocusedItemIndex) as HomeMenuAppShortcutInfo)?.ChangeStatus("selected");
                     OnPropertyChanged("MainList");
                     MainPanelState = PanelState.Show;
-
-
                     break;
 
                 case AppState.HomeShowOptions:

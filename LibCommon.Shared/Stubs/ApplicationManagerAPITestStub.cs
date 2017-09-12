@@ -27,23 +27,6 @@ namespace LibTVRefCommonPortable.Stubs
     public class ApplicationManagerAPITestStub : IApplicationManagerAPIs
     {
         /// <summary>
-        /// A method for removing all recent applications
-        /// </summary>
-        public void DeleteAllRecentApplication()
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// A method for removing the specified recent application
-        /// </summary>
-        /// <param name="appId">An application ID</param>
-        public void DeleteRecentApplication(string appId)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
         /// A method provides installed application list.
         /// </summary>
         /// <returns>An installed application list</returns>
@@ -161,90 +144,6 @@ namespace LibTVRefCommonPortable.Stubs
                 IconPath = "path/" + applicationId,
                 InstalledTime = DateUtils.GetRandomDate(),
             };
-        }
-
-        /// <summary>
-        /// A method provides a recent application list.
-        /// </summary>
-        /// <returns>A Recent application list.</returns>
-        public IEnumerable<RecentApp> GetRecentApplications()
-        {
-            IList<RecentApp> testData = new List<RecentApp>();
-
-            testData.Add(new RecentApp
-            {
-                InstanceID = "recentapp1",
-                InstanceLabel = "recentapp1",
-                AppID = "org.tizen.recentapp1",
-                Applabel = "recentapp1",
-                IconPath = "/test/recentapp1",
-                LaunchedTime = new DateTime(2014, 11, 12),
-                Uri = "uri/recentapp1",
-                ScreenShot = "screenshot/recentapp1",
-            });
-            testData.Add(new RecentApp
-            {
-                InstanceID = "recentapp2.noscreenshot",
-                InstanceLabel = "recentapp2.noscreenshot",
-                AppID = "org.tizen.recentapp2.noscreenshot",
-                Applabel = "recentapp2.noscreenshot",
-                IconPath = "/test/recentapp2",
-                LaunchedTime = new DateTime(2014, 11, 12),
-                Uri = "uri/recentapp2",
-            });
-            testData.Add(new RecentApp
-            {
-                InstanceID = "invalid.recentapp3.nolabel",
-                AppID = "invalid.org.tizen.recentapp3.nolabel",
-                IconPath = "/test/recentapp3",
-                LaunchedTime = new DateTime(2014, 11, 12),
-                Uri = "uri/recentapp3",
-                ScreenShot = "screenshot/recentapp3",
-            });
-            testData.Add(new RecentApp
-            {
-                InstanceID = "invalid.recentapp4.notime",
-                AppID = "invalid.org.tizen.recentapp4.notime",
-                Applabel = "recentapp4.notime",
-                IconPath = "/test/recentapp4",
-                Uri = "uri/recentapp4",
-                ScreenShot = "screenshot/recentapp4",
-            });
-            testData.Add(new RecentApp
-            {
-                InstanceID = "recentapp5",
-                InstanceLabel = "recentapp5",
-                AppID = "org.tizen.recentapp5",
-                Applabel = "recentapp5",
-                IconPath = "/test/recentapp5",
-                LaunchedTime = new DateTime(2017, 05, 02),
-                Uri = "uri/recentapp5",
-                ScreenShot = "screenshot/recentapp5",
-            });
-            testData.Add(new RecentApp
-            {
-                InstanceID = "recentapp6",
-                InstanceLabel = "recentapp6",
-                AppID = "org.tizen.recentapp6",
-                Applabel = "recentapp6",
-                IconPath = "/test/recentapp6",
-                LaunchedTime = new DateTime(2017, 02, 26),
-                Uri = "uri/recentapp6",
-                ScreenShot = "screenshot/recentapp6",
-            });
-            testData.Add(new RecentApp
-            {
-                InstanceID = "recentapp7",
-                InstanceLabel = "recentapp7",
-                AppID = "org.tizen.recentapp7",
-                Applabel = "recentapp7",
-                IconPath = "/test/recentapp7",
-                LaunchedTime = new DateTime(2016, 04, 25),
-                Uri = "uri/recentapp7",
-                ScreenShot = "screenshot/recentapp7",
-            });
-
-            return testData;
         }
     }
 }

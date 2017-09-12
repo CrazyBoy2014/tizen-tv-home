@@ -27,15 +27,6 @@
                        FocusedItemIndex="{Binding FocusedItemIndex}"
                        ItemsSource="{Binding MainList}"/>
 
-      <Views:SubThumbnailPanel x:Name="RecentSubPanel"
-                      RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.224}"
-                      RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
-                      RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.89}"
-                      PanelState="{Binding RecentSubPanelState}"
-                      OnClearVMCommand="{Binding OnClearCommand}"
-                      OnClearAllVMCommand="{Binding OnClearAllCommand}"
-                      ItemsSource="{Binding RecentList}" />
-
       <Views:SubPanel x:Name="AppsSubPanel"
                       RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.2370}"
                       RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"

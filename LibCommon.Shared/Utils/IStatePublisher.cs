@@ -14,20 +14,14 @@
  * limitations under the License.
  */
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace LibTVRefCommonPortable.Utils
 {
     public enum AppState
     {
-        HomeMainPanelRecentFocused,
+        HomeInitialized,
         HomeMainPanelAppsFocused,
         HomeMainPanelSettingsFocused,
-        HomeSubPanelRecentFocused,
         HomeSubPanelAppsFocused,
         HomeSubPanelSettingsFocused,
         HomeShowOptions,

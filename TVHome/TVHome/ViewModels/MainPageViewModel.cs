@@ -17,11 +17,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
-using LibTVRefCommonPortable.DataModels;
 using LibTVRefCommonPortable.Utils;
-using Xamarin.Forms;
-using LibTVRefCommonPortable.Models;
 
 namespace TVHome.ViewModels
 {
@@ -30,8 +26,7 @@ namespace TVHome.ViewModels
     /// </summary>
     public enum HomeMenuItem
     {
-        Recent = 0,
-        Apps,
+        Apps = 0,
         Settings,
         NotSelected,
     };

@@ -18,8 +18,6 @@ using Tizen.Applications;
 using LibTVRefCommonPortable.Utils;
 using LibTVRefCommonTizen.Ports;
 using Tizen.Xamarin.Forms.Extension.Renderer;
-using CoreApp;
-using System;
 
 namespace TVHome.TizenTV
 {
@@ -78,36 +76,6 @@ namespace TVHome.TizenTV
             MainWindow.KeyGrab("Left", false);
             MainWindow.KeyGrab("Right", false);
             windowPort.SetKeyGrabExclusively(ElmSharp.EvasKeyEventArgs.PlatformHomeButtonName);
-
-            /// Sniper
-            try
-            {
-                Sniper sniper = new Sniper((IntPtr)MainWindow, platformShareStoragePath, 960, 540);
-                sniper.UpdatedEvent += OnScreenUpdate;
-                sniper.AddRemoveEvent += SniperAddRemoveEvent;
-                sniper.SkipUpdateEvent += SniperSkipUpdateEvent;
-                sniper.StartMonitor();
-            }
-            catch (SniperException e)
-            {
-                DbgPort.E("Failed to create sniper object : " + e.Message);
-            }
-        }
-
-        private void SniperSkipUpdateEvent(object sender, Sniper.Event e)
-        {
-            DbgPort.D(" [Sniper SkipUpdateEvent] : " + e.Info);
-            (sender as Sniper).SkipUpdateFlag = true;
-        }
-
-        private void SniperAddRemoveEvent(object sender, Sniper.Event e)
-        {
-            DbgPort.D(" [Sniper SniperAddRemoveEvent] : " + e.Info);
-        }
-
-        private void OnScreenUpdate(object sender, Sniper.Event e)
-        {
-            DbgPort.D(" [Sniper OnScreenUpdate] : " + e.Info);
         }
 
         /// <summary>
@@ -190,7 +158,6 @@ namespace TVHome.TizenTV
             global::Xamarin.Forms.DependencyService.Register<FileSystemPort>();
             global::Xamarin.Forms.DependencyService.Register<WindowPort>();
             global::Xamarin.Forms.DependencyService.Register<SystemSettingsPort>();
-            global::Xamarin.Forms.DependencyService.Register<MediaContentPort>();
             TizenFormsExtension.Init();
             global::Xamarin.Forms.Platform.Tizen.Forms.Init(app);
             app.Run(args);

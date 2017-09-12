@@ -17,18 +17,15 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
 using LibTVRefCommonPortable.DataModels;
 using LibTVRefCommonPortable.Utils;
-using Xamarin.Forms;
-using LibTVRefCommonPortable.Models;
 using TVHome.Views;
 
 namespace TVHome.ViewModels
 {
 
     /// <summary>
-    /// A class for ViewModel of TV Home Recent Menu List
+    /// A class for ViewModel of TV Home Menu List
     /// </summary>
     public class SettingsViewModel : INotifyPropertyChanged, IStateSubscriber
     {

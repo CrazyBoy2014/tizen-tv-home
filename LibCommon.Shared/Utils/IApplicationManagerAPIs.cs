@@ -21,52 +21,6 @@ using System.Threading.Tasks;
 namespace LibTVRefCommonPortable.Utils
 {
     /// <summary>
-    /// A class to store RecentApp information.
-    /// </summary>
-    public class RecentApp
-    {
-        /// <summary>
-        /// A Recent instance ID
-        /// </summary>
-        public String InstanceID;
-
-        /// <summary>
-        /// A Recent instance label
-        /// </summary>
-        public String InstanceLabel;
-
-        /// <summary>
-        /// An app ID
-        /// </summary>
-        public String AppID;
-
-        /// <summary>
-        /// An app label
-        /// </summary>
-        public String Applabel;
-
-        /// <summary>
-        /// An app icon path
-        /// </summary>
-        public String IconPath;
-
-        /// <summary>
-        /// A last launched date
-        /// </summary>
-        public DateTime LaunchedTime;
-
-        /// <summary>
-        /// A URI of accessible content if the Recent is a content.
-        /// </summary>
-        public String Uri;
-
-        /// <summary>
-        /// A File Path of screenshot of the recent app or recent content.
-        /// </summary>
-        public String ScreenShot;
-    }
-
-    /// <summary>
     /// A class to store installed app information.
     /// </summary>
     public class InstalledApp
@@ -104,28 +58,11 @@ namespace LibTVRefCommonPortable.Utils
         Task<IEnumerable<InstalledApp>> GetAllInstalledApplication();
 
         /// <summary>
-        /// A method provides a recent application list.
-        /// </summary>
-        /// <returns>A Recent application list.</returns>
-        IEnumerable<RecentApp> GetRecentApplications();
-
-        /// <summary>
         /// A method provides application information which is matched with the given app ID.
         /// </summary>
         /// <param name="applicationId">An application ID</param>
         /// <returns>An installed application information</returns>
         InstalledApp GetInstalledApplication(string applicationId);
-
-        /// <summary>
-        /// A method for removing all recent applications
-        /// </summary>
-        void DeleteAllRecentApplication();
-
-        /// <summary>
-        /// A method for removing the specified recent application
-        /// </summary>
-        /// <param name="appId">An application ID</param>
-        void DeleteRecentApplication(string appId);
 
         /// <summary>
         /// Checks whether application is removable

@@ -69,33 +69,6 @@ namespace LibTVRefCommonPortable.Utils
         }
 
         /// <summary>
-        /// A method for removing all recent applications
-        /// </summary>
-        public void DeleteAllRecentApplication()
-        {
-            applicationManagerAPIs.DeleteAllRecentApplication();
-        }
-
-        /// <summary>
-        /// A method for removing the specified recent application
-        /// </summary>
-        /// <param name="appId">An application ID</param>
-        public void DeleteRecentApplication(string appId)
-        {
-            applicationManagerAPIs.DeleteRecentApplication(appId);
-        }
-
-
-        /// <summary>
-        /// Gets the information of the recent applications
-        /// </summary>
-        /// <returns>The list of the recent applications</returns>
-        public IEnumerable<RecentApp> GetRecentApplications()
-        {
-            return applicationManagerAPIs.GetRecentApplications();
-        }
-
-        /// <summary>
         /// Gets the information of the specified application with the app ID
         /// </summary>
         /// <param name="appID">The app Id to get</param>
