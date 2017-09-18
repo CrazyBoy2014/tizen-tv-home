@@ -213,6 +213,7 @@ namespace TVHome.ViewModels
                     break;
 
                 case AppState.HomeSubPanelSettingsFocused:
+                case AppState.HomeMainPanelSettingsSelected:
                     SettingsSubPanelState = PanelState.Focused;
                     break;
 

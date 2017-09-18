@@ -22,6 +22,8 @@ namespace LibTVRefCommonPortable.Utils
         HomeInitialized,
         HomeMainPanelAppsFocused,
         HomeMainPanelSettingsFocused,
+        HomeMainPanelAppsSelected,
+        HomeMainPanelSettingsSelected,
         HomeSubPanelAppsFocused,
         HomeSubPanelSettingsFocused,
         HomeShowOptions,

@@ -272,13 +272,11 @@ namespace TVHome.Views
                     // TODO : set panel focused for focused panel.
                     break;
 
-                case AppState.HomeMainPanelAppsFocused:
-                    // TODO : remove dependency of MainPanel
+                case AppState.HomeSubPanelAppsFocused:
                     PageMainPanel.SetButtonFocus(0);
                     break;
 
-                case AppState.HomeMainPanelSettingsFocused:
-                    // TODO :
+                case AppState.HomeSubPanelSettingsFocused:
                     PageMainPanel.SetButtonFocus(1);
                     break;
 
