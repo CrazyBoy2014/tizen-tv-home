@@ -221,6 +221,8 @@ namespace TVHome.ViewModels
 
                 case AppState.HomeSubPanelAppsFocused:
                 case AppState.HomeSubPanelSettingsFocused:
+                case AppState.HomeMainPanelAppsSelected:
+                case AppState.HomeMainPanelSettingsSelected:
                     foreach (var menuItem in MainList)
                     {
                         HomeMenuAppShortcutInfo homeMenuItem = menuItem as HomeMenuAppShortcutInfo;

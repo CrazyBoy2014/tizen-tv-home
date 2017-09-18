@@ -125,6 +125,15 @@ namespace TVHome.Views
                     {
                         DebuggingUtils.Dbg(ItemName + " clicked");
                         thisButtonInfo.ChangeStatus("selected");
+
+                        if (ItemName == HomeMenuItem.Apps)
+                        {
+                            MainPageViewModel.Publisher.CurrentState = AppState.HomeMainPanelAppsSelected;
+                        }
+                        else
+                        {
+                            MainPageViewModel.Publisher.CurrentState = AppState.HomeMainPanelSettingsSelected;
+                        }
                     });
                     PanelButtonGrid.Children.Add(button, index + 1, 0);
 
