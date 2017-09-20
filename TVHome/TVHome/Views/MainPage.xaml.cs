@@ -103,6 +103,8 @@ namespace TVHome.Views
         {
             InitializeComponent();
 
+            AppsSubPanel.BindingContext = AppListViewModel.Instance;
+            SettingsSubPanel.BindingContext = SettingsViewModel.Instance;
             BindingContext = MainPageViewModel.Instance;
 
             SubPanelDictionary = new Dictionary<HomeMenuItem, Panel>();
@@ -110,10 +112,7 @@ namespace TVHome.Views
             SubPanelDictionary.Add(HomeMenuItem.Settings, SettingsSubPanel);
 
             AppsSubPanel.OnPanelShowing();
-            AppsSubPanel.BindingContext = AppListViewModel.Instance;
-
             SettingsSubPanel.OnPanelHiding();
-            SettingsSubPanel.BindingContext = SettingsViewModel.Instance;
 
             PropertyChanged += MainPage_PropertyChanged;
 
