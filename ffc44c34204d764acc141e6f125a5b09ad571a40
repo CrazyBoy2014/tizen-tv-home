@@ -1,0 +1,10 @@
+Code-Review+2: Sung-jae Park <nicesj.park@samsung.com>
+Verified+1: Sung-jae Park <nicesj.park@samsung.com>
+Code-Review+1: CodingRule_Auto <seinfra@samsung.com>
+Code-Review-1: SVACE_Auto <svace.tizen@samsung.com>
+Code-Review+1: Security_Auto <avas.swc@samsung.com>
+Submitted-by: Heonjae Jang <heonjae.jang@samsung.com>
+Submitted-at: Wed, 20 Sep 2017 06:56:05 +0000
+Reviewed-on: https://review.tizen.org/gerrit/151170
+Project: profile/tv/apps/dotnet/home
+Branch: refs/heads/tizen
