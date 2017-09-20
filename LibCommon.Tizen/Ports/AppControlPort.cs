@@ -105,12 +105,27 @@ namespace LibTVRefCommonTizen.Ports
         /// </summary>
         public void SendAddAppRequestToApps()
         {
-            AppControl appControl = new AppControl()
+            try
             {
-                ApplicationId = TVAppsAppID,
-                Operation = AddAppOperation,
-            };
-            AppControl.SendLaunchRequest(appControl);
+                AppControl appControl = new AppControl()
+                {
+                    ApplicationId = TVAppsAppID,
+                    Operation = AddAppOperation,
+                };
+                AppControl.SendLaunchRequest(appControl);
+            }
+            catch (ArgumentNullException e)
+            {
+                DbgPort.E(e.StackTrace);
+            }
+            catch (InvalidOperationException e)
+            {
+                DbgPort.E(e.StackTrace);
+            }
+            catch (TimeoutException e)
+            {
+                DbgPort.E(e.StackTrace);
+            }
         }
 
         /// <summary>
@@ -119,13 +134,28 @@ namespace LibTVRefCommonTizen.Ports
         /// <param name="addedAddID">The app ID to add PIN list int the TV Home</param>
         public void SendAppAddedNotificationToHome(string addedAddID)
         {
-            AppControl appControl = new AppControl()
+            try
             {
-                ApplicationId = TVHomeAppID,
-                Operation = AppAddedNotifyOperation,
-            };
-            appControl.ExtraData.Add(KeyAddedAppID, addedAddID);
-            AppControl.SendLaunchRequest(appControl);
+                AppControl appControl = new AppControl()
+                {
+                    ApplicationId = TVHomeAppID,
+                    Operation = AppAddedNotifyOperation,
+                };
+                appControl.ExtraData.Add(KeyAddedAppID, addedAddID);
+                AppControl.SendLaunchRequest(appControl);
+            }
+            catch (ArgumentNullException e)
+            {
+                DbgPort.E(e.StackTrace);
+            }
+            catch (InvalidOperationException e)
+            {
+                DbgPort.E(e.StackTrace);
+            }
+            catch (TimeoutException e)
+            {
+                DbgPort.E(e.StackTrace);
+            }
         }
     }
 }
