@@ -9,8 +9,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Tizen.NET" Version="4.0.0-preview1-00143" />
-    <PackageReference Include="Tizen.Xamarin.Forms.Extension" Version="2.4.0-v00005" />
+    <PackageReference Include="Tizen.NET" Version="4.0.0-preview1-00224" />
+    <PackageReference Include="Tizen.Xamarin.Forms.Extension" Version="2.4.0-v00013" />
     <PackageReference Include="Xamarin.Forms" Version="2.4.0-r266-006" />
     <PackageReference Include="Xamarin.Forms.Platform.Tizen" Version="2.4.0-r266-006" />
   </ItemGroup>
