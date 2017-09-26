@@ -26,6 +26,7 @@ namespace TVApps.TizenTV
     /// </summary>
     public class Program : Xamarin.Forms.Platform.Tizen.FormsApplication, IAppLifeControl
     {
+        private static ElmSharp.EcoreEvent<ElmSharp.EcoreKeyEventArgs> KeyUpEvent;
         /// <summary>
         /// The application instance
         /// </summary>
@@ -57,13 +58,20 @@ namespace TVApps.TizenTV
             DbgPort.D("-----------------------------------");
             LoadApplication(app);
 
+
+
+            KeyUpEvent = new ElmSharp.EcoreEvent<ElmSharp.EcoreKeyEventArgs>(ElmSharp.EcoreEventType.KeyUp,
+                (s, e, t) =>
+                {
+                    return ElmSharp.EcoreKeyEventArgs.Create(s, e, t);
+                });
+
             PackageManagerPort.RegisterCallbacks(notification);
             MainWindow.Alpha = true;
-            MainWindow.KeyUp += KeyUpListener;
 
-            MainWindow.KeyGrab(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName, true);
-            MainWindow.KeyGrab("XF86Info", true);
+            KeyUpEvent.On += KeyUpListener;
         }
+
 
         /// <summary>
         /// A method will be called when application receives KeyUp event
@@ -71,11 +79,11 @@ namespace TVApps.TizenTV
 
         /// <param name="sender">The source of the event</param>
         /// <param name="args">A EvasKey event's argument</param>
-        private void KeyUpListener(object sender, ElmSharp.EvasKeyEventArgs args)
+        private void KeyUpListener(object sender, ElmSharp.EcoreKeyEventArgs e)
         {
-            DebuggingUtils.Dbg("[TVApps.TizenTV.cs] Key Pressed :" + args.KeyName);
-            if (args.KeyName.CompareTo(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName) == 0 ||
-                args.KeyName.CompareTo("XF86Info") == 0)
+            DebuggingUtils.Dbg("[TVApps.TizenTV.cs] Key Pressed :" + e.KeyName);
+            if (e.KeyName.CompareTo(ElmSharp.EvasKeyEventArgs.PlatformMenuButtonName) == 0 ||
+                e.KeyName.CompareTo("XF86Info") == 0)
             {
                 notification?.OnMenuKeyPressed();
             }
