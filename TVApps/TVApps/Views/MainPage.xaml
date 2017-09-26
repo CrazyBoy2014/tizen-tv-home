@@ -52,6 +52,7 @@
                            Grid.RowSpan="5"
                            x:Name="FooterPin"
                            IsVisible="false"
+                           IsNoApps="{Binding Path=IsNoApps, Source={x:Reference Name=AppList}}"
                            PinnedAppName="{Binding PinnedAppName}"
                            UnpinnedAppName="{Binding UnpinnedAppName}"
                            SumOfCheckedApp="{Binding SumOfCheckedApp}"/>

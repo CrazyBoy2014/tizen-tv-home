@@ -191,7 +191,10 @@ namespace TVApps.Views
                 }
                 else
                 {
-                    BackKeyInfo.Text = "Quit";
+                    if (CurrentStatus == AppsStatus.Default)
+                    {
+                        BackKeyInfo.Text = "Quit";
+                    }
                 }
             });
         }
@@ -417,7 +420,15 @@ namespace TVApps.Views
                     FooterNormal.IsVisible = false;
                     FooterPin.IsVisible = true;
                     FooterDelete.IsVisible = false;
-                    BackKeyInfo.Text = "Front";
+                    if (IsPinAppRequested)
+                    {
+                        BackKeyInfo.Text = "Quit";
+                    }
+                    else
+                    {
+                        BackKeyInfo.Text = "Front";
+                    }
+
                     AppList.InitializeFocus();
                     break;
                 case AppsStatus.Delete:

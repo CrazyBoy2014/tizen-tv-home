@@ -5,7 +5,8 @@
             xmlns:VM="clr-namespace:TVApps.ViewModels"
             x:Class="TVApps.Controls.AppListView"
             HorizontalOptions="Fill"
-            Orientation="Horizontal">
+            Orientation="Horizontal"
+            IsNoApps="{Binding Path=IsVisible, Source={x:Reference Name=NoContentsView}}">
 
     <RelativeLayout x:Name="AppListGrid"
                     RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1}"

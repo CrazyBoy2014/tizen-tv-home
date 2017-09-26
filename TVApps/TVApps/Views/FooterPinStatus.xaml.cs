@@ -108,6 +108,20 @@ namespace TVApps.Views
         }
 
         /// <summary>
+        /// Identifies the IsNoApps bindable property
+        /// </summary>
+        public static readonly BindableProperty IsNoAppsProperty = BindableProperty.Create("IsNoApps", typeof(bool), typeof(FooterPinStatus), true);
+
+        /// <summary>
+        /// Gets or sets the value of whether there is no apps or not
+        /// </summary>
+        public bool IsNoApps
+        {
+            get { return (bool)GetValue(IsNoAppsProperty); }
+            set { SetValue(IsNoAppsProperty, value); }
+        }
+
+        /// <summary>
         /// A constructor
         /// </summary>
         public FooterPinStatus()
@@ -178,14 +192,10 @@ namespace TVApps.Views
             {
                 Text = "Done",
                 FontSize = SizeUtils.GetFontSize(28),
-                IsEnabled = false
+                IsEnabled = !IsNoApps
             };
 
             DoneButton.Clicked += DoneButtonClicked;
-            if (SumOfCheckedApp > 0)
-            {
-                IsEnabled = true;
-            }
 
             this.Children.Add(DoneButton,
                 heightConstraint: Constraint.Constant(SizeUtils.GetHeightSize(80)),
@@ -208,15 +218,6 @@ namespace TVApps.Views
         {
             if (e.PropertyName.Equals("SumOfCheckedApp"))
             {
-                if (SumOfCheckedApp > 0)
-                {
-                    DoneButton.IsEnabled = true;
-                }
-                else
-                {
-                    DoneButton.IsEnabled = false;
-                }
-
                 if (pinnedAppCount > SumOfCheckedApp)
                 {
                     AppNameLabel.Text = UnpinnedAppName;
@@ -242,6 +243,11 @@ namespace TVApps.Views
 
                 additionalInfo.FadeTo(1, 334);
                 pinnedAppCount = SumOfCheckedApp;
+            }
+
+            if (e.PropertyName == "IsNoApps")
+            {
+                DoneButton.IsEnabled = !IsNoApps;
             }
         }
     }
