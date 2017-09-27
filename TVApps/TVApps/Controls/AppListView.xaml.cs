@@ -46,6 +46,20 @@ namespace TVApps.Controls
         }
 
         /// <summary>
+        /// Identifies the IsNoApps bindable property
+        /// </summary>
+        public static readonly BindableProperty IsNoAppsProperty = BindableProperty.Create("IsNoApps", typeof(bool), typeof(AppListView), true);
+
+        /// <summary>
+        /// Gets or sets the value of whether there is no apps or not
+        /// </summary>
+        public bool IsNoApps
+        {
+            get { return (bool)GetValue(IsNoAppsProperty); }
+            set { SetValue(IsNoAppsProperty, value); }
+        }
+
+        /// <summary>
         /// A count of items in list
         /// </summary>
         private int AppCount;
