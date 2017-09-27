@@ -20,6 +20,7 @@ using LibTVRefCommonPortable.Utils;
 using System.Windows.Input;
 using System;
 using System.Collections.Generic;
+using TVApps.Controls;
 
 namespace TVApps.Views
 {
@@ -124,6 +125,9 @@ namespace TVApps.Views
                 FontSize = SizeUtils.GetFontSize(28),
             };
             OptionButton.Clicked += OnOptionsClicked;
+            Binding binding = new Binding("InstalledAppList");
+            binding.Converter = new EnableStateConverter();
+            OptionButton.SetBinding(Button.IsEnabledProperty, binding);
 
             this.Children.Add(OptionButton,
                 heightConstraint: Constraint.Constant(SizeUtils.GetHeightSize(80)),
