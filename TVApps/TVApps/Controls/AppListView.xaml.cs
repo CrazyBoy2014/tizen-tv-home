@@ -213,7 +213,7 @@ namespace TVApps.Controls
                 NoContentsView.IsVisible = true;
             }
 
-            OnChangeFocusChainingCommand?.Execute("");
+            Device.BeginInvokeOnMainThread(() => OnChangeFocusChainingCommand?.Execute(""));
         }
 
         /// <summary>
