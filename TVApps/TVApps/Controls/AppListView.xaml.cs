@@ -189,11 +189,11 @@ namespace TVApps.Controls
 
                 if (AppCount % 2 == 0)
                 {
-                    Device.BeginInvokeOnMainThread(() => AppUpperList.Children.Add(viewCell));
+                    AppUpperList.Children.Add(viewCell);
                 }
                 else
                 {
-                    Device.BeginInvokeOnMainThread(() => AppLowerList.Children.Add(viewCell));
+                    AppLowerList.Children.Add(viewCell);
                 }
 
                 AppCount = AppCount + 1;
