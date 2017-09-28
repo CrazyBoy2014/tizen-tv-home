@@ -161,7 +161,7 @@ namespace TVHome.Views
             button.FindByName<Button>("ButtonFocusArea").Focus();
         }
 
-        /// <summary>
+        /// <summary>D:\Workspace\home\TVHome\TVHome\Views\MainPanel.xaml.cs
         /// A method for getting focusable element of Panel Button
         /// </summary>
         /// <param name="index">An index of panel button to get</param>
