@@ -19,6 +19,7 @@ using LibTVRefCommonPortable.Utils;
 using Xamarin.Forms;
 using TVHome.ViewModels;
 using Xamarin.Forms.PlatformConfiguration.TizenSpecific;
+using System.Threading.Tasks;
 
 namespace TVHome.Views
 {
@@ -66,12 +67,13 @@ namespace TVHome.Views
         /// </summary>
         private async void Uniconified()
         {
-#pragma warning disable CS4014
-            DimmedBgImage.FadeTo(1, 150);
-            PageMainPanel.TranslateTo(0.0, 0.0, 150);
-#pragma warning restore CS4014
-            await PageMainPanel.ScaleTo(1.0, 150);
+            Task<bool> task1, task2;
             DependencyService.Get<IWindowAPIs>()?.SetIconified(false);
+            DependencyService.Get<IWindowAPIs>()?.Active();
+
+            task1 = DimmedBgImage.FadeTo(1, 150);
+            task2 = PageMainPanel.TranslateTo(0.0, 0.0, 150);
+            await PageMainPanel.ScaleTo(1.0, 150);
         }
 
         /// <summary>
@@ -81,15 +83,14 @@ namespace TVHome.Views
         {
             if (DependencyService.Get<IWindowAPIs>()?.GetIconified() == true)
             {
-                PageMainPanel.InitialFocusing();
                 Uniconified();
+                //CurrentState = AppState.HomeMainPanelAppsFocused;
                 PageMainPanel.InitialFocusing();
             }
             else
             {
-                CurrentState = AppState.HomeIconified;
                 Iconified();
-                //CurrentState = AppState.HomeMainPanelAppsFocused;
+                CurrentState = AppState.HomeIconified;
             }
         }
 
@@ -114,7 +115,7 @@ namespace TVHome.Views
             AppsSubPanel.OnPanelShowing();
             SettingsSubPanel.OnPanelHiding();
 
-            PropertyChanged += MainPage_PropertyChanged;
+            PropertyChanged += MainPagePropertyChanged;
 
             App.SetHomeKeyListener((e, arg) =>
             {
@@ -137,7 +138,6 @@ namespace TVHome.Views
                     }
                 }
             });
-
 
             MessagingCenter.Subscribe<App, TVHomeStatus>(this, App.AppStatus, (sender, arg) =>
             {
@@ -242,9 +242,9 @@ namespace TVHome.Views
         /// </summary>
         /// <param name="sender">The source of event</param>
         /// <param name="e">The event that is occurred when property is changed</param>
-        private void MainPage_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        private void MainPagePropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
-            if (e.PropertyName.CompareTo("CurrentState") == 0)
+            if (e.PropertyName == CurrentStateProperty.PropertyName)
             {
                 switch (CurrentState)
                 {

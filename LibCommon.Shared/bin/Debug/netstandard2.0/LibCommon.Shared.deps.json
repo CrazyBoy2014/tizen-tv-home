@@ -1,7 +1,7 @@
 {
   "runtimeTarget": {
     "name": ".NETStandard,Version=v2.0/",
-    "signature": "cf5149bdff09bd8db6df7773b79e5a86c601ccd4"
+    "signature": "975b3ef8949dfb3216df77b4fdb787d08366a28a"
   },
   "compilationOptions": {},
   "targets": {
@@ -10,8 +10,8 @@
       "LibCommon.Shared/1.0.0": {
         "dependencies": {
           "NETStandard.Library": "2.0.0",
-          "Tizen.Xamarin.Forms.Extension": "2.4.0-v00005",
-          "Xamarin.Forms": "2.4.0.266-pre1"
+          "Tizen.Xamarin.Forms.Extension": "2.4.0-v00013",
+          "Xamarin.Forms": "2.4.0-r266-006"
         },
         "runtime": {
           "LibCommon.Shared.dll": {}
@@ -23,15 +23,15 @@
           "Microsoft.NETCore.Platforms": "1.1.0"
         }
       },
-      "Tizen.Xamarin.Forms.Extension/2.4.0-v00005": {
+      "Tizen.Xamarin.Forms.Extension/2.4.0-v00013": {
         "dependencies": {
-          "Xamarin.Forms": "2.4.0.266-pre1"
+          "Xamarin.Forms": "2.4.0-r266-006"
         },
         "runtime": {
           "lib/netstandard1.0/Tizen.Xamarin.Forms.Extension.dll": {}
         }
       },
-      "Xamarin.Forms/2.4.0.266-pre1": {
+      "Xamarin.Forms/2.4.0-r266-006": {
         "runtime": {
           "lib/netstandard1.0/Xamarin.Forms.Core.dll": {},
           "lib/netstandard1.0/Xamarin.Forms.Platform.dll": {},
@@ -60,19 +60,19 @@
       "path": "netstandard.library/2.0.0",
       "hashPath": "netstandard.library.2.0.0.nupkg.sha512"
     },
-    "Tizen.Xamarin.Forms.Extension/2.4.0-v00005": {
+    "Tizen.Xamarin.Forms.Extension/2.4.0-v00013": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-MKUamVt5XloZ/JziyOXLdbahn7T0LDQDJGUt3ynt0iSia4aLpZLOua6/iypBhnC79FgMaNfUA7APjVfjh3NLTg==",
-      "path": "tizen.xamarin.forms.extension/2.4.0-v00005",
-      "hashPath": "tizen.xamarin.forms.extension.2.4.0-v00005.nupkg.sha512"
+      "sha512": "sha512-sOfaxQdXEYrMPMSmbn8/0Y4Q/K+1mnaQ4k2CM275b2C+aVhZOAQEqRVq7xCLZyNsCeZLLKPTbVhpeIirluDIOw==",
+      "path": "tizen.xamarin.forms.extension/2.4.0-v00013",
+      "hashPath": "tizen.xamarin.forms.extension.2.4.0-v00013.nupkg.sha512"
     },
-    "Xamarin.Forms/2.4.0.266-pre1": {
+    "Xamarin.Forms/2.4.0-r266-006": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-pMu+b01vdH1ul5EJo1opQjEcwisWT35DdZO6EuR9HNKfY1dWyKmAlWgRdGUtjtdbhjOAtCOQUxI7F3x4hvV8KA==",
-      "path": "xamarin.forms/2.4.0.266-pre1",
-      "hashPath": "xamarin.forms.2.4.0.266-pre1.nupkg.sha512"
+      "sha512": "sha512-myRxrqJ2Fh36Hx7PbS8HYgdEflKysA1df6VukVmepCXDUlzYQlJ/jXE1b4GE5r8TRdYmJ25IagR6Bdl1fqmZtA==",
+      "path": "xamarin.forms/2.4.0-r266-006",
+      "hashPath": "xamarin.forms.2.4.0-r266-006.nupkg.sha512"
     }
   }
 }

@@ -16,6 +16,7 @@
 
 using LibTVRefCommonPortable.Utils;
 using System;
+using System.Threading.Tasks;
 using Xamarin.Forms;
 using Xamarin.Forms.PlatformConfiguration.TizenSpecific;
 
@@ -63,13 +64,15 @@ namespace TVHome.Controls
         /// <param name="e">The event that is occurred when button is focused</param>
         public override async void OnFocused(object sender, FocusEventArgs e)
         {
+            Task<bool> task;
+
             OnFocusedCommand?.Execute("");
 
-#pragma warning disable CS4014
             ButtonTitle.On<Xamarin.Forms.PlatformConfiguration.Tizen>().SetFontWeight(FontWeight.Medium);
-            ButtonTitle.FadeTo(0.99, 300);
-            ButtonTitle.TranslateTo(0, selectTransitionHeight, 300);
-#pragma warning restore CS4014
+
+            task = ButtonTitle.FadeTo(0.99, 300);
+            task = ButtonTitle.TranslateTo(0, selectTransitionHeight, 300);
+
             await ButtonImage.ScaleTo(1.235, 300);
             ButtonDimmedImage.Scale = 1.235;
         }

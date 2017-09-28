@@ -1,7 +1,7 @@
 {
   "runtimeTarget": {
     "name": ".NETStandard,Version=v2.0/",
-    "signature": "2a93253ff39d191d9ba22d2151167c179fe82d97"
+    "signature": "6fac932321f2d21bf2fed3f7b00712064041f7f0"
   },
   "compilationOptions": {},
   "targets": {
@@ -11,9 +11,9 @@
         "dependencies": {
           "LibCommon.Shared": "1.0.0",
           "NETStandard.Library": "2.0.0",
-          "Tizen.NET": "4.0.0-preview1-00143",
-          "Tizen.Xamarin.Forms.Extension": "2.4.0-v00005",
-          "Xamarin.Forms": "2.4.0.266-pre1",
+          "Tizen.NET": "4.0.0-preview1-00224",
+          "Tizen.Xamarin.Forms.Extension": "2.4.0-v00013",
+          "Xamarin.Forms": "2.4.0-r266-006",
           "Xamarin.Forms.Platform.Tizen": "2.4.0-r266-006"
         },
         "runtime": {
@@ -26,96 +26,98 @@
           "Microsoft.NETCore.Platforms": "1.1.0"
         }
       },
-      "Tizen.NET/4.0.0-preview1-00143": {
+      "Tizen.NET/4.0.0-preview1-00224": {
         "runtime": {
-          "lib/netstandard1.6/ElmSharp.Wearable.dll": {},
-          "lib/netstandard1.6/ElmSharp.dll": {},
-          "lib/netstandard1.6/Tizen.Account.AccountManager.dll": {},
-          "lib/netstandard1.6/Tizen.Account.FidoClient.dll": {},
-          "lib/netstandard1.6/Tizen.Account.OAuth2.dll": {},
-          "lib/netstandard1.6/Tizen.Account.SyncManager.dll": {},
-          "lib/netstandard1.6/Tizen.Applications.Alarm.dll": {},
-          "lib/netstandard1.6/Tizen.Applications.AttachPanel.dll": {},
-          "lib/netstandard1.6/Tizen.Applications.Badge.dll": {},
-          "lib/netstandard1.6/Tizen.Applications.Common.dll": {},
-          "lib/netstandard1.6/Tizen.Applications.DataControl.dll": {},
-          "lib/netstandard1.6/Tizen.Applications.MessagePort.dll": {},
-          "lib/netstandard1.6/Tizen.Applications.Notification.dll": {},
-          "lib/netstandard1.6/Tizen.Applications.NotificationEventListener.dll": {},
-          "lib/netstandard1.6/Tizen.Applications.PackageManager.dll": {},
-          "lib/netstandard1.6/Tizen.Applications.Preference.dll": {},
-          "lib/netstandard1.6/Tizen.Applications.RemoteView.dll": {},
-          "lib/netstandard1.6/Tizen.Applications.Service.dll": {},
-          "lib/netstandard1.6/Tizen.Applications.ToastMessage.dll": {},
-          "lib/netstandard1.6/Tizen.Applications.UI.dll": {},
-          "lib/netstandard1.6/Tizen.Applications.WatchApplication.dll": {},
-          "lib/netstandard1.6/Tizen.Applications.WidgetApplication.dll": {},
-          "lib/netstandard1.6/Tizen.Applications.WidgetControl.dll": {},
-          "lib/netstandard1.6/Tizen.Content.Download.dll": {},
-          "lib/netstandard1.6/Tizen.Content.MediaContent.dll": {},
-          "lib/netstandard1.6/Tizen.Content.MimeType.dll": {},
-          "lib/netstandard1.6/Tizen.Context.dll": {},
-          "lib/netstandard1.6/Tizen.Location.Geofence.dll": {},
-          "lib/netstandard1.6/Tizen.Location.dll": {},
-          "lib/netstandard1.6/Tizen.Log.dll": {},
-          "lib/netstandard1.6/Tizen.Maps.dll": {},
-          "lib/netstandard1.6/Tizen.Messaging.Push.dll": {},
-          "lib/netstandard1.6/Tizen.Messaging.dll": {},
-          "lib/netstandard1.6/Tizen.Multimedia.AudioIO.dll": {},
-          "lib/netstandard1.6/Tizen.Multimedia.Camera.dll": {},
-          "lib/netstandard1.6/Tizen.Multimedia.MediaCodec.dll": {},
-          "lib/netstandard1.6/Tizen.Multimedia.MediaPlayer.dll": {},
-          "lib/netstandard1.6/Tizen.Multimedia.Metadata.dll": {},
-          "lib/netstandard1.6/Tizen.Multimedia.Radio.dll": {},
-          "lib/netstandard1.6/Tizen.Multimedia.Recorder.dll": {},
-          "lib/netstandard1.6/Tizen.Multimedia.Remoting.dll": {},
-          "lib/netstandard1.6/Tizen.Multimedia.StreamRecorder.dll": {},
-          "lib/netstandard1.6/Tizen.Multimedia.Util.dll": {},
-          "lib/netstandard1.6/Tizen.Multimedia.Vision.dll": {},
-          "lib/netstandard1.6/Tizen.Multimedia.dll": {},
-          "lib/netstandard1.6/Tizen.NUI.dll": {},
-          "lib/netstandard1.6/Tizen.Network.Bluetooth.dll": {},
-          "lib/netstandard1.6/Tizen.Network.Connection.dll": {},
-          "lib/netstandard1.6/Tizen.Network.IoTConnectivity.dll": {},
-          "lib/netstandard1.6/Tizen.Network.Nfc.dll": {},
-          "lib/netstandard1.6/Tizen.Network.Nsd.dll": {},
-          "lib/netstandard1.6/Tizen.Network.Smartcard.dll": {},
-          "lib/netstandard1.6/Tizen.Network.WiFi.dll": {},
-          "lib/netstandard1.6/Tizen.Network.WiFiDirect.dll": {},
-          "lib/netstandard1.6/Tizen.PhonenumberUtils.dll": {},
-          "lib/netstandard1.6/Tizen.Pims.Calendar.dll": {},
-          "lib/netstandard1.6/Tizen.Pims.Contacts.dll": {},
-          "lib/netstandard1.6/Tizen.Security.SecureRepository.dll": {},
-          "lib/netstandard1.6/Tizen.Security.TEEC.dll": {},
-          "lib/netstandard1.6/Tizen.Security.dll": {},
-          "lib/netstandard1.6/Tizen.Sensor.dll": {},
-          "lib/netstandard1.6/Tizen.System.Feedback.dll": {},
-          "lib/netstandard1.6/Tizen.System.Information.dll": {},
-          "lib/netstandard1.6/Tizen.System.MediaKey.dll": {},
-          "lib/netstandard1.6/Tizen.System.PlatformConfig.dll": {},
-          "lib/netstandard1.6/Tizen.System.Storage.dll": {},
-          "lib/netstandard1.6/Tizen.System.SystemSettings.dll": {},
-          "lib/netstandard1.6/Tizen.System.dll": {},
-          "lib/netstandard1.6/Tizen.Telephony.dll": {},
-          "lib/netstandard1.6/Tizen.Tracer.dll": {},
-          "lib/netstandard1.6/Tizen.Uix.InputMethod.dll": {},
-          "lib/netstandard1.6/Tizen.Uix.InputMethodManager.dll": {},
-          "lib/netstandard1.6/Tizen.Uix.Stt.dll": {},
-          "lib/netstandard1.6/Tizen.Uix.Tts.dll": {},
-          "lib/netstandard1.6/Tizen.Uix.VoiceControl.dll": {},
-          "lib/netstandard1.6/Tizen.WebView.dll": {},
-          "lib/netstandard1.6/Tizen.dll": {}
+          "lib/netstandard2.0/ElmSharp.Wearable.dll": {},
+          "lib/netstandard2.0/ElmSharp.dll": {},
+          "lib/netstandard2.0/Tizen.Account.AccountManager.dll": {},
+          "lib/netstandard2.0/Tizen.Account.FidoClient.dll": {},
+          "lib/netstandard2.0/Tizen.Account.OAuth2.dll": {},
+          "lib/netstandard2.0/Tizen.Account.SyncManager.dll": {},
+          "lib/netstandard2.0/Tizen.Applications.Alarm.dll": {},
+          "lib/netstandard2.0/Tizen.Applications.AttachPanel.dll": {},
+          "lib/netstandard2.0/Tizen.Applications.Badge.dll": {},
+          "lib/netstandard2.0/Tizen.Applications.Common.dll": {},
+          "lib/netstandard2.0/Tizen.Applications.DataControl.dll": {},
+          "lib/netstandard2.0/Tizen.Applications.MessagePort.dll": {},
+          "lib/netstandard2.0/Tizen.Applications.Notification.dll": {},
+          "lib/netstandard2.0/Tizen.Applications.NotificationEventListener.dll": {},
+          "lib/netstandard2.0/Tizen.Applications.PackageManager.dll": {},
+          "lib/netstandard2.0/Tizen.Applications.Preference.dll": {},
+          "lib/netstandard2.0/Tizen.Applications.RemoteView.dll": {},
+          "lib/netstandard2.0/Tizen.Applications.Service.dll": {},
+          "lib/netstandard2.0/Tizen.Applications.Shortcut.dll": {},
+          "lib/netstandard2.0/Tizen.Applications.ToastMessage.dll": {},
+          "lib/netstandard2.0/Tizen.Applications.UI.dll": {},
+          "lib/netstandard2.0/Tizen.Applications.WatchApplication.dll": {},
+          "lib/netstandard2.0/Tizen.Applications.WidgetApplication.dll": {},
+          "lib/netstandard2.0/Tizen.Applications.WidgetControl.dll": {},
+          "lib/netstandard2.0/Tizen.Content.Download.dll": {},
+          "lib/netstandard2.0/Tizen.Content.MediaContent.dll": {},
+          "lib/netstandard2.0/Tizen.Content.MimeType.dll": {},
+          "lib/netstandard2.0/Tizen.Context.dll": {},
+          "lib/netstandard2.0/Tizen.Convergence.dll": {},
+          "lib/netstandard2.0/Tizen.Location.Geofence.dll": {},
+          "lib/netstandard2.0/Tizen.Location.dll": {},
+          "lib/netstandard2.0/Tizen.Log.dll": {},
+          "lib/netstandard2.0/Tizen.Maps.dll": {},
+          "lib/netstandard2.0/Tizen.Messaging.Push.dll": {},
+          "lib/netstandard2.0/Tizen.Messaging.dll": {},
+          "lib/netstandard2.0/Tizen.Multimedia.AudioIO.dll": {},
+          "lib/netstandard2.0/Tizen.Multimedia.Camera.dll": {},
+          "lib/netstandard2.0/Tizen.Multimedia.MediaCodec.dll": {},
+          "lib/netstandard2.0/Tizen.Multimedia.MediaPlayer.dll": {},
+          "lib/netstandard2.0/Tizen.Multimedia.Metadata.dll": {},
+          "lib/netstandard2.0/Tizen.Multimedia.Radio.dll": {},
+          "lib/netstandard2.0/Tizen.Multimedia.Recorder.dll": {},
+          "lib/netstandard2.0/Tizen.Multimedia.Remoting.dll": {},
+          "lib/netstandard2.0/Tizen.Multimedia.StreamRecorder.dll": {},
+          "lib/netstandard2.0/Tizen.Multimedia.Util.dll": {},
+          "lib/netstandard2.0/Tizen.Multimedia.Vision.dll": {},
+          "lib/netstandard2.0/Tizen.Multimedia.dll": {},
+          "lib/netstandard2.0/Tizen.NUI.dll": {},
+          "lib/netstandard2.0/Tizen.Network.Bluetooth.dll": {},
+          "lib/netstandard2.0/Tizen.Network.Connection.dll": {},
+          "lib/netstandard2.0/Tizen.Network.IoTConnectivity.dll": {},
+          "lib/netstandard2.0/Tizen.Network.Nfc.dll": {},
+          "lib/netstandard2.0/Tizen.Network.Nsd.dll": {},
+          "lib/netstandard2.0/Tizen.Network.Smartcard.dll": {},
+          "lib/netstandard2.0/Tizen.Network.WiFi.dll": {},
+          "lib/netstandard2.0/Tizen.Network.WiFiDirect.dll": {},
+          "lib/netstandard2.0/Tizen.PhonenumberUtils.dll": {},
+          "lib/netstandard2.0/Tizen.Pims.Calendar.dll": {},
+          "lib/netstandard2.0/Tizen.Pims.Contacts.dll": {},
+          "lib/netstandard2.0/Tizen.Security.SecureRepository.dll": {},
+          "lib/netstandard2.0/Tizen.Security.TEEC.dll": {},
+          "lib/netstandard2.0/Tizen.Security.dll": {},
+          "lib/netstandard2.0/Tizen.Sensor.dll": {},
+          "lib/netstandard2.0/Tizen.System.Feedback.dll": {},
+          "lib/netstandard2.0/Tizen.System.Information.dll": {},
+          "lib/netstandard2.0/Tizen.System.MediaKey.dll": {},
+          "lib/netstandard2.0/Tizen.System.PlatformConfig.dll": {},
+          "lib/netstandard2.0/Tizen.System.Storage.dll": {},
+          "lib/netstandard2.0/Tizen.System.SystemSettings.dll": {},
+          "lib/netstandard2.0/Tizen.System.dll": {},
+          "lib/netstandard2.0/Tizen.Telephony.dll": {},
+          "lib/netstandard2.0/Tizen.Tracer.dll": {},
+          "lib/netstandard2.0/Tizen.Uix.InputMethod.dll": {},
+          "lib/netstandard2.0/Tizen.Uix.InputMethodManager.dll": {},
+          "lib/netstandard2.0/Tizen.Uix.Stt.dll": {},
+          "lib/netstandard2.0/Tizen.Uix.Tts.dll": {},
+          "lib/netstandard2.0/Tizen.Uix.VoiceControl.dll": {},
+          "lib/netstandard2.0/Tizen.WebView.dll": {},
+          "lib/netstandard2.0/Tizen.dll": {}
         }
       },
-      "Tizen.Xamarin.Forms.Extension/2.4.0-v00005": {
+      "Tizen.Xamarin.Forms.Extension/2.4.0-v00013": {
         "dependencies": {
-          "Xamarin.Forms": "2.4.0.266-pre1"
+          "Xamarin.Forms": "2.4.0-r266-006"
         },
         "runtime": {
           "lib/netstandard1.0/Tizen.Xamarin.Forms.Extension.dll": {}
         }
       },
-      "Xamarin.Forms/2.4.0.266-pre1": {
+      "Xamarin.Forms/2.4.0-r266-006": {
         "runtime": {
           "lib/netstandard1.0/Xamarin.Forms.Core.dll": {},
           "lib/netstandard1.0/Xamarin.Forms.Platform.dll": {},
@@ -124,8 +126,8 @@
       },
       "Xamarin.Forms.Platform.Tizen/2.4.0-r266-006": {
         "dependencies": {
-          "Tizen.NET": "4.0.0-preview1-00143",
-          "Xamarin.Forms": "2.4.0.266-pre1"
+          "Tizen.NET": "4.0.0-preview1-00224",
+          "Xamarin.Forms": "2.4.0-r266-006"
         },
         "runtime": {
           "lib/netstandard1.6/Xamarin.Forms.Platform.Tizen.dll": {}
@@ -133,8 +135,8 @@
       },
       "LibCommon.Shared/1.0.0": {
         "dependencies": {
-          "Tizen.Xamarin.Forms.Extension": "2.4.0-v00005",
-          "Xamarin.Forms": "2.4.0.266-pre1"
+          "Tizen.Xamarin.Forms.Extension": "2.4.0-v00013",
+          "Xamarin.Forms": "2.4.0-r266-006"
         },
         "runtime": {
           "LibCommon.Shared.dll": {}
@@ -162,26 +164,26 @@
       "path": "netstandard.library/2.0.0",
       "hashPath": "netstandard.library.2.0.0.nupkg.sha512"
     },
-    "Tizen.NET/4.0.0-preview1-00143": {
+    "Tizen.NET/4.0.0-preview1-00224": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-woW6D9FsWZD2lJRwbND2hzMIi9l7QYwUqfpCxrMT3+Mh3+8UdFM86skDdw3mAgpLIqfC1plUfbISksQ9G2Gcgg==",
-      "path": "tizen.net/4.0.0-preview1-00143",
-      "hashPath": "tizen.net.4.0.0-preview1-00143.nupkg.sha512"
+      "sha512": "sha512-VHl28xaPVa51oc0D/tt2nt2y0R6Ka+VAFt3vXd4qyGOOHHC6vUMQxrCFQOEuJxxqOkamdT8zrmSiyrAzRk6Dmg==",
+      "path": "tizen.net/4.0.0-preview1-00224",
+      "hashPath": "tizen.net.4.0.0-preview1-00224.nupkg.sha512"
     },
-    "Tizen.Xamarin.Forms.Extension/2.4.0-v00005": {
+    "Tizen.Xamarin.Forms.Extension/2.4.0-v00013": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-MKUamVt5XloZ/JziyOXLdbahn7T0LDQDJGUt3ynt0iSia4aLpZLOua6/iypBhnC79FgMaNfUA7APjVfjh3NLTg==",
-      "path": "tizen.xamarin.forms.extension/2.4.0-v00005",
-      "hashPath": "tizen.xamarin.forms.extension.2.4.0-v00005.nupkg.sha512"
+      "sha512": "sha512-sOfaxQdXEYrMPMSmbn8/0Y4Q/K+1mnaQ4k2CM275b2C+aVhZOAQEqRVq7xCLZyNsCeZLLKPTbVhpeIirluDIOw==",
+      "path": "tizen.xamarin.forms.extension/2.4.0-v00013",
+      "hashPath": "tizen.xamarin.forms.extension.2.4.0-v00013.nupkg.sha512"
     },
-    "Xamarin.Forms/2.4.0.266-pre1": {
+    "Xamarin.Forms/2.4.0-r266-006": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-pMu+b01vdH1ul5EJo1opQjEcwisWT35DdZO6EuR9HNKfY1dWyKmAlWgRdGUtjtdbhjOAtCOQUxI7F3x4hvV8KA==",
-      "path": "xamarin.forms/2.4.0.266-pre1",
-      "hashPath": "xamarin.forms.2.4.0.266-pre1.nupkg.sha512"
+      "sha512": "sha512-myRxrqJ2Fh36Hx7PbS8HYgdEflKysA1df6VukVmepCXDUlzYQlJ/jXE1b4GE5r8TRdYmJ25IagR6Bdl1fqmZtA==",
+      "path": "xamarin.forms/2.4.0-r266-006",
+      "hashPath": "xamarin.forms.2.4.0-r266-006.nupkg.sha512"
     },
     "Xamarin.Forms.Platform.Tizen/2.4.0-r266-006": {
       "type": "package",
