@@ -32,5 +32,7 @@ namespace LibTVRefCommonPortable.Utils
         /// </summary>
         /// <returns>A status of minimized of app.</returns>
         bool GetIconified();
+
+        void Active();
     }
 }
