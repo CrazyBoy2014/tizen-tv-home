@@ -150,13 +150,14 @@ namespace TVHome.Views
         /// </summary>
         public void InitialFocusing()
         {
-            DebuggingUtils.Dbg("InitialFocusing");
+            DebuggingUtils.Dbg("InitialFocusing -----------=============");
             if (PanelButtonGrid.Children.Count < 2)
             {
                 DebuggingUtils.Dbg("InitialFocusing, ignored");
                 return;
             }
 
+            DebuggingUtils.Dbg("======= Set Focus!");
             var button = PanelButtonGrid.Children[0];
             button.FindByName<Button>("ButtonFocusArea").Focus();
         }

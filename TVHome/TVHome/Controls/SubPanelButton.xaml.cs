@@ -218,6 +218,8 @@ namespace TVHome.Controls
 
             PanelButtonState = PanelButtonState.Focused;
 
+            DebuggingUtils.Dbg("OnFocusedCommand = " + OnFocusedCommand.ToString());
+
             OnFocusedCommand?.Execute("");
 
 #pragma warning disable CS4014
