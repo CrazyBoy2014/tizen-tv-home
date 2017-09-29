@@ -393,7 +393,7 @@ namespace TVHome.Views
             this.LayoutTo(bounds, 0);
         }
 
-        public override void OnOptionMenuHiding()
+        public override void OnOptionMenuHiding(bool isMoveMode = false)
         {
             DebuggingUtils.Dbg("OnHidingOptiongMenu - SubPanel");
             var bounds = Bounds;
