@@ -390,10 +390,10 @@ namespace TVHome.Views
             var bounds = Bounds;
             bounds.Height += 300;
             bounds.Y -= 300;
-            this.LayoutTo(bounds, 0);
+            this.LayoutTo(bounds, 167);
         }
 
-        public override void OnOptionMenuHiding()
+        public override void OnOptionMenuHiding(bool isMoveMode = false)
         {
             DebuggingUtils.Dbg("OnHidingOptiongMenu - SubPanel");
             var bounds = Bounds;

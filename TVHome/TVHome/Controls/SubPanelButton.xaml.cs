@@ -111,7 +111,7 @@ namespace TVHome.Controls
                 popup = null;
                 if (!IsButtonMoving)
                 {
-                    PanelButtonState = PanelButtonState.Focused;
+                    PanelButtonState = PanelButtonState.Show;
                 }
             };
 

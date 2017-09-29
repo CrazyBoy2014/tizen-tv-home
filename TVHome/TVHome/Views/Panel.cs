@@ -171,7 +171,7 @@ namespace TVHome.Views
 
         public abstract void OnOptionMenuShowing();
 
-        public abstract void OnOptionMenuHiding();
+        public abstract void OnOptionMenuHiding(bool isMoveMode = false);
 
         public abstract void OnMoveStarting();
 
@@ -207,7 +207,14 @@ namespace TVHome.Views
                 switch (previousPanelState)
                 {
                     case PanelState.ShowingOption:
-                        OnOptionMenuHiding();
+                        if (PanelState == PanelState.Moving)
+                        {
+                            OnOptionMenuHiding(true);
+                        }
+                        else
+                        {
+                            OnOptionMenuHiding();
+                        }
                         break;
                     case PanelState.Moving:
                         OnMoveFinishing();

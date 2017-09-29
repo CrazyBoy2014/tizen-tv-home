@@ -20,7 +20,6 @@ using LibTVRefCommonPortable.DataModels;
 using TVHome.ViewModels;
 using Xamarin.Forms;
 using LibTVRefCommonPortable.Utils;
-using System;
 
 namespace TVHome.Views
 {
@@ -213,19 +212,21 @@ namespace TVHome.Views
 
         public override void OnOptionMenuShowing()
         {
-            this.FadeTo(0, 300);
             IsVisible = false;
         }
 
-        public override void OnOptionMenuHiding()
+        public override void OnOptionMenuHiding(bool isMoveMode = false)
         {
-            this.FadeTo(1, 300);
+            if (isMoveMode)
+            {
+                return;
+            }
+
             IsVisible = true;
         }
 
         public override void OnMoveStarting()
         {
-            IsVisible = false;
         }
 
         public override void OnMoveFinishing()
