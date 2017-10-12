@@ -414,7 +414,6 @@ namespace TVApps.Views
                     FooterPin.additionalInfo.IsVisible = false;
                     FooterDelete.IsVisible = false;
                     BackKeyInfo.Text = "Quit";
-                    AppList.InitializeFocus();
                     break;
                 case AppsStatus.Pin:
                     FooterNormal.IsVisible = false;
@@ -436,6 +435,7 @@ namespace TVApps.Views
                     FooterPin.IsVisible = false;
                     FooterDelete.IsVisible = true;
                     BackKeyInfo.Text = "Front";
+                    AppList.InitializeFocus();
                     break;
                 case AppsStatus.LongPress:
                     FooterNormal.IsVisible = true;
@@ -469,10 +469,6 @@ namespace TVApps.Views
                     ret.Add("AppLabel", DeletePopupAppLabel);
                     ret.Add("answer", answer ? "yes" : "no");
                     DeletePopupCommand?.Execute(ret);
-                }
-                else
-                {
-                    AppList.InitializeFocus();
                 }
             }
             else if (e.PropertyName.Equals("IsSelectedExceeds"))
