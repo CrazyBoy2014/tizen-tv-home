@@ -1,0 +1,10 @@
+Code-Review+2: Heonjae Jang <heonjae.jang@samsung.com>
+Verified+1: Heonjae Jang <heonjae.jang@samsung.com>
+Code-Review-1: SVACE_Auto <svace.tizen@samsung.com>
+Code-Review+1: CodingRule_Auto <seinfra@samsung.com>
+Code-Review+1: Security_Auto <avas.swc@samsung.com>
+Submitted-by: Hyerim Kim <rimi.kim@samsung.com>
+Submitted-at: Wed, 18 Oct 2017 08:14:17 +0000
+Reviewed-on: https://review.tizen.org/gerrit/156399
+Project: profile/tv/apps/dotnet/home
+Branch: refs/heads/tizen
