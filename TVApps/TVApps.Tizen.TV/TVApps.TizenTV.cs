@@ -16,8 +16,8 @@
 
 using LibTVRefCommonPortable.Utils;
 using LibTVRefCommonTizen.Ports;
+using LibTVRefCommonTizen.Tizen.Renderers;
 using Tizen.Applications;
-using Tizen.Xamarin.Forms.Extension.Renderer;
 
 namespace TVApps.TizenTV
 {
@@ -68,7 +68,6 @@ namespace TVApps.TizenTV
 
             PackageManagerPort.RegisterCallbacks(notification);
             MainWindow.Alpha = true;
-
             KeyUpEvent.On += KeyUpListener;
         }
 
@@ -135,9 +134,8 @@ namespace TVApps.TizenTV
             Xamarin.Forms.DependencyService.Register<ApplicationManagerPort>();
             Xamarin.Forms.DependencyService.Register<FileSystemPort>();
             Xamarin.Forms.DependencyService.Register<SystemSettingsPort>();
-
+            RenderersInitializer.Initialize();
             Xamarin.Forms.Platform.Tizen.Forms.Init(instance);
-            TizenFormsExtension.Init();
 
             instance.Run(args);
         }
