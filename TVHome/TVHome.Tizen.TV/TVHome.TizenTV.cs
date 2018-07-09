@@ -17,9 +17,8 @@
 using Tizen.Applications;
 using LibTVRefCommonPortable.Utils;
 using LibTVRefCommonTizen.Ports;
-using Tizen.Xamarin.Forms.Extension.Renderer;
 using ElmSharp;
-using System;
+using LibTVRefCommonTizen.Tizen.Renderers;
 
 namespace TVHome.TizenTV
 {
@@ -149,7 +148,8 @@ namespace TVHome.TizenTV
             global::Xamarin.Forms.DependencyService.Register<FileSystemPort>();
             global::Xamarin.Forms.DependencyService.Register<WindowPort>();
             global::Xamarin.Forms.DependencyService.Register<SystemSettingsPort>();
-            TizenFormsExtension.Init();
+
+            RenderersInitializer.Initialize();
             global::Xamarin.Forms.Platform.Tizen.Forms.Init(app);
             app.Run(args);
         }

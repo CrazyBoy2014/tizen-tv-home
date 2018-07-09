@@ -33,6 +33,7 @@
 packages/
 obj/
 .vs/
+bin/
 
 # StyleCop
 StyleCop.Cache
