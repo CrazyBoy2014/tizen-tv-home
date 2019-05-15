@@ -24,12 +24,12 @@ using System.Threading.Tasks;
 using System.Windows.Input;
 using System.Collections.Generic;
 using System.Linq;
-using Tizen.Xamarin.Forms.Extension;
 using Xamarin.Forms.PlatformConfiguration.TizenSpecific;
+using LibTVRefCommonPortable.Controls;
+using LibTVRefCommonPortable.Controls.Toast;
 
 namespace TVApps.Views
 {
-    using System;
     using Tizen = Xamarin.Forms.PlatformConfiguration.Tizen;
     /// <summary>
     /// A custom view for displaying main page of TV Apps

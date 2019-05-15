@@ -15,12 +15,13 @@
  */
 
 using Xamarin.Forms;
-using Tizen.Xamarin.Forms.Extension;
 using LibTVRefCommonPortable.Utils;
 using System.Windows.Input;
 using System;
 using System.Collections.Generic;
 using TVApps.Controls;
+using LibTVRefCommonPortable.Controls;
+using LibTVRefCommonPortable.Controls.ContextPopup;
 
 namespace TVApps.Views
 {

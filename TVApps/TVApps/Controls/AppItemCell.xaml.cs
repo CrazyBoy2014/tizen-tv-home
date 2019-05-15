@@ -19,10 +19,10 @@ using System;
 using System.ComponentModel;
 using System.Windows.Input;
 using Xamarin.Forms;
-using Tizen.Xamarin.Forms.Extension;
 
 namespace TVApps.Controls
 {
+    using LibTVRefCommonPortable.Controls.ContextPopup;
     using LibTVRefCommonPortable.DataModels;
     using Xamarin.Forms.PlatformConfiguration.TizenSpecific;
     using Tizen = Xamarin.Forms.PlatformConfiguration.Tizen;
