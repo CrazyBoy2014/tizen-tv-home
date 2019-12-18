@@ -34,7 +34,6 @@ packages/
 [Bb]in/
 [Oo]bj/
 .vs/
-bin/
 
 # StyleCop
 StyleCop.Cache
@@ -55,3 +54,4 @@ warnings.txt
 *.pdb
 *.dll
 *.exe
+!TVHome/TVHome.Tizen.TV/bin/Debug/TVHome.TizenTV.tpk
