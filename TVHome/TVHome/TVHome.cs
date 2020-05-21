@@ -211,7 +211,7 @@ namespace TVHome
         public void OnAppInstalled(string pkgID)
         {
             DebuggingUtils.Dbg("[[[ App Installed ]]] " + pkgID);
-            AppInstalledListener.Invoke(this, new TVHomeEventArgs()
+            AppInstalledListener?.Invoke(this, new TVHomeEventArgs()
             {
                 arg = pkgID,
             });
