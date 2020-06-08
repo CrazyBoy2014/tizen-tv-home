@@ -150,7 +150,7 @@ namespace TVHome.TizenTV
             global::Xamarin.Forms.DependencyService.Register<SystemSettingsPort>();
 
             RenderersInitializer.Initialize();
-            global::Xamarin.Forms.Platform.Tizen.Forms.Init(app);
+            global::Xamarin.Forms.Forms.Init(app);
             app.Run(args);
         }
     }

@@ -20,7 +20,7 @@ using TVApps.Controls;
 using TVApps.TizenTV.Renderer;
 using Xamarin.Forms.Platform.Tizen;
 
-[assembly: ExportRenderer(typeof(NinePatchImage), typeof(NinePatchImageRenderer))]
+[assembly: Xamarin.Forms.ExportRenderer(typeof(NinePatchImage), typeof(NinePatchImageRenderer))]
 namespace TVApps.TizenTV.Renderer
 {
     /// <summary>
@@ -69,9 +69,9 @@ namespace TVApps.TizenTV.Renderer
         /// <summary>
         /// A method updates border of Control(Native Image) after loading
         /// </summary>
-        protected override void UpdateAfterLoading()
+        protected override void UpdateAfterLoading(bool initialize)
         {
-            base.UpdateAfterLoading();
+            base.UpdateAfterLoading(initialize);
             UpdateBorder();
         }
     }
