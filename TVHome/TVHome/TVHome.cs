@@ -180,7 +180,7 @@ namespace TVHome
         public void OnHomeKeyPressed()
         {
             DebuggingUtils.Dbg("[[[ Home Key ]]] ");
-            HomeKeyListener.Invoke(this, new TVHomeEventArgs()
+            HomeKeyListener?.Invoke(this, new TVHomeEventArgs()
             {
                 arg = "",
             });
@@ -192,7 +192,7 @@ namespace TVHome
         public void OnMenuKeyPressed()
         {
             DebuggingUtils.Dbg("\" Menu Key \" ");
-            MenuKeyListener.Invoke(this, new TVHomeEventArgs()
+            MenuKeyListener?.Invoke(this, new TVHomeEventArgs()
             {
                 arg = "",
             });
@@ -224,7 +224,7 @@ namespace TVHome
         public void OnAppUninstalled(string pkgID)
         {
             DebuggingUtils.Dbg("[[[ App Uninstalled ]]] " + pkgID);
-            AppUninstalledListener.Invoke(this, new TVHomeEventArgs()
+            AppUninstalledListener?.Invoke(this, new TVHomeEventArgs()
             {
                 arg = pkgID,
             });
